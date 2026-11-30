@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GLP-1 뷰티 레이더</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <h1>GLP-1 × 뷰티 리서치 레이더</h1>
+      <label class="date-pick">
+        <span class="sr">날짜</span>
+        <select id="dateSelect" aria-label="브리핑 날짜"></select>
+      </label>
+    </div>
+    <div id="counts" class="counts" aria-live="polite"></div>
+    <div id="meta" class="meta"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <section aria-labelledby="topTitle">
+    <h2 id="topTitle">오늘의 Top 5</h2>
+    <p class="hint" id="topHint"></p>
+    <div id="top" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="listTitle">
+    <h2 id="listTitle">축별 보기</h2>
+    <nav id="tabs" class="tabs" role="tablist"></nav>
+    <p id="axisQuestion" class="hint"></p>
+    <div class="filters">
+      <select id="fType" aria-label="소스 종류"><option value="">소스 전체</option><option value="paper">논문</option><option value="preprint">프리프린트</option><option value="trial">임상시험</option></select>
+      <select id="fModel" aria-label="실험 모델"><option value="">모델 전체</option></select>
+      <select id="fDrug" aria-label="약물"><option value="">약물 전체</option></select>
+      <select id="fMarker" aria-label="마커"><option value="">마커 전체</option><option value="COL">COL (콜라겐)</option><option value="MMP">MMP</option><option value="SIRT1">SIRT1</option><option value="SENESCENCE">노화 (p16·p21)</option><option value="ENERGY">AMPK·mTOR·NAD+</option></select>
+      <input id="fSearch" type="search" placeholder="키워드 검색 (제목·요약)" aria-label="키워드 검색">
+      <label class="check"><input type="checkbox" id="fHidden"> 숨긴 항목 보기</label>
+    </div>
+    <div id="list" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="condTitle">
+    <h2 id="condTitle">실험 조건 추출표</h2>
+    <p class="hint">초록에 나온 조건만 옮겼습니다. 실험 설계 벤치마크용 — 수치는 원문으로 확인하세요.</p>
+    <div class="table-wrap"><table id="condTable"><thead><tr><th>점수</th><th>연구</th><th>모델·세포주</th><th>약물·농도</th><th>처리 시간</th><th>배지 (glucose / FBS)</th><th>측정 마커</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="archTitle">
+    <h2 id="archTitle">아카이브 검색</h2>
+    <div class="filters">
+      <input id="archQuery" type="search" placeholder="지난 브리핑 전체에서 검색" aria-label="아카이브 검색">
+      <button id="archBtn" type="button">검색</button>
+    </div>
+    <div id="archResults" class="arch"></div>
+  </section>
+
+  <section aria-labelledby="fbTitle">
+    <h2 id="fbTitle">피드백</h2>
+    <p class="hint">별표·숨김·메모는 이 브라우저에만 저장됩니다. 월 1회 가중치 보정용으로 내보내 주세요.</p>
+    <div class="filters">
+      <button id="exportBtn" type="button">피드백 JSON 내보내기</button>
+      <span id="fbStat" class="hint"></span>
+    </div>
+  </section>
+
+  <p class="hint footer">제품·시장 레이더, 특허 워치, 검색 트렌드는 2단계에서 추가됩니다. 모든 요약은 초록 기반입니다.</p>
+</main>
+
+<template id="cardTpl">
+  <article class="card">
+    <div class="card-head">
+      <span class="score"></span>
+      <span class="badges"></span>
+      <span class="actions">
+        <button type="button" class="star" aria-label="별표">☆</button>
+        <button type="button" class="hide" aria-label="숨기기">숨김</button>
+      </span>
+    </div>
+    <p class="summary"></p>
+    <a class="title" target="_blank" rel="noopener"></a>
+    <div class="src"></div>
+    <ul class="findings"></ul>
+    <p class="implication"></p>
+    <details class="cond"><summary>조건 · 점수 근거</summary><dl></dl></details>
+    <textarea class="memo" rows="1" placeholder="메모"></textarea>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

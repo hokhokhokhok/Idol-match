@@ -1,0 +1,28 @@
+{
+  "_comment": "관련도 점수(100점) 배점. briefing_threshold 이상만 메일·Top 5에 노출. 월 1회 피드백 보고 조정.",
+  "briefing_threshold": 60,
+  "top_n": 5,
+
+  "axis": {"A": 30, "B": 30, "C": 25, "D": 25, "E": 15, "F": 15},
+
+  "model": {"cell": 20, "organoid": 20, "ex_vivo": 20, "human": 15, "animal": 10, "none": 0},
+
+  "marker": {
+    "cap": 20,
+    "groups": {"COL": 7, "MMP": 5, "SIRT1": 4, "SENESCENCE": 4, "ENERGY": 3}
+  },
+
+  "evidence": {
+    "peer_reviewed": 15,
+    "review": 11,
+    "preprint": 10,
+    "clinical_trial": 9,
+    "conference_abstract": 6,
+    "news": 4
+  },
+
+  "novelty": {
+    "max": 15,
+    "default_without_ai": 5
+  }
+}

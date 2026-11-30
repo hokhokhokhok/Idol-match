@@ -1,0 +1,138 @@
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import run  # noqa: E402
+from collectors import biorxiv, ctgov, pubmed  # noqa: E402
+from pipeline import storage, summarize  # noqa: E402
+from pipeline.dedupe import dedupe  # noqa: E402
+from pipeline.keywords import Keywords, compile_term  # noqa: E402
+from pipeline.score import score  # noqa: E402
+
+KW = Keywords.from_dict(json.loads((ROOT / "config/keywords.json").read_text()))
+W = json.loads((ROOT / "config/weights.json").read_text())
+
+
+def test_term_boundaries():
+    assert compile_term("GLP-1").search("effects of GLP-1 on skin")
+    assert not compile_term("GLP-1").search("GLP-1R expression")
+    assert compile_term("GLP-1R").search("GLP-1R expression")
+    assert compile_term("fibroblast*").search("dermal fibroblasts")
+    assert compile_term("rat").search("in the rat model") and not compile_term("rat").search("proliferation")
+    assert compile_term("NAD+").search("NAD+ levels")
+    assert compile_term("wound healing").search("wound-healing assay")
+
+
+def test_axes_and_exclusion():
+    assert set(KW.match_axes("semaglutide improved wound healing in skin")) >= {"A"}
+    assert "E" in KW.match_axes("tirzepatide associated hair loss")
+    assert "C" in KW.match_axes("serum starvation of NHDF")
+    assert not KW.match_axes("semaglutide lowers HbA1c in diabetes")
+    assert KW.is_excluded("semaglutide HbA1c diabetes cardiovascular")
+    assert not KW.is_excluded("semaglutide diabetes skin")
+
+
+def test_pubmed_queries_are_balanced():
+    for q in KW.pubmed_queries().values():
+        assert q.count("(") == q.count(")")
+        assert "[tiab]" in q
+
+
+PUBMED_XML = b"""<?xml version="1.0"?>
+<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article>
+<Journal><JournalIssue><PubDate><Year>2026</Year><Month>Nov</Month></PubDate></JournalIssue><Title>J Derm</Title></Journal>
+<ArticleTitle>Liraglutide and <i>COL1A1</i> in fibroblasts</ArticleTitle>
+<Abstract><AbstractText Label="METHODS">NHDF were treated.</AbstractText><AbstractText Label="RESULTS">COL1A1 rose.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Kim</LastName><Initials>H</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Review</PublicationType></PublicationTypeList>
+</Article></MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1/ABC</ArticleId></ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>"""
+
+
+def test_pubmed_parse():
+    [it] = pubmed.parse_xml(PUBMED_XML)
+    assert it["id"] == "pmid:123" and it["doi"] == "10.1/abc"
+    assert it["title"] == "Liraglutide and COL1A1 in fibroblasts"
+    assert "RESULTS: COL1A1 rose." in it["abstract"]
+    assert it["evidence"] == "review" and it["authors"] == ["Kim H"]
+
+
+def test_biorxiv_normalize():
+    it = biorxiv.normalize({"doi": "10.1101/2026.11.01.1", "title": "T", "abstract": "A", "authors": "A B; C D;", "version": "2", "published": "NA", "date": "2026-11-29", "category": "cell biology"}, "biorxiv")
+    assert it["url"].endswith("10.1101/2026.11.01.1v2") and it["published_doi"] == "" and it["authors"] == ["A B", "C D"]
+
+
+def test_ctgov_normalize():
+    study = {"protocolSection": {
+        "identificationModule": {"nctId": "NCT1", "briefTitle": "Skin and semaglutide"},
+        "statusModule": {"overallStatus": "RECRUITING", "studyFirstPostDateStruct": {"date": "2026-11-29"}, "lastUpdatePostDateStruct": {"date": "2026-11-29"}},
+        "outcomesModule": {"primaryOutcomes": [{"measure": "Skin elasticity"}]},
+    }}
+    it = ctgov.normalize(study, date(2026, 11, 28))
+    assert it["id"] == "nct:NCT1:2026-11-29" and it["trial_status"] == "신규" and "Skin elasticity" in it["abstract"]
+
+
+def test_dedupe_prefers_pubmed_and_drops_seen():
+    a = {"id": "doi:10.1/x", "source": "biorxiv", "doi": "10.1/x", "published_doi": "10.2/y", "title": "short"}
+    b = {"id": "pmid:1", "source": "pubmed", "doi": "10.2/y", "pmid": "1", "title": "other"}
+    c = {"id": "pmid:2", "source": "pubmed", "doi": "10.3/z", "pmid": "2", "title": "seen"}
+    out, dropped = dedupe([a, b, c], seen={"pmid:2"})
+    assert [i["id"] for i in out] == ["pmid:1"] and dropped == 1
+
+
+def test_score_uses_ai_fields():
+    item = {"axes_matched": ["D"], "models": [], "marker_groups": {"COL": ["COL1A1"]}, "evidence": "peer_reviewed"}
+    base = score(item, W)
+    assert base["axis"] == "D" and base["score"] == 25 + 0 + 7 + 15 + 5
+    item["ai"] = {"axis": "A", "model_category": "cell", "marker_groups": ["MMP"], "novelty": 12}
+    s = score(item, W)
+    assert s["axis"] == "A" and s["score"] == 30 + 20 + 12 + 15 + 12
+
+
+def test_fixture_run_end_to_end(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "has_ai_credentials", lambda: False)
+    rc = run.main(["--date", "2026-11-30", "--fixtures", str(ROOT / "tests/fixtures"), "--data-dir", str(tmp_path), "--mail-preview", str(tmp_path / "m.html")])
+    assert rc == 0
+    day = json.loads((tmp_path / "2026-11-30.json").read_text())
+    assert day["items"] and day["sample"] is True
+    assert all("abstract" not in i and "match_text" not in i for i in day["items"])  # 저작권: 초록 미저장
+    assert not any("cardiovascular" in i["title"].lower() for i in day["items"])
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert idx["days"][0]["date"] == "2026-11-30"
+    assert "Top" in (tmp_path / "m.html").read_text() or "GLP-1" in (tmp_path / "m.html").read_text()
+    # 다음 날 재실행 시 이미 브리핑된 항목은 빠진다
+    run.main(["--date", "2026-12-01", "--fixtures", str(ROOT / "tests/fixtures"), "--data-dir", str(tmp_path)])
+    nxt = json.loads((tmp_path / "2026-12-01.json").read_text())
+    assert nxt["items"] == [] and nxt["stats"]["duplicate_of_past"] == len(day["items"])
+
+
+def test_summarizer_with_fake_client(monkeypatch):
+    payload = {
+        "summary_ko": "리라글루타이드가 NHDF 콜라겐 증가", "conditions": {"model": "NHDF", "cell_line": "NHDF", "drug_dose": "liraglutide 100 nM", "duration": "48 h", "media": "", "markers": ["COL1A1"]},
+        "key_findings": ["COL1A1 증가"], "implication": "당 제한 조건 설계 참고", "axis": "A", "model_category": "cell", "marker_groups": ["COL"], "novelty": 20, "relevance": 88,
+    }
+    calls = {}
+
+    class FakeBetaMessages:
+        def create(self, **kw):
+            calls.update(kw)
+            return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=json.dumps(payload))])
+
+    s = summarize.Summarizer.__new__(summarize.Summarizer)
+    import anthropic
+    s.anthropic = anthropic
+    s.client = SimpleNamespace(beta=SimpleNamespace(messages=FakeBetaMessages()))
+    s.cfg = {"model": "claude-opus-5-5", "effort": "low", "refusal_fallback": True}
+    s.system = "sys"
+    out = s.summarize_one({"id": "x", "title": "t", "abstract": "a"})
+    assert out["novelty"] == 15 and out["conditions"]["media"] == summarize.NONE
+    assert calls["fallbacks"] == "default" and calls["output_config"]["format"]["type"] == "json_schema"
+    assert "abstract" in calls["messages"][0]["content"]
+
+
+def test_public_item_strips_abstract():
+    assert "abstract" not in storage.public_item({"abstract": "x", "title": "t"})

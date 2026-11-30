@@ -1,0 +1,18 @@
+{
+  "_comment": "실행 설정. research_context는 AI가 '내 연구에 주는 시사점'을 쓸 때 참고하는 공개 수준의 연구 설명이다. 이 저장소는 공개 저장소이므로 내부 소재명·코드·미공개 결과는 넣지 않는다.",
+  "timezone": "Asia/Seoul",
+  "lookback_days": 2,
+  "seen_window_days": 14,
+
+  "ai": {
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "max_items_per_day": 40,
+    "concurrency": 4,
+    "refusal_fallback": true
+  },
+
+  "research_context": "GLP-1 수용체 작용제(semaglutide, tirzepatide, liraglutide 등) 사용 후 나타나는 피부 구조 노화를 개선하는 화장품·건기식 소재를 연구한다. 핵심 질문은 'GLP-1 투약에 의한 감량과 일반적인 급격한 감량이 피부에 서로 다른 변화를 남기는가'이다. 실험 모델은 정상 인간 진피 섬유아세포(NHDF) 2D 배양, 오가노이드·재구성 피부, ex vivo 피부조직 배양이다. NHDF에 당 제한·혈청(FBS) 제한 조건을 걸고 COL1A1·COL3A1·MMP1·MMP3·SIRT1·노화 마커(p16, p21) mRNA 발현을 보고, 피부조직 배양에서 배지 조건을 바꾸거나 liraglutide 등을 처리해 효능을 확인한다.",
+
+  "dashboard_url": ""
+}

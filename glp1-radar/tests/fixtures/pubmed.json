@@ -1,0 +1,135 @@
+[
+ {
+  "id": "pmid:90000001",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] Liraglutide modulates collagen synthesis in human dermal fibroblasts under glucose restriction",
+  "abstract": "Normal human dermal fibroblasts (NHDF) were cultured in 5.5 mM or 1 mM glucose with 1% FBS and treated with liraglutide (10-100 nM) for 48 h. COL1A1 and COL3A1 mRNA increased while MMP1 decreased; SIRT1 expression was restored and p16 reduced. AMPK phosphorylation was required.",
+  "match_text": "Liraglutide modulates collagen synthesis in human dermal fibroblasts under glucose restriction Normal human dermal fibroblasts (NHDF) were cultured in 5.5 mM or 1 mM glucose with 1% FBS and treated with liraglutide (10-100 nM) for 48 h. COL1A1 and COL3A1 mRNA increased while MMP1 decreased; SIRT1 expression was restored and p16 reduced. AMPK phosphorylation was required.",
+  "url": "https://example.org/sample/pubmed/1",
+  "doi": "10.0000/sample.pm.1",
+  "pmid": "90000001",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000002",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] Facial soft tissue changes after semaglutide-induced versus diet-induced weight loss: a prospective cohort",
+  "abstract": "We compared 3D facial imaging and skin elasticity in 120 participants losing weight with semaglutide 2.4 mg weekly or a very low calorie diet for 24 weeks. Facial fat volume loss and skin laxity were greater per kg lost in the semaglutide group. Dermal thickness by ultrasound decreased in both.",
+  "match_text": "Facial soft tissue changes after semaglutide-induced versus diet-induced weight loss: a prospective cohort We compared 3D facial imaging and skin elasticity in 120 participants losing weight with semaglutide 2.4 mg weekly or a very low calorie diet for 24 weeks. Facial fat volume loss and skin laxity were greater per kg lost in the semaglutide group. Dermal thickness by ultrasound decreased in both.",
+  "url": "https://example.org/sample/pubmed/2",
+  "doi": "10.0000/sample.pm.2",
+  "pmid": "90000002",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000003",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] GLP-1 receptor agonists and telogen effluvium: a pharmacovigilance analysis",
+  "abstract": "Using adverse event reports, we assessed hair loss and alopecia signals for semaglutide and tirzepatide. Disproportionality was elevated, particularly in women with rapid weight loss, consistent with telogen effluvium.",
+  "match_text": "GLP-1 receptor agonists and telogen effluvium: a pharmacovigilance analysis Using adverse event reports, we assessed hair loss and alopecia signals for semaglutide and tirzepatide. Disproportionality was elevated, particularly in women with rapid weight loss, consistent with telogen effluvium.",
+  "url": "https://example.org/sample/pubmed/3",
+  "doi": "10.0000/sample.pm.3",
+  "pmid": "90000003",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000004",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] Dermal white adipose tissue remodeling during caloric restriction in mice",
+  "abstract": "C57BL/6 mice under 40% caloric restriction showed shrinkage of dermal white adipose tissue (dWAT), reduced collagen density and increased p21 positive senescent fibroblasts in skin.",
+  "match_text": "Dermal white adipose tissue remodeling during caloric restriction in mice C57BL/6 mice under 40% caloric restriction showed shrinkage of dermal white adipose tissue (dWAT), reduced collagen density and increased p21 positive senescent fibroblasts in skin.",
+  "url": "https://example.org/sample/pubmed/4",
+  "doi": "10.0000/sample.pm.4",
+  "pmid": "90000004",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000005",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] Semaglutide and glycemic control in type 2 diabetes: a randomized trial",
+  "abstract": "Patients with type 2 diabetes received semaglutide; HbA1c and cardiovascular events (MACE) were assessed over 52 weeks.",
+  "match_text": "Semaglutide and glycemic control in type 2 diabetes: a randomized trial Patients with type 2 diabetes received semaglutide; HbA1c and cardiovascular events (MACE) were assessed over 52 weeks.",
+  "url": "https://example.org/sample/pubmed/5",
+  "doi": "10.0000/sample.pm.5",
+  "pmid": "90000005",
+  "journal": "Sample Diabetes Journal",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000006",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "peer_reviewed",
+  "title": "[SAMPLE] Serum starvation induces senescence-like changes in human dermal fibroblasts via mTOR",
+  "abstract": "Human dermal fibroblasts subjected to serum starvation (0.1% FBS, 72 h) showed increased SA-beta-gal, p16INK4a and p21, decreased COL1A1, and altered mTOR and NAD+ levels.",
+  "match_text": "Serum starvation induces senescence-like changes in human dermal fibroblasts via mTOR Human dermal fibroblasts subjected to serum starvation (0.1% FBS, 72 h) showed increased SA-beta-gal, p16INK4a and p21, decreased COL1A1, and altered mTOR and NAD+ levels.",
+  "url": "https://example.org/sample/pubmed/6",
+  "doi": "10.0000/sample.pm.6",
+  "pmid": "90000006",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ },
+ {
+  "id": "pmid:90000007",
+  "source": "pubmed",
+  "type": "paper",
+  "evidence": "review",
+  "title": "[SAMPLE] GLP-1 based therapies and skin: a narrative review",
+  "abstract": "We review the effects of GLP-1 receptor agonists on skin, wound healing and psoriasis.",
+  "match_text": "GLP-1 based therapies and skin: a narrative review We review the effects of GLP-1 receptor agonists on skin, wound healing and psoriasis.",
+  "url": "https://example.org/sample/pubmed/7",
+  "doi": "10.0000/sample.pm.7",
+  "pmid": "90000007",
+  "journal": "Sample Journal of Dermatology",
+  "published": "2026 Nov 28",
+  "authors": [
+   "Sample A",
+   "Example B"
+  ],
+  "affiliation": "Sample University"
+ }
+]
