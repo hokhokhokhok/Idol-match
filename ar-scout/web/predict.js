@@ -960,6 +960,152 @@ var REFERENCE_NOTES = {
                  '되짚지 못했습니다. 값 자체는 교과서적이지만 추적은 안 됩니다.'
 };
 
+/* ------------------------------------------- measured selectivity ----
+ *
+ * The profile table below is curation. This is measurement, from the same
+ * Tox21 platform as the AR numbers, so the comparison is like for like.
+ *
+ * It settles the question the flavonoid hits raise. Daidzein antagonises
+ * AR at 33 uM and activates ER-alpha at 3.9 uM; genistein 34.7 against
+ * 12.3; apigenin 37.4 against 12.3; kaempferol 26.3 against 14.8. Every
+ * usable hit this tool surfaces is more potent at the oestrogen receptor
+ * than at the androgen receptor. Bicalutamide (10.9 uM at AR) and
+ * cyproterone (1.28 uM) are ER-inactive in the same screen.
+ *
+ * So an anti-androgen product built on these actives is an oestrogenic
+ * exposure first and an anti-androgen second, at any dose that reaches
+ * the receptor. That is the first thing a toxicologist asks and the tool
+ * was not saying it. */
+function readSelectivity(rec, arAC50) {
+  if (!rec) return null;
+  var out = { rows: [], notes: [] };
+  var LABEL = { ER: 'ER-alpha 작용', ARO: '아로마테이즈 억제',
+                AhR: 'AhR 활성화', TR: 'TR-beta 길항' };
+  for (var k in rec) {
+    if (!Object.prototype.hasOwnProperty.call(rec, k)) continue;
+    var r = rec[k];
+    out.rows.push({ k: k, label: LABEL[k] || k, active: r.o === 'active',
+                    ac50: r.p == null ? null : r.p, phenotype: r.d || null });
+  }
+  var er = rec.ER;
+  if (er && er.p != null && arAC50 != null) {
+    out.erRatio = arAC50 / er.p;
+    out.erStronger = out.erRatio > 1;
+    if (out.erStronger) {
+      out.notes.push('ER-alpha에서 ' + out.erRatio.toFixed(1) + '배 더 셉니다 ' +
+                     '(AR 길항 ' + arAC50 + ' µM 대 ER 작용 ' + er.p + ' µM). ' +
+                     'AR에 닿는 농도면 이미 에스트로젠 노출입니다.');
+    }
+  }
+  if (rec.AhR && rec.AhR.o === 'active') {
+    out.notes.push('AhR도 활성화합니다 — 플라보노이드에서 흔한 비선택성입니다.');
+  }
+  if (rec.ARO && rec.ARO.o === 'active') {
+    out.notes.push('아로마테이즈를 억제합니다. 테스토스테론이 에스트로젠으로 ' +
+                   '전환되는 경로를 막으므로 안드로겐 쪽으로 미는 효과입니다 — ' +
+                   '항안드로겐 목적과 반대 방향일 수 있습니다.');
+  }
+  return out;
+}
+
+/* ------------------------------------------- nuclear-receptor profile -
+ *
+ * AR does not work alone. It is one of four 3-ketosteroid receptors - AR,
+ * GR, PR, MR - that share a pocket lineage, respond to overlapping
+ * ligands, and in the case of MMTV-driven reporters share a response
+ * element. A tool that ranks AR antagonists with no selectivity column is
+ * not reporting a finding, it is reporting one column of a table.
+ *
+ * Look at what this one puts on top. Dienogest, drospirenone, megestrol,
+ * chlormadinone and cyproterone are progestins: their primary target is
+ * PR, and the AR antagonism is the side activity. Spironolactone is first
+ * and foremost an MR antagonist. None of that was visible anywhere in the
+ * output, and for a cosmetic ingredient a PR or GR hit is a different
+ * safety question, not a footnote.
+ *
+ * The same applies at the other end of the list. The flavonoid hits that
+ * survive the usability filter are phytoestrogens, and genistein,
+ * daidzein and apigenin are orders of magnitude more potent at ER-beta
+ * than at AR. Proposing them as anti-androgen actives means proposing an
+ * oestrogenic exposure at whatever dose reaches the receptor, which is
+ * the first question a toxicologist will ask.
+ *
+ * These are qualitative, long-established pharmacology, written out
+ * rather than inferred. No potencies are quoted here because this table
+ * is curation, not measurement - where measured cross-receptor data
+ * exists it belongs in its own assay table, not in a comment. */
+var NR_PROFILE = {
+  'Spironolactone':        { main: 'MR', also: ['AR', 'PR'],
+    note: '일차 표적은 무기질코르티코이드 수용체입니다. 항안드로겐 작용은 부수 활성이고, 고칼륨혈증·여성형유방이 그 결과입니다.' },
+  'Drospirenone':          { main: 'PR', also: ['MR', 'AR'],
+    note: '프로게스틴이면서 MR 길항제입니다. AR 길항은 세 번째 활성입니다.' },
+  'Dienogest':             { main: 'PR', also: ['AR'],
+    note: '프로게스틴입니다. AR 길항은 부수 활성입니다.' },
+  'Megestrol acetate':     { main: 'PR', also: ['AR', 'GR'],
+    note: '프로게스틴이며 당질코르티코이드 활성도 있습니다.' },
+  'Chlormadinone acetate': { main: 'PR', also: ['AR', 'GR'],
+    note: '프로게스틴이며 당질코르티코이드 활성도 있습니다.' },
+  'Cyproterone acetate':   { main: 'PR', also: ['AR', 'GR'],
+    note: '강력한 프로게스틴이면서 AR 길항제입니다. 당질코르티코이드 활성 때문에 부신 억제가 보고됩니다.' },
+  'Medroxyprogesterone acetate': { main: 'PR', also: ['GR', 'AR'],
+    note: '프로게스틴이며 당질코르티코이드 활성이 뚜렷합니다.' },
+  'Progesterone':          { main: 'PR', also: ['MR', 'AR'],
+    note: '내인성 프로게스토젠입니다.' },
+  'Norethisterone':        { main: 'PR', also: ['AR', 'ER'],
+    note: '프로게스틴이며 체내에서 에틸에스트라디올로 일부 전환됩니다.' },
+  'Levonorgestrel':        { main: 'PR', also: ['AR'],
+    note: '안드로겐성 프로게스틴입니다.' },
+  'Tibolone':              { main: 'PR', also: ['ER', 'AR'],
+    note: '대사체가 ER·PR·AR에 각각 작용하는 조직선택적 약물입니다.' },
+  'Estradiol':             { main: 'ER', also: ['AR'],
+    note: 'ER 리간드입니다. AR 상호작용은 훨씬 약합니다.' },
+  'Estrone':               { main: 'ER', also: [],  note: 'ER 리간드입니다.' },
+  'Estriol':               { main: 'ER', also: [],  note: 'ER 리간드입니다.' },
+  'Ethinylestradiol':      { main: 'ER', also: [],  note: '합성 에스트로젠입니다.' },
+  'Alfatradiol':           { main: 'ER', also: [],
+    note: '17α-에스트라디올입니다. 국소 탈모 치료제로 쓰이지만 기전은 5α-환원효소 억제 쪽으로 봅니다.' },
+  'Genistein':             { main: 'ER-beta', also: ['AR'],
+    note: '파이토에스트로겐입니다. ER-beta 역가가 AR보다 몇 자릿수 높아, AR에 닿는 농도면 이미 에스트로젠 노출입니다.' },
+  'Daidzein':              { main: 'ER-beta', also: ['AR'],
+    note: '파이토에스트로겐입니다. 장내 대사체 에쿠올이 더 강합니다.' },
+  'Equol':                 { main: 'ER-beta', also: ['AR'],
+    note: '다이드제인의 장내 대사체로 ER-beta에 선택적입니다.' },
+  'Glycitein':             { main: 'ER-beta', also: [], note: '파이토에스트로겐입니다.' },
+  'Biochanin A':           { main: 'ER-beta', also: [], note: '파이토에스트로겐입니다.' },
+  'Formononetin':          { main: 'ER-beta', also: [], note: '파이토에스트로겐입니다.' },
+  'Coumestrol':            { main: 'ER', also: [],
+    note: '쿠메스탄계 파이토에스트로겐으로 이소플라본보다 ER 역가가 높습니다.' },
+  'Apigenin':              { main: 'ER', also: ['AR'], note: '플라본 파이토에스트로겐입니다.' },
+  'Kaempferol':            { main: 'ER', also: ['AR'], note: '플라보놀 파이토에스트로겐입니다.' },
+  'Luteolin':              { main: 'ER', also: ['AR'], note: '플라본 파이토에스트로겐입니다.' },
+  'Quercetin':             { main: 'ER', also: [],  note: '플라보놀 파이토에스트로겐입니다.' },
+  'Resveratrol':           { main: 'ER', also: ['AR'], note: '스틸벤 파이토에스트로겐입니다.' },
+  'Bisphenol A':           { main: 'ER', also: ['AR'],
+    note: '에스트로젠 활성이 주이고 AR 길항은 부수 활성입니다.' },
+  'Butylparaben':          { main: 'ER', also: ['AR'], note: '약한 에스트로젠 활성이 보고됩니다.' },
+  'Hydrocortisone':        { main: 'GR', also: ['MR'], note: '당질코르티코이드입니다.' },
+  'Prednisolone':          { main: 'GR', also: [],  note: '당질코르티코이드입니다.' },
+  'Dexamethasone':         { main: 'GR', also: [],  note: '당질코르티코이드입니다.' },
+  'Corticosterone':        { main: 'GR', also: ['MR'], note: '내인성 당질코르티코이드입니다.' },
+  'Finasteride':           { main: '5α-환원효소', also: [],
+    note: 'AR 리간드가 아니라 효소 억제제입니다. DHT 생성을 막습니다.' },
+  'Dutasteride':           { main: '5α-환원효소', also: [], note: '위와 같습니다.' },
+  'Ketoconazole':          { main: 'CYP (스테로이드 생합성)', also: ['AR'],
+    note: '스테로이드 생합성 효소를 억제합니다. AR 길항은 부수 활성입니다.' },
+  'Prochloraz':            { main: '아로마테이즈·CYP', also: ['AR'],
+    note: '아로마테이즈를 억제하면서 AR 길항도 하는 다표적 살균제입니다.' },
+  'Tretinoin':             { main: 'RAR', also: [],  note: '레티노산 수용체 리간드입니다.' },
+  'Adapalene':             { main: 'RAR', also: [],  note: '레티노이드입니다.' },
+  'Retinol':               { main: 'RAR', also: [],  note: '체내에서 레티노산으로 전환됩니다.' }
+};
+
+function nrProfileOf(name) {
+  var r = NR_PROFILE[name];
+  if (!r) return null;
+  return { main: r.main, also: r.also || [], note: r.note,
+           offTarget: r.main !== 'AR' };
+}
+
 /* ------------------------------------------- usability for cosmetics -
  *
  * A ranked list of AR antagonists is not a sourcing list. Of the 25
@@ -1390,7 +1536,21 @@ function rankAntagonists(evidenceFor) {
                  '길항 활성이 과대평가될 수 있습니다');
     }
     var pot = ev.potencyFor ? ev.potencyFor(mol) : null;
-    var cytoMeasured = false, agonistStronger = false;
+    var sel = ev.selectivityFor ? ev.selectivityFor(mol, pot ? pot.ap : null) : null;
+    var cytoMeasured = false, agonistStronger = false, erStronger = false;
+    if (sel && sel.erStronger) {
+      erStronger = true;
+      flags.push('ER-alpha에서 ' + sel.erRatio.toFixed(1) + '배 더 셉니다 (실측) — ' +
+                 'AR에 닿는 농도면 이미 에스트로젠 노출입니다');
+    }
+    if (sel && sel.rows) {
+      for (var sq = 0; sq < sel.rows.length; sq++) {
+        if (sel.rows[sq].k === 'ARO' && sel.rows[sq].active) {
+          flags.push('아로마테이즈를 억제합니다 — 안드로겐 쪽으로 미는 ' +
+                     '방향이라 목적과 반대일 수 있습니다 (실측)');
+        }
+      }
+    }
     if (pot) {
       if (pot.margin != null && pot.margin < MARGIN_SUSPECT) {
         cytoMeasured = true;
@@ -1421,6 +1581,10 @@ function rankAntagonists(evidenceFor) {
     var band;
     if (curated) band = res.pKi < 5.0 ? 'medium' : 'high';
     else if (nonBinder || agonistStronger) band = 'low';
+    /* Measured more potent at ER than at AR. The AR activity is real; it
+       is simply not what the compound would do first in a product, so it
+       does not belong in the band labelled "look at this first". */
+    else if (erStronger) band = 'medium';
     else if (cytoMeasured) band = 'medium';
     else if (curatedConflict) band = 'medium';
     else if (fc.tier === 'possible' || conflict || res.pKi < 5.0) band = 'medium';
@@ -1429,6 +1593,7 @@ function rankAntagonists(evidenceFor) {
     rows.push({
       ko: ko, en: en, smiles: smi, curated: curated,
       use: useClassOf(en), dermal: dermalScreen(AR.computeDescriptors(mol)),
+      nr: nrProfileOf(en),
       curatedLabel: curatedLabel,
       tier: curated ? 'curated' : fc.tier, callTier: fc.tier,
       pKi: res.pKi, domain: res.domain,
@@ -1436,6 +1601,7 @@ function rankAntagonists(evidenceFor) {
       pocketVerdict: pocket.verdict, occupancy: res.occupancy,
       band: band, conflict: conflict, nonBinder: nonBinder,
       cytoMeasured: cytoMeasured, agonistStronger: agonistStronger,
+      erStronger: erStronger, selectivity: sel || null,
       potency: pot || null,
       cytotoxic: !!(toxRead && toxRead.cytotoxic),
       flags: flags, evidence: fc.evidence || [],
@@ -2152,6 +2318,9 @@ module.exports = {
   USE_CLASS: USE_CLASS,
   USE_CLASSES: USE_CLASSES,
   useClassOf: useClassOf,
+  NR_PROFILE: NR_PROFILE,
+  nrProfileOf: nrProfileOf,
+  readSelectivity: readSelectivity,
   dermalScreen: dermalScreen,
   rankAffinity: rankAffinity,
   designAnalogues: designAnalogues,

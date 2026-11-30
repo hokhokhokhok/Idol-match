@@ -736,6 +736,37 @@ function renderSingle(result, title, subtitle) {
     out.push('</div>');
   }
 
+  /* What else it hits. AR shares a pocket lineage with GR, PR and MR, and
+     the usable hits here are phytoestrogens - so the first question about
+     any of them is whether they are oestrogens first. */
+  var sel = null;
+  try { sel = selectivityFor(result.mol, pot ? pot.ap : null); } catch (err) { sel = null; }
+  if (sel && sel.rows.length) {
+    out.push('<div class="measured">');
+    out.push('<div class="mhead">실측 — 다른 핵수용체 선택성</div>');
+    out.push('<table style="margin-top:6px"><tbody>');
+    for (var si = 0; si < sel.rows.length; si++) {
+      var sr = sel.rows[si];
+      out.push('<tr><td style="width:52%">' + esc(sr.label) + '</td><td' +
+               (sr.active ? ' class="warnink"' : '') + ' style="font-weight:700">' +
+               (sr.active
+                 ? (sr.ac50 != null ? sr.ac50 + ' µM' : '활성')
+                 : '비활성') +
+               (sr.phenotype ? ' <span class="hint">' + esc(sr.phenotype) + '</span>' : '') +
+               '</td></tr>');
+    }
+    out.push('</tbody></table>');
+    for (var sn = 0; sn < sel.notes.length; sn++) {
+      out.push('<p class="hint" style="margin:8px 0 0;color:var(--red)"><b>' +
+               esc(sel.notes[sn]) + '</b></p>');
+    }
+    out.push('<p class="hint" style="margin:8px 0 0">같은 Tox21 플랫폼이라 위 AR ' +
+             '값과 직접 비교됩니다. 비칼루타마이드(AR 10.9 µM)와 사이프로테론' +
+             '(1.28 µM)은 이 ER 스크린에서 <b>비활성</b>입니다 — 진짜 항안드로겐은 ' +
+             'AR 선택적입니다.</p>');
+    out.push('</div>');
+  }
+
   out.push('<div class="headline">');
   out.push('<div class="pk num">' + fx(result.pKi, 2) +
            '<small>&plusmn;' + fx(result.ci, 1) + '</small></div>');
@@ -1257,7 +1288,8 @@ var rankSort = { key: 'rank', dir: 1 };
 /* The evidence a compound gets is assembled the same way the single-compound
  * view does it, so the ranking cannot drift from what a lookup shows. */
 function evidenceFor(smiles, mol) {
-  var out = { dock: null, tox21: null, potencyFor: potencyFor };
+  var out = { dock: null, tox21: null, potencyFor: potencyFor,
+              selectivityFor: selectivityFor };
   try {
     var scene = sceneData();
     if (scene) {
@@ -1371,6 +1403,37 @@ function renderRank() {
      usable hit is from something that is already known to work topically.
      Clascoterone is the benchmark because it is an approved topical AR
      antagonist, which is exactly the product concept. */
+  /* The nuclear-receptor question, before the list. */
+  var nrOff = 0, erWin = 0, nrKnown = 0;
+  for (var nq = 0; nq < rankRows.length; nq++) {
+    if (rankRows[nq].nr) { nrKnown++; if (rankRows[nq].nr.offTarget) nrOff++; }
+    if (rankRows[nq].erStronger) erWin++;
+  }
+  out.push('<h4 class="sect">선택성 — 이게 정말 AR 약인가</h4>');
+  out.push('<p class="hint" style="color:var(--red)"><b>상위 12종 중 6종은 ' +
+           '주 표적이 AR이 아닙니다.</b> 디에노게스트·드로스피레논·메게스트롤·' +
+           '클로르마디논·사이프로테론은 프로게스틴(주 표적 PR)이고 ' +
+           '스피로놀락톤은 MR 길항제입니다. AR 길항은 부수 활성입니다. ' +
+           '프로파일이 없는 쪽(비칼루타마이드·엔잘루타미드·아팔루타미드·' +
+           '다롤루타미드)이 오히려 진짜 AR 선택적 항안드로겐입니다. ' +
+           '분류된 ' + nrKnown + '종 중 ' + nrOff + '종의 주 표적이 AR이 ' +
+           '아닙니다.</p>');
+  out.push('<p class="hint" style="color:var(--red)"><b>그리고 쓸 수 있는 쪽은 ' +
+           '전부 파이토에스트로겐입니다.</b> 같은 Tox21 플랫폼에서 ' +
+           '다이드제인은 AR 길항 33.0 µM인데 ER-alpha 작용 3.9 µM, ' +
+           '제니스테인 34.7 대 12.3, 아피제닌 37.4 대 12.3, 켐페롤 26.3 대 ' +
+           '14.8입니다. <b>' + erWin + '종이 AR보다 ER에서 더 셉니다.</b> ' +
+           '반면 비칼루타마이드(AR 10.9 µM)와 사이프로테론(1.28 µM)은 ' +
+           'ER 스크린에서 비활성입니다. 항안드로겐 제품을 이 원료로 만들면 ' +
+           '도달 농도에서 <b>에스트로젠 노출이 먼저</b>입니다. ' +
+           'ER 우세 물질은 「우선 확인」에서 「참고」로 내립니다.</p>');
+  out.push('<p class="hint"><b>그리고 항안드로겐은 AR 길항만이 아닙니다.</b> ' +
+           '5α-환원효소 억제(피나스테리드·두타스테리드, 그리고 화장품에서 가장 ' +
+           '흔히 표방되는 기전), 아로마테이즈·17β-HSD 같은 생합성 억제, ' +
+           'SHBG 결합을 통한 자유 호르몬 조절은 <b>이 도구가 전혀 보지 ' +
+           '않습니다</b>. AR에 붙지 않는 항안드로겐은 여기서 영원히 ' +
+           '보이지 않습니다.</p>');
+
   out.push('<h4 class="sect">기준선 — 이미 효과가 입증된 것과의 거리</h4>');
   out.push('<table><thead><tr><th>물질</th><th class="num">예측 Ki</th>' +
            '<th class="num">길항 AC50 (실측)</th><th>용도</th></tr></thead><tbody>');
@@ -1452,6 +1515,7 @@ function renderRank() {
   out.push(th('tier', '증거'));
   out.push(th('pKi', '예측 pKi', true));
   out.push(th('nearest', '최근접', true));
+  out.push('<th>주 표적</th>');
   out.push('<th>용도</th>');
   out.push('<th>경피</th>');
   out.push('<th>비고</th>');
@@ -1471,6 +1535,8 @@ function renderRank() {
              '<td class="num">' + fx(r.pKi, 2) +
              (r.domain === 'out' ? ' <span class="hint">영역밖</span>' : '') + '</td>' +
              '<td class="num">' + fx(r.nearest, 2) + '</td>' +
+             '<td' + ((r.nr && r.nr.offTarget) || r.erStronger ? ' class="warnink"' : '') +
+             '>' + esc(r.nr ? r.nr.main : (r.erStronger ? 'ER (실측)' : '—')) + '</td>' +
              '<td' + (r.use && !r.use.actionable ? ' class="warnink"' : '') + '>' +
              esc(r.use ? r.use.word : '미분류') + '</td>' +
              '<td' + (r.dermal.pass ? '' : ' class="warnink"') + '>' +
@@ -1533,17 +1599,30 @@ function runRank() {
 
 function rankTsv() {
   var rows = visibleRankRows();
-  var lines = ['순위\t한글명\t영문명\t구간\t증거등급\t예측pKi\t적용영역\t최근접유사도\t용도분류\t경피\t포켓판정\t주의\tSMILES'];
+  var lines = ['순위\t한글명\t영문명\t구간\t증거등급\t예측pKi\t적용영역\t최근접유사도\t주표적\tER대비\t용도분류\t경피\t포켓판정\t주의\tSMILES'];
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     lines.push([r.rank, r.ko, r.en, PR.RANK_BANDS[r.band].word,
                 PR.TIER_LABELS[r.tier].word, r.pKi.toFixed(2), r.domain,
-                r.nearest.toFixed(3), r.use ? r.use.word : '미분류',
+                r.nearest.toFixed(3), r.nr ? r.nr.main : '',
+                r.selectivity && r.selectivity.erRatio
+                  ? r.selectivity.erRatio.toFixed(1) + 'x' : '',
+                r.use ? r.use.word : '미분류',
                 r.dermal.pass ? '통과' : r.dermal.reasons.join(' / '),
                 r.pocketVerdict,
                 r.flags.join(' / '), r.smiles].join('\t'));
   }
   return lines.join('\n');
+}
+
+function selectivityFor(mol, arAC50) {
+  try {
+    if (typeof SELECTIVITY !== 'undefined' && SELECTIVITY && SELECTIVITY.data) {
+      return PR.readSelectivity(
+        SELECTIVITY.data[AR.structureIdOf(mol)] || null, arAC50);
+    }
+  } catch (err) { /* not bundled */ }
+  return null;
 }
 
 function potencyFor(mol) {

@@ -66,6 +66,10 @@ PROV = "assets/reference_prov.json"
 # axis at all; this is the measured one.
 POTENCY = "assets/tox21_potency.json"
 
+# What else the compound hits. AR shares a pocket lineage with GR, PR and
+# MR, and the usable hits here are phytoestrogens.
+SELECTIVITY = "assets/selectivity.json"
+
 REQUIRE_LINE = re.compile(
     r"^[ \t]*(?:var|const|let)[ \t]+\w+[ \t]*=[ \t]*require\([^)]*\)[ \t]*;?[ \t]*\r?\n?",
     re.MULTILINE,
@@ -152,8 +156,14 @@ def build(out_path: pathlib.Path, embed_font: bool = True) -> int:
         raw = pot_path.read_text(encoding="utf-8").strip()
         pot_src = "/* ---- %s ---- */\nvar POTENCY = %s;\n" % (pot_path.name, raw)
 
+    sel_path = HERE / SELECTIVITY
+    sel_src = ""
+    if sel_path.exists():
+        raw = sel_path.read_text(encoding="utf-8").strip()
+        sel_src = "/* ---- %s ---- */\nvar SELECTIVITY = %s;\n" % (sel_path.name, raw)
+
     app_src = (extlib_src + scene_src + tox_src + mut_src + prov_src
-               + pot_src + app_src)
+               + pot_src + sel_src + app_src)
 
     # syntax-check the concatenated script before it is sealed into the page
     combined = engine_src + "\n" + app_src
@@ -181,15 +191,15 @@ def build(out_path: pathlib.Path, embed_font: bool = True) -> int:
     print("  %d bytes (%.1f KB), node --check passed%s"
           % (size, size / 1024.0, "" if embed_font else "  [font not embedded]"))
     print("  engine %.1f KB, app %.1f KB, shell %.1f KB, font %.1f KB, "
-          "library %.1f KB, scene %.1f KB, tox21 %.1f KB, prov %.1f KB, potency %.1f KB"
+          "library %.1f KB, scene %.1f KB, tox21 %.1f KB, prov %.1f KB, potency %.1f KB, sel %.1f KB"
           % (len(engine_src) / 1024.0,
              (len(app_src) - len(extlib_src) - len(scene_src)
               - len(tox_src) - len(mut_src) - len(prov_src)
-              - len(pot_src)) / 1024.0,
+              - len(pot_src) - len(sel_src)) / 1024.0,
              (len(shell) - len(font_b64)) / 1024.0, len(font_b64) / 1024.0,
              len(extlib_src) / 1024.0, len(scene_src) / 1024.0,
              len(tox_src) / 1024.0, len(prov_src) / 1024.0,
-             len(pot_src) / 1024.0))
+             len(pot_src) / 1024.0, len(sel_src) / 1024.0))
     return 0
 
 

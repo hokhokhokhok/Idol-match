@@ -35,10 +35,15 @@ function run() {
   const POT_PATH = path.join(__dirname, '..', 'assets', 'tox21_potency.json');
   const potency = fs.existsSync(POT_PATH)
     ? JSON.parse(fs.readFileSync(POT_PATH, 'utf8')).data : null;
+  const SEL_PATH = path.join(__dirname, '..', 'assets', 'selectivity.json');
+  const selData = fs.existsSync(SEL_PATH)
+    ? JSON.parse(fs.readFileSync(SEL_PATH, 'utf8')).data : null;
   const evidenceFor = (smiles, mol) => {
     const out = { dock: null, tox21: null,
       potencyFor: m => potency
-        ? PR.readPotency(potency[AR.structureIdOf(m)] || null) : null };
+        ? PR.readPotency(potency[AR.structureIdOf(m)] || null) : null,
+      selectivityFor: (m, ac) => selData
+        ? PR.readSelectivity(selData[AR.structureIdOf(m)] || null, ac) : null };
     if (scene) {
       const st = scene.poses[structureKey(mol)];
       if (st && st.placed) {
@@ -276,6 +281,65 @@ function run() {
     }
   } else {
     console.log('  note  no potency table in this checkout, skipping');
+  }
+
+  /* --- selectivity: is this actually an AR drug? --------------------
+   *
+   * AR shares a pocket lineage with GR, PR and MR, and this list ranked
+   * AR antagonists without ever asking what else they hit. Six of its own
+   * top twelve are progestins or an MR antagonist, and every usable
+   * flavonoid hit is measured more potent at ER-alpha than at AR in the
+   * same Tox21 platform - daidzein 3.9 uM at ER against 33.0 at AR. An
+   * anti-androgen product built on those is an oestrogenic exposure
+   * first. */
+  console.log('\n  cross-receptor selectivity');
+  if (selData) {
+    const erWin = rows.filter(r => r.erStronger);
+    if (erWin.length >= 10) {
+      pass++;
+      console.log(`  ok    ${'ER dominance is detected'.padEnd(34)} ${erWin.length} compounds`);
+    } else {
+      fail++;
+      console.log(`  FAIL  only ${erWin.length} flagged as ER-dominant — check the table`);
+    }
+
+    /* the flavonoids must not sit in the top band on an AR list */
+    const flav = ['Genistein', 'Daidzein', 'Apigenin', 'Kaempferol'];
+    const stillTop = flav.filter(n => by[n] && by[n].band === 'high');
+    if (!stillTop.length) {
+      pass++;
+      console.log(`  ok    ${'phytoestrogens leave the top band'.padEnd(34)} ` +
+                  flav.filter(n => by[n]).map(n => n + ' ' + by[n].band).join(', '));
+    } else {
+      fail++;
+      console.log(`  FAIL  still 우선 확인 despite being stronger at ER: ${stillTop.join(', ')}`);
+    }
+
+    /* but the real antiandrogens are ER-inactive and must not be touched */
+    for (const name of ['Bicalutamide', 'Cyproterone acetate']) {
+      const r = by[name];
+      if (!r) continue;
+      if (!r.erStronger && r.band === 'high') {
+        pass++;
+        console.log(`  ok    ${(name + ' is AR-selective').padEnd(34)} ER-inactive, band kept`);
+      } else {
+        fail++;
+        console.log(`  FAIL  ${name}: erStronger=${r.erStronger}, band=${r.band}`);
+      }
+    }
+
+    /* a curated label still outranks the ER flag */
+    const flu = by['Flutamide'];
+    if (flu && flu.band === 'high' && flu.erStronger && flu.flags.length) {
+      pass++;
+      console.log(`  ok    ${'curated beats the ER flag'.padEnd(34)} flutamide keeps #${flu.rank}, flagged`);
+    } else if (flu) {
+      fail++;
+      console.log(`  FAIL  flutamide band=${flu.band}, erStronger=${flu.erStronger} — ` +
+                  'a curated antagonist should keep its band and carry the note');
+    }
+  } else {
+    console.log('  note  no selectivity table in this checkout, skipping');
   }
 
   console.log(`\n  rank: ${pass} passed, ${fail} failed`);
