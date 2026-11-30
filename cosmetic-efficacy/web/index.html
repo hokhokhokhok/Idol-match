@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성분 효능 선별기</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#e2e5ea;
+  --text:#191919; --text-2:#5f6670; --text-3:#8a9099;
+  --accent:#257de0; --accent-soft:#e3effc;
+  --good:#0a7a2a; --good-soft:#e2f4e6; --bad:#c62f30; --bad-soft:#fbe6e6; --warn-soft:#fff3d6; --warn:#8a5a00;
+  --e1:#257de0; --e2:#f47230; --e3:#00b894; --e4:#f2a600; --e5:#ee7fac; --e6:#008a17; --e7:#6a4ce2; --e8:#ec4647;
+  --seq-0:#f0f2f5; --seq-1:#cce3fd; --seq-2:#9dc8f7; --seq-3:#6aabf1; --seq-4:#338ced; --seq-5:#1b64be;
+  --row-hover:#f3f7fd; --row-sel:#e3effc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#111214; --surface:#191919; --surface-2:#232427; --border:#33353a;
+    --text:#efefef; --text-2:#a6abb2; --text-3:#7d838b;
+    --accent:#338ced; --accent-soft:#1c2c40;
+    --good:#4fc26a; --good-soft:#163020; --bad:#f07374; --bad-soft:#3a1d1e; --warn-soft:#3a2f12; --warn:#e2b44a;
+    --e1:#338ced; --e2:#e76624; --e3:#00a888; --e4:#d28e05; --e5:#e24d8b; --e6:#0aac23; --e7:#9887ef; --e8:#eb6263;
+    --seq-0:#232427; --seq-1:#0e3d7e; --seq-2:#1757ac; --seq-3:#2370cd; --seq-4:#338ced; --seq-5:#84b9f3;
+    --row-hover:#20252d; --row-sel:#1c2c40;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111214; --surface:#191919; --surface-2:#232427; --border:#33353a;
+  --text:#efefef; --text-2:#a6abb2; --text-3:#7d838b;
+  --accent:#338ced; --accent-soft:#1c2c40;
+  --good:#4fc26a; --good-soft:#163020; --bad:#f07374; --bad-soft:#3a1d1e; --warn-soft:#3a2f12; --warn:#e2b44a;
+  --e1:#338ced; --e2:#e76624; --e3:#00a888; --e4:#d28e05; --e5:#e24d8b; --e6:#0aac23; --e7:#9887ef; --e8:#eb6263;
+  --seq-0:#232427; --seq-1:#0e3d7e; --seq-2:#1757ac; --seq-3:#2370cd; --seq-4:#338ced; --seq-5:#84b9f3;
+  --row-hover:#20252d; --row-sel:#1c2c40;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tab{border:0;background:transparent;padding:6px 12px;border-radius:8px;color:var(--text-2);font-weight:600}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+.hdr-meta{margin-left:auto;color:var(--text-3);font-size:12px;display:flex;gap:10px;align-items:center}
+.icon-btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:4px 8px}
+main{padding:0}
+.view{display:none}
+.view.active{display:block}
+
+/* ranking layout */
+.rank-layout{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 53px)}
+aside.controls{overflow:auto;border-right:1px solid var(--border);background:var(--surface);padding:14px 14px 40px}
+.ctl-sec{margin-bottom:18px}
+.ctl-sec h2{font-size:12px;letter-spacing:.02em;color:var(--text-2);margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ctl-sec h2 button{font-size:11px;border:0;background:none;color:var(--accent);padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:13px}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.imp-row,.w-row{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.imp-row .lbl{display:flex;align-items:center;gap:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.w-row .val,.imp-row .val{text-align:right;color:var(--text-2)}
+.hint{font-size:12px;color:var(--text-3);margin:4px 0 0}
+.chk{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.field{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.field input[type=number]{width:70px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:4px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.table-wrap{display:flex;flex-direction:column;min-width:0;min-height:0}
+.toolbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
+.toolbar input[type=search]{flex:1;min-width:180px;max-width:360px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.toolbar .count{color:var(--text-2);font-size:13px}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+
+.grid-head,.grid-row{display:grid;grid-template-columns:var(--cols);align-items:center;column-gap:10px;padding:0 14px}
+.grid-head{height:36px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text-2);position:relative;z-index:1}
+.grid-head .h{cursor:pointer;user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-head .h.sorted{color:var(--text)}
+.grid-head .h.r{text-align:right}
+.vscroll{flex:1;overflow:auto;position:relative;background:var(--surface)}
+.vspacer{position:relative}
+.grid-row{position:absolute;left:0;right:0;height:38px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+.grid-row:hover{background:var(--row-hover)}
+.grid-row.sel{background:var(--row-sel)}
+.cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.r{text-align:right}
+.cell.dim{color:var(--text-3)}
+.inci{color:var(--text-2);font-size:12px}
+.score{font-weight:700}
+.cart-cb{width:16px;height:16px;accent-color:var(--accent)}
+.minibars{display:flex;gap:3px;align-items:flex-end;height:24px}
+.mb{width:16px;height:22px;background:var(--surface-2);border-radius:3px;position:relative;overflow:hidden}
+.mb i{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0}
+.mb.na{background:repeating-linear-gradient(45deg,var(--surface-2) 0 3px,var(--border) 3px 4px)}
+.mb-head{display:flex;gap:3px}
+.mb-head span{width:16px;font-size:10px;text-align:center;overflow:hidden}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-right:3px}
+.badge.ok{background:var(--good-soft);color:var(--good)}
+.badge.no{background:var(--bad-soft);color:var(--bad)}
+.badge.fn{background:var(--surface-2);color:var(--text-2)}
+.badge.lack{background:var(--warn-soft);color:var(--warn)}
+.empty{padding:40px;text-align:center;color:var(--text-2)}
+
+/* tooltip */
+#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--surface);font-size:12px;padding:6px 8px;border-radius:6px;z-index:50;display:none;max-width:280px;line-height:1.4}
+
+/* detail drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--surface);border-left:1px solid var(--border);box-shadow:-8px 0 24px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .18s ease,visibility .18s;z-index:20;display:flex;flex-direction:column;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start}
+.drawer-head h2{margin:0;font-size:18px}
+.drawer-head .sub{color:var(--text-2);font-size:13px}
+.drawer-body{overflow:auto;padding:14px 16px 40px}
+.drawer h3{font-size:13px;margin:18px 0 8px;color:var(--text-2)}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:13px}
+.kv dt{color:var(--text-3)}
+.kv dd{margin:0;word-break:break-word}
+.chart-box{position:relative;height:260px}
+.chart-box.small{height:170px}
+.eff-table{width:100%;border-collapse:collapse;font-size:12px}
+.eff-table th,.eff-table td{padding:4px 6px;border-bottom:1px solid var(--border);text-align:right}
+.eff-table th:first-child,.eff-table td:first-child{text-align:left}
+.eff-table th{color:var(--text-2);font-weight:600}
+.paper{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.paper a{color:var(--accent);text-decoration:none}
+.paper a:hover{text-decoration:underline}
+.paper .meta{color:var(--text-3);font-size:12px}
+.kwchips{display:flex;flex-wrap:wrap;gap:4px}
+.kwchip{font-size:12px;border-radius:4px;padding:1px 6px;background:var(--surface-2);color:var(--text)}
+.kwchip b{font-weight:700;color:var(--text-2);margin-left:3px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.disclaimer{font-size:12px;color:var(--text-3);margin-top:16px;border-top:1px dashed var(--border);padding-top:10px}
+
+/* cart & keywords */
+.page{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.page h2{font-size:18px;margin:0 0 6px}
+.page .lead{color:var(--text-2);margin:0 0 16px}
+.cmp-wrap{overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+table.cmp{border-collapse:collapse;width:100%;font-size:13px}
+table.cmp th,table.cmp td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:center;white-space:nowrap}
+table.cmp th{background:var(--surface-2);color:var(--text-2);font-size:12px;position:sticky;top:0}
+table.cmp td.name,table.cmp th.name{text-align:left}
+table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
+.heat{border-radius:4px;padding:2px 6px;display:inline-block;min-width:38px}
+.kw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.kw-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+.kw-card header{all:unset;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kw-card header input{font-weight:700;font-size:15px;border:1px solid transparent;border-radius:6px;padding:2px 6px;background:transparent;flex:1}
+.kw-card header input:focus{border-color:var(--border)}
+.kw-card label{display:block;font-size:12px;color:var(--text-2);margin:8px 0 3px}
+.kw-card textarea{width:100%;min-height:76px;border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--surface);resize:vertical;font-size:13px}
+.notice{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+#loader{max-width:560px;margin:80px auto;padding:24px;background:var(--surface);border:2px dashed var(--border);border-radius:14px;text-align:center}
+@media (max-width: 860px){
+  .rank-layout{grid-template-columns:1fr;height:auto}
+  aside.controls{border-right:0;border-bottom:1px solid var(--border);max-height:none}
+  .table-wrap{height:80vh}
+  .hdr-meta{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>성분 효능 선별기</h1>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-view="rank" aria-selected="true">랭킹</button>
+    <button class="tab" role="tab" data-view="cart" aria-selected="false">장바구니 <span id="cartN" class="num">0</span></button>
+    <button class="tab" role="tab" data-view="kw" aria-selected="false">키워드 사전</button>
+  </nav>
+  <div class="hdr-meta"><span id="genInfo"></span><button class="icon-btn" id="themeBtn" title="밝게/어둡게">밝게·어둡게</button></div>
+</header>
+
+<main>
+  <div id="loader" hidden>
+    <h2>데이터를 찾지 못했습니다</h2>
+    <p>먼저 <code>python run_all.py</code>를 실행하면 <code>web/scores.js</code>가 만들어지고 이 화면이 자동으로 열립니다.</p>
+    <p>또는 <code>scores.json</code> 파일을 여기에 끌어다 놓거나 선택하세요.</p>
+    <input type="file" id="fileIn" accept=".json,application/json">
+  </div>
+
+  <!-- 랭킹 -->
+  <section class="view active" id="view-rank">
+    <div class="rank-layout">
+      <aside class="controls">
+        <div class="ctl-sec">
+          <h2>효능 선택 <button id="clearEff">모두 해제</button></h2>
+          <div class="chips" id="effChips"></div>
+          <div id="impRows" style="margin-top:10px"></div>
+          <p class="hint">아무것도 고르지 않으면 8개 효능을 똑같이 봅니다. 슬라이더 = 효능별 중요도(0~3).</p>
+        </div>
+        <div class="ctl-sec">
+          <h2>가중치 <button id="resetW">기본값</button></h2>
+          <div id="wRows"></div>
+          <p class="hint">V 문헌량 · E 근거수준 · R 최신성 · M 기전적합 · G 규제. 합이 1이 아니어도 비율로 계산합니다.</p>
+        </div>
+        <div class="ctl-sec">
+          <h2>필터</h2>
+          <label class="chk"><input type="checkbox" id="fNotified"> 고시 원료만</label>
+          <label class="chk"><input type="checkbox" id="fNoRestrict"> 사용제한 원료 제외</label>
+          <label class="chk"><input type="checkbox" id="fRecent"> 최근 5년 논문 있음</label>
+          <label class="chk"><input type="checkbox" id="fHuman"> RCT·인체 근거 있음</label>
+          <label class="chk"><input type="checkbox" id="fHideLack" checked> 근거부족만 있는 성분 숨기기</label>
+          <div class="field">최소 논문 수 <input type="number" id="fMinPapers" min="0" value="0" class="num"></div>
+        </div>
+        <div class="ctl-sec">
+          <h2>모드</h2>
+          <div class="seg" role="group" aria-label="모드">
+            <button id="modeSum" aria-pressed="true">합산 점수</button>
+            <button id="modeAnd" aria-pressed="false">모두 N점 이상</button>
+          </div>
+          <div class="field" id="andField" hidden>선택 효능 모두 <input type="number" id="andN" min="0" max="100" value="40" class="num"> 점 이상</div>
+        </div>
+      </aside>
+
+      <div class="table-wrap">
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="국문명 · INCI · CAS · 동의어 검색">
+          <span class="count num" id="rowCount"></span>
+          <span style="flex:1"></span>
+          <button class="btn" id="csvRank">CSV 내보내기</button>
+        </div>
+        <div class="grid-head" id="gridHead"></div>
+        <div class="vscroll" id="vscroll"><div class="vspacer" id="vspacer"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 장바구니 -->
+  <section class="view" id="view-cart">
+    <div class="page">
+      <h2>장바구니 · 효능 커버리지 비교</h2>
+      <p class="lead">랭킹 표 왼쪽 체크박스로 담은 성분을 효능별 점수로 비교합니다. 아래 줄은 효능별 최고 점수와 기준 이상인 성분 수입니다.</p>
+      <div class="toolbar" style="border:0;background:none;padding:0 0 10px">
+        <div class="field">커버리지 기준 <input type="number" id="covN" min="0" max="100" value="40" class="num"> 점 이상</div>
+        <span style="flex:1"></span>
+        <button class="btn" id="cartClear">비우기</button>
+        <button class="btn primary" id="csvCart">엑셀(CSV) 내보내기</button>
+      </div>
+      <div class="cmp-wrap"><table class="cmp" id="cmpTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 키워드 사전 -->
+  <section class="view" id="view-kw">
+    <div class="page">
+      <h2>키워드 사전 편집</h2>
+      <p class="lead">한 줄에 하나씩 적습니다. <b>core</b>는 PubMed 검색식에, <b>mech</b>는 기전적합(M) 점수에, <b>cosing</b>은 CosIng Function 일치(G=0.5) 판정에 쓰입니다.</p>
+      <div class="notice">
+        <b>반영 방법:</b> 아래 ‘keywords.json 다운로드’를 누르면 다운로드 폴더에 저장됩니다.
+        다음에 <code>python run_all.py</code>를 실행하면 새 사전을 반영할지 자동으로 묻고, <b>core가 바뀐 효능만</b> 다시 수집합니다.
+        mech·cosing만 바꿨다면 <code>python run_all.py --skip-fetch</code>로 몇 초 만에 점수만 다시 계산됩니다.
+      </div>
+      <div class="toolbar" style="border:0;background:none;padding:0 0 12px">
+        <button class="btn" id="kwAdd">+ 효능 추가</button>
+        <button class="btn" id="kwReset">처음 상태로</button>
+        <span style="flex:1"></span>
+        <button class="btn primary" id="kwDownload">keywords.json 다운로드</button>
+      </div>
+      <div class="kw-grid" id="kwGrid"></div>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="flex:1;min-width:0">
+      <h2 id="dName"></h2>
+      <div class="sub" id="dSub"></div>
+    </div>
+    <button class="btn" id="dCart">담기</button>
+    <button class="icon-btn" id="dClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</aside>
+<div id="tip"></div>
+
+<script src="scores.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("ce_"+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("ce_"+k, JSON.stringify(v)); }catch(e){} }
+};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let D = null;          // 데이터
+let EFFECTS = [];
+const EFF_VAR = {};    // 효능 → 색 변수 (고정 순서)
+const ROWH = 38;
+const MIN_COUNT = 3;
+
+const st = {
+  sel: LS.get("sel", {}),             // {효능: 중요도}
+  w: null,
+  f: Object.assign({notified:false, noRestrict:false, recent:false, human:false, hideLack:true, minPapers:0}, LS.get("f", {})),
+  mode: LS.get("mode", "sum"), andN: LS.get("andN", 40),
+  q: "", sortKey: "score", sortDir: -1,
+  cart: new Set(LS.get("cart", [])),
+  rows: [], openId: null,
+};
+
+// ------------------------------------------------------------ 데이터 로드
+function boot(data){
+  D = data;
+  EFFECTS = D.effects;
+  EFFECTS.forEach((e, i) => EFF_VAR[e] = `--e${(i % 8) + 1}`);
+  st.w = Object.assign({}, D.weights, LS.get("w", {}));
+  for (const k of Object.keys(st.sel)) if (!EFFECTS.includes(k)) delete st.sel[k];
+  D.byId = new Map(D.ingredients.map(i => [i.id, i]));
+  for (const ing of D.ingredients){
+    ing._search = [ing.name_ko, ing.inci, ing.cas, ...(ing.synonyms||[])].join(" ").toLowerCase();
+  }
+  $("#loader").hidden = true;
+  $("#genInfo").textContent = `성분 ${D.ingredients.length.toLocaleString()}개 · ${String(D.generated).replace("T"," ")} 생성`;
+  buildControls(); buildKw(); recompute(); renderCart();
+}
+function loadFile(file){
+  const r = new FileReader();
+  r.onload = () => { try{ boot(JSON.parse(r.result)); showView("rank"); }catch(e){ alert("JSON을 읽지 못했습니다: "+e.message); } };
+  r.readAsText(file);
+}
+$("#fileIn").addEventListener("change", e => e.target.files[0] && loadFile(e.target.files[0]));
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+
+// ------------------------------------------------------------ 탭 / 테마
+function showView(v){
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-"+v));
+  if (v === "rank") renderRows(); if (v === "cart") renderCart();
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => D && showView(t.dataset.view)));
+const savedTheme = LS.get("theme", null);
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#themeBtn").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  LS.set("theme", document.documentElement.dataset.theme);
+  renderRows(); if (st.openId != null) openDetail(st.openId);
+});
+
+// ------------------------------------------------------------ 점수
+function effScore(e){
+  if (!e || e.count < MIN_COUNT) return null;
+  const w = st.w, ws = (w.V + w.E + w.R + w.M + w.G) || 1;
+  return 100 * (w.V*e.V + w.E*e.E + w.R*e.R + w.M*e.M + w.G*e.G) / ws;
+}
+function effDisc(e){ return (!e || e.count < MIN_COUNT) ? null : 100 * (0.5*e.R + 0.5*e.M) * (1 - e.V); }
+function activeEffects(){
+  const ks = Object.keys(st.sel).filter(k => st.sel[k] > 0);
+  return ks.length ? EFFECTS.filter(e => ks.includes(e)).map(e => [e, st.sel[e]]) : EFFECTS.map(e => [e, 1]);
+}
+function hasSelection(){ return Object.values(st.sel).some(v => v > 0); }
+
+function recompute(){
+  const act = activeEffects();
+  const impSum = act.reduce((a, [, i]) => a + i, 0) || 1;
+  const q = st.q.trim().toLowerCase();
+  const f = st.f;
+  const out = [];
+  for (const ing of D.ingredients){
+    if (f.notified && !ing.notified) continue;
+    if (f.noRestrict && ing.restricted) continue;
+    if (q && !ing._search.includes(q)) continue;
+    let s = 0, d = 0, papers = 0, any = false, recent = false, human = false, andOk = true;
+    const per = {};
+    for (const [e, imp] of act){
+      const x = ing.effects[e];
+      const sc = effScore(x);
+      per[e] = sc;
+      if (x){ papers += x.count; if (x.count && x.R > 0) recent = true; if (x.rct || x.human) human = true; }
+      if (sc == null){ andOk = false; continue; }
+      any = true;
+      s += imp * sc; d += imp * effDisc(x);
+      if (sc < st.andN) andOk = false;
+    }
+    if (f.hideLack && !any) continue;
+    if (st.mode === "and" && !andOk) continue;
+    if (f.recent && !recent) continue;
+    if (f.human && !human) continue;
+    if (papers < (f.minPapers || 0)) continue;
+    out.push({ing, score: s / impSum, disc: d / impSum, papers, per});
+  }
+  sortRows(out);
+  st.rows = out;
+  $("#rowCount").textContent = `${out.length.toLocaleString()}개 성분`;
+  renderHead();
+  renderRows(true);
+}
+function sortRows(rows){
+  const k = st.sortKey, dir = st.sortDir;
+  const val = r => k === "score" ? r.score : k === "disc" ? r.disc : k === "papers" ? r.papers
+    : k === "name" ? (r.ing.name_ko || r.ing.inci) : k === "inci" ? r.ing.inci
+    : k.startsWith("e:") ? (r.per[k.slice(2)] ?? -1) : 0;
+  rows.sort((a, b) => {
+    const va = val(a), vb = val(b);
+    if (typeof va === "string") return dir * va.localeCompare(vb, "ko");
+    return dir * (va - vb) || (b.score - a.score);
+  });
+}
+
+// ------------------------------------------------------------ 컨트롤
+function buildControls(){
+  const chips = $("#effChips"); chips.innerHTML = "";
+  for (const e of EFFECTS){
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", !!st.sel[e]);
+    b.innerHTML = `<span class="dot" style="background:var(${EFF_VAR[e]})"></span>${esc(e)}`;
+    b.onclick = () => { if (st.sel[e]) delete st.sel[e]; else st.sel[e] = 1; saveSel(); buildControls(); recompute(); };
+    chips.appendChild(b);
+  }
+  const imp = $("#impRows"); imp.innerHTML = "";
+  for (const e of EFFECTS.filter(e => st.sel[e] != null)){
+    const row = document.createElement("div"); row.className = "imp-row";
+    row.innerHTML = `<span class="lbl"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(${EFF_VAR[e]})"></span>${esc(e)}</span>
+      <input type="range" min="0" max="3" step="1" value="${st.sel[e]}" aria-label="${esc(e)} 중요도"><span class="val num">${st.sel[e]}</span>`;
+    const r = row.querySelector("input");
+    r.oninput = () => { st.sel[e] = +r.value; row.querySelector(".val").textContent = r.value; saveSel(); recompute(); };
+    imp.appendChild(row);
+  }
+  const wr = $("#wRows"); wr.innerHTML = "";
+  const names = {V:"V 문헌량", E:"E 근거", R:"R 최신성", M:"M 기전", G:"G 규제"};
+  for (const k of ["V","E","R","M","G"]){
+    const row = document.createElement("div"); row.className = "w-row";
+    row.innerHTML = `<span>${names[k]}</span><input type="range" min="0" max="1" step="0.05" value="${st.w[k]}" aria-label="${names[k]} 가중치"><span class="val num">${(+st.w[k]).toFixed(2)}</span>`;
+    const r = row.querySelector("input");
+    r.oninput = () => { st.w[k] = +r.value; row.querySelector(".val").textContent = (+r.value).toFixed(2); LS.set("w", st.w); recompute(); refreshDetail(); };
+    wr.appendChild(row);
+  }
+  const bind = (id, key, num) => { const el = $(id); if (num) el.value = st.f[key]; else el.checked = st.f[key];
+    el.oninput = () => { st.f[key] = num ? (+el.value || 0) : el.checked; LS.set("f", st.f); recompute(); }; };
+  bind("#fNotified","notified"); bind("#fNoRestrict","noRestrict"); bind("#fRecent","recent");
+  bind("#fHuman","human"); bind("#fHideLack","hideLack"); bind("#fMinPapers","minPapers", true);
+  setMode(st.mode, false);
+  $("#andN").value = st.andN;
+}
+function saveSel(){ LS.set("sel", st.sel); }
+$("#clearEff").onclick = () => { st.sel = {}; saveSel(); buildControls(); recompute(); };
+$("#resetW").onclick = () => { st.w = Object.assign({}, D.weights); LS.set("w", st.w); buildControls(); recompute(); refreshDetail(); };
+function setMode(m, re = true){
+  st.mode = m; LS.set("mode", m);
+  $("#modeSum").setAttribute("aria-pressed", m === "sum");
+  $("#modeAnd").setAttribute("aria-pressed", m === "and");
+  $("#andField").hidden = m !== "and";
+  if (re) recompute();
+}
+$("#modeSum").onclick = () => setMode("sum");
+$("#modeAnd").onclick = () => setMode("and");
+$("#andN").oninput = e => { st.andN = +e.target.value || 0; LS.set("andN", st.andN); recompute(); };
+let qTimer; $("#q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value; recompute(); }, 120); });
+
+// ------------------------------------------------------------ 표 (가상 스크롤)
+function columns(){
+  const act = activeEffects().map(([e]) => e);
+  const barsW = Math.max(60, act.length * 19);
+  return {act, tpl: `22px 44px minmax(110px,1.1fr) minmax(130px,1.4fr) 60px ${barsW}px 64px 120px 58px`};
+}
+function renderHead(){
+  const {act, tpl} = columns();
+  document.documentElement.style.setProperty("--cols", tpl);
+  const sk = st.sortKey, arrow = k => sk === k ? (st.sortDir < 0 ? " ▼" : " ▲") : "";
+  const h = (k, label, r) => `<div class="h${r?" r":""}${sk===k?" sorted":""}" data-k="${k}">${label}${arrow(k)}</div>`;
+  $("#gridHead").innerHTML =
+    `<div></div><div class="h r">#</div>${h("name","국문명")}${h("inci","INCI")}${h("score","종합",1)}
+     <div class="mb-head">${act.map(e => `<span class="h${sk==="e:"+e?" sorted":""}" data-k="e:${esc(e)}" title="${esc(e)} 점수로 정렬" style="color:var(${EFF_VAR[e]})">${esc(e.slice(0,1))}</span>`).join("")}</div>
+     ${h("papers","논문",1)}<div>규제</div>${h("disc","발굴",1)}`;
+  $("#gridHead").querySelectorAll("[data-k]").forEach(el => el.onclick = () => {
+    const k = el.dataset.k;
+    if (st.sortKey === k) st.sortDir *= -1; else { st.sortKey = k; st.sortDir = (k === "name" || k === "inci") ? 1 : -1; }
+    sortRows(st.rows); renderHead(); renderRows(true);
+  });
+}
+const vs = $("#vscroll"), sp = $("#vspacer");
+let lastRange = "";
+function renderRows(force){
+  if (!D || !$("#view-rank").classList.contains("active")) return;
+  const rows = st.rows;
+  sp.style.height = Math.max(rows.length * ROWH, 1) + "px";
+  if (!rows.length){ sp.innerHTML = `<div class="empty">조건에 맞는 성분이 없습니다. 필터를 줄이거나 AND 기준 점수를 낮춰 보세요.</div>`; lastRange = ""; return; }
+  const top = vs.scrollTop, h = vs.clientHeight || 600;
+  const start = Math.max(0, Math.floor(top / ROWH) - 8), end = Math.min(rows.length, Math.ceil((top + h) / ROWH) + 8);
+  const key = start + ":" + end;
+  if (!force && key === lastRange) return;
+  lastRange = key;
+  const {act} = columns();
+  let html = "";
+  for (let i = start; i < end; i++){
+    const r = rows[i], ing = r.ing;
+    const bars = act.map(e => {
+      const v = r.per[e];
+      if (v == null) return `<span class="mb na" data-tip="${esc(e)}: 근거부족 (논문 ${ing.effects[e]?.count ?? 0}편)"></span>`;
+      return `<span class="mb" data-tip="${esc(e)}: ${v.toFixed(1)}점 · 논문 ${ing.effects[e].count}편"><i style="height:${Math.max(2, v)}%;background:var(${EFF_VAR[e]})"></i></span>`;
+    }).join("");
+    html += `<div class="grid-row${st.openId === ing.id ? " sel" : ""}" style="top:${i*ROWH}px" data-id="${ing.id}">
+      <input type="checkbox" class="cart-cb" ${st.cart.has(ing.id) ? "checked" : ""} aria-label="장바구니에 담기">
+      <div class="cell r dim num">${i+1}</div>
+      <div class="cell" title="${esc(ing.name_ko)}">${esc(ing.name_ko || "—")}</div>
+      <div class="cell inci" title="${esc(ing.inci)}">${esc(ing.inci)}</div>
+      <div class="cell r score num">${r.score.toFixed(1)}</div>
+      <div class="minibars">${bars}</div>
+      <div class="cell r num">${r.papers.toLocaleString()}</div>
+      <div class="cell">${badges(ing, act)}</div>
+      <div class="cell r num">${r.disc.toFixed(1)}</div>
+    </div>`;
+  }
+  sp.innerHTML = html;
+}
+function badges(ing, act){
+  let b = "";
+  if (ing.notified){
+    const effs = ing.notified_effect.split(",").map(x => x === "탈모" ? "두피탈모" : x);
+    const hit = !act || effs.some(e => act.includes(e));
+    b += `<span class="badge ${hit ? "ok" : "fn"}" data-tip="식약처 고시: ${esc(ing.notified_effect)} ${esc(ing.notified_dose)}">고시·${esc(effs.map(e=>e.slice(0,2)).join("/"))}</span>`;
+  }
+  if (ing.restricted) b += `<span class="badge no" data-tip="사용제한 원료(CosIng 제한사항 등)">제한</span>`;
+  return b;
+}
+vs.addEventListener("scroll", () => requestAnimationFrame(() => renderRows(false)));
+window.addEventListener("resize", () => renderRows(true));
+sp.addEventListener("click", e => {
+  const row = e.target.closest(".grid-row"); if (!row) return;
+  const id = +row.dataset.id;
+  if (e.target.classList.contains("cart-cb")){ toggleCart(id, e.target.checked); return; }
+  openDetail(id);
+});
+
+// tooltip
+const tip = $("#tip");
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t){ tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+});
+document.addEventListener("mousemove", e => {
+  if (tip.style.display !== "block") return;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+
+// ------------------------------------------------------------ CSV
+function downloadCSV(name, rows){
+  const csv = "﻿" + rows.map(r => r.map(v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; }).join(",")).join("\r\n");
+  downloadBlob(name, new Blob([csv], {type: "text/csv;charset=utf-8"}));
+}
+function downloadBlob(name, blob){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+$("#csvRank").onclick = () => {
+  const act = activeEffects().map(([e]) => e);
+  const head = ["순위","국문명","INCI","CAS","종합점수","발굴점수","논문수(선택효능 합)", ...act.map(e => e+" 점수"), ...act.map(e => e+" 논문수"),"고시","고시효능","사용제한"];
+  const rows = st.rows.map((r, i) => [i+1, r.ing.name_ko, r.ing.inci, r.ing.cas, r.score.toFixed(1), r.disc.toFixed(1), r.papers,
+    ...act.map(e => r.per[e] == null ? "근거부족" : r.per[e].toFixed(1)), ...act.map(e => r.ing.effects[e]?.count ?? 0),
+    r.ing.notified ? "Y" : "", r.ing.notified_effect, r.ing.restricted ? "Y" : ""]);
+  downloadCSV(`성분랭킹_${act.join("-")}.csv`, [head, ...rows]);
+};
+
+// ------------------------------------------------------------ 상세 패널
+let charts = [];
+function refreshDetail(){ if (st.openId != null && $("#drawer").classList.contains("open")) openDetail(st.openId); }
+function openDetail(id){
+  const ing = D.byId.get(id); if (!ing) return;
+  st.openId = id;
+  $("#dName").textContent = ing.name_ko || ing.inci;
+  $("#dSub").textContent = ing.inci;
+  $("#dCart").textContent = st.cart.has(id) ? "담김 ✓" : "장바구니 담기";
+  const act = activeEffects().map(([e]) => e);
+  const effRows = EFFECTS.map(e => {
+    const x = ing.effects[e];
+    if (!x) return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td colspan="7" style="color:var(--text-3)">미수집</td></tr>`;
+    const s = effScore(x);
+    return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td class="num">${x.count.toLocaleString()}</td>
+      <td class="num">${x.V.toFixed(2)}</td><td class="num">${x.E.toFixed(2)}</td><td class="num">${x.R.toFixed(2)}</td>
+      <td class="num">${x.M.toFixed(2)}</td><td class="num">${x.G.toFixed(1)}</td>
+      <td class="num"><b>${s == null ? '<span class="badge lack">근거부족</span>' : s.toFixed(1)}</b></td></tr>`;
+  }).join("");
+  // 대표 논문: 선택 효능 우선, 근거수준 순으로 저장된 top_pmids를 차례로
+  const seen = new Set(), papers = [];
+  const order = [...act, ...EFFECTS.filter(e => !act.includes(e))];
+  for (let k = 0; k < 5 && papers.length < 5; k++){
+    for (const e of order){
+      const p = ing.effects[e]?.top_pmids?.[k];
+      if (p && !seen.has(p)){ seen.add(p); papers.push([p, e]); if (papers.length >= 5) break; }
+    }
+  }
+  const paperHtml = papers.length ? papers.map(([p, e]) => {
+    const m = D.papers[p] || {};
+    return `<div class="paper"><a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p)}/" target="_blank" rel="noopener">${esc(m.t || "PMID " + p)}</a>
+      <div class="meta">${esc(m.y || "")} · ${esc(m.pt || "Journal Article")} · ${esc(e)} · PMID ${esc(p)}</div></div>`;
+  }).join("") : `<p class="hint">수집된 논문이 없습니다.</p>`;
+  const mechHtml = EFFECTS.filter(e => ing.effects[e] && Object.keys(ing.effects[e].mech || {}).length).map(e => {
+    const m = ing.effects[e].mech;
+    return `<div style="margin:6px 0"><span style="font-size:12px;color:var(--text-2)"><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</span>
+      <div class="kwchips">${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `<span class="kwchip">${esc(k)}<b>${v}</b></span>`).join("")}</div></div>`;
+  }).join("") || `<p class="hint">검출된 기전 키워드가 없습니다.</p>`;
+  const years = Object.keys(ing.years || {});
+  $("#dBody").innerHTML = `
+    <dl class="kv">
+      <dt>CAS</dt><dd class="num">${esc(ing.cas || "—")}</dd>
+      <dt>규제</dt><dd>${badges(ing, null) || "—"} ${ing.notified ? esc(ing.notified_dose) : ""}</dd>
+      <dt>CosIng 기능</dt><dd>${esc(ing.function || "—")}</dd>
+      <dt>동의어</dt><dd>${(ing.synonyms || []).map(esc).join(", ") || "—"}</dd>
+    </dl>
+    <h3>효능 레이더 (현재 가중치 기준 점수, 근거부족 = 0)</h3>
+    <div class="chart-box" id="radarBox"><canvas id="radar" aria-label="효능별 점수 레이더 차트"></canvas></div>
+    <table class="eff-table"><thead><tr><th>효능</th><th>논문</th><th>V</th><th>E</th><th>R</th><th>M</th><th>G</th><th>점수</th></tr></thead><tbody>${effRows}</tbody></table>
+    <h3>연도별 논문 수 (수집된 논문, 효능 합집합)</h3>
+    ${years.length ? `<div class="chart-box small" id="yearBox"><canvas id="yearChart" aria-label="연도별 논문 수 막대 차트"></canvas></div>` : `<p class="hint">연도 정보가 없습니다.</p>`}
+    <h3>대표 논문</h3>${paperHtml}
+    <h3>검출된 기전(mech) 키워드 · 논문 수</h3>${mechHtml}
+    <p class="disclaimer">점수는 ‘효능 키워드와 같은 논문에 함께 나온 정도’이지 효능 입증이 아닙니다. 실험 후보 선별용입니다.</p>`;
+  $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false");
+  drawCharts(ing);
+  renderRows(true);
+}
+function drawCharts(ing){
+  charts.forEach(c => c.destroy()); charts = [];
+  if (!window.Chart){
+    $("#radarBox").innerHTML = `<p class="hint">차트 라이브러리를 불러오지 못했습니다(인터넷 연결 필요). 아래 표를 참고하세요.</p>`;
+    $("#radarBox").style.height = "auto";
+    const yb = $("#yearBox"); if (yb){ yb.style.height = "auto"; yb.innerHTML = `<p class="hint">${Object.entries(ing.years).map(([y,n]) => `${y}: ${n}`).join(" · ")}</p>`; }
+    return;
+  }
+  const text2 = css("--text-2"), grid = css("--border"), s1 = css("--e1"), surf = css("--surface");
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = text2;
+  const vals = EFFECTS.map(e => effScore(ing.effects[e]) ?? 0);
+  charts.push(new Chart($("#radar"), {
+    type: "radar",
+    data: {labels: EFFECTS, datasets: [{label: ing.name_ko || ing.inci, data: vals, borderColor: s1, backgroundColor: s1 + "33",
+      borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: s1, pointBorderColor: surf, pointBorderWidth: 2}]},
+    options: {maintainAspectRatio: false, plugins: {legend: {display: false},
+      tooltip: {callbacks: {label: c => { const x = ing.effects[EFFECTS[c.dataIndex]]; return x && x.count >= MIN_COUNT ? `${c.raw.toFixed(1)}점 · 논문 ${x.count}편` : `근거부족 (논문 ${x?.count ?? 0}편)`; }}}},
+      scales: {r: {min: 0, max: 100, ticks: {stepSize: 25, backdropColor: "transparent", color: css("--text-3")}, grid: {color: grid}, angleLines: {color: grid},
+        pointLabels: {color: EFFECTS.map(e => css(EFF_VAR[e])), font: {size: 12, weight: "600"}}}}}
+  }));
+  const yb = $("#yearChart");
+  if (yb){
+    const ys = Object.keys(ing.years).map(Number), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const labels = [], data = [];
+    for (let y = y0; y <= y1; y++){ labels.push(y); data.push(ing.years[y] || 0); }
+    charts.push(new Chart(yb, {
+      type: "bar",
+      data: {labels, datasets: [{label: "논문 수", data, backgroundColor: data.map(() => s1),
+        borderRadius: {topLeft: 4, topRight: 4}, borderSkipped: "bottom", barPercentage: .9, categoryPercentage: .9}]},
+      options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: c => c[0].label + "년", label: c => `${c.raw}편`}}},
+        scales: {x: {grid: {display: false}, ticks: {maxRotation: 0, autoSkip: true, maxTicksLimit: 8}},
+          y: {beginAtZero: true, grid: {color: grid}, border: {display: false}, ticks: {precision: 0}}}}
+    }));
+  }
+}
+function closeDetail(){ $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); st.openId = null; renderRows(true); }
+$("#dClose").onclick = closeDetail;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+$("#dCart").onclick = () => { const id = st.openId; toggleCart(id, !st.cart.has(id)); $("#dCart").textContent = st.cart.has(id) ? "담김 ✓" : "장바구니 담기"; renderRows(true); };
+
+// ------------------------------------------------------------ 장바구니
+function toggleCart(id, on){
+  if (on) st.cart.add(id); else st.cart.delete(id);
+  LS.set("cart", [...st.cart]);
+  $("#cartN").textContent = st.cart.size;
+}
+function heatStyle(v){
+  if (v == null) return "";
+  const step = v >= 80 ? 5 : v >= 60 ? 4 : v >= 40 ? 3 : v >= 20 ? 2 : 1;
+  const fg = step >= 4 ? "#fff" : "var(--text)";
+  return `background:var(--seq-${step});color:${fg}`;
+}
+function renderCart(){
+  if (!D) return;
+  $("#cartN").textContent = st.cart.size;
+  const items = [...st.cart].map(id => D.byId.get(id)).filter(Boolean);
+  const t = $("#cmpTable");
+  if (!items.length){ t.innerHTML = `<tbody><tr><td class="empty">장바구니가 비어 있습니다. 랭킹 표의 체크박스로 성분을 담으세요.</td></tr></tbody>`; return; }
+  const N = +$("#covN").value || 0;
+  let html = `<thead><tr><th class="name">성분</th><th class="name">INCI</th>${EFFECTS.map(e => `<th><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</th>`).join("")}<th>규제</th><th></th></tr></thead><tbody>`;
+  for (const ing of items){
+    html += `<tr><td class="name"><a href="#" data-open="${ing.id}" style="color:inherit">${esc(ing.name_ko || "—")}</a></td><td class="name inci">${esc(ing.inci)}</td>` +
+      EFFECTS.map(e => { const v = effScore(ing.effects[e]); const n = ing.effects[e]?.count ?? 0;
+        return `<td>${v == null ? `<span class="heat" style="color:var(--text-3)" title="논문 ${n}편">—</span>` : `<span class="heat num" style="${heatStyle(v)}" title="논문 ${n}편">${v.toFixed(0)}</span>`}</td>`; }).join("") +
+      `<td>${badges(ing, null)}</td><td><button class="icon-btn" data-rm="${ing.id}" aria-label="빼기">✕</button></td></tr>`;
+  }
+  const maxes = EFFECTS.map(e => Math.max(-1, ...items.map(i => effScore(i.effects[e]) ?? -1)));
+  const covs = EFFECTS.map(e => items.filter(i => (effScore(i.effects[e]) ?? -1) >= N).length);
+  html += `</tbody><tfoot><tr><td class="name" colspan="2">효능별 최고 점수</td>${maxes.map(m => `<td class="num">${m < 0 ? "—" : m.toFixed(0)}</td>`).join("")}<td colspan="2"></td></tr>
+    <tr><td class="name" colspan="2">${N}점 이상 성분 수</td>${covs.map(c => `<td class="num" style="${c ? "" : "color:var(--bad)"}">${c}/${items.length}</td>`).join("")}<td colspan="2"></td></tr></tfoot>`;
+  t.innerHTML = html;
+  t.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { toggleCart(+b.dataset.rm, false); renderCart(); });
+  t.querySelectorAll("[data-open]").forEach(a => a.onclick = ev => { ev.preventDefault(); openDetail(+a.dataset.open); });
+}
+$("#covN").oninput = renderCart;
+$("#cartClear").onclick = () => { if (confirm("장바구니를 비울까요?")){ st.cart.clear(); LS.set("cart", []); renderCart(); } };
+$("#csvCart").onclick = () => {
+  const items = [...st.cart].map(id => D.byId.get(id)).filter(Boolean);
+  if (!items.length) return;
+  const head = ["국문명","INCI","CAS", ...EFFECTS.map(e => e+" 점수"), ...EFFECTS.map(e => e+" 논문수"), "고시효능","고시함량","사용제한"];
+  const rows = items.map(i => [i.name_ko, i.inci, i.cas, ...EFFECTS.map(e => { const v = effScore(i.effects[e]); return v == null ? "근거부족" : v.toFixed(1); }),
+    ...EFFECTS.map(e => i.effects[e]?.count ?? 0), i.notified_effect, i.notified_dose, i.restricted ? "Y" : ""]);
+  downloadCSV("장바구니_효능비교.csv", [head, ...rows]);
+};
+
+// ------------------------------------------------------------ 키워드 사전
+let KW = null;
+function buildKw(){
+  KW = LS.get("kw_draft", null) || JSON.parse(JSON.stringify(D.keywords));
+  renderKw();
+}
+function renderKw(){
+  const g = $("#kwGrid"); g.innerHTML = "";
+  Object.keys(KW).forEach((name, idx) => {
+    const v = KW[name];
+    const card = document.createElement("div"); card.className = "kw-card";
+    card.innerHTML = `<header><span class="dot" style="width:10px;height:10px;border-radius:50%;background:var(--e${(idx % 8) + 1})"></span>
+      <input value="${esc(name)}" aria-label="효능 이름"><button class="icon-btn" title="이 효능 삭제">삭제</button></header>
+      <label>core (검색식) · ${v.core.length}개</label><textarea data-f="core">${esc(v.core.join("\n"))}</textarea>
+      <label>mech (기전 점수)</label><textarea data-f="mech">${esc((v.mech||[]).join("\n"))}</textarea>
+      <label>cosing (CosIng Function 일치 시 G=0.5)</label><textarea data-f="cosing" style="min-height:48px">${esc((v.cosing||[]).join("\n"))}</textarea>`;
+    card.querySelectorAll("textarea").forEach(ta => ta.oninput = () => {
+      KW[name][ta.dataset.f] = ta.value.split("\n").map(s => s.trim()).filter(Boolean); saveKw();
+    });
+    card.querySelector("header input").onchange = ev => {
+      const nn = ev.target.value.trim();
+      if (!nn || nn === name || KW[nn]){ ev.target.value = name; return; }
+      const next = {}; for (const k of Object.keys(KW)) next[k === name ? nn : k] = KW[k];
+      KW = next; saveKw(); renderKw();
+    };
+    card.querySelector("header button").onclick = () => { if (confirm(`'${name}' 효능을 삭제할까요?`)){ delete KW[name]; saveKw(); renderKw(); } };
+    g.appendChild(card);
+  });
+}
+function saveKw(){ LS.set("kw_draft", KW); }
+$("#kwAdd").onclick = () => { let n = "새 효능", i = 2; while (KW[n]) n = "새 효능 " + i++; KW[n] = {core: [], mech: [], cosing: []}; saveKw(); renderKw(); };
+$("#kwReset").onclick = () => { if (confirm("편집 내용을 버리고 현재 데이터의 사전으로 되돌릴까요?")){ KW = JSON.parse(JSON.stringify(D.keywords)); LS.set("kw_draft", null); renderKw(); } };
+$("#kwDownload").onclick = () => {
+  const empty = Object.entries(KW).filter(([, v]) => !v.core.length).map(([k]) => k);
+  if (empty.length && !confirm(`core 키워드가 비어 있는 효능이 있습니다: ${empty.join(", ")}\n이 효능은 검색되지 않습니다. 그래도 받을까요?`)) return;
+  downloadBlob("keywords.json", new Blob([JSON.stringify(KW, null, 2)], {type: "application/json"}));
+};
+
+// ------------------------------------------------------------ 시작
+if (window.CE_DATA) boot(window.CE_DATA);
+else {
+  $("#loader").hidden = false;
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+}
+})();
+</script>
+</body>
+</html>

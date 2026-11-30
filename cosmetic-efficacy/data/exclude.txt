@@ -1,0 +1,21 @@
+# 검색 노이즈가 큰 일반어 성분. 한 줄에 하나(INCI, 대소문자 무관). 're:'로 시작하면 정규식.
+water
+aqua
+purified water
+aqua/water
+water/aqua
+alcohol
+alcohol denat.
+fragrance
+parfum
+perfume
+aroma
+flavor
+fragrance (parfum)
+parfum (fragrance)
+salt
+oil
+extract
+wax
+re:^ci \d{5}          # 색소(CI 번호)
+re:^(fd&c|d&c) 

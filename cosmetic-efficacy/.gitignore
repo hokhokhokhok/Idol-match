@@ -1,0 +1,15 @@
+# 개인 설정(API 키)
+config.yaml
+# 수집 결과·DB (사내 연구용 — 공개 저장소에 올리지 않음)
+data/ingredients.db*
+data/fetch_errors.log
+data/report.txt
+data/scores_table.csv
+data/keywords.backup-*.json
+web/scores.json
+web/scores.js
+# 원본 성분사전·CosIng 등은 올리지 않음 (내장 seed/고시 초안만 예외)
+data/raw/*
+!data/raw/seed_ingredients.csv
+!data/raw/notified_ingredients.csv
+__pycache__/
