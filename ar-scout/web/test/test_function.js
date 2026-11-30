@@ -124,6 +124,36 @@ function run() {
     console.log(`  FAIL  extra signals did not help: ${base.correct} -> ${both.correct}`);
   }
 
+  /* The comparison that was missing.
+   *
+   * The old test checked the shipped configuration against read-across
+   * alone and never against the motif on its own, so the docking vote sat
+   * in the engine for weeks while costing a point: on corrected poses,
+   * motif alone scored 33/38 and motif-plus-docking 32/38. Every signal
+   * has to beat the configuration without it, not just beat nothing. */
+  if (both.correct >= motif.correct) {
+    pass++;
+    console.log(`  ok    ${'no signal is a net loss'.padEnd(30)} ` +
+                `motif alone ${motif.correct}, shipped ${both.correct}`);
+  } else {
+    fail++;
+    console.log(`  FAIL  the shipped combination (${both.correct}) is worse than ` +
+                `the motif alone (${motif.correct}) — drop whatever is costing it`);
+  }
+
+  /* and the Ile899 contact must stay out of the arithmetic */
+  const withDock = evaluate(true, true).correct;
+  const noDock = evaluate(false, true).correct;
+  if (withDock === noDock) {
+    pass++;
+    console.log(`  ok    ${'Ile899 does not vote'.padEnd(30)} ` +
+                `same score with and without the pose`);
+  } else {
+    fail++;
+    console.log(`  FAIL  the docking pose is still changing the call ` +
+                `(${noDock} -> ${withDock})`);
+  }
+
   /* the bulky-substituent motif is the thing that separates steroidal
      antiandrogens from androgens; check it does that and nothing else */
   console.log('\n  steroid bulk motif');

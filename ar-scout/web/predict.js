@@ -775,20 +775,32 @@ function callFunction(fp, options) {
                   (motifs.steroidEster ? ' (에스터)' : ' (나이트릴)'));
     evidence.push(structural);
   }
+  /* The Ile899 contact is reported but no longer votes.
+   *
+   * It was worth 0.35 of a close neighbour and was justified by "fires on
+   * 4 compounds, all real antagonists, zero false positives" - measured on
+   * the 22-compound panel with a receptor that carried 108 duplicated
+   * altloc atoms. Rebuilding the poses on the corrected structure changed
+   * the Ile899 contact for 17 of 202 compounds and broke the claim: on the
+   * 38 labelled compounds it now fires 9 times for 4 antagonists, and two
+   * of the false positives are androsterone and epiandrosterone, which are
+   * plain androgens.
+   *
+   * Worse, it was never paying for itself. Leave-one-out on the corrected
+   * poses: read-across alone 31/38, plus the bulky-substituent motif
+   * 33/38, plus docking 32/38, both together 32/38. The docking vote costs
+   * a point - it is what loses drospirenone. The old test compared "both"
+   * against "read-across only" and never against "motif only", so this sat
+   * unnoticed.
+   *
+   * The pose still supplies the contact map, the occupancy and the 3D
+   * scene. It just no longer gets a say in the call. */
   if (dock && dock.placed) {
-    /* an independent structural vote, weighted like a close neighbour */
-    var dockWeight = 0.35 * (total > 1e-12 ? total : 1);
-    if (dock.ile899) {
-      weights.antagonist = (weights.antagonist || 0) + dockWeight;
-      total += dockWeight;
-      structural = structural || '도킹 포즈가 helix-12 말단(Ile899)에 접촉';
-      evidence.push('도킹 포즈가 helix-12 말단(Ile899)에 접촉');
-    } else {
-      weights.agonist = (weights.agonist || 0) + dockWeight * 0.5;
-      weights.partial = (weights.partial || 0) + dockWeight * 0.5;
-      total += dockWeight;
-      evidence.push('도킹 포즈가 helix-12 말단에 닿지 않음');
-    }
+    evidence.push(dock.ile899
+      ? '도킹 포즈가 helix-12 말단(Ile899)에 접촉 — 표시만 하고 판정에는 ' +
+        '쓰지 않습니다 (라벨 38종에서 9회 발동, 그중 길항제 4종, ' +
+        '안드로스테론·에피안드로스테론 위양성)'
+      : '도킹 포즈가 helix-12 말단에 닿지 않음 — 판정에는 쓰지 않습니다');
   }
 
   var best = null, bestWeight = 0;
@@ -1691,7 +1703,10 @@ function mapContacts(desc, motifs, dock) {
     var aMet = ARING_ANCHORS.every(function (r) { return contact[r]; });
     var dMet = DRING_ANCHORS.every(function (r) { return contact[r]; });
     var verdictM, keyM;
-    if (h12measured) { keyM = 'antagonist'; verdictM = '길항제 가능성'; }
+    /* Stated with its measured precision. On the corrected poses this
+       fires for 9 of the 38 labelled compounds and only 4 are
+       antagonists; androsterone and epiandrosterone trip it. */
+    if (h12measured) { keyM = 'antagonist'; verdictM = '길항제 가능성 (근거 약함)'; }
     else if (aMet && dMet && motifs.steroidKeto3) { keyM = 'agonist'; verdictM = '작용제 가능성'; }
     else if (aMet && dMet) { keyM = 'binder'; verdictM = '결합 가능 · 기능 미정'; }
     else { keyM = 'weak'; verdictM = '결합 가능성 낮음'; }
