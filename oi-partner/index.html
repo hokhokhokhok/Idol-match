@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OI 파트너 탐색</title>
+<meta name="description" content="연구 아젠다별 오픈 이노베이션 파트너 후보를 채점·순위화하고 포지셔닝 맵과 컨택 이력으로 관리하는 단일 HTML 도구">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7;
+  --text:#191919; --text-2:#5f6670; --accent:#1f6fd1; --accent-ink:#ffffff;
+  --seq:#1f6fd1; --danger:#c7372f; --warn-bg:#fff4d6; --warn-ink:#6b4a00;
+  --ok:#0f7a35; --gray-mark:#a3a9b2;
+  --t1:#257de0; --t2:#f2a600; --t3:#00b894; --t4:#ee7fac;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#111214; --surface:#1b1c1f; --surface-2:#25272b; --border:#34373c;
+    --text:#efefef; --text-2:#a2a7ae; --accent:#4b93ee; --accent-ink:#0d0d0d;
+    --seq:#4b93ee; --danger:#f0706a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
+    --ok:#3ccf6d; --gray-mark:#5d636b;
+    --t1:#338ced; --t2:#d28e05; --t3:#00a888; --t4:#e24d8b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111214; --surface:#1b1c1f; --surface-2:#25272b; --border:#34373c;
+  --text:#efefef; --text-2:#a2a7ae; --accent:#4b93ee; --accent-ink:#0d0d0d;
+  --seq:#4b93ee; --danger:#f0706a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
+  --ok:#3ccf6d; --gray-mark:#5d636b;
+  --t1:#338ced; --t2:#d28e05; --t3:#00a888; --t4:#e24d8b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+header.top h1{font-size:17px;margin:0;font-weight:700}
+.sub{color:var(--text-2);font-size:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 11px;cursor:pointer;line-height:1.3}
+button:hover{background:var(--surface-2)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.danger{color:var(--danger)}
+button.small{padding:3px 8px;font-size:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,td.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select,textarea{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 8px;max-width:100%}
+textarea{width:100%;min-height:60px;resize:vertical}
+label{font-size:12px;color:var(--text-2);display:block;margin-bottom:3px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);padding:0 12px;position:sticky;top:0;z-index:20}
+nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:11px 12px;white-space:nowrap;color:var(--text-2);font-weight:600}
+nav.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+main{padding:16px;max-width:1400px;margin:0 auto}
+section.tab{display:none}
+section.tab.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:13px;margin:14px 0 8px;color:var(--text-2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>div{min-width:0}
+.banner{background:var(--warn-bg);color:var(--warn-ink);padding:8px 16px;font-size:13px;display:none}
+.banner.show{display:block}
+.chip{display:inline-block;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:12px;margin:2px 3px 2px 0;color:var(--text)}
+.badge{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:600;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.badge.hold{background:var(--warn-bg);color:var(--warn-ink)}
+.badge.gate{background:var(--surface-2);color:var(--danger);border:1px solid var(--border)}
+.badge.miss{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.tdot{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
+.shape-0{border-radius:50%}
+.shape-2{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.shape-3{transform:rotate(45deg) scale(.85)}
+.muted{color:var(--text-2)}
+.right{text-align:right}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;white-space:nowrap}
+th{background:var(--surface-2);font-weight:600;font-size:12px;color:var(--text-2);position:sticky;top:0}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--text)}
+table.matrix td.namecol,table.matrix th.namecol{position:sticky;left:0;background:var(--surface);z-index:2;max-width:200px;white-space:normal;min-width:150px}
+table.matrix th.namecol{background:var(--surface-2);z-index:3}
+td.cell{text-align:center;cursor:pointer;font-weight:600;min-width:46px}
+td.cell.empty{color:var(--text-2);font-weight:400}
+td.cell .ev{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:1px auto 0;opacity:.6}
+tr.gated td{opacity:.45;filter:grayscale(1)}
+tr.gated td.namecol{opacity:.6}
+.linkish{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-weight:600;text-align:left;font-size:13px}
+.linkish:hover{background:none;text-decoration:underline}
+.slider-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 40px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--border)}
+.slider-row:last-child{border-bottom:0}
+.slider-row input[type=range]{width:100%}
+.axis-tag{font-size:11px;color:var(--text-2)}
+.sum{font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--seq);min-width:2px}
+.bar-track{background:var(--surface-2);border-radius:3px;height:6px;flex:1}
+.preview li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.preview ol{list-style:none;padding:0;margin:0}
+.preview .rk{width:22px;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
+.preview .nm{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview .sc{width:44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.chart-wrap{position:relative;width:100%;height:min(72vh,620px);min-height:340px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text);margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:16px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.scorepick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.scorepick button{min-width:42px;font-weight:700}
+.scorepick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.crit-desc{font-size:12px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--border)}
+.timeline li{position:relative;padding:4px 0 12px 10px}
+.timeline li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.status{font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:6px;padding:0 6px;background:var(--surface-2)}
+.empty-state{padding:30px;text-align:center;color:var(--text-2)}
+.hint{font-size:12px;color:var(--text-2);margin:6px 0 0}
+.dupwarn{color:var(--danger);font-size:12px;min-height:18px}
+.crit-table input,.crit-table select{width:100%}
+.crit-table td{white-space:normal}
+.crit-table [data-cf=name]{min-width:170px}
+.crit-table [data-cf=high],.crit-table [data-cf=low]{min-width:220px}
+.crit-table select{min-width:110px}
+.kv{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 10px;font-size:13px}
+.kv dt{color:var(--text-2)}
+.kv dd{margin:0;word-break:break-word}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.stat div{background:var(--surface-2);border-radius:8px;padding:6px 10px;min-width:80px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--text-2);font-size:11px}
+@media (max-width:860px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .chart-wrap{height:auto;aspect-ratio:1/1;min-height:300px}
+  .slider-row{grid-template-columns:minmax(0,1fr) 110px 34px}
+}
+@media (max-width:480px){
+  main{padding:12px 16px}
+  header.top{padding:10px 16px}
+  .card{padding:12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>오픈 이노베이션 파트너 탐색</h1>
+    <div class="sub" id="summary"></div>
+  </div>
+  <div class="toolbar">
+    <button id="btnExportJson" title="모든 데이터를 JSON 파일로 저장">JSON 내보내기</button>
+    <button id="btnImportJson" title="JSON 백업에서 복원">JSON 가져오기</button>
+    <input type="file" id="fileJson" accept=".json,application/json" hidden>
+    <button id="btnTheme" title="밝게/어둡게 전환" aria-label="테마 전환">테마</button>
+  </div>
+</header>
+<div class="banner" id="banner" role="status"></div>
+<nav class="tabs" role="tablist" aria-label="화면">
+  <button role="tab" data-tab="agenda" aria-selected="true">1. 아젠다 설정</button>
+  <button role="tab" data-tab="cands" aria-selected="false">2. 후보 입력</button>
+  <button role="tab" data-tab="matrix" aria-selected="false">3. 점수 매트릭스</button>
+  <button role="tab" data-tab="map" aria-selected="false">4. 포지셔닝 맵</button>
+  <button role="tab" data-tab="detail" aria-selected="false">5. 상세·컨택 이력</button>
+</nav>
+
+<main>
+<!-- 탭1 -->
+<section class="tab active" id="tab-agenda" role="tabpanel">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2>아젠다 프리셋</h2>
+        <div class="row">
+          <div style="flex:1 1 200px"><label for="presetSel">프리셋 선택</label><select id="presetSel" style="width:100%"></select></div>
+          <div class="toolbar">
+            <button id="btnNewPreset">새 프리셋</button>
+            <button id="btnResetPreset" title="기본 프리셋 3종을 처음 값으로">기본값 복원</button>
+            <button id="btnDelPreset" class="danger">삭제</button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div style="flex:1 1 200px"><label for="presetName">프리셋 이름</label><input id="presetName" style="width:100%"></div>
+        </div>
+        <div style="margin-top:10px">
+          <label for="presetKw">검색 키워드 (쉼표로 구분 · 2단계 자동 검색에 사용)</label>
+          <textarea id="presetKw" rows="2"></textarea>
+        </div>
+        <h3>항목별 가중치 (0~40) · 합계 <span class="sum" id="wSum"></span></h3>
+        <div id="sliders"></div>
+        <p class="hint">총점 = Σ(가중치×점수) ÷ (5×Σ가중치) × 100. 합계가 100이 아니어도 자동으로 정규화됩니다.</p>
+        <h3>필수 조건 (Gate) — 하나라도 해당하면 탈락</h3>
+        <div id="gates"></div>
+        <button id="btnAddGate" class="small">+ 조건 추가</button>
+      </div>
+      <div class="card">
+        <h2>평가항목 관리</h2>
+        <div class="scroll">
+          <table class="crit-table">
+            <thead><tr><th>ID</th><th>항목 이름</th><th>축</th><th>5점 기준</th><th>0점 기준</th><th>역점수</th><th></th></tr></thead>
+            <tbody id="critBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">역점수 항목은 "점수가 높을수록 리스크가 낮다"는 방향으로 입력합니다(계산 시 별도 반전 없음). 새 항목의 가중치는 모든 프리셋에 10으로 추가됩니다.</p>
+        <button id="btnAddCrit" class="small">+ 항목 추가</button>
+      </div>
+    </div>
+    <div>
+      <div class="card preview">
+        <h2>현재 순위 미리보기</h2>
+        <p class="hint" style="margin:-4px 0 8px">가중치를 바꾸면 즉시 다시 계산됩니다.</p>
+        <ol id="previewList"></ol>
+      </div>
+      <div class="card">
+        <h2>가중치 민감도</h2>
+        <div class="row">
+          <div><label for="sensK">상위 몇 위 유지?</label><input id="sensK" type="number" min="1" max="50" style="width:80px"></div>
+        </div>
+        <p class="hint">각 가중치를 ±10% 무작위로 흔든 200회 시뮬레이션에서 상위 K위 안에 남은 비율입니다. 현재 상위권인데 50% 미만이면 "판단 보류".</p>
+        <div id="sensList" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 탭2 -->
+<section class="tab" id="tab-cands" role="tabpanel">
+  <div class="grid2">
+    <div class="card">
+      <h2 id="formTitle">후보 추가</h2>
+      <form id="candForm" autocomplete="off">
+        <input type="hidden" id="fId">
+        <div class="row">
+          <div style="flex:1 1 180px"><label for="fName">이름 *</label><input id="fName" required style="width:100%"></div>
+          <div style="flex:0 1 140px"><label for="fType">유형</label><select id="fType" style="width:100%"></select></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div style="flex:1 1 200px"><label for="fAff">소속</label><input id="fAff" style="width:100%"></div>
+          <div style="flex:0 1 140px"><label for="fCountry">국가</label><input id="fCountry" list="countryList" style="width:100%"></div>
+        </div>
+        <div class="dupwarn" id="dupWarn"></div>
+        <div><label for="fKw">키워드 (쉼표로 구분)</label><input id="fKw" style="width:100%"></div>
+        <div style="margin-top:8px"><label for="fLinks">대표 성과 링크 (한 줄에 하나)</label><textarea id="fLinks" rows="2"></textarea></div>
+        <div style="margin-top:8px"><label for="fPartners">협업 기업 (쉼표로 구분)</label><input id="fPartners" style="width:100%"></div>
+        <div class="toolbar" style="margin-top:12px">
+          <button type="submit" class="primary" id="btnSaveCand">추가</button>
+          <button type="button" id="btnCancelEdit" hidden>취소</button>
+        </div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>CSV 업로드</h2>
+      <p class="hint" style="margin-top:0">열: <b>이름, 유형, 소속, 국가, 키워드, 대표성과링크, 협업기업</b>. 한 칸 안에 여러 값은 <code>;</code> 로 구분. 유형은 국내교수 / 해외교수 / 스타트업 / 글로벌OI.</p>
+      <div class="toolbar" style="margin:10px 0">
+        <button id="btnCsv" class="primary">CSV 파일 선택</button>
+        <input type="file" id="fileCsv" accept=".csv,text/csv" hidden>
+        <button id="btnCsvTpl">양식 내려받기</button>
+      </div>
+      <div id="csvResult" class="hint"></div>
+      <h3>샘플 데이터</h3>
+      <div class="toolbar">
+        <button id="btnClearSample" class="danger">샘플 데이터 지우기</button>
+        <button id="btnLoadSample">샘플 다시 넣기</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>후보 목록 <span class="muted" id="candCount"></span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>이름</th><th>유형</th><th>소속</th><th>국가</th><th>키워드</th><th>협업기업</th><th>링크</th><th></th></tr></thead>
+      <tbody id="candBody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 탭3 -->
+<section class="tab" id="tab-matrix" role="tabpanel">
+  <div class="card">
+    <div class="row">
+      <div><label for="flType">유형</label><select id="flType"></select></div>
+      <div><label for="flCountry">국가</label><select id="flCountry"></select></div>
+      <div><label for="flStatus">컨택 상태</label><select id="flStatus"></select></div>
+      <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
+      <div><label><input type="checkbox" id="flGated"> 탈락 후보 보기</label></div>
+      <div style="margin-left:auto" class="toolbar">
+        <label for="topN" style="margin:0">상위</label><input id="topN" type="number" min="1" value="10" style="width:60px">
+        <button id="btnTopCsv">명 CSV 내보내기</button>
+      </div>
+    </div>
+    <p class="hint">셀을 눌러 0~5점과 근거를 입력하세요. 머리글을 누르면 정렬됩니다. 셀 아래 점(•)은 근거가 있다는 뜻입니다.</p>
+  </div>
+  <div class="scroll" id="matrixWrap"></div>
+</section>
+
+<!-- 탭4 -->
+<section class="tab" id="tab-map" role="tabpanel">
+  <div class="card">
+    <div class="row">
+      <div class="seg" role="group" aria-label="지도 종류">
+        <button id="modeAxis" aria-pressed="true">2축 맵</button>
+        <button id="modePca" aria-pressed="false">PCA biplot</button>
+      </div>
+      <div id="quadCtl"><label for="quadT">사분면 경계 <b id="quadV"></b></label><input type="range" id="quadT" min="20" max="90" step="1"></div>
+      <div><label><input type="checkbox" id="mapGated"> 탈락 후보 회색 표시</label></div>
+      <div style="margin-left:auto"><button id="btnPng">지도 PNG 저장</button></div>
+    </div>
+    <div class="legend" id="mapLegend"></div>
+    <div class="chart-wrap"><canvas id="mapCanvas" aria-label="포지셔닝 맵"></canvas></div>
+    <p class="hint" id="mapNote"></p>
+  </div>
+</section>
+
+<!-- 탭5 -->
+<section class="tab" id="tab-detail" role="tabpanel">
+  <div class="card">
+    <div class="row"><div style="flex:1 1 260px"><label for="detailSel">후보 선택</label><select id="detailSel" style="width:100%"></select></div></div>
+  </div>
+  <div id="detailBody"></div>
+</section>
+</main>
+
+<datalist id="countryList"><option>대한민국</option><option>미국</option><option>일본</option><option>독일</option><option>프랑스</option><option>영국</option><option>싱가포르</option><option>스위스</option></datalist>
+<datalist id="channelList"><option>이메일</option><option>전화</option><option>화상회의</option><option>학회</option><option>방문</option><option>지인 소개</option></datalist>
+
+<dialog id="scoreDlg">
+  <form method="dialog" id="scoreForm">
+    <h2 style="font-size:15px;margin:0 0 4px" id="sdTitle"></h2>
+    <div class="muted" id="sdSub" style="font-size:12px"></div>
+    <div class="crit-desc" id="sdDesc" style="margin-top:8px"></div>
+    <div class="scorepick" id="sdPick" role="group" aria-label="점수"></div>
+    <label for="sdEv">근거</label><textarea id="sdEv" rows="3" placeholder="예: 최근 3년 관련 논문 4편, 공동특허 1건"></textarea>
+    <label for="sdUrl" style="margin-top:8px">근거 URL</label><input id="sdUrl" type="url" placeholder="https://" style="width:100%">
+    <div class="row" style="margin-top:8px">
+      <div style="flex:1"><label for="sdRater">채점자</label><input id="sdRater" style="width:100%"></div>
+      <div style="flex:1"><label for="sdDate">날짜</label><input id="sdDate" type="date" style="width:100%"></div>
+    </div>
+    <p class="hint" id="sdMulti"></p>
+    <div class="toolbar" style="margin-top:12px;justify-content:flex-end">
+      <button type="button" id="sdClear" class="danger">점수 비우기</button>
+      <button type="button" id="sdCancel">취소</button>
+      <button type="submit" class="primary" id="sdSave">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+/* =========================================================
+   상수
+   ========================================================= */
+const STORE_KEY = 'oi-partner-explorer-v1';
+const TYPES = ['국내교수', '해외교수', '스타트업', '글로벌OI'];
+const TYPE_SHAPES = ['circle', 'rect', 'triangle', 'rectRot']; // 색 외의 2차 부호화
+const AXES = ['적합도', '협업가능성', '사업성'];
+const STATUSES = ['미컨택', '컨택', '미팅', 'NDA', '과제'];
+const OPS = ['<=', '<', '>=', '>', '=='];
+const SENS_RUNS = 200, SENS_JITTER = 0.10;
+const DEFAULT_RATER = '기본';
+
+const DEFAULT_CRITERIA = [
+  { id: 'c1', name: '아젠다 키워드 일치', axis: '적합도', high: '최근 3년 핵심 논문·특허 다수', low: '관련 성과 없음', reverse: false },
+  { id: 'c2', name: '연구 수준(인용·IF·h-index)', axis: '적합도', high: '분야 상위 10%', low: '인용 거의 없음', reverse: false },
+  { id: 'c3', name: '모델·플랫폼 보완성', axis: '적합도', high: '우리에게 없는 모델(모낭 오가노이드, 임상 코호트 등) 보유', low: '우리와 완전 중복', reverse: false },
+  { id: 'c4', name: '산업체 협업 이력', axis: '협업가능성', high: '뷰티 대기업과 다수 공동연구·특허', low: '산학 이력 없음', reverse: false },
+  { id: 'c5', name: '경쟁사 종속 리스크', axis: '협업가능성', high: '독점 계약 흔적 없음', low: '경쟁사와 장기 독점 과제 중', reverse: true },
+  { id: 'c6', name: '접근성(지역·언어·기존 인맥)', axis: '협업가능성', high: '기존 컨택 있음 또는 국내', low: '단서 없음', reverse: false },
+  { id: 'c7', name: '제품화 거리(TRL)', axis: '사업성', high: '바로 제형 적용 가능', low: '기초 기전 단계', reverse: false },
+];
+const BASE_W = { c1: 25, c2: 15, c3: 10, c4: 20, c5: 10, c6: 10, c7: 10 };
+const DEFAULT_PRESETS = [
+  { id: 'p-scalp', name: '스칼프 롱지비티', builtin: true,
+    keywords: ['scalp aging', 'hair follicle stem cell', 'hair longevity', 'follicle senescence', '두피 노화', '모낭 줄기세포', '탈모 예방'],
+    weights: { ...BASE_W }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+  { id: 'p-skin', name: '스킨 롱지비티', builtin: true,
+    keywords: ['skin longevity', 'skin aging', 'senolytic', 'dermal fibroblast senescence', 'extracellular matrix', '피부 노화', '콜라겐 리모델링'],
+    weights: { ...BASE_W }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+  { id: 'p-glp1', name: 'GLP-1 피부·두피 노화', builtin: true,
+    keywords: ['GLP-1 receptor agonist', 'semaglutide skin', 'tirzepatide', 'facial fat loss', 'dermal adipose', 'hair shedding weight loss', '급격한 체중감소 피부 처짐'],
+    weights: { ...BASE_W, c3: 20, c7: 5 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+];
+
+/* =========================================================
+   2단계 확장 지점 (지금은 미구현)
+   - sources: 프리셋 키워드로 외부 DB 검색 → importCandidates(rows, {source}) 로 적재
+   - autoScorers: 항목별 초벌 채점기 → scores 에 rater:'auto:<source>' 행으로 기록,
+     사람이 보정하면 같은 후보×항목에 사람 rater 행이 추가되고 getScore() 가 평균을 낸다
+   - storage: 팀 공유 저장소로 교체할 때 load/save 만 바꾸면 됨
+   ========================================================= */
+const Integrations = {
+  sources: {
+    pubmed:   { label: 'PubMed E-utilities', enabled: false, search: async (/* keywords */) => { throw new Error('2단계에서 구현 예정'); } },
+    openalex: { label: 'OpenAlex',           enabled: false, search: async (/* keywords */) => { throw new Error('2단계에서 구현 예정'); } },
+  },
+  autoScorers: {
+    // c1: async (candidate, preset) => ({ score, evidence, url }),  // 논문 수 기반
+    // c4: async (candidate, preset) => ({ score, evidence, url }),  // 기업 공동저자 수 기반
+  },
+  storage: {
+    load() { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); },
+    save(data) { localStorage.setItem(STORE_KEY, JSON.stringify(data)); },
+  },
+};
+
+/* =========================================================
+   샘플 데이터 (모두 가상)
+   ========================================================= */
+function sampleData() {
+  const S = [
+    ['s01', '샘플 교수 A', '국내교수', '가상대학교 피부과학연구소', '대한민국', ['두피 노화', '모낭 줄기세포'], ['국내 화장품사 X'], [5, 4, 4, 4, 4, 5, 3]],
+    ['s02', '샘플 교수 B', '국내교수', '가상의과대학 생화학교실', '대한민국', ['피부 노화', '세포 노화'], [], [4, 3, 3, 1, 5, 5, 2]],
+    ['s03', '샘플 교수 C', '국내교수', '가상공과대학 바이오소재학과', '대한민국', ['콜라겐', '바이오소재'], ['국내 제약사 Y'], [3, 3, 2, 3, 4, 4, 4]],
+    ['s04', '샘플 해외교수 D', '해외교수', 'Sample Institute of Dermatology', '미국', ['hair follicle', 'organoid'], [], [5, 5, 5, 2, 4, 1, 1]],
+    ['s05', '샘플 해외교수 E', '해외교수', 'Fictional University Medical Center', '독일', ['senolytic', 'skin aging'], ['Global Beauty Co. (가상)'], [4, 5, 3, 4, 1, 2, 2]],
+    ['s06', '샘플 해외교수 F', '해외교수', 'Example Metabolic Research Lab', '일본', ['GLP-1', 'adipose'], [], [3, 4, 5, 2, 4, 3, null]],
+    ['s07', '샘플 스타트업 G', '스타트업', '가상바이오 주식회사', '대한민국', ['엑소좀', '두피 앰플'], ['국내 화장품사 X'], [4, 2, 3, 3, 3, 5, 5]],
+    ['s08', '샘플 스타트업 H', '스타트업', 'Sample Organoid Labs (가상)', '싱가포르', ['hair organoid', 'screening'], [], [5, 3, 5, 2, 5, 2, 3]],
+    ['s09', '샘플 스타트업 I', '스타트업', '가상피부데이터 주식회사', '대한민국', ['피부 영상 AI', '임상 코호트'], [], [2, 2, 4, 1, 5, 4, 3]],
+    ['s10', '샘플 글로벌OI J', '글로벌OI', 'Fictional Cosmetics R&D (가상)', '프랑스', ['skin longevity', 'formulation'], ['Global Beauty Co. (가상)', 'Sample Luxury Group'], [4, 4, 2, 5, 2, 2, 5]],
+    ['s11', '샘플 글로벌OI K', '글로벌OI', 'Example Open Innovation Hub', '스위스', ['scalp microbiome'], ['Sample Pharma AG'], [3, 4, 3, 5, 3, 1, 4]],
+    ['s12', '샘플 글로벌OI L', '글로벌OI', 'Sample Beauty Science Center', '미국', ['peptide', 'anti-aging'], ['Global Beauty Co. (가상)'], [2, 3, 2, 4, 3, 3, 4]],
+  ];
+  const today = '2026-11-20';
+  const candidates = [], scores = [];
+  S.forEach(([id, name, type, aff, country, kw, partners, sc]) => {
+    candidates.push({ id, name, type, affiliation: aff, country, keywords: kw, links: ['https://example.org/sample/' + id], partnerCompanies: partners, sample: true, source: 'sample' });
+    sc.forEach((v, i) => {
+      if (v == null) return;
+      scores.push({ candidateId: id, criterionId: 'c' + (i + 1), score: v, evidence: i === 0 ? '샘플 근거: 관련 논문 수(가상)' : '', url: i === 0 ? 'https://example.org/evidence/' + id : '', rater: DEFAULT_RATER, date: today });
+    });
+  });
+  const contacts = [
+    { id: 'k1', candidateId: 's01', date: '2026-09-02', channel: '학회', owner: '담당자1', status: '컨택', memo: '샘플 메모: 학회 부스에서 명함 교환' },
+    { id: 'k2', candidateId: 's01', date: '2026-10-15', channel: '화상회의', owner: '담당자1', status: '미팅', memo: '샘플 메모: 모낭 모델 소개 받음' },
+    { id: 'k3', candidateId: 's07', date: '2026-10-01', channel: '이메일', owner: '담당자2', status: 'NDA', memo: '샘플 메모: NDA 체결' },
+    { id: 'k4', candidateId: 's10', date: '2026-08-20', channel: '지인 소개', owner: '담당자2', status: '컨택', memo: '' },
+    { id: 'k5', candidateId: 's04', date: '2026-11-05', channel: '이메일', owner: '담당자1', status: '컨택', memo: '샘플 메모: 첫 메일 발송' },
+  ];
+  contacts.forEach(c => c.sample = true);
+  return { candidates, scores, contacts };
+}
+
+/* =========================================================
+   상태 · 저장
+   ========================================================= */
+let state;
+function freshState() {
+  const s = sampleData();
+  return {
+    version: 1,
+    candidates: s.candidates,
+    criteria: clone(DEFAULT_CRITERIA),
+    presets: clone(DEFAULT_PRESETS),
+    activePresetId: 'p-scalp',
+    scores: s.scores,
+    contacts: s.contacts,
+    ui: { quadrant: 60, showGated: false, mapMode: 'axis', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10 },
+  };
+}
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function uid(p = 'x') { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+let saveTimer = null, saveWarned = false;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    try { Integrations.storage.save(state); }
+    catch (e) {
+      if (!saveWarned) { showBanner('브라우저 저장소에 저장하지 못했습니다(사생활 보호 모드 등). 작업 후 "JSON 내보내기"로 백업하세요.'); saveWarned = true; }
+    }
+  }, 250);
+}
+function flushSave() {
+  if (!saveTimer) return;
+  clearTimeout(saveTimer); saveTimer = null;
+  try { Integrations.storage.save(state); } catch (e) { /* 경고는 save()에서 */ }
+}
+window.addEventListener('pagehide', flushSave);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+function load() {
+  let data = null;
+  try { data = Integrations.storage.load(); } catch (e) { showBanner('저장된 데이터를 읽지 못해 샘플 데이터로 시작합니다.'); }
+  state = (data && validState(data)) ? normalizeState(data) : freshState();
+}
+function validState(d) {
+  return d && Array.isArray(d.candidates) && Array.isArray(d.criteria) && Array.isArray(d.presets) && Array.isArray(d.scores) && Array.isArray(d.contacts) && d.presets.length > 0;
+}
+function normalizeState(d) {
+  const base = freshState();
+  d.ui = Object.assign({}, base.ui, d.ui || {});
+  d.ui.filters = Object.assign({}, base.ui.filters, d.ui.filters || {});
+  d.ui.sort = d.ui.sort || base.ui.sort;
+  if (!d.presets.find(p => p.id === d.activePresetId)) d.activePresetId = d.presets[0].id;
+  d.candidates.forEach(c => { c.keywords = c.keywords || []; c.links = c.links || []; c.partnerCompanies = c.partnerCompanies || []; });
+  d.contacts.forEach(c => { if (!c.id) c.id = uid('k'); });
+  d.presets.forEach(p => { p.weights = p.weights || {}; p.gates = p.gates || []; p.keywords = p.keywords || []; });
+  return d;
+}
+function showBanner(msg) { const b = $('#banner'); b.textContent = msg; b.classList.add('show'); }
+
+/* =========================================================
+   유틸
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function h(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+function fmt(v, d = 1) { return v == null || isNaN(v) ? '–' : Number(v).toFixed(d); }
+function today() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function splitList(s, re = /[,;|]/) { return String(s || '').split(re).map(x => x.trim()).filter(Boolean); }
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function typeColor(t) { const i = TYPES.indexOf(t); return css('--t' + (i < 0 ? 1 : i + 1)); }
+function typeDot(t) { const i = Math.max(0, TYPES.indexOf(t)); return `<span class="tdot shape-${i}" style="background:${typeColor(t)}"></span>`; }
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function csvCell(v) { v = String(v ?? ''); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function parseCSV(text) {
+  text = text.replace(/^﻿/, '');
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* =========================================================
+   계산
+   ========================================================= */
+function activePreset() { return state.presets.find(p => p.id === state.activePresetId) || state.presets[0]; }
+function weightOf(p, crId) { const w = p.weights[crId]; return typeof w === 'number' && !isNaN(w) ? w : 0; }
+
+// 후보×항목 점수 인덱스. 채점자가 여럿이면 평균 (2단계 다중 채점자 대비)
+function buildScoreIndex() {
+  const acc = new Map();
+  state.scores.forEach(s => {
+    if (typeof s.score !== 'number' || isNaN(s.score)) return;
+    const k = s.candidateId + '|' + s.criterionId;
+    const a = acc.get(k) || { sum: 0, n: 0, rows: [] };
+    a.sum += s.score; a.n++; a.rows.push(s); acc.set(k, a);
+  });
+  const idx = new Map();
+  acc.forEach((a, k) => idx.set(k, { value: a.sum / a.n, n: a.n, rows: a.rows }));
+  return idx;
+}
+function cmp(a, op, b) {
+  switch (op) { case '<=': return a <= b; case '<': return a < b; case '>=': return a >= b; case '>': return a > b; case '==': return a === b; }
+  return false;
+}
+function scoreCandidates(weights, idx, gates) {
+  return state.candidates.map(c => {
+    let num = 0, den = 0, missing = 0;
+    const ax = {}; AXES.forEach(a => ax[a] = { n: 0, d: 0 });
+    const sc = {};
+    state.criteria.forEach(cr => {
+      const v = idx.get(c.id + '|' + cr.id);
+      if (!v) { missing++; return; }
+      sc[cr.id] = v.value;
+      const w = weights[cr.id] || 0;
+      num += w * v.value; den += 5 * w;
+      if (ax[cr.axis]) { ax[cr.axis].n += w * v.value; ax[cr.axis].d += 5 * w; }
+    });
+    const axis = {}; AXES.forEach(a => axis[a] = ax[a].d > 0 ? ax[a].n / ax[a].d * 100 : null);
+    const failed = (gates || []).filter(g => sc[g.criterionId] != null && cmp(sc[g.criterionId], g.op, Number(g.value)));
+    return { id: c.id, c, sc, total: den > 0 ? num / den * 100 : null, axis, missing, gated: failed.length > 0, failedGates: failed };
+  });
+}
+function rankOf(results) {
+  const ranked = results.filter(r => !r.gated && r.total != null).sort((a, b) => b.total - a.total);
+  const ranks = new Map(); let prev = null, prevRank = 0;
+  ranked.forEach((r, i) => { const rk = (prev !== null && Math.abs(r.total - prev) < 1e-9) ? prevRank : i + 1; ranks.set(r.id, rk); prev = r.total; prevRank = rk; });
+  return ranks;
+}
+let R = null; // 계산 결과 캐시
+function recompute() {
+  const p = activePreset();
+  const idx = buildScoreIndex();
+  const weights = {}; state.criteria.forEach(cr => weights[cr.id] = weightOf(p, cr.id));
+  const results = scoreCandidates(weights, idx, p.gates);
+  const ranks = rankOf(results);
+  results.forEach(r => r.rank = ranks.get(r.id) ?? null);
+  // 민감도: 고정 시드로 매번 같은 결과(배지가 깜빡이지 않게)
+  const K = Math.max(1, Number(state.ui.sensK) || 10);
+  const hits = new Map(results.map(r => [r.id, 0]));
+  const rnd = mulberry32(20261130);
+  for (let t = 0; t < SENS_RUNS; t++) {
+    const w2 = {}; for (const k in weights) w2[k] = weights[k] * (1 + (rnd() * 2 - 1) * SENS_JITTER);
+    const rr = scoreCandidates(w2, idx, p.gates);
+    const rk = rankOf(rr);
+    rk.forEach((v, id) => { if (v <= K) hits.set(id, hits.get(id) + 1); });
+  }
+  results.forEach(r => {
+    r.stability = hits.get(r.id) / SENS_RUNS;
+    r.inTop = r.rank != null && r.rank <= K;
+    r.hold = r.inTop && r.stability < 0.5;
+    r.status = latestStatus(r.id);
+  });
+  R = { results, byId: new Map(results.map(r => [r.id, r])), idx, weights, K };
+}
+function latestStatus(cid) {
+  const cs = state.contacts.filter(c => c.candidateId === cid).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return cs.length ? cs[0].status : '미컨택';
+}
+
+/* PCA: 열별 z-score → √가중치 곱 → 공분산 고유분해(Jacobi) */
+function jacobiEigen(A) {
+  const n = A.length; const a = A.map(r => r.slice()); const V = a.map((_, i) => a.map((_, j) => i === j ? 1 : 0));
+  for (let sweep = 0; sweep < 100; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
+    if (off < 1e-12) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-15) continue;
+      const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+      const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+      for (let k = 0; k < n; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
+      for (let k = 0; k < n; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; }
+    }
+  }
+  const vals = a.map((r, i) => r[i]);
+  const order = vals.map((v, i) => i).sort((i, j) => vals[j] - vals[i]);
+  return { values: order.map(i => vals[i]), vectors: order.map(i => V.map(r => r[i])) };
+}
+function computePCA(includeGated) {
+  const crit = state.criteria.filter(cr => (R.weights[cr.id] || 0) > 0);
+  if (crit.length < 2) return { error: '가중치가 0보다 큰 평가항목이 2개 이상 필요합니다.' };
+  const pool = R.results.filter(r => includeGated || !r.gated);
+  // 결측이 항목의 1/3을 넘는 후보는 제외, 나머지는 열 평균으로 대체
+  const rows = pool.filter(r => crit.filter(cr => r.sc[cr.id] == null).length <= crit.length / 3);
+  const dropped = pool.length - rows.length;
+  if (rows.length < 3) return { error: `PCA를 계산할 수 없음: 결측이 적은 후보가 3명 이상 필요합니다(현재 ${rows.length}명${dropped ? `, 결측 과다로 ${dropped}명 제외` : ''}).` };
+  let cols = crit.map(cr => {
+    const vals = rows.map(r => r.sc[cr.id]).filter(v => v != null);
+    const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const filled = rows.map(r => r.sc[cr.id] ?? mean);
+    const sd = Math.sqrt(filled.reduce((a, v) => a + (v - mean) ** 2, 0) / (filled.length - 1));
+    return { cr, mean, sd, filled };
+  });
+  const flat = cols.filter(c => !(c.sd > 1e-9));
+  cols = cols.filter(c => c.sd > 1e-9);
+  if (cols.length < 2) return { error: 'PCA를 계산할 수 없음: 후보 간 점수가 달라지는 항목이 2개 이상 필요합니다.' };
+  const n = rows.length, m = cols.length;
+  const X = rows.map((_, i) => cols.map(c => (c.filled[i] - c.mean) / c.sd * Math.sqrt(R.weights[c.cr.id])));
+  const C = cols.map((_, a) => cols.map((_, b) => { let s = 0; for (let i = 0; i < n; i++) s += X[i][a] * X[i][b]; return s / (n - 1); }));
+  const eig = jacobiEigen(C);
+  const totalVar = eig.values.reduce((a, b) => a + Math.max(0, b), 0) || 1;
+  const v1 = eig.vectors[0].slice(), v2 = eig.vectors[1].slice();
+  // 부호 고정: 로딩 합이 양수가 되도록
+  if (v1.reduce((a, b) => a + b, 0) < 0) v1.forEach((x, i) => v1[i] = -x);
+  if (v2.reduce((a, b) => a + b, 0) < 0) v2.forEach((x, i) => v2[i] = -x);
+  const pts = rows.map((r, i) => ({ r, x: X[i].reduce((a, v, j) => a + v * v1[j], 0), y: X[i].reduce((a, v, j) => a + v * v2[j], 0) }));
+  return {
+    pts, loadings: cols.map((c, j) => ({ cr: c.cr, x: v1[j], y: v2[j] })),
+    ev1: Math.max(0, eig.values[0]) / totalVar, ev2: Math.max(0, eig.values[1]) / totalVar, dropped, flat: flat.map(c => c.cr.name),
+  };
+}
+
+/* =========================================================
+   렌더링 공통
+   ========================================================= */
+let activeTab = 'agenda';
+function changed(opts = {}) { recompute(); save(); renderSummary(); renderTab(activeTab, opts); }
+function renderSummary() {
+  const p = activePreset();
+  const sumW = state.criteria.reduce((a, cr) => a + weightOf(p, cr.id), 0);
+  const ranked = R.results.filter(r => r.rank != null).length;
+  const gated = R.results.filter(r => r.gated).length;
+  $('#summary').textContent = `프리셋: ${p.name} · 후보 ${state.candidates.length}명 (순위 ${ranked} · 탈락 ${gated}) · 가중치 합 ${sumW}`;
+}
+function switchTab(t) {
+  activeTab = t;
+  $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
+  $$('section.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + t));
+  renderTab(t);
+}
+function renderTab(t, opts = {}) {
+  if (t === 'agenda') renderAgenda(opts);
+  else if (t === 'cands') renderCands();
+  else if (t === 'matrix') renderMatrix();
+  else if (t === 'map') renderMap();
+  else if (t === 'detail') renderDetail();
+}
+
+/* ---------- 탭1 ---------- */
+function renderAgenda(opts = {}) {
+  const p = activePreset();
+  $('#presetSel').innerHTML = state.presets.map(x => `<option value="${h(x.id)}" ${x.id === p.id ? 'selected' : ''}>${h(x.name)}</option>`).join('') + '<option value="__new">+ 새 프리셋…</option>';
+  if (document.activeElement !== $('#presetName')) $('#presetName').value = p.name;
+  if (document.activeElement !== $('#presetKw')) $('#presetKw').value = p.keywords.join(', ');
+  $('#btnDelPreset').disabled = state.presets.length <= 1;
+  if (!opts.keepSliders) {
+    $('#sliders').innerHTML = state.criteria.map(cr => `
+      <div class="slider-row">
+        <div><div>${h(cr.name)}</div><div class="axis-tag">${h(cr.id)} · ${h(cr.axis)}${cr.reverse ? ' · 역점수' : ''}</div></div>
+        <input type="range" min="0" max="40" step="1" value="${weightOf(p, cr.id)}" data-w="${h(cr.id)}" aria-label="${h(cr.name)} 가중치">
+        <input type="number" min="0" max="40" value="${weightOf(p, cr.id)}" data-wn="${h(cr.id)}" style="width:100%;padding:3px 4px" aria-label="${h(cr.name)} 가중치 값">
+      </div>`).join('') || '<div class="muted">평가항목이 없습니다.</div>';
+  }
+  const sumW = state.criteria.reduce((a, cr) => a + weightOf(p, cr.id), 0);
+  $('#wSum').textContent = sumW + (sumW === 100 ? '' : ' (100 아님 → 자동 정규화)');
+  // gates
+  if (!opts.keepSliders) {
+    $('#gates').innerHTML = p.gates.map((g, i) => `
+      <div class="row" style="margin-bottom:6px;align-items:center">
+        <select data-gc="${i}">${state.criteria.map(cr => `<option value="${h(cr.id)}" ${cr.id === g.criterionId ? 'selected' : ''}>${h(cr.id)} ${h(cr.name)}</option>`).join('')}</select>
+        <span class="muted">점수가</span>
+        <select data-go="${i}">${OPS.map(o => `<option ${o === g.op ? 'selected' : ''}>${o}</option>`).join('')}</select>
+        <input type="number" min="0" max="5" step="0.5" value="${h(g.value)}" data-gv="${i}" style="width:64px">
+        <span class="muted">이면 탈락</span>
+        <button class="small danger" data-gdel="${i}" aria-label="조건 삭제">삭제</button>
+      </div>`).join('') || '<div class="muted" style="margin-bottom:6px">필수 조건 없음</div>';
+    renderCritTable();
+  }
+  // preview
+  const top = R.results.filter(r => r.rank != null).sort((a, b) => a.rank - b.rank);
+  $('#previewList').innerHTML = top.slice(0, 12).map(r => `
+    <li><span class="rk">${r.rank}</span><span class="nm">${typeDot(r.c.type)}${h(r.c.name)}</span>
+    <span class="bar-track"><span class="bar" style="display:block;width:${(r.total || 0).toFixed(1)}%"></span></span>
+    <span class="sc">${fmt(r.total)}</span></li>`).join('') || '<li class="muted">순위를 매길 후보가 없습니다.</li>';
+  const gatedN = R.results.filter(r => r.gated).length;
+  if (gatedN) $('#previewList').insertAdjacentHTML('beforeend', `<li class="muted" style="border:0">필수 조건 탈락 ${gatedN}명은 제외</li>`);
+  // sensitivity
+  if (document.activeElement !== $('#sensK')) $('#sensK').value = state.ui.sensK;
+  const sens = R.results.filter(r => r.rank != null).sort((a, b) => a.rank - b.rank);
+  $('#sensList').innerHTML = sens.length ? `<div class="scroll"><table><thead><tr><th>순위</th><th>후보</th><th class="right">상위 ${R.K}위 유지율</th></tr></thead><tbody>${sens.map(r => `
+    <tr><td class="num">${r.rank}</td><td>${h(r.c.name)}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}</td><td class="right num">${(r.stability * 100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></div>` : '<div class="muted">후보 없음</div>';
+}
+function renderCritTable() {
+  $('#critBody').innerHTML = state.criteria.map((cr, i) => `
+    <tr>
+      <td class="muted">${h(cr.id)}</td>
+      <td><input data-cf="name" data-ci="${i}" value="${h(cr.name)}" aria-label="항목 이름"></td>
+      <td><select data-cf="axis" data-ci="${i}" aria-label="축">${AXES.map(a => `<option ${a === cr.axis ? 'selected' : ''}>${a}</option>`).join('')}</select></td>
+      <td><input data-cf="high" data-ci="${i}" value="${h(cr.high)}" aria-label="5점 기준"></td>
+      <td><input data-cf="low" data-ci="${i}" value="${h(cr.low)}" aria-label="0점 기준"></td>
+      <td style="text-align:center"><input type="checkbox" data-cf="reverse" data-ci="${i}" ${cr.reverse ? 'checked' : ''} aria-label="역점수"></td>
+      <td><button class="small danger" data-cdel="${i}">삭제</button></td>
+    </tr>`).join('');
+}
+
+/* ---------- 탭2 ---------- */
+function renderCands() {
+  $('#fType').innerHTML = TYPES.map(t => `<option>${t}</option>`).join('');
+  if ($('#fId').value) $('#fType').value = (state.candidates.find(c => c.id === $('#fId').value) || {}).type || TYPES[0];
+  $('#candCount').textContent = `(${state.candidates.length}명)`;
+  $('#candBody').innerHTML = state.candidates.map(c => `
+    <tr>
+      <td><button class="linkish" data-open="${h(c.id)}">${h(c.name)}</button>${c.sample ? ' <span class="badge miss">샘플</span>' : ''}</td>
+      <td>${typeDot(c.type)}${h(c.type)}</td>
+      <td style="white-space:normal;min-width:140px">${h(c.affiliation)}</td>
+      <td>${h(c.country)}</td>
+      <td style="white-space:normal;min-width:140px">${c.keywords.map(k => `<span class="chip">${h(k)}</span>`).join('')}</td>
+      <td style="white-space:normal;min-width:120px">${h(c.partnerCompanies.join(', '))}</td>
+      <td>${c.links.length}</td>
+      <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
+    </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
+}
+function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
+function findDup(name, aff, exceptId) { const k = dupKey(name, aff); return state.candidates.find(c => c.id !== exceptId && dupKey(c.name, c.affiliation) === k); }
+function normType(t) {
+  t = String(t || '').trim();
+  if (TYPES.includes(t)) return t;
+  const s = t.toLowerCase().replace(/\s/g, '');
+  if (/글로벌|global|oi/.test(s)) return '글로벌OI';
+  if (/스타트업|startup|기업|company/.test(s)) return '스타트업';
+  if (/해외|foreign|overseas|intl/.test(s)) return '해외교수';
+  if (/국내|교수|prof/.test(s)) return '국내교수';
+  return null;
+}
+// CSV·외부 API 공용 적재 함수
+function importCandidates(rows, { source = 'csv', allowDups = false } = {}) {
+  const added = [], dups = [], warns = [];
+  const seen = new Set(state.candidates.map(c => dupKey(c.name, c.affiliation)));
+  rows.forEach((r, i) => {
+    if (!r.name) { warns.push(`${i + 2}행: 이름 없음 → 건너뜀`); return; }
+    const k = dupKey(r.name, r.affiliation);
+    if (seen.has(k) && !allowDups) { dups.push(r); return; }
+    let type = normType(r.type);
+    if (!type) { warns.push(`${i + 2}행 "${r.name}": 유형 "${r.type || ''}" 인식 불가 → 국내교수로 지정`); type = '국내교수'; }
+    const c = { id: uid('c'), name: r.name, type, affiliation: r.affiliation || '', country: r.country || '', keywords: r.keywords || [], links: r.links || [], partnerCompanies: r.partnerCompanies || [], source };
+    added.push(c); seen.add(k);
+  });
+  return { added, dups, warns };
+}
+const CSV_HEADERS = ['이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업'];
+function handleCsv(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) { $('#csvResult').textContent = '빈 파일입니다.'; return; }
+  const head = rows[0].map(x => x.trim());
+  const col = {}; CSV_HEADERS.forEach(n => col[n] = head.indexOf(n));
+  if (col['이름'] < 0) { $('#csvResult').textContent = '첫 줄에 "이름" 열이 필요합니다. 양식을 내려받아 확인하세요.'; return; }
+  const get = (r, n) => col[n] >= 0 ? (r[col[n]] || '').trim() : '';
+  const parsed = rows.slice(1).map(r => ({
+    name: get(r, '이름'), type: get(r, '유형'), affiliation: get(r, '소속'), country: get(r, '국가'),
+    keywords: splitList(get(r, '키워드')), links: splitList(get(r, '대표성과링크'), /[\s;|]+/), partnerCompanies: splitList(get(r, '협업기업'), /[;|]/),
+  }));
+  const res = importCandidates(parsed, { source: 'csv' });
+  let skip = true;
+  if (res.dups.length) {
+    skip = confirm(`같은 이름+소속 후보 ${res.dups.length}명이 이미 있습니다:\n${res.dups.slice(0, 8).map(d => '· ' + d.name + ' / ' + (d.affiliation || '-')).join('\n')}\n\n확인 = 중복은 건너뛰기 · 취소 = 그래도 추가`);
+    if (!skip) res.added.push(...importCandidates(res.dups, { source: 'csv', allowDups: true }).added);
+  }
+  state.candidates.push(...res.added);
+  $('#csvResult').innerHTML = `<b>${res.added.length}명 추가</b>${res.dups.length && skip ? ` · 중복 ${res.dups.length}명 건너뜀` : ''}${res.warns.length ? '<br>' + res.warns.map(h).join('<br>') : ''}<br>점수 매트릭스 탭에서 채점하세요.`;
+  changed();
+}
+
+/* ---------- 탭3 ---------- */
+function filteredResults(includeGatedOverride) {
+  const f = state.ui.filters;
+  const showGated = includeGatedOverride ?? state.ui.showGated;
+  return R.results.filter(r => {
+    if (r.gated && !showGated) return false;
+    if (f.type && r.c.type !== f.type) return false;
+    if (f.country && r.c.country !== f.country) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.min !== '' && f.min != null && !isNaN(Number(f.min)) && (r.total ?? -1) < Number(f.min)) return false;
+    return true;
+  });
+}
+function sortResults(list) {
+  const { key, dir } = state.ui.sort;
+  const val = r => {
+    if (key === 'rank') return r.rank ?? Infinity;
+    if (key === 'name') return r.c.name;
+    if (key === 'type') return TYPES.indexOf(r.c.type);
+    if (key === 'total') return r.total ?? -Infinity;
+    if (key === 'stab') return r.rank != null ? r.stability : -Infinity;
+    if (key === 'status') return STATUSES.indexOf(r.status);
+    if (key.startsWith('ax:')) return r.axis[key.slice(3)] ?? -Infinity;
+    if (key.startsWith('cr:')) return r.sc[key.slice(3)] ?? -Infinity;
+    return 0;
+  };
+  return list.slice().sort((a, b) => {
+    const x = val(a), y = val(b);
+    let c = typeof x === 'string' ? x.localeCompare(y, 'ko') : (x === y ? 0 : x < y ? -1 : 1);
+    if (c === 0) c = (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.c.name.localeCompare(b.c.name, 'ko');
+    return c * dir;
+  });
+}
+function heatStyle(v) {
+  if (v == null) return '';
+  const pct = Math.round(8 + v / 5 * 72);
+  const ink = v >= 3.5 ? '#ffffff' : 'var(--text)';
+  return `background:color-mix(in srgb, var(--seq) ${pct}%, var(--surface));color:${ink}`;
+}
+function renderMatrix() {
+  const f = state.ui.filters;
+  const countries = [...new Set(state.candidates.map(c => c.country).filter(Boolean))].sort();
+  $('#flType').innerHTML = '<option value="">전체</option>' + TYPES.map(t => `<option ${t === f.type ? 'selected' : ''}>${t}</option>`).join('');
+  $('#flCountry').innerHTML = '<option value="">전체</option>' + countries.map(t => `<option ${t === f.country ? 'selected' : ''}>${h(t)}</option>`).join('');
+  $('#flStatus').innerHTML = '<option value="">전체</option>' + STATUSES.map(t => `<option ${t === f.status ? 'selected' : ''}>${t}</option>`).join('');
+  if (document.activeElement !== $('#flMin')) $('#flMin').value = f.min ?? '';
+  $('#flGated').checked = !!state.ui.showGated;
+  if (document.activeElement !== $('#topN')) $('#topN').value = state.ui.topN;
+  const list = sortResults(filteredResults());
+  const s = state.ui.sort;
+  const arrow = k => s.key === k ? (s.dir === 1 ? ' ▲' : ' ▼') : '';
+  const th = (k, label, extra = '') => `<th class="sortable ${extra}" data-sort="${h(k)}" title="정렬">${label}${arrow(k)}</th>`;
+  const p = activePreset();
+  let html = `<table class="matrix"><thead><tr>${th('rank', '순위')}${th('name', '후보', 'namecol')}${th('type', '유형')}`;
+  state.criteria.forEach(cr => html += th('cr:' + cr.id, `<span title="${h(cr.name)} · 5점: ${h(cr.high)} / 0점: ${h(cr.low)}">${h(cr.id)}<br><span style="font-weight:400">${h(cr.name.length > 8 ? cr.name.slice(0, 8) + '…' : cr.name)}</span><br><span class="muted" style="font-weight:400">w ${weightOf(p, cr.id)}</span></span>`));
+  AXES.forEach(a => html += th('ax:' + a, a, 'right'));
+  html += th('total', '총점', 'right') + th('stab', `Top${R.K} 유지`, 'right') + th('status', '컨택') + '</tr></thead><tbody>';
+  if (!list.length) html += `<tr><td colspan="${state.criteria.length + 9}" class="empty-state">조건에 맞는 후보가 없습니다.</td></tr>`;
+  list.forEach(r => {
+    html += `<tr class="${r.gated ? 'gated' : ''}">
+      <td class="num">${r.gated ? '<span class="badge gate">탈락</span>' : (r.rank ?? '–')}</td>
+      <td class="namecol"><button class="linkish" data-open="${h(r.id)}">${h(r.c.name)}</button>
+        ${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}
+        <div class="muted" style="font-size:11px">${h(r.c.affiliation)}</div></td>
+      <td>${typeDot(r.c.type)}${h(r.c.type)}</td>`;
+    state.criteria.forEach(cr => {
+      const e = R.idx.get(r.id + '|' + cr.id);
+      const v = e ? e.value : null;
+      const hasEv = e && e.rows.some(x => x.evidence || x.url);
+      html += `<td class="cell num ${v == null ? 'empty' : ''}" tabindex="0" role="button" data-cell="${h(r.id)}|${h(cr.id)}" style="${heatStyle(v)}" aria-label="${h(r.c.name)} ${h(cr.name)} 점수 ${v == null ? '미채점' : fmt(v, e.n > 1 ? 1 : 0)}">${v == null ? '·' : fmt(v, e.n > 1 ? 1 : 0)}${hasEv ? '<span class="ev"></span>' : ''}</td>`;
+    });
+    AXES.forEach(a => html += `<td class="right num">${fmt(r.axis[a])}</td>`);
+    html += `<td class="right num"><b>${fmt(r.total)}</b></td><td class="right num">${r.rank != null ? (r.stability * 100).toFixed(0) + '%' : '–'}</td><td><span class="status">${h(r.status)}</span></td></tr>`;
+  });
+  html += '</tbody></table>';
+  $('#matrixWrap').innerHTML = html;
+}
+let dlgCtx = null;
+function openScoreDialog(cid, crid) {
+  const c = state.candidates.find(x => x.id === cid), cr = state.criteria.find(x => x.id === crid);
+  if (!c || !cr) return;
+  const rater = state.ui.rater || DEFAULT_RATER;
+  const row = state.scores.find(s => s.candidateId === cid && s.criterionId === crid && (s.rater || DEFAULT_RATER) === rater);
+  dlgCtx = { cid, crid, value: row ? row.score : null };
+  $('#sdTitle').textContent = `${c.name} — ${cr.name}`;
+  $('#sdSub').textContent = `${cr.id} · ${cr.axis}${cr.reverse ? ' · 역점수(높을수록 리스크 낮음)' : ''} · 가중치 ${weightOf(activePreset(), cr.id)}`;
+  $('#sdDesc').innerHTML = `<b>5점</b> ${h(cr.high || '-')}<br><b>0점</b> ${h(cr.low || '-')}`;
+  $('#sdEv').value = row ? row.evidence || '' : '';
+  $('#sdUrl').value = row ? row.url || '' : '';
+  $('#sdRater').value = rater;
+  $('#sdDate').value = row && row.date ? row.date : today();
+  const others = state.scores.filter(s => s.candidateId === cid && s.criterionId === crid && (s.rater || DEFAULT_RATER) !== rater);
+  $('#sdMulti').textContent = others.length ? `다른 채점자 점수: ${others.map(o => `${o.rater} ${o.score}`).join(', ')} → 표에는 평균이 표시됩니다.` : '';
+  paintPick();
+  $('#scoreDlg').showModal();
+}
+function paintPick() {
+  $('#sdPick').innerHTML = [0, 1, 2, 3, 4, 5].map(v => `<button type="button" data-pick="${v}" aria-pressed="${dlgCtx.value === v}">${v}</button>`).join('');
+}
+
+/* ---------- 탭4 ---------- */
+let mapChart = null;
+const quadrantPlugin = {
+  id: 'quadrants',
+  beforeDatasetsDraw(chart, args, o) {
+    if (!o || !o.enabled) return;
+    const { ctx, chartArea: a, scales: { x, y } } = chart;
+    const px = x.getPixelForValue(o.t), py = y.getPixelForValue(o.t);
+    ctx.save();
+    ctx.strokeStyle = o.line; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = o.text;
+    const pad = 8;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'right'; ctx.fillText('즉시 컨택', a.right - pad, a.top + pad);
+    ctx.textAlign = 'left'; ctx.fillText('관계 유지', a.left + pad, a.top + pad);
+    ctx.textBaseline = 'bottom';
+    ctx.textAlign = 'right'; ctx.fillText('전략적 접근', a.right - pad, a.bottom - pad);
+    ctx.textAlign = 'left'; ctx.fillText('보류', a.left + pad, a.bottom - pad);
+    ctx.restore();
+  },
+};
+const pointLabelPlugin = {
+  id: 'pointLabels',
+  afterDatasetsDraw(chart, args, o) {
+    if (!o || !o.enabled) return;
+    const { ctx, chartArea: area } = chart;
+    ctx.save(); ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = o.color; ctx.textBaseline = 'middle';
+    const marks = [], items = [];
+    chart.data.datasets.forEach((ds, di) => {
+      const meta = chart.getDatasetMeta(di); if (meta.hidden) return;
+      meta.data.forEach((el, i) => {
+        const d = ds.data[i]; if (!d) return;
+        const r = d.r || ds.pointRadius || 5;
+        marks.push({ x1: el.x - r, y1: el.y - r, x2: el.x + r, y2: el.y + r });
+        if (d.label) items.push({ el, r, text: d.label, total: d.r_ ? d.r_.total || 0 : 0 });
+      });
+    });
+    // 점수가 높은 후보부터 자리를 잡고, 겹치면 오른쪽→왼쪽→위→아래 순으로 시도, 모두 겹치면 생략(툴팁으로 확인)
+    items.sort((a, b) => b.total - a.total);
+    const placed = [];
+    const hit = (b, list) => list.some(q => b.x1 < q.x2 && b.x2 > q.x1 && b.y1 < q.y2 && b.y2 > q.y1);
+    items.forEach(it => {
+      const w = ctx.measureText(it.text).width, hh = 13, g = it.r + 4, { x, y } = it.el;
+      const cands = [
+        { x1: x + g, y1: y - hh / 2 }, { x1: x - g - w, y1: y - hh / 2 },
+        { x1: x - w / 2, y1: y - g - hh }, { x1: x - w / 2, y1: y + g },
+      ].map(c => ({ ...c, x2: c.x1 + w, y2: c.y1 + hh }));
+      const ok = cands.find(c => c.x1 >= area.left && c.x2 <= area.right && c.y1 >= area.top && c.y2 <= area.bottom && !hit(c, placed) && !hit(c, marks.filter(m => !(m.x1 === x - it.r && m.y1 === y - it.r))));
+      if (!ok) return;
+      placed.push(ok);
+      ctx.textAlign = 'left'; ctx.fillText(it.text, ok.x1, ok.y1 + hh / 2);
+    });
+    ctx.restore();
+  },
+};
+const arrowPlugin = {
+  id: 'loadingArrows',
+  afterDatasetsDraw(chart, args, o) {
+    if (!o || !o.items || !o.items.length) return;
+    const { ctx, scales: { x, y } } = chart;
+    const ox = x.getPixelForValue(0), oy = y.getPixelForValue(0);
+    ctx.save(); ctx.strokeStyle = o.color; ctx.fillStyle = o.color; ctx.lineWidth = 1.5; ctx.font = '600 11px system-ui, sans-serif';
+    o.items.forEach(it => {
+      const tx = x.getPixelForValue(it.x), ty = y.getPixelForValue(it.y);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(tx, ty); ctx.stroke();
+      const ang = Math.atan2(ty - oy, tx - ox), L = 7;
+      ctx.beginPath(); ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - L * Math.cos(ang - 0.4), ty - L * Math.sin(ang - 0.4));
+      ctx.lineTo(tx - L * Math.cos(ang + 0.4), ty - L * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
+      ctx.textAlign = Math.cos(ang) >= 0 ? 'left' : 'right'; ctx.textBaseline = Math.sin(ang) >= 0 ? 'top' : 'bottom';
+      ctx.fillText(it.label, tx + Math.cos(ang) * 4, ty + Math.sin(ang) * 4);
+    });
+    ctx.restore();
+  },
+};
+const bgPlugin = {
+  id: 'bgFill',
+  beforeDraw(chart, args, o) { const { ctx, width, height } = chart; ctx.save(); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = o.color || '#fff'; ctx.fillRect(0, 0, width, height); ctx.restore(); },
+};
+function tooltipLines(r) {
+  const lines = [r.c.affiliation || '', `적합도 ${fmt(r.axis['적합도'])} · 협업 ${fmt(r.axis['협업가능성'])} · 사업성 ${fmt(r.axis['사업성'])}`, `총점 ${fmt(r.total)}${r.rank ? ` (${r.rank}위)` : r.gated ? ' (탈락)' : ''}`];
+  state.criteria.forEach(cr => lines.push(`${cr.id} ${cr.name}: ${r.sc[cr.id] == null ? '미채점' : fmt(r.sc[cr.id], Number.isInteger(r.sc[cr.id]) ? 0 : 1)}`));
+  return lines.filter(Boolean);
+}
+function baseChartOptions() {
+  const grid = css('--border'), text2 = css('--text-2'), text = css('--text');
+  return {
+    responsive: true, maintainAspectRatio: false, animation: { duration: 150 },
+    layout: { padding: 8 },
+    interaction: { mode: 'nearest', intersect: true },
+    onHover: (e, els) => { e.native && (e.native.target.style.cursor = els.length ? 'pointer' : 'default'); },
+    onClick: (e, els, chart) => {
+      if (!els.length) return;
+      const d = chart.data.datasets[els[0].datasetIndex].data[els[0].index];
+      if (d && d.id) { state.ui.selectedId = d.id; save(); switchTab('detail'); }
+    },
+    plugins: {
+      legend: { display: false },
+      bgFill: { color: css('--surface') },
+      tooltip: {
+        backgroundColor: css('--surface'), titleColor: text, bodyColor: text, borderColor: grid, borderWidth: 1, padding: 10,
+        callbacks: {
+          title: items => { const d = items[0].raw; return d.r_ ? d.r_.c.name + ' · ' + d.r_.c.type : ''; },
+          label: item => tooltipLines(item.raw.r_),
+        },
+      },
+    },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: text2 }, border: { color: grid }, title: { display: true, color: text2, font: { weight: 600 } } },
+      y: { grid: { color: grid }, ticks: { color: text2 }, border: { color: grid }, title: { display: true, color: text2, font: { weight: 600 } } },
+    },
+  };
+}
+function renderLegend(extra) {
+  $('#mapLegend').innerHTML = TYPES.map(t => `<span>${typeDot(t)}${t}</span>`).join('') + (extra || '');
+}
+function renderMap() {
+  if (typeof Chart === 'undefined') { $('#mapNote').textContent = '차트 라이브러리(Chart.js)를 불러오지 못했습니다. 인터넷 연결을 확인하세요.'; return; }
+  const mode = state.ui.mapMode;
+  $('#modeAxis').setAttribute('aria-pressed', mode === 'axis'); $('#modePca').setAttribute('aria-pressed', mode === 'pca');
+  $('#quadCtl').style.display = mode === 'axis' ? '' : 'none';
+  $('#quadT').value = state.ui.quadrant; $('#quadV').textContent = state.ui.quadrant;
+  $('#mapGated').checked = !!state.ui.showGated;
+  if (mapChart) { mapChart.destroy(); mapChart = null; }
+  const ctx = $('#mapCanvas');
+  const surface = css('--surface');
+  const showGated = !!state.ui.showGated;
+  if (mode === 'axis') {
+    const pool = R.results.filter(r => r.axis['적합도'] != null && r.axis['협업가능성'] != null && (showGated || !r.gated));
+    const topIds = new Set(R.results.filter(r => r.rank != null && r.rank <= 5).map(r => r.id));
+    const sizeK = Math.max(0.45, Math.min(1, (ctx.parentElement.clientWidth || 900) / 900)); // 좁은 화면에선 점을 줄임
+    const mk = r => ({ x: r.axis['적합도'], y: r.axis['협업가능성'], r: (5 + (r.total || 0) / 100 * 15) * sizeK, id: r.id, r_: r, label: topIds.has(r.id) ? r.c.name : '' , biz: r.axis['사업성'] });
+    const datasets = TYPES.map((t, i) => ({
+      label: t, data: pool.filter(r => !r.gated && r.c.type === t).map(mk),
+      backgroundColor: typeColor(t) + 'b3', borderColor: surface, pointStyle: TYPE_SHAPES[i],
+      borderWidth: c => { const d = c.raw; return d ? (1 + (d.biz || 0) / 100 * 5) * Math.max(0.6, sizeK) : 1; },
+      hoverBorderColor: css('--text'), clip: false,
+    }));
+    // 테두리 두께 = 사업성: 테두리가 잘 보이도록 진한 잉크색 사용
+    datasets.forEach(ds => ds.borderColor = css('--text'));
+    if (showGated) datasets.push({ label: '탈락', data: pool.filter(r => r.gated).map(mk), backgroundColor: css('--gray-mark') + '99', borderColor: css('--gray-mark'), borderWidth: 1, pointStyle: 'crossRot', clip: false });
+    const opts = baseChartOptions();
+    opts.scales.x.min = 0; opts.scales.x.max = 100; opts.scales.y.min = 0; opts.scales.y.max = 100;
+    opts.layout.padding = { top: 24, right: 28, bottom: 8, left: 8 }; // 경계(0·100)에 걸친 큰 점이 잘리지 않게
+    opts.scales.x.title.text = '적합도 축 점수 (0~100)'; opts.scales.y.title.text = '협업가능성 축 점수 (0~100)';
+    opts.plugins.quadrants = { enabled: true, t: state.ui.quadrant, line: css('--text-2'), text: css('--text-2') };
+    opts.plugins.pointLabels = { enabled: true, color: css('--text') };
+    mapChart = new Chart(ctx, { type: 'bubble', data: { datasets }, options: opts, plugins: [quadrantPlugin, pointLabelPlugin, bgPlugin] });
+    renderLegend(`<span class="muted">· 점 크기 = 총점 · 테두리 두께 = 사업성 · 이름 표시 = 상위 5위${showGated ? ' · ✕ 회색 = 탈락' : ''}</span>`);
+    const excl = R.results.filter(r => (showGated || !r.gated) && (r.axis['적합도'] == null || r.axis['협업가능성'] == null)).length;
+    $('#mapNote').textContent = `점을 누르면 상세 화면으로 이동합니다.${excl ? ` 축 점수가 비어 표시되지 않은 후보 ${excl}명.` : ''}`;
+  } else {
+    const pca = computePCA(showGated);
+    if (pca.error) {
+      renderLegend('');
+      $('#mapNote').textContent = pca.error;
+      const c2 = ctx.getContext('2d'); c2.clearRect(0, 0, ctx.width, ctx.height);
+      c2.save(); c2.fillStyle = css('--text-2'); c2.font = '14px system-ui, sans-serif'; c2.textAlign = 'center'; c2.fillText('PCA를 계산할 수 없음', ctx.width / 2, ctx.height / 2); c2.restore();
+      return;
+    }
+    const maxS = Math.max(...pca.pts.map(p => Math.max(Math.abs(p.x), Math.abs(p.y))), 1e-6);
+    const maxL = Math.max(...pca.loadings.map(l => Math.max(Math.abs(l.x), Math.abs(l.y))), 1e-6);
+    const k = maxS / maxL * 0.85;
+    const lim = maxS * 1.25;
+    const topIds = new Set(R.results.filter(r => r.rank != null && r.rank <= 5).map(r => r.id));
+    const mk = p => ({ x: p.x, y: p.y, id: p.r.id, r_: p.r, label: topIds.has(p.r.id) ? p.r.c.name : '', r: 7 });
+    const datasets = TYPES.map((t, i) => ({ label: t, data: pca.pts.filter(p => !p.r.gated && p.r.c.type === t).map(mk), backgroundColor: typeColor(t) + 'cc', borderColor: surface, borderWidth: 2, pointStyle: TYPE_SHAPES[i], pointRadius: 7, pointHoverRadius: 9 }));
+    if (showGated) datasets.push({ label: '탈락', data: pca.pts.filter(p => p.r.gated).map(mk), backgroundColor: css('--gray-mark'), borderColor: css('--gray-mark'), pointStyle: 'crossRot', pointRadius: 7, borderWidth: 2 });
+    const opts = baseChartOptions();
+    opts.scales.x.min = -lim; opts.scales.x.max = lim; opts.scales.y.min = -lim; opts.scales.y.max = lim;
+    opts.scales.x.title.text = `PC1 (설명분산 ${(pca.ev1 * 100).toFixed(1)}%)`; opts.scales.y.title.text = `PC2 (설명분산 ${(pca.ev2 * 100).toFixed(1)}%)`;
+    opts.scales.x.ticks.callback = v => Number(v).toFixed(1); opts.scales.y.ticks.callback = v => Number(v).toFixed(1);
+    opts.plugins.loadingArrows = { color: css('--text-2'), items: pca.loadings.map(l => ({ x: l.x * k, y: l.y * k, label: l.cr.id })) };
+    opts.plugins.pointLabels = { enabled: true, color: css('--text') };
+    mapChart = new Chart(ctx, { type: 'scatter', data: { datasets }, options: opts, plugins: [arrowPlugin, pointLabelPlugin, bgPlugin] });
+    renderLegend(`<span class="muted">· 화살표 = 평가항목 로딩 (${pca.loadings.map(l => h(l.cr.id + ' ' + l.cr.name)).join(', ')})</span>`);
+    $('#mapNote').textContent = `탐색용: 항목 점수를 열별 z-score로 표준화하고 √가중치를 곱해 PCA를 수행했습니다. 대상 ${pca.pts.length}명${pca.dropped ? `, 결측 과다로 ${pca.dropped}명 제외` : ''}${pca.flat.length ? `, 분산 0이라 제외된 항목: ${pca.flat.join(', ')}` : ''}. 결측은 열 평균으로 대체.`;
+  }
+}
+
+/* ---------- 탭5 ---------- */
+let radarChart = null;
+function renderDetail() {
+  const cands = state.candidates.slice().sort((a, b) => ((R.byId.get(a.id).rank ?? 1e9) - (R.byId.get(b.id).rank ?? 1e9)) || a.name.localeCompare(b.name, 'ko'));
+  if (!cands.length) { $('#detailSel').innerHTML = ''; $('#detailBody').innerHTML = '<div class="card empty-state">후보가 없습니다.</div>'; return; }
+  if (!state.ui.selectedId || !R.byId.has(state.ui.selectedId)) state.ui.selectedId = cands[0].id;
+  $('#detailSel').innerHTML = cands.map(c => { const r = R.byId.get(c.id); return `<option value="${h(c.id)}" ${c.id === state.ui.selectedId ? 'selected' : ''}>${r.rank ? r.rank + '위 · ' : r.gated ? '탈락 · ' : ''}${h(c.name)} (${h(c.type)})</option>`; }).join('');
+  const r = R.byId.get(state.ui.selectedId), c = r.c;
+  const evid = [];
+  state.criteria.forEach(cr => { const e = R.idx.get(c.id + '|' + cr.id); if (e) e.rows.forEach(x => { if (x.evidence || x.url) evid.push({ cr, x }); }); });
+  const contacts = state.contacts.filter(k => k.candidateId === c.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  $('#detailBody').innerHTML = `
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h2>${typeDot(c.type)}${h(c.name)} ${r.gated ? '<span class="badge gate">필수 조건 탈락</span>' : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}</h2>
+        <div class="stat">
+          <div><small>순위</small><b>${r.rank ?? '–'}</b></div>
+          <div><small>총점</small><b>${fmt(r.total)}</b></div>
+          ${AXES.map(a => `<div><small>${a}</small><b>${fmt(r.axis[a])}</b></div>`).join('')}
+          <div><small>Top${R.K} 유지율</small><b>${r.rank != null ? (r.stability * 100).toFixed(0) + '%' : '–'}</b></div>
+        </div>
+        ${r.gated ? `<p class="hint" style="color:var(--danger)">탈락 사유: ${r.failedGates.map(g => h(`${g.criterionId} ${g.op} ${g.value}`)).join(', ')}</p>` : ''}
+        <dl class="kv">
+          <dt>유형</dt><dd>${h(c.type)}</dd>
+          <dt>소속</dt><dd>${h(c.affiliation) || '–'}</dd>
+          <dt>국가</dt><dd>${h(c.country) || '–'}</dd>
+          <dt>키워드</dt><dd>${c.keywords.map(k => `<span class="chip">${h(k)}</span>`).join('') || '–'}</dd>
+          <dt>협업기업</dt><dd>${h(c.partnerCompanies.join(', ')) || '–'}</dd>
+          <dt>대표 성과</dt><dd>${c.links.map(u => safeUrl(u) ? `<div><a href="${h(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${h(u)}</a></div>` : `<div>${h(u)}</div>`).join('') || '–'}</dd>
+        </dl>
+        <div class="toolbar" style="margin-top:10px"><button class="small" data-edit="${h(c.id)}">기본 정보 수정</button></div>
+      </div>
+      <div class="card">
+        <h2>근거 목록</h2>
+        ${evid.length ? `<ul style="margin:0;padding-left:18px">${evid.map(({ cr, x }) => `<li><b>${h(cr.id)} ${h(cr.name)}</b> — ${x.score}점${x.rater && x.rater !== DEFAULT_RATER ? ` (${h(x.rater)})` : ''}${x.evidence ? ': ' + h(x.evidence) : ''} ${safeUrl(x.url) ? `<a href="${h(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">링크</a>` : ''}</li>`).join('')}</ul>` : '<div class="muted">입력된 근거가 없습니다. 점수 매트릭스에서 셀을 눌러 추가하세요.</div>'}
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>항목 점수</h2>
+        <div class="legend"><span><span class="tdot shape-0" style="background:var(--t1)"></span>${h(c.name)}</span><span><span class="tdot" style="background:var(--gray-mark)"></span>전체 후보 평균</span></div>
+        <div style="position:relative;height:320px"><canvas id="radarCanvas" aria-label="항목 점수 레이더 차트"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>컨택 이력 <span class="status" style="vertical-align:2px">${h(r.status)}</span></h2>
+        <form id="contactForm" autocomplete="off">
+          <div class="row">
+            <div><label for="ctDate">날짜</label><input id="ctDate" type="date" value="${today()}" required></div>
+            <div><label for="ctChannel">채널</label><input id="ctChannel" list="channelList" style="width:120px"></div>
+            <div><label for="ctOwner">담당자</label><input id="ctOwner" style="width:110px" value="${h(state.ui.lastOwner || '')}"></div>
+            <div><label for="ctStatus">상태</label><select id="ctStatus">${STATUSES.map(s => `<option ${s === (r.status === '미컨택' ? '컨택' : r.status) ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+          </div>
+          <div style="margin-top:8px"><label for="ctMemo">메모</label><textarea id="ctMemo" rows="2"></textarea></div>
+          <button type="submit" class="primary" style="margin-top:8px">이력 추가</button>
+        </form>
+        <h3>타임라인</h3>
+        ${contacts.length ? `<ul class="timeline">${contacts.map(k => `
+          <li><div><b class="num">${h(k.date)}</b> <span class="status">${h(k.status)}</span> <span class="muted">${h(k.channel)}${k.owner ? ' · ' + h(k.owner) : ''}</span>
+          <button class="small danger" data-kdel="${h(k.id)}" style="margin-left:6px" aria-label="이력 삭제">삭제</button></div>
+          ${k.memo ? `<div style="white-space:pre-wrap">${h(k.memo)}</div>` : ''}</li>`).join('')}</ul>` : '<div class="muted">컨택 이력이 없습니다.</div>'}
+      </div>
+    </div>
+  </div>`;
+  if (radarChart) { radarChart.destroy(); radarChart = null; }
+  if (typeof Chart === 'undefined' || !state.criteria.length) return;
+  const avg = state.criteria.map(cr => { const v = R.results.map(x => x.sc[cr.id]).filter(v => v != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
+  const grid = css('--border'), text2 = css('--text-2');
+  radarChart = new Chart($('#radarCanvas'), {
+    type: 'radar',
+    data: {
+      labels: state.criteria.map(cr => cr.id + ' ' + (cr.name.length > 10 ? cr.name.slice(0, 10) + '…' : cr.name)),
+      datasets: [
+        { label: c.name, data: state.criteria.map(cr => r.sc[cr.id] ?? null), borderColor: css('--t1'), backgroundColor: css('--t1') + '33', borderWidth: 2, pointRadius: 4, pointBackgroundColor: css('--t1'), spanGaps: true },
+        { label: '전체 평균', data: avg, borderColor: css('--gray-mark'), backgroundColor: 'transparent', borderWidth: 2, borderDash: [4, 3], pointRadius: 0, spanGaps: true },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 150 },
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: css('--surface'), titleColor: css('--text'), bodyColor: css('--text'), borderColor: grid, borderWidth: 1, callbacks: { label: i => `${i.dataset.label}: ${i.raw == null ? '미채점' : fmt(i.raw)}` } } },
+      scales: { r: { min: 0, max: 5, ticks: { stepSize: 1, color: text2, backdropColor: 'transparent' }, grid: { color: grid }, angleLines: { color: grid }, pointLabels: { color: css('--text'), font: { size: 11 } } } },
+    },
+  });
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+function bind() {
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  // 탭1: 프리셋
+  $('#presetSel').addEventListener('change', e => {
+    if (e.target.value === '__new') return newPreset();
+    state.activePresetId = e.target.value; changed();
+  });
+  $('#btnNewPreset').addEventListener('click', newPreset);
+  $('#btnDelPreset').addEventListener('click', () => {
+    if (state.presets.length <= 1) return;
+    const p = activePreset();
+    if (!confirm(`"${p.name}" 프리셋을 삭제할까요?`)) return;
+    state.presets = state.presets.filter(x => x.id !== p.id); state.activePresetId = state.presets[0].id; changed();
+  });
+  $('#btnResetPreset').addEventListener('click', () => {
+    if (!confirm('기본 프리셋 3종(스칼프·스킨·GLP-1)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
+    DEFAULT_PRESETS.forEach(dp => {
+      const fresh = clone(dp);
+      state.criteria.forEach(cr => { if (!(cr.id in fresh.weights)) fresh.weights[cr.id] = 10; });
+      const i = state.presets.findIndex(p => p.id === dp.id);
+      if (i >= 0) state.presets[i] = fresh; else state.presets.push(fresh);
+    });
+    changed();
+  });
+  $('#presetName').addEventListener('input', e => { activePreset().name = e.target.value || '이름 없는 프리셋'; recompute(); save(); renderSummary(); const o = $(`#presetSel option[value="${CSS.escape(activePreset().id)}"]`); if (o) o.textContent = activePreset().name; });
+  $('#presetKw').addEventListener('input', e => { activePreset().keywords = splitList(e.target.value, /[,\n]/); save(); });
+  $('#sliders').addEventListener('input', e => {
+    const id = e.target.dataset.w || e.target.dataset.wn; if (!id) return;
+    let v = Math.max(0, Math.min(40, Math.round(Number(e.target.value) || 0)));
+    activePreset().weights[id] = v;
+    const other = e.target.dataset.w ? $(`[data-wn="${CSS.escape(id)}"]`) : $(`[data-w="${CSS.escape(id)}"]`);
+    if (other) other.value = v;
+    changed({ keepSliders: true });
+  });
+  $('#gates').addEventListener('change', e => {
+    const p = activePreset(), t = e.target;
+    if (t.dataset.gc != null) p.gates[t.dataset.gc].criterionId = t.value;
+    else if (t.dataset.go != null) p.gates[t.dataset.go].op = t.value;
+    else if (t.dataset.gv != null) p.gates[t.dataset.gv].value = Number(t.value);
+    else return;
+    changed({ keepSliders: true });
+  });
+  $('#gates').addEventListener('click', e => { const i = e.target.dataset.gdel; if (i == null) return; activePreset().gates.splice(Number(i), 1); changed(); });
+  $('#btnAddGate').addEventListener('click', () => { activePreset().gates.push({ criterionId: state.criteria[0]?.id || 'c1', op: '<=', value: 1 }); changed(); });
+  $('#sensK').addEventListener('change', e => { state.ui.sensK = Math.max(1, Math.min(50, Number(e.target.value) || 10)); changed({ keepSliders: true }); });
+
+  // 평가항목 관리
+  $('#critBody').addEventListener('change', e => {
+    const t = e.target, i = t.dataset.ci; if (i == null) return;
+    const cr = state.criteria[i]; const f = t.dataset.cf;
+    cr[f] = f === 'reverse' ? t.checked : t.value;
+    if (f === 'name' && !cr.name.trim()) cr.name = cr.id;
+    changed();
+  });
+  $('#critBody').addEventListener('click', e => {
+    const i = e.target.dataset.cdel; if (i == null) return;
+    const cr = state.criteria[i];
+    const n = state.scores.filter(s => s.criterionId === cr.id).length;
+    if (!confirm(`"${cr.name}" 항목을 삭제할까요?${n ? ` 이 항목의 점수 ${n}건도 함께 삭제됩니다.` : ''}`)) return;
+    state.criteria.splice(Number(i), 1);
+    state.scores = state.scores.filter(s => s.criterionId !== cr.id);
+    state.presets.forEach(p => { delete p.weights[cr.id]; p.gates = p.gates.filter(g => g.criterionId !== cr.id); });
+    changed();
+  });
+  $('#btnAddCrit').addEventListener('click', () => {
+    let n = 1; while (state.criteria.some(c => c.id === 'c' + n)) n++;
+    const id = 'c' + n;
+    state.criteria.push({ id, name: '새 평가항목', axis: '적합도', high: '', low: '', reverse: false });
+    state.presets.forEach(p => p.weights[id] = 10);
+    changed();
+  });
+
+  // 탭2: 후보 폼
+  const dupCheck = () => {
+    const d = findDup($('#fName').value, $('#fAff').value, $('#fId').value);
+    $('#dupWarn').textContent = d && $('#fName').value.trim() ? `⚠ 같은 이름+소속 후보가 이미 있습니다: ${d.name} / ${d.affiliation || '-'}` : '';
+  };
+  $('#fName').addEventListener('input', dupCheck); $('#fAff').addEventListener('input', dupCheck);
+  $('#candForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = $('#fId').value;
+    const data = {
+      name: $('#fName').value.trim(), type: $('#fType').value, affiliation: $('#fAff').value.trim(), country: $('#fCountry').value.trim(),
+      keywords: splitList($('#fKw').value), links: splitList($('#fLinks').value, /[\n\s]+/), partnerCompanies: splitList($('#fPartners').value),
+    };
+    if (!data.name) return;
+    const d = findDup(data.name, data.affiliation, id);
+    if (d && !confirm(`같은 이름+소속 후보(${d.name} / ${d.affiliation || '-'})가 이미 있습니다. 그래도 저장할까요?`)) return;
+    if (id) Object.assign(state.candidates.find(c => c.id === id), data);
+    else state.candidates.push({ id: uid('c'), ...data, source: 'manual' });
+    resetForm(); changed();
+  });
+  $('#btnCancelEdit').addEventListener('click', resetForm);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-edit],[data-del],[data-open],[data-kdel]'); if (!t) return;
+    if (t.dataset.edit) { editCandidate(t.dataset.edit); }
+    else if (t.dataset.del) {
+      const c = state.candidates.find(x => x.id === t.dataset.del);
+      if (!c || !confirm(`"${c.name}" 후보와 점수·컨택 이력을 삭제할까요?`)) return;
+      removeCandidates(new Set([c.id])); changed();
+    } else if (t.dataset.open) { state.ui.selectedId = t.dataset.open; save(); switchTab('detail'); }
+    else if (t.dataset.kdel) {
+      if (!confirm('이 컨택 이력을 삭제할까요?')) return;
+      state.contacts = state.contacts.filter(k => k.id !== t.dataset.kdel); changed();
+    }
+  });
+  $('#btnCsv').addEventListener('click', () => $('#fileCsv').click());
+  $('#fileCsv').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { handleCsv(String(rd.result)); e.target.value = ''; };
+    rd.onerror = () => { $('#csvResult').textContent = '파일을 읽지 못했습니다.'; };
+    rd.readAsText(f, 'utf-8');
+  });
+  $('#btnCsvTpl').addEventListener('click', () => {
+    const rows = [CSV_HEADERS, ['샘플 교수 Z', '국내교수', '가상대학교 피부과', '대한민국', '두피 노화;모낭', 'https://example.org/paper1', '국내 화장품사 X']];
+    download('후보_양식.csv', '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  });
+  $('#btnClearSample').addEventListener('click', () => {
+    const ids = new Set(state.candidates.filter(c => c.sample).map(c => c.id));
+    if (!ids.size) { alert('지울 샘플 데이터가 없습니다.'); return; }
+    if (!confirm(`샘플 후보 ${ids.size}명과 그 점수·컨택 이력을 지울까요?`)) return;
+    removeCandidates(ids); changed();
+  });
+  $('#btnLoadSample').addEventListener('click', () => {
+    const s = sampleData();
+    const have = new Set(state.candidates.map(c => c.id));
+    const add = s.candidates.filter(c => !have.has(c.id));
+    if (!add.length) { alert('샘플 데이터가 이미 있습니다.'); return; }
+    const ids = new Set(add.map(c => c.id));
+    state.candidates.push(...add);
+    state.scores.push(...s.scores.filter(x => ids.has(x.candidateId) && state.criteria.some(cr => cr.id === x.criterionId)));
+    state.contacts.push(...s.contacts.filter(x => ids.has(x.candidateId)));
+    changed();
+  });
+
+  // 탭3
+  $('#flType').addEventListener('change', e => { state.ui.filters.type = e.target.value; changed(); });
+  $('#flCountry').addEventListener('change', e => { state.ui.filters.country = e.target.value; changed(); });
+  $('#flStatus').addEventListener('change', e => { state.ui.filters.status = e.target.value; changed(); });
+  $('#flMin').addEventListener('input', e => { state.ui.filters.min = e.target.value; changed(); });
+  $('#flGated').addEventListener('change', e => { state.ui.showGated = e.target.checked; changed(); });
+  $('#topN').addEventListener('change', e => { state.ui.topN = Math.max(1, Number(e.target.value) || 10); save(); });
+  $('#matrixWrap').addEventListener('click', e => {
+    const s = e.target.closest('[data-sort]');
+    if (s) { const k = s.dataset.sort; const cur = state.ui.sort; state.ui.sort = { key: k, dir: cur.key === k ? -cur.dir : (k === 'rank' || k === 'name' || k === 'type' ? 1 : -1) }; save(); renderMatrix(); return; }
+    const c = e.target.closest('[data-cell]');
+    if (c) { const [cid, crid] = c.dataset.cell.split('|'); openScoreDialog(cid, crid); }
+  });
+  $('#matrixWrap').addEventListener('keydown', e => {
+    const c = e.target.closest('[data-cell]');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const [cid, crid] = c.dataset.cell.split('|'); openScoreDialog(cid, crid); }
+  });
+  $('#btnTopCsv').addEventListener('click', exportTopCsv);
+  // 점수 팝업
+  $('#sdPick').addEventListener('click', e => { const v = e.target.dataset.pick; if (v == null) return; dlgCtx.value = Number(v); paintPick(); });
+  $('#scoreDlg').addEventListener('keydown', e => { if (/^[0-5]$/.test(e.key) && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'INPUT') { dlgCtx.value = Number(e.key); paintPick(); } });
+  $('#sdCancel').addEventListener('click', () => $('#scoreDlg').close());
+  $('#sdClear').addEventListener('click', () => {
+    const rater = $('#sdRater').value.trim() || DEFAULT_RATER;
+    state.scores = state.scores.filter(s => !(s.candidateId === dlgCtx.cid && s.criterionId === dlgCtx.crid && (s.rater || DEFAULT_RATER) === rater));
+    $('#scoreDlg').close(); changed();
+  });
+  $('#scoreForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (dlgCtx.value == null) { alert('0~5점 중 하나를 고르세요.'); return; }
+    const rater = $('#sdRater').value.trim() || DEFAULT_RATER;
+    state.ui.rater = rater;
+    let row = state.scores.find(s => s.candidateId === dlgCtx.cid && s.criterionId === dlgCtx.crid && (s.rater || DEFAULT_RATER) === rater);
+    if (!row) { row = { candidateId: dlgCtx.cid, criterionId: dlgCtx.crid }; state.scores.push(row); }
+    Object.assign(row, { score: dlgCtx.value, evidence: $('#sdEv').value.trim(), url: $('#sdUrl').value.trim(), rater, date: $('#sdDate').value || today() });
+    $('#scoreDlg').close(); changed();
+  });
+
+  // 탭4
+  $('#modeAxis').addEventListener('click', () => { state.ui.mapMode = 'axis'; save(); renderMap(); });
+  $('#modePca').addEventListener('click', () => { state.ui.mapMode = 'pca'; save(); renderMap(); });
+  $('#quadT').addEventListener('input', e => {
+    state.ui.quadrant = Number(e.target.value); $('#quadV').textContent = state.ui.quadrant; save();
+    if (mapChart && mapChart.options.plugins.quadrants) { mapChart.options.plugins.quadrants.t = state.ui.quadrant; mapChart.update('none'); }
+  });
+  $('#mapGated').addEventListener('change', e => { state.ui.showGated = e.target.checked; changed(); });
+  $('#btnPng').addEventListener('click', () => {
+    if (!mapChart) { alert('저장할 지도가 없습니다.'); return; }
+    const a = document.createElement('a'); a.href = mapChart.toBase64Image('image/png', 1);
+    a.download = `포지셔닝맵_${state.ui.mapMode === 'pca' ? 'PCA' : '2축'}_${today()}.png`; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // 탭5
+  $('#detailSel').addEventListener('change', e => { state.ui.selectedId = e.target.value; save(); renderDetail(); });
+  $('#detailBody').addEventListener('submit', e => {
+    if (e.target.id !== 'contactForm') return;
+    e.preventDefault();
+    const k = { id: uid('k'), candidateId: state.ui.selectedId, date: $('#ctDate').value || today(), channel: $('#ctChannel').value.trim(), owner: $('#ctOwner').value.trim(), status: $('#ctStatus').value, memo: $('#ctMemo').value.trim() };
+    state.ui.lastOwner = k.owner;
+    state.contacts.push(k); changed();
+  });
+
+  // 전역: 내보내기/가져오기/테마
+  $('#btnExportJson').addEventListener('click', () => {
+    const data = { ...clone(state), exportedAt: new Date().toISOString(), app: 'oi-partner-explorer' };
+    download(`OI파트너_백업_${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
+  });
+  $('#btnImportJson').addEventListener('click', () => $('#fileJson').click());
+  $('#fileJson').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      e.target.value = '';
+      let d; try { d = JSON.parse(String(rd.result)); } catch (err) { alert('JSON 형식이 아닙니다.'); return; }
+      if (!validState(d)) { alert('이 도구의 백업 파일이 아닙니다(candidates·criteria·presets·scores·contacts 필요).'); return; }
+      if (!confirm('현재 데이터를 백업 파일 내용으로 바꿀까요?')) return;
+      delete d.exportedAt; delete d.app;
+      state = normalizeState(d); changed(); switchTab(activeTab);
+    };
+    rd.readAsText(f, 'utf-8');
+  });
+  $('#btnTheme').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORE_KEY + '-theme', next); } catch (e) { /* 무시 */ }
+    renderTab(activeTab);
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => renderTab(activeTab));
+}
+function newPreset() {
+  const base = activePreset();
+  const name = prompt('새 프리셋 이름', base.name + ' (사본)');
+  if (!name) { renderAgenda(); return; }
+  const p = { id: uid('p'), name, keywords: base.keywords.slice(), weights: { ...base.weights }, gates: clone(base.gates) };
+  state.presets.push(p); state.activePresetId = p.id; changed();
+}
+function removeCandidates(ids) {
+  state.candidates = state.candidates.filter(c => !ids.has(c.id));
+  state.scores = state.scores.filter(s => !ids.has(s.candidateId));
+  state.contacts = state.contacts.filter(k => !ids.has(k.candidateId));
+  if (ids.has(state.ui.selectedId)) state.ui.selectedId = null;
+  if (ids.has($('#fId').value)) resetForm();
+}
+function editCandidate(id) {
+  const c = state.candidates.find(x => x.id === id); if (!c) return;
+  switchTab('cands');
+  $('#fId').value = c.id; $('#fName').value = c.name; $('#fType').value = c.type; $('#fAff').value = c.affiliation;
+  $('#fCountry').value = c.country; $('#fKw').value = c.keywords.join(', '); $('#fLinks').value = c.links.join('\n'); $('#fPartners').value = c.partnerCompanies.join(', ');
+  $('#formTitle').textContent = '후보 수정'; $('#btnSaveCand').textContent = '저장'; $('#btnCancelEdit').hidden = false; $('#dupWarn').textContent = '';
+  $('#fName').focus();
+}
+function resetForm() {
+  $('#candForm').reset(); $('#fId').value = '';
+  $('#formTitle').textContent = '후보 추가'; $('#btnSaveCand').textContent = '추가'; $('#btnCancelEdit').hidden = true; $('#dupWarn').textContent = '';
+}
+function exportTopCsv() {
+  const N = Math.max(1, Number($('#topN').value) || 10); state.ui.topN = N; save();
+  const list = R.results.filter(r => r.rank != null && r.rank <= N).sort((a, b) => a.rank - b.rank);
+  const head = ['순위', '이름', '유형', '소속', '국가', ...AXES, '총점', ...state.criteria.map(cr => cr.id + ' ' + cr.name), '미채점', `Top${R.K} 유지율`, '판단 보류', '컨택상태', '협업기업', '키워드'];
+  const rows = list.map(r => [r.rank, r.c.name, r.c.type, r.c.affiliation, r.c.country, ...AXES.map(a => fmt(r.axis[a])), fmt(r.total), ...state.criteria.map(cr => r.sc[cr.id] ?? ''), r.missing, (r.stability * 100).toFixed(0) + '%', r.hold ? '예' : '', r.status, r.c.partnerCompanies.join('; '), r.c.keywords.join('; ')]);
+  download(`상위${N}_${activePreset().name}_${today()}.csv`, '﻿' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+}
+
+/* =========================================================
+   시작
+   ========================================================= */
+(function init() {
+  try { const t = localStorage.getItem(STORE_KEY + '-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* 무시 */ }
+  load();
+  bind();
+  recompute();
+  renderSummary();
+  switchTab('agenda');
+  if (typeof Chart === 'undefined') showBanner('차트 라이브러리(Chart.js, CDN)를 불러오지 못했습니다. 인터넷에 연결된 상태에서 열면 지도와 레이더 차트가 표시됩니다. 표·계산 기능은 그대로 동작합니다.');
+})();
+</script>
+</body>
+</html>
