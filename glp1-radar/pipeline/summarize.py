@@ -27,8 +27,11 @@ OUTPUT_SCHEMA = {
                 "duration": {"type": "string", "description": "처리·투약 기간"},
                 "media": {"type": "string", "description": "배지 조건: glucose mM / FBS %"},
                 "markers": {"type": "array", "items": {"type": "string"}, "description": "결과에서 측정한 마커"},
+                "weight_loss": {"type": "string", "description": "감량 크기·속도 (예: -15% / 24주, -8 kg / 12주). 해당 없으면 명시 없음"},
+                "donor": {"type": "string", "description": "공여자 나이·성별·계대 등"},
+                "readouts": {"type": "array", "items": {"type": "string"}, "description": "측정법 (qPCR, western, ELISA, 조직염색, 초음파, 3D 영상 등)"},
             },
-            "required": ["model", "cell_line", "drug_dose", "duration", "media", "markers"],
+            "required": ["model", "cell_line", "drug_dose", "duration", "media", "markers", "weight_loss", "donor", "readouts"],
             "additionalProperties": False,
         },
         "key_findings": {"type": "array", "items": {"type": "string"}, "description": "핵심 결과 2개, 각 80자 이내"},
@@ -39,12 +42,28 @@ OUTPUT_SCHEMA = {
             "type": "array",
             "items": {"type": "string", "enum": ["COL", "MMP", "SIRT1", "SENESCENCE", "ENERGY"]},
         },
+        "study_design": {"type": "string", "enum": ["rct", "observational", "case_report", "pharmacovigilance", "in_vitro", "ex_vivo", "animal", "review", "trial_registration", "other"]},
+        "weight_independent": {"type": "string", "enum": ["yes", "no", "unclear", "not_applicable"], "description": "약물 효과를 감량 효과와 분리했는가 (pair-fed·weight-matched 대조, 감량 없는 세포·조직 처리 등)"},
+        "comparison": {
+            "type": "object",
+            "properties": {
+                "intervention": {"type": "string"},
+                "comparator": {"type": "string", "description": "GLP-1과 비교한 다른 감량 방식(식이 제한, 수술 등). 없으면 명시 없음"},
+                "skin_outcome": {"type": "string", "description": "비교한 피부·모발·지방 결과"},
+                "direction": {"type": "string", "enum": ["glp1_worse", "similar", "glp1_better", "unclear", "not_applicable"]},
+            },
+            "required": ["intervention", "comparator", "skin_outcome", "direction"],
+            "additionalProperties": False,
+        },
+        "actives": {"type": "array", "items": {"type": "string"}, "description": "GLP-1 약물 외에 시험된 성분·소재·화합물"},
+        "next_experiment": {"type": "string", "description": "우리 팀이 해볼 구체적 후속 실험 1줄"},
         "novelty": {"type": "integer", "description": "신규성·사업성 0~15"},
         "relevance": {"type": "integer", "description": "우리 연구와의 종합 관련도 0~100"},
     },
     "required": [
         "summary_ko", "conditions", "key_findings", "implication", "axis",
-        "model_category", "marker_groups", "novelty", "relevance",
+        "model_category", "marker_groups", "study_design", "weight_independent", "comparison",
+        "actives", "next_experiment", "novelty", "relevance",
     ],
     "additionalProperties": False,
 }
@@ -70,6 +89,12 @@ def build_system_prompt(settings: dict, kw) -> str:
 - axis: 가장 잘 맞는 연구 축 하나.
 - model_category: 주된 실험 모델. cell(2D 세포), organoid(오가노이드·재구성 피부), ex_vivo(피부조직 배양), animal, human(사람 대상 연구·임상), none(리뷰·논평 등).
 - marker_groups: 결과에 실제로 나온 마커 묶음. COL(콜라겐), MMP, SIRT1, SENESCENCE(p16·p21·노화), ENERGY(AMPK·mTOR·NAD+).
+- conditions.weight_loss: 감량 크기와 속도(%·kg, 기간). 감량량이 다르면 피부 차이가 약물 때문인지 감량 때문인지 알 수 없으므로 꼭 확인한다.
+- study_design: rct, observational(코호트·단면), case_report, pharmacovigilance(FAERS 등 이상사례 신고 분석 — 인과 아님), in_vitro, ex_vivo, animal, review, trial_registration(등록 정보), other.
+- weight_independent: 약물 효과를 감량 효과와 분리했으면 yes (pair-fed·weight-matched 대조군, 감량이 없는 세포·조직 직접 처리, 피부·지방세포 GLP-1R 발현 근거). 감량과 섞여 있으면 no, 판단 불가면 unclear, 약물과 무관하면 not_applicable.
+- comparison: GLP-1 투약과 다른 감량 방식(식이 제한, 비만대사수술 등)을 한 연구 안에서 비교했을 때만 채운다. direction은 피부·모발·지방 결과가 GLP-1 쪽에서 더 나쁘면 glp1_worse, 비슷하면 similar, 더 좋으면 glp1_better, 판단 불가면 unclear. 비교가 없으면 comparator는 "{NONE}", direction은 not_applicable.
+- actives: GLP-1 약물 외에 시험한 성분·화장품 원료·건기식 소재·화합물(예: NMN, resveratrol, 펩타이드 이름). 없으면 빈 배열.
+- next_experiment: 이 결과를 보고 팀이 NHDF·재구성 피부·ex vivo 피부 모델에서 해볼 구체적인 후속 실험 1줄(조건·마커 포함). 관련이 약하면 빈 문자열.
 - novelty(0~15): 신규 기전, 경쟁사 제품·특허 단서, 협업 후보 연구자일수록 높게. 흔한 반복 연구나 리뷰는 낮게.
 - relevance(0~100): 팀의 핵심 질문에 직접 답할수록 높게.
 - 모든 문자열은 한국어로 쓰되 유전자·약물·세포주 이름은 원문 표기를 유지한다."""
@@ -93,9 +118,20 @@ def _user_content(item: dict) -> str:
 def _clean(data: dict) -> dict:
     data["summary_ko"] = (data.get("summary_ko") or "").strip()
     c = data.get("conditions") or {}
-    for k in ("model", "cell_line", "drug_dose", "duration", "media"):
+    for k in ("model", "cell_line", "drug_dose", "duration", "media", "weight_loss", "donor"):
         c[k] = (c.get(k) or "").strip() or NONE
     c["markers"] = [m for m in c.get("markers", []) if m and m != NONE]
+    c["readouts"] = [m for m in c.get("readouts", []) if m and m != NONE]
+    comp = data.get("comparison") or {}
+    for k in ("intervention", "comparator", "skin_outcome"):
+        comp[k] = (comp.get(k) or "").strip() or NONE
+    comp.setdefault("direction", "not_applicable")
+    data["comparison"] = comp
+    data["head_to_head"] = comp["comparator"] != NONE and comp["direction"] != "not_applicable"
+    data["actives"] = [a.strip() for a in data.get("actives", []) if a and a.strip() and a.strip() != NONE][:10]
+    data["next_experiment"] = (data.get("next_experiment") or "").strip()
+    data.setdefault("study_design", "other")
+    data.setdefault("weight_independent", "unclear")
     data["conditions"] = c
     data["key_findings"] = [f for f in data.get("key_findings", []) if f][:3]
     data["novelty"] = max(0, min(15, int(data.get("novelty", 0))))
@@ -177,7 +213,14 @@ def rule_based_summary(item: dict, kw) -> dict:
             "duration": NONE,
             "media": NONE,
             "markers": markers,
+            "weight_loss": NONE,
+            "donor": NONE,
+            "readouts": [],
         },
         "key_findings": [],
         "implication": "",
+        "study_design": item.get("study_design", "other"),
+        "comparison": {"intervention": NONE, "comparator": NONE, "skin_outcome": NONE, "direction": "unclear" if item.get("head_to_head") else "not_applicable"},
+        "actives": [],
+        "next_experiment": "",
     }

@@ -116,6 +116,12 @@ def run(args) -> dict:
                 "conditions": summary["conditions"],
                 "key_findings": summary["key_findings"],
                 "implication": summary["implication"],
+                "study_design": summary["study_design"],
+                "weight_independent": s["weight_independent"],
+                "head_to_head": s["head_to_head"],
+                "comparison": summary["comparison"],
+                "actives": summary["actives"],
+                "next_experiment": summary["next_experiment"],
                 "ai_relevance": ai.get("relevance") if ai else None,
                 "basis": "abstract_only" if ai else "rule_only",
             }
@@ -151,7 +157,14 @@ def run(args) -> dict:
         "model_labels": kw.raw.get("model_labels", {}),
         "items": out_items,
     }
-    path = storage.save_day(data_dir, d, payload)
+    site = {
+        "branding": settings.get("branding", {}),
+        "weights": {k: v for k, v in weights.items() if not k.startswith("_")},
+        "sources": sources,
+        "lookback_days": settings["lookback_days"],
+        "ai_model": settings["ai"]["model"],
+    }
+    path = storage.save_day(data_dir, d, payload, site)
     log.info("저장: %s (%d건, Top 점수 %s)", path, len(out_items), out_items[0]["score"] if out_items else "-")
     return payload
 

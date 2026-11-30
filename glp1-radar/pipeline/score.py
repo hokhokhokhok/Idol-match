@@ -34,7 +34,12 @@ def score(item: dict, weights: dict) -> dict:
     else:
         novelty_pts = weights["novelty"]["default_without_ai"]
 
-    total = axis_pts + model_pts + marker_pts + evidence_pts + novelty_pts
+    bonus_cfg = weights.get("bonus", {})
+    h2h = ai.get("head_to_head", item.get("head_to_head", False))
+    wi = ai.get("weight_independent", item.get("weight_independent", "unclear")) == "yes"
+    bonus_pts = (bonus_cfg.get("head_to_head", 0) if h2h else 0) + (bonus_cfg.get("weight_independent", 0) if wi else 0)
+
+    total = axis_pts + model_pts + marker_pts + evidence_pts + novelty_pts + bonus_pts
     return {
         "axis": axis,
         "score": int(min(100, total)),
@@ -44,7 +49,10 @@ def score(item: dict, weights: dict) -> dict:
             "marker": marker_pts,
             "evidence": evidence_pts,
             "novelty": novelty_pts,
+            "bonus": bonus_pts,
         },
+        "head_to_head": bool(h2h),
+        "weight_independent": "yes" if wi else ai.get("weight_independent", item.get("weight_independent", "unclear")),
         "models": sorted(models),
         "marker_groups": sorted(groups),
     }

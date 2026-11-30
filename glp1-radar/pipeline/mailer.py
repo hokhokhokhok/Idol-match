@@ -30,12 +30,14 @@ def render(day: dict, weights: dict, dashboard_url: str = "") -> tuple[str, str,
     for n, it in enumerate(top, 1):
         summ = it.get("summary_ko") or it.get("title", "")
         imp = it.get("implication") or ""
+        flags = " · ".join(x for x in ["직접 비교" if it.get("head_to_head") else "", "체중 독립" if it.get("weight_independent") == "yes" else ""] if x)
         rows_html.append(
             f"""<tr><td style="padding:12px 0;border-bottom:1px solid #e5e5e5">
-<div style="font-size:12px;color:#666">{n}. {it['score']}점 · 축 {html.escape(it.get('axis', ''))} · {TYPE_LABEL.get(it['type'], it['type'])} · {html.escape(it.get('journal', ''))}</div>
+<div style="font-size:12px;color:#666">{n}. {it['score']}점 · 축 {html.escape(it.get('axis', ''))} · {TYPE_LABEL.get(it['type'], it['type'])} · {html.escape(it.get('journal', ''))}{(' · <b style="color:#0d6e57">' + flags + '</b>') if flags else ''}</div>
 <div style="font-size:15px;font-weight:600;margin:4px 0">{html.escape(summ)}</div>
 <div style="font-size:13px;color:#333">{html.escape(it.get('title', ''))}</div>
 {f'<div style="font-size:13px;color:#0b6b4f;margin-top:4px">→ {html.escape(imp)}</div>' if imp else ''}
+{f'<div style="font-size:13px;color:#333;margin-top:4px">다음 실험: {html.escape(it.get("next_experiment", ""))}</div>' if it.get("next_experiment") else ''}
 <div style="font-size:12px;margin-top:4px"><a href="{html.escape(it['url'])}">원문 보기</a></div>
 </td></tr>"""
         )

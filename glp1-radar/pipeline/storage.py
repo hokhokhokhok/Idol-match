@@ -38,20 +38,41 @@ def seen_keys(data_dir: Path, d: date, window_days: int) -> set[str]:
     return out
 
 
-def save_day(data_dir: Path, d: date, payload: dict) -> Path:
+def save_day(data_dir: Path, d: date, payload: dict, site: dict | None = None) -> Path:
     data_dir.mkdir(parents=True, exist_ok=True)
     p = day_path(data_dir, d)
     p.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    update_index(data_dir)
+    update_index(data_dir, site)
     return p
 
 
-def update_index(data_dir: Path) -> None:
+def update_index(data_dir: Path, site: dict | None = None) -> None:
     days = []
     for p in sorted(data_dir.glob("????-??-??.json"), reverse=True):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
-        days.append({"date": d.get("date", p.stem), "counts": d.get("counts", {}), "top_score": max((i.get("score", 0) for i in d.get("items", [])), default=0)})
-    (data_dir / "index.json").write_text(json.dumps({"days": days}, ensure_ascii=False, indent=1), encoding="utf-8")
+        items = d.get("items", [])
+        axes: dict[str, int] = {}
+        for i in items:
+            axes[i.get("axis", "")] = axes.get(i.get("axis", ""), 0) + 1
+        th = d.get("briefing_threshold", 60)
+        days.append({
+            "date": d.get("date", p.stem),
+            "counts": d.get("counts", {}),
+            "axes": axes,
+            "briefing": sum(1 for i in items if i.get("score", 0) >= th),
+            "top_score": max((i.get("score", 0) for i in items), default=0),
+            "sample": bool(d.get("sample")),
+        })
+    out = {"days": days}
+    idx_path = data_dir / "index.json"
+    if site is None and idx_path.exists():
+        try:
+            site = json.loads(idx_path.read_text(encoding="utf-8")).get("site")
+        except json.JSONDecodeError:
+            site = None
+    if site:
+        out["site"] = site
+    idx_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,67 +1,538 @@
 {
-  "_comment": "모니터링 범위. 코드 수정 없이 편집 가능. 축마다 all_of(그룹 간 AND, 그룹 안 OR) 또는 any_alone(단독으로 매칭) 조합. 끝에 *가 붙으면 접두어 매칭. 공개 키워드만 넣고 내부 소재명·코드는 넣지 않는다.",
-
-  "groups": {
-    "glp1": ["GLP-1", "GLP1", "glucagon-like peptide-1", "glucagon-like peptide 1", "GLP-1 receptor agonist*", "GLP-1RA*", "GLP-1R", "incretin*", "semaglutide", "tirzepatide", "liraglutide", "exenatide", "dulaglutide", "retatrutide", "orforglipron", "Ozempic", "Wegovy", "Mounjaro", "Zepbound", "Saxenda"],
-    "skin": ["skin", "dermis", "dermal", "cutaneous", "fibroblast*", "keratinocyte*", "wound healing", "wound repair", "epidermis", "collagen"],
-    "weight_loss": ["rapid weight loss", "massive weight loss", "bariatric surgery", "metabolic surgery", "sleeve gastrectomy", "gastric bypass", "caloric restriction", "calorie restriction", "very low calorie diet", "weight loss", "weight reduction"],
-    "skin_fat": ["skin", "dermis", "dermal", "facial", "face", "skin laxity", "subcutaneous fat", "subcutaneous adipose", "adipose tissue", "fat loss", "body contouring", "collagen", "elasticity"],
-    "nutrient_restriction": ["glucose restriction", "glucose deprivation", "low glucose", "glucose starvation", "serum starvation", "serum deprivation", "serum-starved", "low serum", "low FBS", "reduced serum", "nutrient deprivation", "nutrient starvation", "nutrient restriction", "starvation"],
-    "dermal_fibroblast": ["dermal fibroblast*", "skin fibroblast*", "NHDF", "HDF", "HDFs", "human dermal fibroblast*"],
-    "markers": ["COL1A1", "COL1A2", "COL3A1", "MMP1", "MMP-1", "MMP3", "MMP-3", "SIRT1", "p16INK4a", "CDKN2A", "CDKN1A", "senescen*", "AMPK", "mTOR", "NAD+"],
-    "skin_aging": ["dermal fibroblast*", "skin fibroblast*", "skin aging", "skin ageing", "photoaging", "photoageing", "dermis", "dermal"],
-    "hair": ["hair loss", "hair", "alopecia", "telogen effluvium", "dermal papilla", "hair follicle*"]
+ "_comment": "모니터링 범위. 코드 수정 없이 편집 가능. 축마다 all_of(그룹 간 AND, 그룹 안 OR) 또는 any_alone(단독으로 매칭) 조합. 끝에 *가 붙으면 접두어 매칭. 공개 키워드만 넣고 내부 소재명·코드는 넣지 않는다.",
+ "groups": {
+  "glp1": [
+   "GLP-1",
+   "GLP1",
+   "glucagon-like peptide-1",
+   "glucagon-like peptide 1",
+   "GLP-1 receptor agonist*",
+   "GLP-1RA*",
+   "GLP-1R",
+   "incretin*",
+   "semaglutide",
+   "tirzepatide",
+   "liraglutide",
+   "exenatide",
+   "dulaglutide",
+   "retatrutide",
+   "orforglipron",
+   "Ozempic",
+   "Wegovy",
+   "Mounjaro",
+   "Zepbound",
+   "Saxenda",
+   "Rybelsus",
+   "Victoza",
+   "Trulicity",
+   "cagrilintide",
+   "CagriSema",
+   "survodutide",
+   "mazdutide",
+   "amycretin",
+   "ecnoglutide",
+   "pemvidutide",
+   "efinopegdutide",
+   "GIP/GLP-1",
+   "dual agonist*",
+   "triple agonist*",
+   "위고비",
+   "마운자로",
+   "삭센다",
+   "오젬픽"
+  ],
+  "skin": [
+   "skin",
+   "dermis",
+   "dermal",
+   "cutaneous",
+   "fibroblast*",
+   "keratinocyte*",
+   "wound healing",
+   "wound repair",
+   "epidermis",
+   "collagen"
+  ],
+  "weight_loss": [
+   "rapid weight loss",
+   "massive weight loss",
+   "bariatric surgery",
+   "metabolic surgery",
+   "sleeve gastrectomy",
+   "gastric bypass",
+   "caloric restriction",
+   "calorie restriction",
+   "very low calorie diet",
+   "weight loss",
+   "weight reduction",
+   "weight cycling",
+   "weight regain",
+   "fat mass loss",
+   "lean mass loss",
+   "fat-free mass",
+   "anti-obesity medication*"
+  ],
+  "skin_fat": [
+   "skin",
+   "dermis",
+   "dermal",
+   "facial",
+   "face",
+   "skin laxity",
+   "subcutaneous fat",
+   "subcutaneous adipose",
+   "adipose tissue",
+   "fat loss",
+   "body contouring",
+   "collagen",
+   "elasticity",
+   "dermal adipocyte*",
+   "adipose-derived stem cell*",
+   "adipose-derived stromal",
+   "preadipocyte*",
+   "skin thickness",
+   "dermal thickness",
+   "facial volume",
+   "facial aging",
+   "facial ageing"
+  ],
+  "nutrient_restriction": [
+   "glucose restriction",
+   "glucose deprivation",
+   "low glucose",
+   "glucose starvation",
+   "serum starvation",
+   "serum deprivation",
+   "serum-starved",
+   "low serum",
+   "low FBS",
+   "reduced serum",
+   "nutrient deprivation",
+   "nutrient starvation",
+   "nutrient restriction",
+   "starvation",
+   "beta-hydroxybutyrate",
+   "β-hydroxybutyrate",
+   "ketone bod*",
+   "fasting mimicking",
+   "fasting-mimicking",
+   "amino acid deprivation",
+   "amino acid starvation",
+   "protein restriction",
+   "glucose-free"
+  ],
+  "dermal_fibroblast": [
+   "dermal fibroblast*",
+   "skin fibroblast*",
+   "NHDF",
+   "HDF",
+   "HDFs",
+   "human dermal fibroblast*"
+  ],
+  "markers": [
+   "COL1A1",
+   "COL1A2",
+   "COL3A1",
+   "MMP1",
+   "MMP-1",
+   "MMP3",
+   "MMP-3",
+   "SIRT1",
+   "p16INK4a",
+   "CDKN2A",
+   "CDKN1A",
+   "senescen*",
+   "AMPK",
+   "mTOR",
+   "NAD+",
+   "ELN",
+   "FBN1",
+   "LOX",
+   "HAS2",
+   "TIMP1",
+   "PPARG",
+   "PPARγ",
+   "adiponectin"
+  ],
+  "skin_aging": [
+   "dermal fibroblast*",
+   "skin fibroblast*",
+   "skin aging",
+   "skin ageing",
+   "photoaging",
+   "photoageing",
+   "dermis",
+   "dermal"
+  ],
+  "hair": [
+   "hair loss",
+   "hair",
+   "alopecia",
+   "telogen effluvium",
+   "dermal papilla",
+   "hair follicle*",
+   "hair shedding",
+   "hair thinning",
+   "hair growth"
+  ]
+ },
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가",
+   "all_of": [
+    "glp1",
+    "skin"
+   ],
+   "any_alone": []
   },
-
-  "axes": {
-    "A": {"name": "GLP-1 × 피부", "question": "GLP-1RA가 피부에 직접 작용하는가", "all_of": ["glp1", "skin"], "any_alone": []},
-    "B": {"name": "급격 감량 vs GLP-1 감량", "question": "감량 방식별 피부·지방 변화 차이", "all_of": ["weight_loss", "skin_fat"], "any_alone": ["Ozempic face", "Ozempic skin", "facial fat loss", "facial volume loss", "skin laxity", "dermal white adipose tissue", "dWAT"]},
-    "C": {"name": "영양 제한 세포 모델", "question": "당·혈청 제한이 섬유아세포에 주는 영향", "all_of": ["nutrient_restriction", "dermal_fibroblast"], "any_alone": []},
-    "D": {"name": "ECM·노화 마커", "question": "콜라겐 합성/분해, 노화 신호", "all_of": ["markers", "skin_aging"], "any_alone": []},
-    "E": {"name": "두피·모발", "question": "GLP-1 투약과 탈모의 관계", "all_of": ["glp1", "hair"], "any_alone": []},
-    "F": {"name": "산업·제품", "question": "GLP-1 사용자 대상 뷰티·건기식 시장", "all_of": [], "any_alone": ["GLP-1 skincare", "GLP-1 companion", "Ozempic skin", "GLP-1 beauty", "GLP-1 뷰티", "위고비 피부", "오젬픽 페이스", "스킨 롱제비티", "skin longevity"]}
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이",
+   "all_of": [
+    "weight_loss",
+    "skin_fat"
+   ],
+   "any_alone": [
+    "Ozempic face",
+    "Ozempic skin",
+    "facial fat loss",
+    "facial volume loss",
+    "skin laxity",
+    "dermal white adipose tissue",
+    "dWAT",
+    "facial lipoatrophy",
+    "facial fat atrophy",
+    "facial wasting"
+   ]
   },
-
-  "exclude": {
-    "_comment": "당뇨·심혈관 엔드포인트만 다루고 피부·모발·지방조직 언급이 없으면 제외",
-    "if_any": ["diabetes", "diabetic", "glycemic", "HbA1c", "cardiovascular", "MACE", "heart failure", "myocardial", "stroke", "chronic kidney disease", "albuminuria", "blood pressure", "hypertension"],
-    "unless_any": ["skin", "dermis", "dermal", "cutaneous", "fibroblast*", "keratinocyte*", "wound", "hair", "alopecia", "adipose", "fat", "facial", "face", "collagen", "body composition", "lean mass"]
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향",
+   "all_of": [
+    "nutrient_restriction",
+    "dermal_fibroblast"
+   ],
+   "any_alone": []
   },
-
-  "model_tags": {
-    "cell": ["fibroblast*", "keratinocyte*", "NHDF", "HDF", "HDFs", "HaCaT", "cell line*", "in vitro", "cultured cells", "dermal papilla cell*", "adipocyte*", "3T3-L1"],
-    "organoid": ["organoid*", "reconstructed skin", "reconstructed human epidermis", "skin equivalent*", "3D skin", "full-thickness skin model*", "spheroid*", "bioprinted skin"],
-    "ex_vivo": ["ex vivo", "skin explant*", "explant culture", "organ culture", "human skin explant*"],
-    "animal": ["mice", "mouse", "murine", "rat", "rats", "porcine", "minipig*", "zebrafish", "rabbit*", "db/db", "ob/ob", "diet-induced obese"],
-    "human": ["patients", "adults", "pharmacovigilance", "adverse event report*", "real-world", "participants", "randomized", "randomised", "clinical trial", "cohort", "volunteers", "subjects", "cross-sectional", "case report", "case series", "retrospective"]
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호",
+   "all_of": [
+    "markers",
+    "skin_aging"
+   ],
+   "any_alone": []
   },
-  "model_labels": {"cell": "세포", "organoid": "오가노이드·재구성피부", "ex_vivo": "ex vivo 피부조직", "animal": "동물", "human": "사람 임상"},
-
-  "marker_groups": {
-    "COL": ["COL1A1", "COL1A2", "COL3A1", "procollagen", "collagen type I", "type I collagen", "collagen I", "collagen synthesis"],
-    "MMP": ["MMP1", "MMP-1", "MMP3", "MMP-3", "MMP-9", "MMP9", "matrix metalloproteinase*"],
-    "SIRT1": ["SIRT1", "sirtuin*"],
-    "SENESCENCE": ["p16", "p16INK4a", "CDKN2A", "p21", "CDKN1A", "senescen*", "SA-β-gal", "SA-beta-gal", "SASP"],
-    "ENERGY": ["AMPK", "mTOR", "NAD+", "NAMPT", "autophagy"]
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계",
+   "all_of": [
+    "glp1",
+    "hair"
+   ],
+   "any_alone": []
   },
-
-  "drugs": {
-    "semaglutide": ["semaglutide", "Ozempic", "Wegovy", "Rybelsus"],
-    "tirzepatide": ["tirzepatide", "Mounjaro", "Zepbound"],
-    "liraglutide": ["liraglutide", "Saxenda", "Victoza"],
-    "exenatide": ["exenatide", "exendin-4", "Byetta"],
-    "dulaglutide": ["dulaglutide", "Trulicity"],
-    "retatrutide": ["retatrutide"]
-  },
-
-  "ctgov": {
-    "_comment": "ClinicalTrials.gov 검색식 (Essie 문법). 최근 lookback_days 동안 신규·업데이트된 시험만",
-    "query_term": "(semaglutide OR tirzepatide OR liraglutide OR exenatide OR dulaglutide OR retatrutide OR \"GLP-1\") AND (skin OR hair OR alopecia OR \"body composition\" OR \"facial\" OR \"wound\" OR \"subcutaneous fat\" OR \"adipose tissue\" OR collagen)"
-  },
-
-  "biorxiv": {
-    "_comment": "bioRxiv/medRxiv는 키워드 검색 API가 없어 기간 내 전체 목록을 받아 로컬에서 축 필터를 건다",
-    "servers": ["biorxiv", "medrxiv"],
-    "max_pages_per_server": 60
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장",
+   "all_of": [],
+   "any_alone": [
+    "GLP-1 skincare",
+    "GLP-1 companion",
+    "Ozempic skin",
+    "GLP-1 beauty",
+    "GLP-1 뷰티",
+    "위고비 피부",
+    "오젬픽 페이스",
+    "스킨 롱제비티",
+    "skin longevity",
+    "GLP-1 mimetic",
+    "GLP-1-like peptide",
+    "GLP-1 like peptide",
+    "topical semaglutide",
+    "topical liraglutide",
+    "topical GLP-1",
+    "GLP-1 cosmetic*",
+    "incretin cosmetic*"
+   ]
   }
+ },
+ "exclude": {
+  "_comment": "당뇨·심혈관 엔드포인트만 다루고 피부·모발·지방조직 언급이 없으면 제외",
+  "if_any": [
+   "diabetes",
+   "diabetic",
+   "glycemic",
+   "HbA1c",
+   "cardiovascular",
+   "MACE",
+   "heart failure",
+   "myocardial",
+   "stroke",
+   "chronic kidney disease",
+   "albuminuria",
+   "blood pressure",
+   "hypertension"
+  ],
+  "unless_any": [
+   "skin",
+   "dermis",
+   "dermal",
+   "cutaneous",
+   "fibroblast*",
+   "keratinocyte*",
+   "wound",
+   "hair",
+   "alopecia",
+   "adipose",
+   "fat",
+   "facial",
+   "face",
+   "collagen",
+   "body composition",
+   "lean mass"
+  ]
+ },
+ "model_tags": {
+  "cell": [
+   "fibroblast*",
+   "keratinocyte*",
+   "NHDF",
+   "HDF",
+   "HDFs",
+   "HaCaT",
+   "cell line*",
+   "in vitro",
+   "cultured cells",
+   "dermal papilla cell*",
+   "adipocyte*",
+   "3T3-L1"
+  ],
+  "organoid": [
+   "organoid*",
+   "reconstructed skin",
+   "reconstructed human epidermis",
+   "skin equivalent*",
+   "3D skin",
+   "full-thickness skin model*",
+   "spheroid*",
+   "bioprinted skin"
+  ],
+  "ex_vivo": [
+   "ex vivo",
+   "skin explant*",
+   "explant culture",
+   "organ culture",
+   "human skin explant*"
+  ],
+  "animal": [
+   "mice",
+   "mouse",
+   "murine",
+   "rat",
+   "rats",
+   "porcine",
+   "minipig*",
+   "zebrafish",
+   "rabbit*",
+   "db/db",
+   "ob/ob",
+   "diet-induced obese"
+  ],
+  "human": [
+   "patients",
+   "adults",
+   "pharmacovigilance",
+   "adverse event report*",
+   "real-world",
+   "participants",
+   "randomized",
+   "randomised",
+   "clinical trial",
+   "cohort",
+   "volunteers",
+   "subjects",
+   "cross-sectional",
+   "case report",
+   "case series",
+   "retrospective"
+  ]
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "marker_groups": {
+  "COL": [
+   "COL1A1",
+   "COL1A2",
+   "COL3A1",
+   "procollagen",
+   "collagen type I",
+   "type I collagen",
+   "collagen I",
+   "collagen synthesis"
+  ],
+  "MMP": [
+   "MMP1",
+   "MMP-1",
+   "MMP3",
+   "MMP-3",
+   "MMP-9",
+   "MMP9",
+   "matrix metalloproteinase*",
+   "TIMP1",
+   "TIMP-1"
+  ],
+  "SIRT1": [
+   "SIRT1",
+   "sirtuin*"
+  ],
+  "SENESCENCE": [
+   "p16",
+   "p16INK4a",
+   "CDKN2A",
+   "p21",
+   "CDKN1A",
+   "senescen*",
+   "SA-β-gal",
+   "SA-beta-gal",
+   "SASP",
+   "IL-6",
+   "IL-8",
+   "IL6",
+   "CXCL8"
+  ],
+  "ENERGY": [
+   "AMPK",
+   "mTOR",
+   "NAD+",
+   "NAMPT",
+   "autophagy"
+  ],
+  "ELASTIC": [
+   "ELN",
+   "elastin",
+   "FBN1",
+   "fibrillin*",
+   "LOX",
+   "lysyl oxidase"
+  ],
+  "HA": [
+   "HAS2",
+   "HAS1",
+   "hyaluronan",
+   "hyaluronic acid",
+   "hyaluronan synthase*"
+  ],
+  "ADIPO": [
+   "PPARG",
+   "PPARγ",
+   "PPAR-gamma",
+   "adiponectin",
+   "ADIPOQ",
+   "leptin",
+   "CEBPA",
+   "C/EBPα",
+   "adipogenesis",
+   "adipogenic"
+  ]
+ },
+ "drugs": {
+  "semaglutide": [
+   "semaglutide",
+   "Ozempic",
+   "Wegovy",
+   "Rybelsus",
+   "위고비",
+   "오젬픽"
+  ],
+  "tirzepatide": [
+   "tirzepatide",
+   "Mounjaro",
+   "Zepbound",
+   "마운자로"
+  ],
+  "liraglutide": [
+   "liraglutide",
+   "Saxenda",
+   "Victoza",
+   "삭센다"
+  ],
+  "exenatide": [
+   "exenatide",
+   "exendin-4",
+   "Byetta"
+  ],
+  "dulaglutide": [
+   "dulaglutide",
+   "Trulicity"
+  ],
+  "retatrutide": [
+   "retatrutide"
+  ],
+  "cagrilintide/CagriSema": [
+   "cagrilintide",
+   "CagriSema"
+  ],
+  "survodutide": [
+   "survodutide"
+  ],
+  "mazdutide": [
+   "mazdutide"
+  ],
+  "orforglipron": [
+   "orforglipron"
+  ],
+  "amycretin": [
+   "amycretin"
+  ],
+  "ecnoglutide": [
+   "ecnoglutide"
+  ],
+  "pemvidutide": [
+   "pemvidutide"
+  ]
+ },
+ "ctgov": {
+  "_comment": "ClinicalTrials.gov 검색식 (Essie 문법). 최근 lookback_days 동안 신규·업데이트된 시험만",
+  "query_term": "(semaglutide OR tirzepatide OR liraglutide OR exenatide OR dulaglutide OR retatrutide OR \"GLP-1\") AND (skin OR hair OR alopecia OR \"body composition\" OR \"facial\" OR \"wound\" OR \"subcutaneous fat\" OR \"adipose tissue\" OR collagen)"
+ },
+ "biorxiv": {
+  "_comment": "bioRxiv/medRxiv는 키워드 검색 API가 없어 기간 내 전체 목록을 받아 로컬에서 축 필터를 건다",
+  "servers": [
+   "biorxiv",
+   "medrxiv"
+  ],
+  "max_pages_per_server": 60
+ },
+ "design_signals": {
+  "_comment": "규칙 기반 판정. AI 결과가 있으면 AI 판단을 우선한다",
+  "weight_independent": [
+   "pair-fed",
+   "pair fed",
+   "weight-matched",
+   "weight matched",
+   "independent of weight loss",
+   "weight-independent",
+   "independently of body weight",
+   "GLP-1R expression",
+   "GLP-1 receptor expression"
+  ],
+  "comparator": [
+   "caloric restriction",
+   "calorie restriction",
+   "diet-induced weight loss",
+   "very low calorie diet",
+   "bariatric surgery",
+   "sleeve gastrectomy",
+   "gastric bypass",
+   "lifestyle intervention",
+   "dietary intervention"
+  ]
+ }
 }

@@ -4,6 +4,23 @@ from __future__ import annotations
 from .keywords import Keywords
 
 
+def rule_design(it: dict) -> str:
+    pts = {p.lower() for p in it.get("pub_types", [])}
+    if it.get("type") == "trial":
+        return "trial_registration"
+    if pts & {"review", "systematic review", "meta-analysis"}:
+        return "review"
+    if pts & {"randomized controlled trial", "clinical trial, phase iii", "clinical trial, phase ii"}:
+        return "rct"
+    if "case reports" in pts:
+        return "case_report"
+    m = it.get("models", [])
+    for tag, design in (("human", "observational"), ("ex_vivo", "ex_vivo"), ("organoid", "in_vitro"), ("cell", "in_vitro"), ("animal", "animal")):
+        if tag in m:
+            return design
+    return "other"
+
+
 def tag_and_filter(items: list[dict], kw: Keywords) -> tuple[list[dict], dict]:
     kept: list[dict] = []
     stats = {"no_axis": 0, "excluded": 0}
@@ -21,5 +38,9 @@ def tag_and_filter(items: list[dict], kw: Keywords) -> tuple[list[dict], dict]:
         it["models"] = kw.model_tags(text)
         it["marker_groups"] = kw.marker_groups(text)
         it["drugs"] = kw.drugs(text)
+        flags = kw.design_flags(text)
+        it["weight_independent"] = "yes" if flags["weight_independent"] else "unclear"
+        it["head_to_head"] = flags["head_to_head"]
+        it["study_design"] = rule_design(it)
         kept.append(it)
     return kept, stats

@@ -105,6 +105,15 @@ class Keywords:
             found = ["GLP-1(일반)"]
         return found
 
+    def design_flags(self, text: str) -> dict:
+        """체중 독립 효과 단서, GLP-1 vs 다른 감량 방식 직접 비교 단서 (규칙 기반)."""
+        ds = self.raw.get("design_signals", {})
+        glp1 = any_term(text, self.raw["groups"].get("glp1", []))
+        return {
+            "weight_independent": any_term(text, ds.get("weight_independent", [])),
+            "head_to_head": glp1 and any_term(text, ds.get("comparator", [])),
+        }
+
     # ---- 검색식 ---------------------------------------------------------
     def pubmed_queries(self) -> dict[str, str]:
         """축별 PubMed 검색식. 한글 키워드는 PubMed에서 의미가 없어 제외."""

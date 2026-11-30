@@ -91,6 +91,9 @@ def test_score_uses_ai_fields():
     item["ai"] = {"axis": "A", "model_category": "cell", "marker_groups": ["MMP"], "novelty": 12}
     s = score(item, W)
     assert s["axis"] == "A" and s["score"] == 30 + 20 + 12 + 15 + 12
+    item["ai"].update(head_to_head=True, weight_independent="yes")
+    s = score(item, W)
+    assert s["breakdown"]["bonus"] == 10 and s["score"] == 99 and s["head_to_head"]
 
 
 def test_fixture_run_end_to_end(tmp_path, monkeypatch):
@@ -130,9 +133,29 @@ def test_summarizer_with_fake_client(monkeypatch):
     s.system = "sys"
     out = s.summarize_one({"id": "x", "title": "t", "abstract": "a"})
     assert out["novelty"] == 15 and out["conditions"]["media"] == summarize.NONE
-    assert calls["fallbacks"] == "default" and calls["output_config"]["format"]["type"] == "json_schema"
+    assert out["head_to_head"] is False and out["comparison"]["direction"] == "not_applicable" and out["actives"] == []
+    assert calls["fallbacks"] == "default"
+    for k in ("study_design", "weight_independent", "comparison", "actives", "next_experiment"):
+        assert k in summarize.OUTPUT_SCHEMA["required"] and calls["output_config"]["format"]["type"] == "json_schema"
     assert "abstract" in calls["messages"][0]["content"]
 
 
 def test_public_item_strips_abstract():
     assert "abstract" not in storage.public_item({"abstract": "x", "title": "t"})
+
+
+def test_design_flags_and_new_terms():
+    f = KW.design_flags("semaglutide versus pair-fed caloric restriction in mice skin")
+    assert f["weight_independent"] and f["head_to_head"]
+    assert "survodutide" in KW.drugs("survodutide and skin aging")
+    assert "B" in KW.match_axes("facial lipoatrophy after treatment")
+    assert "ADIPO" in KW.marker_groups("PPARγ and adiponectin in dermal adipocytes")
+
+
+def test_demo_generator(tmp_path):
+    from scripts import make_demo
+    make_demo.main(["--out", str(tmp_path / "data"), "--days", "5", "--end", "2026-11-30"])
+    idx = json.loads((tmp_path / "data/index.json").read_text())
+    assert len(idx["days"]) == 5 and idx["site"]["branding"]["product_name"] and idx["days"][0]["axes"]
+    day = json.loads((tmp_path / "data/2026-11-30.json").read_text())
+    assert day["sample"] and all(i["title"].startswith("[SAMPLE]") for i in day["items"])
