@@ -87,6 +87,7 @@ table.matrix td.namecol,table.matrix th.namecol{position:sticky;left:0;backgroun
 table.matrix th.namecol{background:var(--surface-2);z-index:3}
 td.cell{text-align:center;cursor:pointer;font-weight:600;min-width:46px}
 td.cell.empty{color:var(--text-2);font-weight:400}
+td.cell.draft{font-style:italic;outline:1px dashed currentColor;outline-offset:-5px}
 td.cell .ev{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:1px auto 0;opacity:.6}
 tr.gated td{opacity:.45;filter:grayscale(1)}
 tr.gated td.namecol{opacity:.6}
@@ -262,12 +263,26 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
         <button id="btnCsvTpl">양식 내려받기</button>
       </div>
       <div id="csvResult" class="hint"></div>
-      <h3>샘플 데이터</h3>
+      <h3>후보 DB 데이터</h3>
       <div class="toolbar">
-        <button id="btnClearSample" class="danger">샘플 데이터 지우기</button>
-        <button id="btnLoadSample">샘플 다시 넣기</button>
+        <button id="btnClearSample" class="danger">DB에서 온 후보 모두 지우기</button>
       </div>
+      <p class="hint">아래 '후보 데이터베이스'에서 다시 골라 추가할 수 있습니다.</p>
     </div>
+  </div>
+  <div class="card">
+    <h2>후보 데이터베이스 <span class="muted" id="dbCount"></span></h2>
+    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-11, 미국·한국·일본·중국 중심). 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6)가 함께 들어갑니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
+    <div class="row">
+      <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
+      <div><label for="dbType">유형</label><select id="dbType"></select></div>
+      <div style="flex:1 1 180px"><label for="dbQ">검색 (이름·소속·키워드)</label><input id="dbQ" style="width:100%" placeholder="예: hair, 탈모, adipocyte"></div>
+      <div class="toolbar"><button id="dbAddSel" class="primary">선택 추가</button><button id="dbAddAll">보이는 항목 모두 추가</button><button id="dbCsv">DB CSV 내려받기</button></div>
+    </div>
+    <div class="scroll" style="margin-top:10px;max-height:480px;overflow-y:auto"><table>
+      <thead><tr><th><input type="checkbox" id="dbAllChk" aria-label="보이는 항목 전체 선택"></th><th>이름</th><th>유형</th><th>국가</th><th>소속</th><th>근거 요약</th><th>상태</th></tr></thead>
+      <tbody id="dbBody"></tbody>
+    </table></div>
   </div>
   <div class="card">
     <h2>후보 목록 <span class="muted" id="candCount"></span></h2>
@@ -292,7 +307,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
         <button id="btnTopCsv">명 CSV 내보내기</button>
       </div>
     </div>
-    <p class="hint">셀을 눌러 0~5점과 근거를 입력하세요. 머리글을 누르면 정렬됩니다. 셀 아래 점(•)은 근거가 있다는 뜻입니다.</p>
+    <p class="hint">셀을 눌러 0~5점과 근거를 입력하세요. 머리글을 누르면 정렬됩니다. 셀 아래 점(•)은 근거가 있다는 뜻, <b>점선 테두리·기울임</b>은 아직 사람이 검증하지 않은 AI 초안 점수입니다(사람이 채점하면 그 점수가 우선).</p>
   </div>
   <div class="scroll" id="matrixWrap"></div>
 </section>
@@ -407,49 +422,185 @@ const Integrations = {
 };
 
 /* =========================================================
-   샘플 데이터 (모두 가상)
+   후보 데이터베이스 (실존 연구자·기업, 공개 정보 기반)
+   - 기준일: 2026-11. 소속·성과는 공개 자료로 확인했으나 바뀔 수 있으므로 컨택 전 재확인.
+   - check: 추가 확인이 필요한 항목 메모
+   - d: AI 초안 점수 {c1,c2,c3,c4,c7}. c5(경쟁사 종속)는 내부 정보가 필요해 비워 둠,
+        c4(산업체 협업)는 공개 근거가 확인된 경우만 채움, c6(접근성)은 국가 규칙으로 자동 산정.
+   - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
-function sampleData() {
-  const S = [
-    ['s01', '샘플 교수 A', '국내교수', '가상대학교 피부과학연구소', '대한민국', ['두피 노화', '모낭 줄기세포'], ['국내 화장품사 X'], [5, 4, 4, 4, 4, 5, 3]],
-    ['s02', '샘플 교수 B', '국내교수', '가상의과대학 생화학교실', '대한민국', ['피부 노화', '세포 노화'], [], [4, 3, 3, 1, 5, 5, 2]],
-    ['s03', '샘플 교수 C', '국내교수', '가상공과대학 바이오소재학과', '대한민국', ['콜라겐', '바이오소재'], ['국내 제약사 Y'], [3, 3, 2, 3, 4, 4, 4]],
-    ['s04', '샘플 해외교수 D', '해외교수', 'Sample Institute of Dermatology', '미국', ['hair follicle', 'organoid'], [], [5, 5, 5, 2, 4, 1, 1]],
-    ['s05', '샘플 해외교수 E', '해외교수', 'Fictional University Medical Center', '독일', ['senolytic', 'skin aging'], ['Global Beauty Co. (가상)'], [4, 5, 3, 4, 1, 2, 2]],
-    ['s06', '샘플 해외교수 F', '해외교수', 'Example Metabolic Research Lab', '일본', ['GLP-1', 'adipose'], [], [3, 4, 5, 2, 4, 3, null]],
-    ['s07', '샘플 스타트업 G', '스타트업', '가상바이오 주식회사', '대한민국', ['엑소좀', '두피 앰플'], ['국내 화장품사 X'], [4, 2, 3, 3, 3, 5, 5]],
-    ['s08', '샘플 스타트업 H', '스타트업', 'Sample Organoid Labs (가상)', '싱가포르', ['hair organoid', 'screening'], [], [5, 3, 5, 2, 5, 2, 3]],
-    ['s09', '샘플 스타트업 I', '스타트업', '가상피부데이터 주식회사', '대한민국', ['피부 영상 AI', '임상 코호트'], [], [2, 2, 4, 1, 5, 4, 3]],
-    ['s10', '샘플 글로벌OI J', '글로벌OI', 'Fictional Cosmetics R&D (가상)', '프랑스', ['skin longevity', 'formulation'], ['Global Beauty Co. (가상)', 'Sample Luxury Group'], [4, 4, 2, 5, 2, 2, 5]],
-    ['s11', '샘플 글로벌OI K', '글로벌OI', 'Example Open Innovation Hub', '스위스', ['scalp microbiome'], ['Sample Pharma AG'], [3, 4, 3, 5, 3, 1, 4]],
-    ['s12', '샘플 글로벌OI L', '글로벌OI', 'Sample Beauty Science Center', '미국', ['peptide', 'anti-aging'], ['Global Beauty Co. (가상)'], [2, 3, 2, 4, 3, 3, 4]],
-  ];
-  const today = '2026-11-20';
-  const candidates = [], scores = [];
-  S.forEach(([id, name, type, aff, country, kw, partners, sc]) => {
-    candidates.push({ id, name, type, affiliation: aff, country, keywords: kw, links: ['https://example.org/sample/' + id], partnerCompanies: partners, sample: true, source: 'sample' });
-    sc.forEach((v, i) => {
-      if (v == null) return;
-      scores.push({ candidateId: id, criterionId: 'c' + (i + 1), score: v, evidence: i === 0 ? '샘플 근거: 관련 논문 수(가상)' : '', url: i === 0 ? 'https://example.org/evidence/' + id : '', rater: DEFAULT_RATER, date: today });
-    });
-  });
-  const contacts = [
-    { id: 'k1', candidateId: 's01', date: '2026-09-02', channel: '학회', owner: '담당자1', status: '컨택', memo: '샘플 메모: 학회 부스에서 명함 교환' },
-    { id: 'k2', candidateId: 's01', date: '2026-10-15', channel: '화상회의', owner: '담당자1', status: '미팅', memo: '샘플 메모: 모낭 모델 소개 받음' },
-    { id: 'k3', candidateId: 's07', date: '2026-10-01', channel: '이메일', owner: '담당자2', status: 'NDA', memo: '샘플 메모: NDA 체결' },
-    { id: 'k4', candidateId: 's10', date: '2026-08-20', channel: '지인 소개', owner: '담당자2', status: '컨택', memo: '' },
-    { id: 'k5', candidateId: 's04', date: '2026-11-05', channel: '이메일', owner: '담당자1', status: '컨택', memo: '샘플 메모: 첫 메일 발송' },
-  ];
-  contacts.forEach(c => c.sample = true);
-  return { candidates, scores, contacts };
+const AUTO_RATER = 'AI초안';
+const DB_VERSION = '2026-11';
+const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
+const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
+const CANDIDATE_DB = [
+  // ── 미국: 아이비리그·피부과학 주요 기관 ──
+  { id: 'db-us-cotsarelis', name: 'George Cotsarelis', type: '해외교수', affiliation: 'University of Pennsylvania, Perelman School of Medicine 피부과', country: '미국',
+    keywords: ['hair follicle stem cell', 'androgenetic alopecia', 'PGD2', 'wound-induced hair neogenesis'], links: [pm('Cotsarelis G', 'Pennsylvania')],
+    note: '모낭 줄기세포·남성형 탈모(PGD2) 기전, 상처 유도 모낭 신생 분야 대표 연구자', d: { c1: 5, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-christiano', name: 'Angela M. Christiano', type: '해외교수', affiliation: 'Columbia University Irving Medical Center 피부과·유전발생학', country: '미국',
+    keywords: ['alopecia areata', 'hair follicle genetics', 'JAK inhibitor', 'dermal papilla 3D culture'], links: [pm('Christiano AM', 'Columbia')],
+    note: '원형탈모 유전학·JAK 억제제 기전, 모유두세포 3D 배양', d: { c1: 5, c2: 5, c3: 4, c7: 3 } },
+  { id: 'db-us-horsley', name: 'Valerie Horsley', type: '해외교수', affiliation: 'Yale University 분자세포발생생물학·피부과', country: '미국',
+    keywords: ['dermal adipocyte', 'skin stem cell niche', 'wound healing'], links: [pm('Horsley V', 'Yale')],
+    note: '진피 지방세포–모낭 줄기세포 상호작용. GLP-1 아젠다(피하·진피 지방 감소)와 직접 연결', d: { c1: 4, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-king', name: 'Brett A. King', type: '해외교수', affiliation: 'Yale School of Medicine 피부과', country: '미국',
+    keywords: ['alopecia areata', 'JAK inhibitor', 'vitiligo', 'clinical trial'], links: [pm('King BA', 'Yale')],
+    note: '원형탈모·백반증 JAK 억제제 임상 연구 주도(임상 코호트 보유)', d: { c1: 3, c2: 5, c3: 4, c7: 4 } },
+  { id: 'db-us-hsu', name: 'Ya-Chieh Hsu', type: '해외교수', affiliation: 'Harvard University 줄기세포·재생생물학과', country: '미국',
+    keywords: ['stress', 'hair follicle stem cell', 'hair graying', 'sympathetic nerve', 'niche'], links: [pm('Hsu YC', 'Harvard')],
+    note: '스트레스·교감신경이 모낭 줄기세포와 백모에 미치는 영향', d: { c1: 5, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-dfisher', name: 'David E. Fisher', type: '해외교수', affiliation: 'Massachusetts General Hospital / Harvard Medical School 피부과', country: '미국',
+    keywords: ['melanocyte', 'UV', 'pigmentation', 'skin cancer'], links: [pm('Fisher DE', 'Massachusetts General')],
+    note: '멜라닌세포·자외선 색소 생물학', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-us-avram', name: 'Marc R. Avram', type: '해외교수', affiliation: 'Weill Cornell Medicine 피부과(임상)', country: '미국',
+    keywords: ['hair restoration', 'alopecia', 'GLP-1 alopecia'], links: [pm('Avram MR')],
+    note: '모발 이식·탈모 임상. GLP-1 작용제와 탈모 연관 연구(Kahn & Avram, JDD 2026) — GLP-1 아젠다', check: '현 소속·직함 확인 필요', d: { c1: 3, c2: 3, c3: 4, c7: 4 } },
+  { id: 'db-us-fuchs', name: 'Elaine Fuchs', type: '해외교수', affiliation: 'Rockefeller University', country: '미국',
+    keywords: ['skin stem cell', 'epidermal stem cell', 'inflammatory memory', 'hair follicle'], links: [pm('Fuchs E', 'Rockefeller')],
+    note: '피부·모낭 줄기세포 생물학 분야 최상위 연구실', d: { c1: 4, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-millar', name: 'Sarah E. Millar', type: '해외교수', affiliation: 'Icahn School of Medicine at Mount Sinai, Black Family Stem Cell Institute', country: '미국',
+    keywords: ['Wnt signaling', 'hair follicle development', 'regeneration'], links: ['https://labs.icahn.mssm.edu/millarlab/', pm('Millar SE', 'Mount Sinai')],
+    note: 'Wnt 신호와 모낭 발생·재생. 블랙 패밀리 줄기세포연구소 소장', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-ito', name: 'Mayumi Ito', type: '해외교수', affiliation: 'NYU Grossman School of Medicine 피부과', country: '미국',
+    keywords: ['melanocyte stem cell', 'hair graying', 'hair follicle regeneration', 'wound'], links: [pm('Ito M', 'New York University')],
+    note: '멜라닌세포 줄기세포·백모, 상처 후 모낭 재생', d: { c1: 5, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-plikus', name: 'Maksim V. Plikus', type: '해외교수', affiliation: 'University of California, Irvine 발생세포생물학', country: '미국',
+    keywords: ['hair follicle regeneration', 'dermal adipocyte', 'SCUBE3', 'osteopontin'], links: [pm('Plikus MV', 'Irvine')], partnerCompanies: ['Amplifica(공동창업)'],
+    note: '모낭 재생·진피 지방세포. Amplifica 공동창업·CSO', d: { c1: 5, c2: 5, c3: 4, c4: 3, c7: 3 } },
+  { id: 'db-us-chuong', name: 'Cheng-Ming Chuong', type: '해외교수', affiliation: 'University of Southern California, Keck School of Medicine 병리학', country: '미국',
+    keywords: ['hair follicle regeneration', 'skin appendage', 'regenerative patterning'], links: [pm('Chuong CM', 'Southern California')],
+    note: '피부 부속기·모낭 재생 패턴 연구', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-gallo', name: 'Richard L. Gallo', type: '해외교수', affiliation: 'University of California, San Diego 피부과', country: '미국',
+    keywords: ['dermal adipocyte', 'antimicrobial peptide', 'skin microbiome', 'cathelicidin'], links: [pm('Gallo RL', 'San Diego')],
+    note: '진피 지방세포의 항균펩타이드 기능 — GLP-1 피부 지방 감소 아젠다', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-oro', name: 'Anthony E. Oro', type: '해외교수', affiliation: 'Stanford University 피부과', country: '미국',
+    keywords: ['hair follicle stem cell', 'epidermolysis bullosa', 'gene-corrected skin graft'], links: [pm('Oro AE', 'Stanford')],
+    note: '모낭 줄기세포, 유전자 교정 피부 이식', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-grice', name: 'Elizabeth A. Grice', type: '해외교수', affiliation: 'University of Pennsylvania 피부과', country: '미국',
+    keywords: ['skin microbiome', 'wound healing', 'scalp microbiome'], links: [pm('Grice EA', 'Pennsylvania')],
+    note: '피부 마이크로바이옴·상처 치유', d: { c1: 3, c2: 5, c3: 3, c7: 3 } },
+  { id: 'db-us-gfisher', name: 'Gary J. Fisher', type: '해외교수', affiliation: 'University of Michigan 피부과', country: '미국',
+    keywords: ['photoaging', 'collagen', 'MMP', 'dermal fibroblast aging'], links: [pm('Fisher GJ', 'Michigan')],
+    note: '광노화·콜라겐 분해(MMP) 기전 대표 연구', d: { c1: 4, c2: 5, c3: 3, c7: 3 } },
+  { id: 'db-us-yi', name: 'Rui Yi', type: '해외교수', affiliation: 'Northwestern University, Feinberg School of Medicine 병리학', country: '미국',
+    keywords: ['skin stem cell', 'microRNA', 'hair follicle', 'regeneration'], links: [pm('Yi R', 'Northwestern')],
+    note: '피부·모낭 줄기세포 유전자 조절', check: '현 소속 확인 필요', d: { c1: 4, c2: 4, c3: 3, c7: 1 } },
+  // ── 일본 ──
+  { id: 'db-jp-nishimura', name: 'Emi Nishimura (西村栄美)', type: '해외교수', affiliation: '도쿄대학 의과학연구소 노화재생의학', country: '일본',
+    keywords: ['hair follicle stem cell aging', 'COL17A1', 'hair graying', 'stem cell competition'], links: ['https://www.ims.u-tokyo.ac.jp/aging-regeneration/', pm('Nishimura EK')],
+    note: '모낭 줄기세포 노화·COL17A1, 노화형 비대칭 분열(Nature Aging 2021). 스칼프 롱지비티 핵심 연구자', d: { c1: 5, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-jp-fukuda', name: 'Junji Fukuda (福田淳二)', type: '해외교수', affiliation: '요코하마국립대학 공학연구원', country: '일본',
+    keywords: ['hair follicle organoid', 'hair germ mass production', 'bioengineering'], links: [pm('Fukuda J', 'Yokohama National')],
+    note: '모낭 오가노이드·모낭 원기 대량 제작 — 우리에게 없는 모델일 가능성', d: { c1: 5, c2: 4, c3: 5, c7: 3 } },
+  { id: 'db-jp-ohyama', name: 'Manabu Ohyama (大山学)', type: '해외교수', affiliation: '교린대학 의학부 피부과', country: '일본',
+    keywords: ['hair follicle stem cell', 'alopecia', 'dermal papilla'], links: [pm('Ohyama M')],
+    note: '인간 모낭 줄기세포·탈모 임상', d: { c1: 4, c2: 4, c3: 3, c7: 3 } },
+  { id: 'db-jp-amagai', name: 'Masayuki Amagai (天谷雅行)', type: '해외교수', affiliation: '게이오대학 의학부 피부과 / RIKEN IMS', country: '일본',
+    keywords: ['skin barrier', 'pemphigus', 'atopic dermatitis'], links: [pm('Amagai M')],
+    note: '피부 장벽·자가면역 수포증', d: { c1: 2, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-jp-kabashima', name: 'Kenji Kabashima (椛島健治)', type: '해외교수', affiliation: '교토대학 의학부 피부과', country: '일본',
+    keywords: ['skin immunity', 'atopic dermatitis', 'itch'], links: [pm('Kabashima K')],
+    note: '피부 면역·아토피·가려움', d: { c1: 2, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-jp-fujiwara', name: 'Hironobu Fujiwara (藤原裕展)', type: '해외교수', affiliation: 'RIKEN 생명기능과학연구센터(BDR)', country: '일본',
+    keywords: ['basement membrane', 'extracellular matrix', 'hair follicle niche'], links: [pm('Fujiwara H', 'RIKEN')],
+    note: '기저막·세포외기질과 모낭 줄기세포 니치', d: { c1: 4, c2: 4, c3: 3, c7: 1 } },
+  { id: 'db-jp-organtech', name: 'Organ Technologies (OrganTech)', type: '스타트업', affiliation: 'Organ Technologies Inc. (도쿄)', country: '일본',
+    keywords: ['bioengineered hair follicle germ', 'regenerative hair transplant', 'Takashi Tsuji'], links: ['https://www.bdr.riken.jp/en/research/labs/tsuji-t/index.html', 'https://www.biospace.com/kyocera-corporation-riken-and-organ-technologies-launch-joint-research-in-regenerative-medicine-to-treat-hair-loss'],
+    partnerCompanies: ['Kyocera', 'RIKEN'], note: '츠지 다카시(RIKEN 연구실 2024.3 종료 후 합류). 교세라·RIKEN 3자 공동연구(2016). 전임상 단계', d: { c1: 5, c2: 4, c3: 5, c4: 3, c7: 2 } },
+  // ── 중국 ──
+  { id: 'db-cn-chent', name: 'Ting Chen (陈婷)', type: '해외교수', affiliation: '북경생명과학연구소(NIBS) / 칭화대 TIMBR', country: '중국',
+    keywords: ['hair follicle stem cell', 'Piezo1', 'hair miniaturization', 'skin regeneration'], links: ['https://www.timbr.tsinghua.edu.cn/en/info/1749/1453.htm', pm('Chen T', 'National Institute of Biological Sciences')],
+    note: '모발 소형화가 Piezo1–TNFα 축으로 줄기세포를 고갈시킨다(Cell Stem Cell 2022). Fuchs 연구실 출신', d: { c1: 5, c2: 4, c3: 4, c7: 1 } },
+  { id: 'db-cn-lei', name: 'Mingxing Lei (雷明星)', type: '해외교수', affiliation: '충칭대학 생물공학원', country: '중국',
+    keywords: ['hair follicle stem cell aging', 'skin aging', 'regeneration'], links: [pm('Lei M', 'Chongqing University')],
+    note: '모낭 줄기세포 노화·재생. Chuong(USC)과 공동 편집', d: { c1: 4, c2: 3, c3: 3, c7: 1 } },
+  { id: 'db-cn-liu', name: 'Guang-Hui Liu (刘光慧) · Jing Qu (曲静)', type: '해외교수', affiliation: '중국과학원 동물연구소', country: '중국',
+    keywords: ['aging atlas', 'single-cell skin aging', 'senescence', 'HES1', 'KLF6'], links: ['https://doi.org/10.1016/j.devcel.2020.11.002', pm('Liu GH', 'Institute of Zoology')],
+    note: '인간 피부 노화 단일세포 아틀라스(Dev Cell 2020) 공동 교신저자', d: { c1: 4, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-cn-fu', name: 'Xiaobing Fu (付小兵)', type: '해외교수', affiliation: '중국인민해방군 총의원', country: '중국',
+    keywords: ['wound healing', 'sweat gland regeneration', 'skin regeneration'], links: [pm('Fu X', 'PLA General Hospital')],
+    note: '창상 치유·땀샘 재생', check: '세부 소속 확인 필요', d: { c1: 3, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-cn-kintor', name: 'Kintor Pharmaceutical (开拓药业)', type: '스타트업', affiliation: 'Kintor Pharmaceutical (쑤저우)', country: '중국',
+    keywords: ['KX-826 pyrilutamide', 'topical AR antagonist', 'androgenetic alopecia'], links: [gs('Kintor KX-826 pyrilutamide androgenetic alopecia')],
+    note: '홍콩 상장 바이오텍. 국소 안드로겐수용체 길항제 탈모 임상', check: '임상 단계·현황 확인 필요', d: { c1: 4, c2: 3, c3: 2, c7: 4 } },
+  // ── 한국 ──
+  { id: 'db-kr-chungjh', name: '정진호 (Jin Ho Chung)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
+    keywords: ['피부 노화', '광노화', '콜라겐', '자외선'], links: [pm('Chung JH', 'Seoul National University')],
+    note: '피부 노화·광노화 분야 국내 대표 연구자', d: { c1: 5, c2: 5, c3: 4, c7: 3 } },
+  { id: 'db-kr-kwono', name: '권오상 (Ohsang Kwon)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
+    keywords: ['탈모', '모낭', '모발 성장', '남성형 탈모'], links: [pm('Kwon O', 'Seoul National University')],
+    note: '모발·탈모 기초·임상 연구', d: { c1: 5, c2: 4, c3: 4, c7: 3 } },
+  { id: 'db-kr-huhch', name: '허창훈 (Chang-Hun Huh)', type: '국내교수', affiliation: '분당서울대학교병원 피부과', country: '대한민국',
+    keywords: ['탈모', '모발', '레이저', '피부 노화'], links: [pm('Huh CH', 'Seoul National University')],
+    note: '탈모·피부 노화 임상', check: '현 소속 확인 필요', d: { c1: 4, c2: 4, c3: 4, c7: 3 } },
+  { id: 'db-kr-kimbj', name: '김범준 (Beom Joon Kim)', type: '국내교수', affiliation: '중앙대학교병원 피부과', country: '대한민국',
+    keywords: ['탈모', '피나스테라이드 지속형 주사제', '콜라겐 펩타이드', '원형탈모'], links: ['https://medicaltimes.com/Main/News/NewsView.html?ID=1129613', pm('Kim BJ', 'Chung-Ang University')],
+    partnerCompanies: ['인벤티지랩(공동연구)'], note: '탈모 제형·소재 산학 공동연구 다수(지속형 주사제, 저분자 콜라겐 펩타이드)', d: { c1: 4, c2: 4, c3: 3, c4: 3, c7: 4 } },
+  { id: 'db-kr-sungyk', name: '성영관 (Young Kwan Sung)', type: '국내교수', affiliation: '경북대학교 의과대학 면역학교실', country: '대한민국',
+    keywords: ['남성형 탈모 기전', '모낭 복제', 'EPO 유래 펩타이드 MLPH'], links: ['https://www.fnnews.com/news/202608280930463015', pm('Sung YK', 'Kyungpook National University')],
+    note: '20년간 남성형 탈모 기전·모낭 복제 연구, 비호르몬 탈모 펩타이드(DGIST 공동)', d: { c1: 5, c2: 4, c3: 4, c7: 2 } },
+  { id: 'db-kr-chokh', name: '조광현 (Kwang-Hyun Cho)', type: '글로벌OI', affiliation: 'KAIST 바이오및뇌공학과', country: '대한민국',
+    keywords: ['시스템생물학', '진피섬유아세포 역노화', 'PDK1', 'mTOR/NF-κB'], links: ['https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=66110', pm('Cho KH', 'KAIST')],
+    partnerCompanies: ['아모레퍼시픽'], note: '아모레퍼시픽 공동연구로 노화 진피섬유아세포 역노화 기술(PNAS 2020). 뷰티 대기업 OI 이력', d: { c1: 4, c2: 5, c3: 4, c4: 4, c7: 2 } },
+  { id: 'db-kr-epibiotech', name: '에피바이오텍 (Epibiotech)', type: '스타트업', affiliation: '에피바이오텍 (연세대 기술지주 출신)', country: '대한민국',
+    keywords: ['모유두세포 치료제 EPI-001/008', 'CXCL12 항체 EPI-005', '탈모 AI 플랫폼'], links: ['https://www.hankyung.com/article/202602279644i', 'https://thevc.kr/epibiotech'],
+    note: '성종혁 대표(전 연세대 약대 교수) 2015년 창업. 모유두세포 기반 탈모 치료제', d: { c1: 5, c2: 3, c3: 4, c7: 3 } },
+  { id: 'db-kr-ckregeon', name: '씨케이리제온 (CK Regeon)', type: '스타트업', affiliation: '씨케이리제온 (연세대 교원창업)', country: '대한민국',
+    keywords: ['Wnt 신호 회복(CXXC5–Dvl 저해)', 'CKR-051 국소 탈모 치료제', '조직 재생'], links: ['https://www.medicaltimes.com/Mobile/News/NewsView.html?ID=1147319'],
+    note: '최강열 대표(연세대 생명공학과). CKR-051 임상 1상 후 2상 준비', d: { c1: 5, c2: 3, c3: 3, c7: 3 } },
+  // ── 미국 스타트업 ──
+  { id: 'db-us-oneskin', name: 'OneSkin', type: '스타트업', affiliation: 'OneSkin Inc. (샌프란시스코)', country: '미국',
+    keywords: ['senomorphic peptide OS-01', 'skin longevity', 'topical'], links: [gs('OneSkin OS-01 peptide senescence skin')],
+    note: '노화세포 조절 펩타이드 기반 스킨 롱지비티 제품 — 스킨 롱지비티 아젠다', d: { c1: 5, c2: 3, c3: 3, c7: 5 } },
+  { id: 'db-us-stemson', name: 'Stemson Therapeutics', type: '스타트업', affiliation: 'Stemson Therapeutics (샌디에이고)', country: '미국',
+    keywords: ['iPSC-derived dermal papilla', 'engineered follicular unit', 'cell therapy'], links: ['https://www.businesswire.com/news/home/20240206170882/en'],
+    partnerCompanies: ['Aderans(라이선스)'], note: 'Sanford Burnham Prebys 기술 기반 iPSC 모낭 재생, 전임상. Aderans와 독점 라이선스', d: { c1: 5, c2: 3, c3: 5, c4: 3, c7: 1 } },
+  { id: 'db-us-pelage', name: 'Pelage Pharmaceuticals', type: '스타트업', affiliation: 'Pelage Pharmaceuticals (로스앤젤레스)', country: '미국',
+    keywords: ['PP405', 'hair follicle stem cell activation', 'topical', 'androgenetic alopecia'], links: ['https://clinicaltrials.gov/study/NCT06393452'],
+    note: 'UCLA 기술 라이선스. Phase 2a 긍정 결과(2025.6), Phase 3 2026 계획', d: { c1: 5, c2: 3, c3: 3, c7: 4 } },
+  { id: 'db-us-amplifica', name: 'Amplifica', type: '스타트업', affiliation: 'Amplifica Holdings Group (캘리포니아)', country: '미국',
+    keywords: ['SCUBE3', 'osteopontin', 'AMP-303', 'hair growth'], links: ['https://sdbj.com/news/enews/amplifica-completes-11-8m-series-a/'],
+    note: 'UC Irvine Plikus 공동창업, UC 독점 라이선스, Series A $11.8M(2022)', d: { c1: 5, c2: 3, c3: 3, c7: 3 } },
+  { id: 'db-us-rubedo', name: 'Rubedo Life Sciences', type: '스타트업', affiliation: 'Rubedo Life Sciences (캘리포니아)', country: '미국',
+    keywords: ['senolytic RLS-1496', 'GPX4 ferroptosis', 'photoaged skin', 'topical'], links: ['https://www.lifespan.io/news/rubedo-announces-positive-preliminary-results-for-rls-1496/'],
+    note: '국소 세놀리틱. Phase 1(네덜란드) 회사 발표 긍정 결과(2026), 탈모 적응증 확장 계획', d: { c1: 5, c2: 3, c3: 3, c7: 3 } },
+  // ── 글로벌 뷰티 대기업 OI 이력 기관 ──
+  { id: 'db-sg-nus', name: 'NUS Medicine 건강장수(Healthy Longevity) 연구그룹', type: '글로벌OI', affiliation: '싱가포르국립대 의과대학', country: '싱가포르',
+    keywords: ['skin longevity', 'geroscience', 'scalp/hair aging biomarker'], links: ['https://www.personalcareinsights.com/news/loreal-skin-longevity-aging.html'],
+    partnerCompanies: ["L'Oréal(공동연구소)"], note: '로레알과 피부·두피·모발로 전신 노화를 보는 공동연구소', check: '경쟁사(로레알) 종속 리스크 c5 검토 필수', d: { c1: 5, c2: 4, c3: 4, c4: 5, c7: 2 } },
+  { id: 'db-fr-pasteur', name: 'Institut Pasteur 피부 면역·마이크로바이옴', type: '글로벌OI', affiliation: 'Institut Pasteur (파리)', country: '프랑스',
+    keywords: ['skin immunity', 'skin microbiome', 'skin health'], links: ['https://www.pasteur.fr/en/press-area/press-documents/oreal-and-institut-pasteur-announce-historic-partnership-advance-skin-health-science'],
+    partnerCompanies: ["L'Oréal(3년 기본 연구계약)"], note: '로레알과 피부 건강 과학 파트너십', check: '경쟁사(로레알) 종속 리스크 c5 검토 필수', d: { c1: 3, c2: 5, c3: 3, c4: 5, c7: 1 } },
+];
+// c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
+function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
+function dbToCandidate(e) {
+  return { id: e.id, dbId: e.id, name: e.name, type: e.type, affiliation: e.affiliation, country: e.country, keywords: e.keywords.slice(), links: e.links.slice(),
+    partnerCompanies: (e.partnerCompanies || []).slice(), note: e.note || '', check: e.check || '', source: 'db:' + DB_VERSION };
 }
+function dbDraftScores(e) {
+  const out = [], d = { ...e.d, c6: accessScore(e.country) };
+  for (const crId in d) {
+    out.push({ candidateId: e.id, criterionId: crId, score: d[crId],
+      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정 — 기존 컨택이 있으면 5` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
+      url: crId === 'c6' ? '' : (e.links[0] || ''), rater: AUTO_RATER, date: '2026-11-30' });
+  }
+  return out;
+}
+function isAutoRater(r) { return r === AUTO_RATER || /^auto:/.test(r || ''); }
+function seedFromDb(entries) {
+  return { candidates: entries.map(dbToCandidate), scores: entries.flatMap(dbDraftScores) };
+}
+
 
 /* =========================================================
    상태 · 저장
    ========================================================= */
 let state;
+let pendingNotice = '';
 function freshState() {
-  const s = sampleData();
+  const s = seedFromDb(CANDIDATE_DB);
   return {
     version: 1,
     candidates: s.candidates,
@@ -457,7 +608,7 @@ function freshState() {
     presets: clone(DEFAULT_PRESETS),
     activePresetId: 'p-scalp',
     scores: s.scores,
-    contacts: s.contacts,
+    contacts: [],
     ui: { quadrant: 60, showGated: false, mapMode: 'axis', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10 },
   };
 }
@@ -499,6 +650,19 @@ function normalizeState(d) {
   d.candidates.forEach(c => { c.keywords = c.keywords || []; c.links = c.links || []; c.partnerCompanies = c.partnerCompanies || []; });
   d.contacts.forEach(c => { if (!c.id) c.id = uid('k'); });
   d.presets.forEach(p => { p.weights = p.weights || {}; p.gates = p.gates || []; p.keywords = p.keywords || []; });
+  // 이전 버전의 가상 샘플 후보 → 후보 DB로 교체
+  const sampleIds = new Set(d.candidates.filter(c => c.sample).map(c => c.id));
+  if (sampleIds.size) {
+    d.candidates = d.candidates.filter(c => !sampleIds.has(c.id));
+    d.scores = d.scores.filter(x => !sampleIds.has(x.candidateId));
+    d.contacts = d.contacts.filter(x => !sampleIds.has(x.candidateId));
+    const have = new Set(d.candidates.map(c => c.dbId).filter(Boolean));
+    const seed = seedFromDb(CANDIDATE_DB.filter(e => !have.has(e.id)));
+    const crIds = new Set(d.criteria.map(c => c.id));
+    d.candidates.push(...seed.candidates);
+    d.scores.push(...seed.scores.filter(x => crIds.has(x.criterionId)));
+    pendingNotice = `가상 샘플 후보 ${sampleIds.size}명을 지우고 실존 연구자·기업 후보 DB ${seed.candidates.length}건으로 교체했습니다.`;
+  }
   return d;
 }
 function showBanner(msg) { const b = $('#banner'); b.textContent = msg; b.classList.add('show'); }
@@ -556,7 +720,13 @@ function buildScoreIndex() {
     a.sum += s.score; a.n++; a.rows.push(s); acc.set(k, a);
   });
   const idx = new Map();
-  acc.forEach((a, k) => idx.set(k, { value: a.sum / a.n, n: a.n, rows: a.rows }));
+  acc.forEach((a, k) => {
+    // 사람 점수가 하나라도 있으면 AI 초안은 무시
+    const human = a.rows.filter(r => !isAutoRater(r.rater));
+    const rows = human.length ? human : a.rows;
+    const value = rows.reduce((t, r) => t + r.score, 0) / rows.length;
+    idx.set(k, { value, n: rows.length, rows, draft: !human.length, allRows: a.rows });
+  });
   return idx;
 }
 function cmp(a, op, b) {
@@ -760,9 +930,10 @@ function renderCands() {
   $('#fType').innerHTML = TYPES.map(t => `<option>${t}</option>`).join('');
   if ($('#fId').value) $('#fType').value = (state.candidates.find(c => c.id === $('#fId').value) || {}).type || TYPES[0];
   $('#candCount').textContent = `(${state.candidates.length}명)`;
+  renderDb();
   $('#candBody').innerHTML = state.candidates.map(c => `
     <tr>
-      <td><button class="linkish" data-open="${h(c.id)}">${h(c.name)}</button>${c.sample ? ' <span class="badge miss">샘플</span>' : ''}</td>
+      <td><button class="linkish" data-open="${h(c.id)}">${h(c.name)}</button>${c.dbId ? ' <span class="badge miss">DB</span>' : ''}${c.check ? ` <span class="badge hold" title="${h(c.check)}">확인 필요</span>` : ''}</td>
       <td>${typeDot(c.type)}${h(c.type)}</td>
       <td style="white-space:normal;min-width:140px">${h(c.affiliation)}</td>
       <td>${h(c.country)}</td>
@@ -771,6 +942,45 @@ function renderCands() {
       <td>${c.links.length}</td>
       <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
     </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
+}
+const dbUi = { country: '', type: '', q: '' };
+function dbVisible() {
+  const q = dbUi.q.trim().toLowerCase();
+  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) &&
+    (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...(e.partnerCompanies || [])].join(' ').toLowerCase().includes(q)));
+}
+function renderDb() {
+  const countries = [...new Set(CANDIDATE_DB.map(e => e.country))];
+  $('#dbCountry').innerHTML = '<option value="">전체</option>' + countries.map(c => `<option ${c === dbUi.country ? 'selected' : ''}>${h(c)}</option>`).join('');
+  $('#dbType').innerHTML = '<option value="">전체</option>' + TYPES.map(t => `<option ${t === dbUi.type ? 'selected' : ''}>${t}</option>`).join('');
+  const have = new Set(state.candidates.map(c => c.dbId).filter(Boolean));
+  const vis = dbVisible();
+  $('#dbCount').textContent = `(전체 ${CANDIDATE_DB.length}건 · 표시 ${vis.length} · 추가됨 ${CANDIDATE_DB.filter(e => have.has(e.id)).length})`;
+  $('#dbAllChk').checked = false;
+  $('#dbBody').innerHTML = vis.map(e => {
+    const added = have.has(e.id); const u = safeUrl(e.links[0]);
+    return `<tr>
+      <td><input type="checkbox" data-dbchk="${h(e.id)}" ${added ? 'disabled' : ''} aria-label="${h(e.name)} 선택"></td>
+      <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''}</td>
+      <td>${typeDot(e.type)}${h(e.type)}</td><td>${h(e.country)}</td>
+      <td style="white-space:normal;min-width:160px">${h(e.affiliation)}</td>
+      <td style="white-space:normal;min-width:220px;font-size:12px">${h(e.note)}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}</td>
+      <td>${added ? '<span class="status">추가됨</span>' : '–'}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty-state">조건에 맞는 항목이 없습니다.</td></tr>';
+}
+function addFromDb(ids) {
+  const have = new Set(state.candidates.map(c => c.dbId).filter(Boolean));
+  const entries = CANDIDATE_DB.filter(e => ids.has(e.id) && !have.has(e.id) && !findDup(e.name, e.affiliation));
+  if (!entries.length) { alert('추가할 새 항목이 없습니다(이미 추가됐거나 같은 이름+소속 후보가 있음).'); return; }
+  const seed = seedFromDb(entries); const crIds = new Set(state.criteria.map(c => c.id));
+  state.candidates.push(...seed.candidates);
+  state.scores.push(...seed.scores.filter(x => crIds.has(x.criterionId)));
+  changed();
+}
+function exportDbCsv() {
+  const head = ['DB_ID', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '근거요약', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.note, e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
+  download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
 function findDup(name, aff, exceptId) { const k = dupKey(name, aff); return state.candidates.find(c => c.id !== exceptId && dupKey(c.name, c.affiliation) === k); }
@@ -891,7 +1101,7 @@ function renderMatrix() {
       const e = R.idx.get(r.id + '|' + cr.id);
       const v = e ? e.value : null;
       const hasEv = e && e.rows.some(x => x.evidence || x.url);
-      html += `<td class="cell num ${v == null ? 'empty' : ''}" tabindex="0" role="button" data-cell="${h(r.id)}|${h(cr.id)}" style="${heatStyle(v)}" aria-label="${h(r.c.name)} ${h(cr.name)} 점수 ${v == null ? '미채점' : fmt(v, e.n > 1 ? 1 : 0)}">${v == null ? '·' : fmt(v, e.n > 1 ? 1 : 0)}${hasEv ? '<span class="ev"></span>' : ''}</td>`;
+      html += `<td class="cell num ${v == null ? 'empty' : ''} ${e && e.draft ? 'draft' : ''}" tabindex="0" role="button" data-cell="${h(r.id)}|${h(cr.id)}" style="${heatStyle(v)}" title="${e && e.draft ? 'AI 초안 — 눌러서 검증·보정' : ''}" aria-label="${h(r.c.name)} ${h(cr.name)} 점수 ${v == null ? '미채점' : fmt(v, e.n > 1 ? 1 : 0)}${e && e.draft ? ' (AI 초안)' : ''}">${v == null ? '·' : fmt(v, e.n > 1 ? 1 : 0)}${hasEv ? '<span class="ev"></span>' : ''}</td>`;
     });
     AXES.forEach(a => html += `<td class="right num">${fmt(r.axis[a])}</td>`);
     html += `<td class="right num"><b>${fmt(r.total)}</b></td><td class="right num">${r.rank != null ? (r.stability * 100).toFixed(0) + '%' : '–'}</td><td><span class="status">${h(r.status)}</span></td></tr>`;
@@ -914,7 +1124,12 @@ function openScoreDialog(cid, crid) {
   $('#sdRater').value = rater;
   $('#sdDate').value = row && row.date ? row.date : today();
   const others = state.scores.filter(s => s.candidateId === cid && s.criterionId === crid && (s.rater || DEFAULT_RATER) !== rater);
-  $('#sdMulti').textContent = others.length ? `다른 채점자 점수: ${others.map(o => `${o.rater} ${o.score}`).join(', ')} → 표에는 평균이 표시됩니다.` : '';
+  const autos = others.filter(o => isAutoRater(o.rater)), humans = others.filter(o => !isAutoRater(o.rater));
+  if (!row && autos.length) { dlgCtx.value = autos[0].score; $('#sdEv').value = autos[0].evidence || ''; $('#sdUrl').value = autos[0].url || ''; }
+  $('#sdMulti').textContent = [
+    autos.length ? `AI 초안: ${autos.map(o => o.score).join(', ')}점 — 확인 후 저장하면 사람 점수로 바뀌고 초안보다 우선합니다.` : '',
+    humans.length ? `다른 채점자: ${humans.map(o => `${o.rater} ${o.score}`).join(', ')} → 사람 점수끼리 평균.` : '',
+  ].filter(Boolean).join(' ');
   paintPick();
   $('#scoreDlg').showModal();
 }
@@ -1128,6 +1343,8 @@ function renderDetail() {
         </div>
         ${r.gated ? `<p class="hint" style="color:var(--danger)">탈락 사유: ${r.failedGates.map(g => h(`${g.criterionId} ${g.op} ${g.value}`)).join(', ')}</p>` : ''}
         <dl class="kv">
+          ${c.note ? `<dt>요약</dt><dd>${h(c.note)}</dd>` : ''}
+          ${c.check ? `<dt>확인 필요</dt><dd style="color:var(--danger)">${h(c.check)}</dd>` : ''}
           <dt>유형</dt><dd>${h(c.type)}</dd>
           <dt>소속</dt><dd>${h(c.affiliation) || '–'}</dd>
           <dt>국가</dt><dd>${h(c.country) || '–'}</dd>
@@ -1139,7 +1356,7 @@ function renderDetail() {
       </div>
       <div class="card">
         <h2>근거 목록</h2>
-        ${evid.length ? `<ul style="margin:0;padding-left:18px">${evid.map(({ cr, x }) => `<li><b>${h(cr.id)} ${h(cr.name)}</b> — ${x.score}점${x.rater && x.rater !== DEFAULT_RATER ? ` (${h(x.rater)})` : ''}${x.evidence ? ': ' + h(x.evidence) : ''} ${safeUrl(x.url) ? `<a href="${h(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">링크</a>` : ''}</li>`).join('')}</ul>` : '<div class="muted">입력된 근거가 없습니다. 점수 매트릭스에서 셀을 눌러 추가하세요.</div>'}
+        ${evid.length ? `<ul style="margin:0;padding-left:18px">${evid.map(({ cr, x }) => `<li><b>${h(cr.id)} ${h(cr.name)}</b> — ${x.score}점${isAutoRater(x.rater) ? ' <span class="badge hold">AI 초안</span>' : x.rater && x.rater !== DEFAULT_RATER ? ` (${h(x.rater)})` : ''}${x.evidence ? ': ' + h(x.evidence) : ''} ${safeUrl(x.url) ? `<a href="${h(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">링크</a>` : ''}</li>`).join('')}</ul>` : '<div class="muted">입력된 근거가 없습니다. 점수 매트릭스에서 셀을 눌러 추가하세요.</div>'}
       </div>
     </div>
     <div>
@@ -1308,26 +1525,26 @@ function bind() {
     rd.readAsText(f, 'utf-8');
   });
   $('#btnCsvTpl').addEventListener('click', () => {
-    const rows = [CSV_HEADERS, ['샘플 교수 Z', '국내교수', '가상대학교 피부과', '대한민국', '두피 노화;모낭', 'https://example.org/paper1', '국내 화장품사 X']];
+    const rows = [CSV_HEADERS, ['홍길동', '국내교수', 'OO대학교 피부과', '대한민국', '두피 노화;모낭', 'https://pubmed.ncbi.nlm.nih.gov/', '']];
     download('후보_양식.csv', '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
   });
   $('#btnClearSample').addEventListener('click', () => {
-    const ids = new Set(state.candidates.filter(c => c.sample).map(c => c.id));
-    if (!ids.size) { alert('지울 샘플 데이터가 없습니다.'); return; }
-    if (!confirm(`샘플 후보 ${ids.size}명과 그 점수·컨택 이력을 지울까요?`)) return;
+    const ids = new Set(state.candidates.filter(c => c.dbId).map(c => c.id));
+    if (!ids.size) { alert('DB에서 온 후보가 없습니다.'); return; }
+    if (!confirm(`DB에서 추가한 후보 ${ids.size}명과 그 점수·컨택 이력을 지울까요?`)) return;
     removeCandidates(ids); changed();
   });
-  $('#btnLoadSample').addEventListener('click', () => {
-    const s = sampleData();
-    const have = new Set(state.candidates.map(c => c.id));
-    const add = s.candidates.filter(c => !have.has(c.id));
-    if (!add.length) { alert('샘플 데이터가 이미 있습니다.'); return; }
-    const ids = new Set(add.map(c => c.id));
-    state.candidates.push(...add);
-    state.scores.push(...s.scores.filter(x => ids.has(x.candidateId) && state.criteria.some(cr => cr.id === x.criterionId)));
-    state.contacts.push(...s.contacts.filter(x => ids.has(x.candidateId)));
-    changed();
+  $('#dbCountry').addEventListener('change', e => { dbUi.country = e.target.value; renderDb(); });
+  $('#dbType').addEventListener('change', e => { dbUi.type = e.target.value; renderDb(); });
+  $('#dbQ').addEventListener('input', e => { dbUi.q = e.target.value; renderDb(); });
+  $('#dbAllChk').addEventListener('change', e => $$('[data-dbchk]:not(:disabled)').forEach(x => x.checked = e.target.checked));
+  $('#dbAddSel').addEventListener('click', () => {
+    const ids = new Set($$('[data-dbchk]:checked').map(x => x.dataset.dbchk));
+    if (!ids.size) { alert('추가할 항목을 체크하세요.'); return; }
+    addFromDb(ids);
   });
+  $('#dbAddAll').addEventListener('click', () => addFromDb(new Set(dbVisible().map(e => e.id))));
+  $('#dbCsv').addEventListener('click', exportDbCsv);
 
   // 탭3
   $('#flType').addEventListener('change', e => { state.ui.filters.type = e.target.value; changed(); });
@@ -1459,6 +1676,7 @@ function exportTopCsv() {
 (function init() {
   try { const t = localStorage.getItem(STORE_KEY + '-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* 무시 */ }
   load();
+  if (pendingNotice) showBanner(pendingNotice);
   bind();
   recompute();
   renderSummary();
