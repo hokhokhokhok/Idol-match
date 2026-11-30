@@ -17,14 +17,20 @@ var AR = require('./armodel.js');
  * McGowan ligand volume and cannot be compared to it directly, so that
  * does not settle the number either.
  *
- * What is measured is the cut. Over the 94 dictionary compounds with a
- * Tox21 verdict, no compound above this volume is active, and the result
- * is stable anywhere from 380 to 420: below 380 it starts discarding real
- * ligands, above 450 it starts letting false positives back in. But the
- * plateau is set by two molecules - the largest active is 376 and the
- * smallest inactive above it is 387 - so it is an empirical threshold with
- * an 11 A^3 margin, not a cavity measurement. "점유율" should be read as
- * "fraction of that cut", not as how full the pocket is. */
+ * What is measured is the cut, and the claim had to be narrowed once the
+ * dictionary grew. On 94 compounds with a Tox21 verdict, nothing above
+ * this volume was active. On 201 that is no longer true: chlorhexidine,
+ * gamma-oryzanol and lycopene are oversized and measured active. All
+ * three are predicted below pKi 5, so the volume rule never decided
+ * anything about them.
+ *
+ * The surviving statement is narrower. Among the compounds the tool would
+ * otherwise call binders (pKi >= 5), the only oversized ones are
+ * cholesterol and beta-sitosterol, both measured inactive, and no real
+ * binder is lost: false positives go from 5 to 3 of 160 while the 26
+ * actives caught stay 26. So it is a cheap filter on top of pKi, not a
+ * law about the cavity, and "점유율" means "fraction of that cut" rather
+ * than how full the pocket is. */
 var POCKET_VOLUME = 400;
 
 /* ------------------------------------------------- reference library (28) */
@@ -324,7 +330,339 @@ var INGREDIENTS = [
   ["미리스트산", "Myristic acid", "CCCCCCCCCCCCCC(=O)O"],
   ["페닐에틸레조르시놀", "Phenylethyl resorcinol",
    "CC(c1ccccc1)c1ccc(O)cc1O",
-   ["페닐에틸레조시놀", "Symwhite 377", "4-(1-페닐에틸)-1,3-벤젠디올"]]
+   ["페닐에틸레조시놀", "Symwhite 377", "4-(1-페닐에틸)-1,3-벤젠디올"]],
+  ["펜틸렌글라이콜", "Pentylene Glycol", "CCCC(CO)O"],
+  ["카프릴릴글라이콜", "Caprylyl Glycol", "CCCCCCC(CO)O"],
+  ["헥실렌글라이콜", "Hexylene Glycol", "CC(CC(C)(C)O)O"],
+  ["소르비톨", "Sorbitol", "C(C(C(C(C(CO)O)O)O)O)O"],
+  ["자일리톨", "Xylitol", "C(C(C(C(CO)O)O)O)O"],
+  ["에리스리톨", "Erythritol", "C(C(C(CO)O)O)O"],
+  ["트레할로스", "Trehalose", "C(C1C(C(C(C(O1)OC2C(C(C(C(O2)CO)O)O)O)O)O)O)O"],
+  ["베타인", "Betaine", "C[N+](C)(C)CC(=O)[O-]"],
+  ["타우린", "Taurine", "C(CS(=O)(=O)O)N"],
+  ["아르기닌", "Arginine", "C(CC(C(=O)O)N)CN=C(N)N"],
+  ["프롤린", "Proline", "C1CC(NC1)C(=O)O"],
+  ["세린", "Serine", "C(C(C(=O)O)N)O"],
+  ["알라닌", "Alanine", "CC(C(=O)O)N"],
+  ["히스티딘", "Histidine", "C1=C(NC=N1)CC(C(=O)O)N"],
+  ["라이신", "Lysine", "C(CCN)CC(C(=O)O)N"],
+  ["트레오닌", "Threonine", "CC(C(C(=O)O)N)O"],
+  ["글루탐산", "Glutamic Acid", "C(CC(=O)O)C(C(=O)O)N"],
+  ["아스파르트산", "Aspartic Acid", "C(C(C(=O)O)N)C(=O)O"],
+  ["아이소류신", "Isoleucine", "CCC(C)C(C(=O)O)N"],
+  ["류신", "Leucine", "CC(C)CC(C(=O)O)N"],
+  ["발린", "Valine", "CC(C)C(C(=O)O)N"],
+  ["페닐알라닌", "Phenylalanine", "C1=CC=C(C=C1)CC(C(=O)O)N"],
+  ["타이로신", "Tyrosine", "C1=CC(=CC=C1CC(C(=O)O)N)O"],
+  ["트립토판", "Tryptophan", "C1=CC=C2C(=C1)C(=CN2)CC(C(=O)O)N"],
+  ["메티오닌", "Methionine", "CSCCC(C(=O)O)N"],
+  ["시스테인", "Cysteine", "C(C(C(=O)O)N)S"],
+  ["글루타티온", "Glutathione", "C(CC(=O)NC(CS)C(=O)NCC(=O)O)C(C(=O)O)N"],
+  ["카르노신", "Carnosine", "C1=C(NC=N1)CC(C(=O)O)NC(=O)CCN"],
+  ["크레아틴", "Creatine", "CN(CC(=O)O)C(=N)N"],
+  ["피리독신", "Pyridoxine", "CC1=NC=C(C(=C1O)CO)CO"],
+  ["리보플라빈", "Riboflavin", "CC1=CC2=C(C=C1C)N(C3=NC(=O)NC(=O)C3=N2)CC(C(C(CO)O)O)O"],
+  ["폴산", "Folic Acid", "C1=CC(=CC=C1C(=O)NC(CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N"],
+  ["토코트리에놀", "Tocotrienol", "CC(=CCCC(=CCCC(=CCCC1(CCC2=C(O1)C=CC(=C2)O)C)C)C)C"],
+  ["이데베논", "Idebenone", "CC1=C(C(=O)C(=C(C1=O)OC)OC)CCCCCCCCCCO"],
+  ["말산", "Malic Acid", "C(C(C(=O)O)O)C(=O)O"],
+  ["타타르산", "Tartaric Acid", "C(C(C(=O)O)O)(C(=O)O)O"],
+  ["글루코노락톤", "Gluconolactone", "C(C1C(C(C(C(=O)O1)O)O)O)O"],
+  ["숙신산", "Succinic Acid", "C(CC(=O)O)C(=O)O"],
+  ["데하이드로아세틱애씨드", "Dehydroacetic Acid", "CC1=CC(=O)C(C(=O)O1)C(=O)C"],
+  ["에틸헥실글리세린", "Ethylhexylglycerin", "CCCCC(CC)COCC(CO)O"],
+  ["클로페네신", "Chlorphenesin", "C1=CC(=CC=C1OCC(CO)O)Cl"],
+  ["페네틸알코올", "Phenethyl Alcohol", "C1=CC=C(C=C1)CCO"],
+  ["카프릴하이드록사믹애씨드", "Caprylhydroxamic Acid", "CCCCCCCC(=O)NO"],
+  ["히노키티올", "Hinokitiol", "CC(C)C1=CC(=O)C(=CC=C1)O"],
+  ["레조르시놀", "Resorcinol", "C1=CC(=CC(=C1)O)O"],
+  ["4-부틸레조르시놀", "4-Butylresorcinol", "CCCCC1=C(C=C(C=C1)O)O"],
+  ["헥실레조르시놀", "Hexylresorcinol", "CCCCCCC1=C(C=C(C=C1)O)O"],
+  ["루틴", "Rutin", "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)O)O)O)O"],
+  ["헤스페리딘", "Hesperidin", "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=CC(=C4C(=O)CC(OC4=C3)C5=CC(=C(C=C5)OC)O)O)O)O)O)O)O)O"],
+  ["나린진", "Naringin", "CC1C(C(C(C(O1)OC2C(C(C(OC2OC3=CC(=C4C(=O)CC(OC4=C3)C5=CC=C(C=C5)O)O)CO)O)O)O)O)O"],
+  ["바이칼린", "Baicalin", "C1=CC=C(C=C1)C2=CC(=O)C3=C(C(=C(C=C3O2)OC4C(C(C(C(O4)C(=O)O)O)O)O)O)O"],
+  ["테아플라빈", "Theaflavin", "C1C(C(OC2=CC(=CC(=C21)O)O)C3=CC4=C(C(=C(C=C4C5C(CC6=C(C=C(C=C6O5)O)O)O)O)O)C(=O)C(=C3)O)O"],
+  ["프로시아니딘B2", "Procyanidin B2", "C1C(C(OC2=C1C(=CC(=C2C3C(C(OC4=CC(=CC(=C34)O)O)C5=CC(=C(C=C5)O)O)O)O)O)C6=CC(=C(C=C6)O)O)O"],
+  ["올레아놀산", "Oleanolic Acid", "CC1(CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C)O)C)C)C2C1)C)C(=O)O)C"],
+  ["마데카식애씨드", "Madecassic Acid", "CC1CCC2(CCC3(C(=CCC4C3(CC(C5C4(CC(C(C5(C)CO)O)O)C)O)C)C2C1C)C)C(=O)O"],
+  ["아시아티코사이드", "Asiaticoside", "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CC(C(C5(C)CO)O)O)C)C)C2C1C)C)C(=O)OC6C(C(C(C(O6)COC7C(C(C(C(O7)CO)OC8C(C(C(C(O8)C)O)O)O)O)O)O)O)O"],
+  ["글리시리진산", "Glycyrrhizic Acid", "CC1(C2CCC3(C(C2(CCC1OC4C(C(C(C(O4)C(=O)O)O)O)OC5C(C(C(C(O5)C(=O)O)O)O)O)C)C(=O)C=C6C3(CCC7(C6CC(CC7)(C)C(=O)O)C)C)C)C"],
+  ["베툴린산", "Betulinic Acid", "CC(=C)C1CCC2(C1C3CCC4C5(CCC(C(C5CCC4(C3(CC2)C)C)(C)C)O)C)C(=O)O"],
+  ["보스웰산", "Boswellic Acid", "CC1CCC2(CCC3(C(=CCC4C3(CCC5C4(CCC(C5(C)C(=O)O)O)C)C)C2C1C)C)C"],
+  ["진세노사이드Rb1", "Ginsenoside Rb1", "CC(=CCCC(C)(C1CCC2(C1C(CC3C2(CCC4C3(CCC(C4(C)C)OC5C(C(C(C(O5)CO)O)O)OC6C(C(C(C(O6)CO)O)O)O)C)C)O)C)OC7C(C(C(C(O7)COC8C(C(C(C(O8)CO)O)O)O)O)O)O)C"],
+  ["진세노사이드Rg1", "Ginsenoside Rg1", "CC(=CCCC(C)(C1CCC2(C1C(CC3C2(CC(C4C3(CCC(C4(C)C)O)C)OC5C(C(C(C(O5)CO)O)O)O)C)O)C)OC6C(C(C(C(O6)CO)O)O)O)C"],
+  ["테오브로민", "Theobromine", "CN1C=NC2=C1C(=O)NC(=O)N2C"],
+  ["테오필린", "Theophylline", "CN1C2=C(C(=O)N(C1=O)C)NC=N2"],
+  ["아데닌", "Adenine", "C1=NC2=NC=NC(=C2N1)N"],
+  ["구아노신", "Guanosine", "C1=NC2=C(N1C3C(C(C(O3)CO)O)O)N=C(NC2=O)N"],
+  ["시티딘", "Cytidine", "C1=CN(C(=O)N=C1N)C2C(C(C(O2)CO)O)O"],
+  ["우리딘", "Uridine", "C1=CN(C(=O)NC1=O)C2C(C(C(O2)CO)O)O"],
+  ["이노신", "Inosine", "C1=NC2=C(C(=O)N1)N=CN2C3C(C(C(O3)CO)O)O"],
+  ["스쿠알란", "Squalane", "CC(C)CCCC(C)CCCC(C)CCCCC(C)CCCC(C)CCCC(C)C"],
+  ["스티그마스테롤", "Stigmasterol", "CCC(C=CC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C)C(C)C"],
+  ["캄페스테롤", "Campesterol", "CC(C)C(C)CCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C"],
+  ["세라마이드NP", "Ceramide NP", "CCCCCCCCCCCCCCC(C(C(CO)NC(=O)CCCCCCCC=CCCCCCCCC)O)O"],
+  ["파이토스핑고신", "Phytosphingosine", "CCCCCCCCCCCCCCC(C(C(CO)N)O)O"],
+  ["스핑고신", "Sphingosine", "CCCCCCCCCCCCCC=CC(C(CO)N)O"],
+  ["리놀렌산", "Linolenic Acid", "CCC=CCC=CCC=CCCCCCCCC(=O)O"],
+  ["카프르산", "Capric Acid", "CCCCCCCCCC(=O)O"],
+  ["카프릴산", "Caprylic Acid", "CCCCCCCC(=O)O"],
+  ["베헨산", "Behenic Acid", "CCCCCCCCCCCCCCCCCCCCCC(=O)O"],
+  ["아라키돈산", "Arachidonic Acid", "CCCCCC=CCC=CCC=CCC=CCCCC(=O)O"],
+  ["에이코사펜타엔산", "Eicosapentaenoic Acid", "CCC=CCC=CCC=CCC=CCC=CCCCC(=O)O"],
+  ["세틸알코올", "Cetyl Alcohol", "CCCCCCCCCCCCCCCCO"],
+  ["스테아릴알코올", "Stearyl Alcohol", "CCCCCCCCCCCCCCCCCCO"],
+  ["베헤닐알코올", "Behenyl Alcohol", "CCCCCCCCCCCCCCCCCCCCCCO"],
+  ["아이소프로필미리스테이트", "Isopropyl Myristate", "CCCCCCCCCCCCCC(=O)OC(C)C"],
+  ["아이소프로필팔미테이트", "Isopropyl Palmitate", "CCCCCCCCCCCCCCCC(=O)OC(C)C"],
+  ["에틸헥실팔미테이트", "Ethylhexyl Palmitate", "CCCCCCCCCCCCCCCC(=O)OCC(CC)CCCC"],
+  ["카프릴릭트라이글리세라이드", "Caprylic Triglyceride", "CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CCCCCCC"],
+  ["솔비탄올리에이트", "Sorbitan Oleate", "CCCCCCCCC=CCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O"],
+  ["레시틴", "Lecithin", "CCCCCCCCCCCCCCCC(=O)OCC(COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCC=CCC=CCCCCC"],
+  ["보르네올", "Borneol", "CC1(C2CCC1(C(C2)O)C)C"],
+  ["시트랄", "Citral", "CC(=CCCC(=CC=O)C)C"],
+  ["네롤리돌", "Nerolidol", "CC(=CCCC(=CCCC(C)(C=C)O)C)C"],
+  ["테르피네올", "Terpineol", "CC1=CCC(CC1)C(C)(C)O"],
+  ["카바크롤", "Carvacrol", "CC1=C(C=C(C=C1)C(C)C)O"],
+  ["바닐린", "Vanillin", "COC1=C(C=CC(=C1)C=O)O"],
+  ["쿠마린", "Coumarin", "C1=CC=C2C(=C1)C=CC(=O)O2"],
+  ["벤질신나메이트", "Benzyl Cinnamate", "C1=CC=C(C=C1)COC(=O)C=CC2=CC=CC=C2"],
+  ["신남산", "Cinnamic Acid", "C1=CC=C(C=C1)C=CC(=O)O"],
+  ["신남알데하이드", "Cinnamaldehyde", "C1=CC=C(C=C1)C=CC=O"],
+  ["아네톨", "Anethole", "CC=CC1=CC=C(C=C1)OC"],
+  ["사프롤", "Safrole", "C=CCC1=CC2=C(C=C1)OCO2"],
+  ["엔술리졸", "Ensulizole", "C1=CC=C(C=C1)C2=NC3=C(N2)C=C(C=C3)S(=O)(=O)O"],
+  ["베모트리지놀", "Bemotrizinol", "CCCCC(CC)COC1=CC(=C(C=C1)C2=NC(=NC(=N2)C3=CC=C(C=C3)OC)C4=C(C=C(C=C4)OCC(CC)CCCC)O)O"],
+  ["비스옥트리졸", "Bisoctrizole", "CC(C)(C)CC(C)(C)C1=CC(=C(C(=C1)N2N=C3C=CC=CC3=N2)O)CC4=C(C(=CC(=C4)C(C)(C)CC(C)(C)C)N5N=C6C=CC=CC6=N5)O"],
+  ["마데카소사이드", "Madecassoside", "CC1CCC2(CCC3(C(=CCC4C3(CC(C5C4(CC(C(C5(C)CO)O)O)C)O)C)C2C1C)C)C(=O)OC6C(C(C(C(O6)COC7C(C(C(C(O7)CO)OC8C(C(C(C(O8)C)O)O)O)O)O)O)O)O"],
+  ["세로토닌", "Serotonin", "C1=CC2=C(C=C1O)C(=CN2)CCN"],
+  ["히스타민", "Histamine", "C1=C(NC=N1)CCN"],
+  ["도파민", "Dopamine", "C1=CC(=C(C=C1CCN)O)O"],
+  ["스페르미딘", "Spermidine", "C(CCNCCCN)CN"],
+  ["스페르민", "Spermine", "C(CCNCCCN)CNCCCN"],
+  ["푸트레신", "Putrescine", "C(CCN)CN"],
+  ["판토텐산", "Pantothenic Acid", "CC(C)(CO)C(C(=O)NCCC(=O)O)O"],
+  ["리포산", "Lipoic Acid", "C1CSSC1CCCCC(=O)O"],
+  ["카르니틴", "Carnitine", "C[N+](C)(C)CC(CC(=O)[O-])O"],
+  ["아세틸카르니틴", "Acetyl Carnitine", "CC(=O)OC(CC(=O)[O-])C[N+](C)(C)C"],
+  ["하이드록시엑토인", "Hydroxyectoine", "CC1=NCC(C(N1)C(=O)O)O"],
+  ["사르코신", "Sarcosine", "CNCC(=O)O"],
+  ["하이드록시프롤린", "Hydroxyproline", "C1C(CNC1C(=O)O)O"],
+  ["피롤리돈카복실릭애씨드", "Pyrrolidone Carboxylic Acid", "C1CC(=O)NC1C(=O)O"],
+  ["다이하이드록시아세톤", "Dihydroxyacetone", "C(C(=O)CO)O"],
+  ["에리트룰로스", "Erythrulose", "C(C(C(=O)CO)O)O"],
+  ["브로노폴", "Bronopol", "C(C(CO)([N+](=O)[O-])Br)O"],
+  ["다이아졸리디닐우레아", "Diazolidinyl Urea", "C(NC(=O)N(CO)C1C(=O)N(C(=O)N1CO)CO)O"],
+  ["이미다졸리디닐우레아", "Imidazolidinyl Urea", "C(NC(=O)NC1C(=O)NC(=O)N1CO)NC(=O)NC2C(=O)NC(=O)N2CO"],
+  ["디엠디엠하이단토인", "DMDM Hydantoin", "CC1(C(=O)N(C(=O)N1CO)CO)C"],
+  ["메틸클로로아이소티아졸리논", "Methylchloroisothiazolinone", "CN1C(=O)C=C(S1)Cl"],
+  ["트라이에탄올아민", "Triethanolamine", "C(CO)N(CCO)CCO"],
+  ["트로메타민", "Tromethamine", "C(C(CO)(CO)N)O"],
+  ["아미노메틸프로판올", "Aminomethyl Propanol", "CC(C)(CO)N"],
+  ["이디티에이", "EDTA", "C(CN(CC(=O)O)CC(=O)O)N(CC(=O)O)CC(=O)O"],
+  ["피트산", "Phytic Acid", "C1(C(C(C(C(C1OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O"],
+  ["티오글라이콜릭애씨드", "Thioglycolic Acid", "C(C(=O)O)S"],
+  ["니코티닐알코올", "Nicotinyl Alcohol", "C1=CC(=CN=C1)CO"],
+  ["헥사미딘", "Hexamidine", "C1=CC(=CC=C1C(=N)N)OCCCCCCOC2=CC=C(C=C2)C(=N)N"],
+  ["클로르헥시딘", "Chlorhexidine", "C1=CC(=CC=C1NC(=NC(=NCCCCCCN=C(N)N=C(N)NC2=CC=C(C=C2)Cl)N)N)Cl"],
+  ["운데실렌산", "Undecylenic Acid", "C=CCCCCCCCCC(=O)O"],
+  ["살리실아마이드", "Salicylamide", "C1=CC=C(C(=C1)C(=O)N)O"],
+  ["아세틸살리실산", "Acetylsalicylic Acid", "CC(=O)OC1=CC=CC=C1C(=O)O"],
+  ["이부프로펜", "Ibuprofen", "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"],
+  ["인도메타신", "Indomethacin", "CC1=C(C2=C(N1C(=O)C3=CC=C(C=C3)Cl)C=CC(=C2)OC)CC(=O)O"],
+  ["Phycoerythrin", "Phycoerythrin", "C1=NC(=C2C(=N1)N(C=N2)C3C(C(C(O3)COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O)O)N"],
+  ["Neo-beta-carotene", "Neo-beta-carotene", "CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(CCCC2(C)C)C)C)C"],
+  ["2-(Hydroxymethyl)tetrahydrofuran-3,4-diol", "2-(Hydroxymethyl)tetrahydrofuran-3,4-diol", "C1C(C(C(O1)CO)O)O"],
+  ["3,4,5-Trihydroxy-1-cyclohexene-1-carboxylic acid", "3,4,5-Trihydroxy-1-cyclohexene-1-carboxylic acid", "C1C(C(C(C=C1C(=O)O)O)O)O"],
+  ["Nanoactive astaxanthin", "Nanoactive astaxanthin", "CC1=C(C(CC(C1=O)O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(=O)C(CC2(C)C)O)C)C)C"],
+  ["Kinetin", "Kinetin", "C1=COC(=C1)CNC2=NC=NC3=C2NC=N3"],
+  ["beta-D-Glucopyranoside, 2-(hydroxymethyl)phenyl", "beta-D-Glucopyranoside, 2-(hydroxymethyl)phenyl", "C1=CC=C(C(=C1)CO)OC2C(C(C(C(O2)CO)O)O)O"],
+  ["Sebacic Acid", "Sebacic Acid", "C(CCCCC(=O)O)CCCC(=O)O"],
+  ["Triacetin", "Triacetin", "CC(=O)OCC(COC(=O)C)OC(=O)C"],
+  ["Dimethyl Sulfone", "Dimethyl Sulfone", "CS(=O)(=O)C"],
+  ["Benzyl Nicotinate", "Benzyl Nicotinate", "C1=CC=C(C=C1)COC(=O)C2=CN=CC=C2"],
+  ["Acetophenone", "Acetophenone", "CC(=O)C1=CC=CC=C1"],
+  ["4-Methoxybenzoic Acid", "4-Methoxybenzoic Acid", "COC1=CC=C(C=C1)C(=O)O"],
+  ["2-(Phenylmethylene)octanal", "2-(Phenylmethylene)octanal", "CCCCCCC(=CC1=CC=CC=C1)C=O"],
+  ["Hydroxycitronellal", "Hydroxycitronellal", "CC(CCCC(C)(C)O)CC=O"],
+  ["Propylene Carbonate", "Propylene Carbonate", "CC1COC(=O)O1"],
+  ["1,1'-Oxydi-2-propanol", "1,1'-Oxydi-2-propanol", "CC(COCC(C)O)O"],
+  ["Ethyl octadec-9-enoate", "Ethyl octadec-9-enoate", "CCCCCCCCC=CCCCCCCCC(=O)OCC"],
+  ["Diethylene Glycol Monoethyl Ether", "Diethylene Glycol Monoethyl Ether", "CCOCCOCCO"],
+  ["Isopropyl Stearate", "Isopropyl Stearate", "CCCCCCCCCCCCCCCCCC(=O)OC(C)C"],
+  ["Triethylene Glycol", "Triethylene Glycol", "C(COCCOCCO)O"],
+  ["Lauric acid diethanolamide", "Lauric acid diethanolamide", "CCCCCCCCCCCC(=O)N(CCO)CCO"],
+  ["2,2',4,4'-Tetrahydroxybenzophenone", "2,2',4,4'-Tetrahydroxybenzophenone", "C1=CC(=C(C=C1O)O)C(=O)C2=C(C=C(C=C2)O)O"],
+  ["9-Octadecenoic acid, 12-hydroxy-, methyl ester", "9-Octadecenoic acid, 12-hydroxy-, methyl ester", "CCCCCCC(CC=CCCCCCCCC(=O)OC)O"],
+  ["Bis(2-ethylhexyl) but-2-enedioate", "Bis(2-ethylhexyl) but-2-enedioate", "CCCCC(CC)COC(=O)C=CC(=O)OCC(CC)CCCC"],
+  ["Butyl 9-octadecenoate", "Butyl 9-octadecenoate", "CCCCCCCCC=CCCCCCCCC(=O)OCCCC"],
+  ["6-Aminohexane-1,2,3,4,5-pentol", "6-Aminohexane-1,2,3,4,5-pentol", "C(C(C(C(C(CO)O)O)O)O)N"],
+  ["beta,beta-Carotene-4,4'-dione", "beta,beta-Carotene-4,4'-dione", "CC1=C(C(CCC1=O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(=O)CCC2(C)C)C)C)C"],
+  ["Cetyl Palmitate", "Cetyl Palmitate", "CCCCCCCCCCCCCCCCOC(=O)CCCCCCCCCCCCCCC"],
+  ["Terpinen-4-ol", "Terpinen-4-ol", "CC1=CCC(CC1)(C(C)C)O"],
+  ["Levulinic Acid", "Levulinic Acid", "CC(=O)CCC(=O)O"],
+  ["Cetyl Acetate", "Cetyl Acetate", "CCCCCCCCCCCCCCCCOC(=O)C"],
+  ["Dicaprylyl Ether", "Dicaprylyl Ether", "CCCCCCCCOCCCCCCCC"],
+  ["Heptyl p-hydroxybenzoate", "Heptyl p-hydroxybenzoate", "CCCCCCCOC(=O)C1=CC=C(C=C1)O"],
+  ["Dodecyldimethylamine oxide", "Dodecyldimethylamine oxide", "CCCCCCCCCCCC[N+](C)(C)[O-]"],
+  ["Myristyl Myristate", "Myristyl Myristate", "CCCCCCCCCCCCCCOC(=O)CCCCCCCCCCCCC"],
+  ["1-Octen-3-Ol", "1-Octen-3-Ol", "CCCCCC(C=C)O"],
+  ["Hexadecyl phosphate", "Hexadecyl phosphate", "CCCCCCCCCCCCCCCCOP(=O)(O)O"],
+  ["2-Octyldodecanol", "2-Octyldodecanol", "CCCCCCCCCCC(CCCCCCCC)CO"],
+  ["16-Methylheptadecanoic Acid", "16-Methylheptadecanoic Acid", "CC(C)CCCCCCCCCCCCCCC(=O)O"],
+  ["Diisopropyl Adipate", "Diisopropyl Adipate", "CC(C)OC(=O)CCCCC(=O)OC(C)C"],
+  ["2-Methylundecane", "2-Methylundecane", "CCCCCCCCCC(C)C"],
+  ["Diisopropyl Sebacate", "Diisopropyl Sebacate", "CC(C)OC(=O)CCCCCCCCC(=O)OC(C)C"],
+  ["Monostearin", "Monostearin", "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O"],
+  ["Glycol monostearate", "Glycol monostearate", "CCCCCCCCCCCCCCCCCC(=O)OCCO"],
+  ["2,6-Di-tert-butyl-4-methylphenol", "2,6-Di-tert-butyl-4-methylphenol", "CC1=CC(=C(C(=C1)C(C)(C)C)O)C(C)(C)C"],
+  ["2,3-Dihydroxypropyl octadec-9-enoate", "2,3-Dihydroxypropyl octadec-9-enoate", "CCCCCCCCC=CCCCCCCCC(=O)OCC(CO)O"],
+  ["Glyceryl dioleate", "Glyceryl dioleate", "CCCCCCCCC=CCCCCCCCC(=O)OCC(COC(=O)CCCCCCCC=CCCCCCCCC)O"],
+  ["N,N-bis(2-hydroxyethyl)octadeca-9,12-dienamide", "N,N-bis(2-hydroxyethyl)octadeca-9,12-dienamide", "CCCCCC=CCC=CCCCCCCCC(=O)N(CCO)CCO"],
+  ["Isostearyl Neopentanoate", "Isostearyl Neopentanoate", "CC(C)CCCCCCCCCCCCCCCOC(=O)C(C)(C)C"],
+  ["Diglycerin", "Diglycerin", "C(C(COCC(CO)O)O)O"],
+  ["Cetearyl Ethylhexanoate", "Cetearyl Ethylhexanoate", "CCCCCCCCCCCCCCCCOC(=O)C(CC)CCCC"],
+  ["4-O-Hexopyranosylhexonic acid", "4-O-Hexopyranosylhexonic acid", "C(C1C(C(C(C(O1)OC(C(CO)O)C(C(C(=O)O)O)O)O)O)O)O"],
+  ["Glycol Distearate", "Glycol Distearate", "CCCCCCCCCCCCCCCCCC(=O)OCCOC(=O)CCCCCCCCCCCCCCCCC"],
+  ["1,2-Dibromo-2,4-dicyanobutane", "1,2-Dibromo-2,4-dicyanobutane", "C(CC(CBr)(C#N)Br)C#N"],
+  ["3-Iodo-2-propynyl butylcarbamate", "3-Iodo-2-propynyl butylcarbamate", "CCCCNC(=O)OCC#CI"],
+  ["Stearamidopropyl Dimethylamine", "Stearamidopropyl Dimethylamine", "CCCCCCCCCCCCCCCCCC(=O)NCCCN(C)C"],
+  ["Decyl Glucoside", "Decyl Glucoside", "CCCCCCCCCCOC1C(C(C(C(O1)CO)O)O)O"],
+  ["Glyceryl Tribehenate", "Glyceryl Tribehenate", "CCCCCCCCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCCCCCC"],
+  ["Isostearyl Alcohol EX", "Isostearyl Alcohol EX", "CC(C)CCCCCCCCCCCCCCCO"],
+  ["Antioxidant 1010", "Antioxidant 1010", "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)CCC(=O)OCC(COC(=O)CCC2=CC(=C(C(=C2)C(C)(C)C)O)C(C)(C)C)(COC(=O)CCC3=CC(=C(C(=C3)C(C)(C)C)O)C(C)(C)C)COC(=O)CCC4=CC(=C(C(=C4)C(C)(C)C)O)C(C)(C)C"],
+  ["Tricaprin", "Tricaprin", "CCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCC)OC(=O)CCCCCCCCC"],
+  ["Methylpropanediol", "Methylpropanediol", "CC(CO)CO"],
+  ["Monostearyl phosphate", "Monostearyl phosphate", "CCCCCCCCCCCCCCCCCCOP(=O)(O)O"],
+  ["Heptaethylene glycol dodecyl ether", "Heptaethylene glycol dodecyl ether", "CCCCCCCCCCCCOCCOCCOCCOCCOCCOCCOCCO"],
+  ["Diisostearyl Malate", "Diisostearyl Malate", "CC(C)CCCCCCCCCCCCCCCOC(=O)CC(C(=O)OCCCCCCCCCCCCCCCC(C)C)O"],
+  ["Hydroxytyrosol", "Hydroxytyrosol", "C1=CC(=C(C=C1CCO)O)O"],
+  ["Triundecanoin", "Triundecanoin", "CCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCC)OC(=O)CCCCCCCCCC"],
+  ["Capryloyl Glycine", "Capryloyl Glycine", "CCCCCCCC(=O)NCC(=O)O"],
+  ["Octadec-9-en-1-yl docos-13-enoate", "Octadec-9-en-1-yl docos-13-enoate", "CCCCCCCCC=CCCCCCCCCCCCC(=O)OCCCCCCCCC=CCCCCCCCC"],
+  ["(c)(3/4)-Oryzanol;Gamma Oryzanol", "(c)(3/4)-Oryzanol;Gamma Oryzanol", "CC(CCC=C(C)C)C1CCC2(C1(CCC34C2CCC5C3(C4)CCC(C5(C)C)OC(=O)C=CC6=CC(=C(C=C6)O)OC)C)C"],
+  ["Liral", "Liral", "CC(C)(CCCC1=CCC(CC1)C=O)O"],
+  ["1,2-Hexanediol", "1,2-Hexanediol", "CCCCC(CO)O"],
+  ["Propylene Glycol Dicaprylate", "Propylene Glycol Dicaprylate", "CCCCCCCC(=O)OCC(C)OC(=O)CCCCCCC"],
+  ["Isopropyl Isostearate", "Isopropyl Isostearate", "CC(C)CCCCCCCCCCCCCCC(=O)OC(C)C"],
+  ["Dimethyl phenylbutanol", "Dimethyl phenylbutanol", "CC(CC(C)(C)C1=CC=CC=C1)O"],
+  ["Glyceryl Hydroxystearate", "Glyceryl Hydroxystearate", "CCCCCCCCCCCCCCCCC(C(=O)OC(CO)CO)O"],
+  ["Propylene Glycol Dicaprate", "Propylene Glycol Dicaprate", "CCCCCCCCCC(=O)OCC(C)OC(=O)CCCCCCCCC"],
+  ["Isooctadecanoic acid, monoester with 1,2-propanediol", "Isooctadecanoic acid, monoester with 1,2-propanediol", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(C)O"],
+  ["Glyceryl tri(2-ethylhexanoate)", "Glyceryl tri(2-ethylhexanoate)", "CCCCC(CC)C(=O)OCC(COC(=O)C(CC)CCCC)OC(=O)C(CC)CCCC"],
+  ["Erucical EG-20", "Erucical EG-20", "CCCCCCCCC=CCCCCCCCCCCCCOC(=O)CCCCCCCCCCCC=CCCCCCCCC"],
+  ["Edds", "Edds", "C(CNC(CC(=O)O)C(=O)O)NC(CC(=O)O)C(=O)O"],
+  ["Isoeicosane", "Isoeicosane", "CCCCCCCCCCCCCCCCCC(C)C"],
+  ["Rlm 45", "Rlm 45", "CCCCCCCCCCCCOCCOCC(=O)O"],
+  ["Ethylhexyl triazone", "Ethylhexyl triazone", "CCCCC(CC)COC(=O)C1=CC=C(C=C1)NC2=NC(=NC(=N2)NC3=CC=C(C=C3)C(=O)OCC(CC)CCCC)NC4=CC=C(C=C4)C(=O)OCC(CC)CCCC"],
+  ["Triisostearin", "Triisostearin", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCCCCCCC(C)C"],
+  ["1,4:3,6-Dianhydro-2,5-di-O-methylhexitol", "1,4:3,6-Dianhydro-2,5-di-O-methylhexitol", "COC1COC2C1OCC2OC"],
+  ["[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] dodecanoate", "[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] dodecanoate", "CCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O"],
+  ["Coco glucoside", "Coco glucoside", "CCCCCCCCCCCCOC1C(C(C(C(O1)CO)O)O)O"],
+  ["Pectin", "Pectin", "C1(C(C(OC(C1O)O)C(=O)O)O)O"],
+  ["beta-Cyclodextrin", "beta-Cyclodextrin", "C(C1C2C(C(C(O1)OC3C(OC(C(C3O)O)OC4C(OC(C(C4O)O)OC5C(OC(C(C5O)O)OC6C(OC(C(C6O)O)OC7C(OC(C(C7O)O)OC8C(OC(O2)C(C8O)O)CO)CO)CO)CO)CO)CO)O)O)O"],
+  ["Lycopene", "Lycopene", "CC(=CCCC(=CC=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC=C(C)CCC=C(C)C)C)C)C)C"],
+  ["Heptyl glucoside", "Heptyl glucoside", "CCCCCCCOC1C(C(C(C(O1)CO)O)O)O"],
+  ["Polyethylene Glycol Cetyl Ether", "Polyethylene Glycol Cetyl Ether", "CCCCCCCCCCCCCCCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCO"],
+  ["Glyceryl Isostearate", "Glyceryl Isostearate", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(CO)O"],
+  ["Phytantriol", "Phytantriol", "CC(C)CCCC(C)CCCC(C)CCCC(C)(C(CO)O)O"],
+  ["Glyceryl Diisostearate", "Glyceryl Diisostearate", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(CO)OC(=O)CCCCCCCCCCCCCCC(C)C"],
+  ["N-(3-Ethoxypropyl)-2,4-dihydroxy-3,3-dimethylbutanamide", "N-(3-Ethoxypropyl)-2,4-dihydroxy-3,3-dimethylbutanamide", "CCOCCCNC(=O)C(C(C)(C)CO)O"],
+  ["Steareth-2", "Steareth-2", "CCCCCCCCCCCCCCCCCCOCCOCCO"],
+  ["2-Octadecanoylaminooctadecane-1,3-diol", "2-Octadecanoylaminooctadecane-1,3-diol", "CCCCCCCCCCCCCCCCCC(=O)NC(CO)C(CCCCCCCCCCCCCCC)O"],
+  ["Lauryldimethylbetaine", "Lauryldimethylbetaine", "CCCCCCCCCCCC[N+](C)(C)CC(=O)[O-]"],
+  ["Npc82997", "Npc82997", "CC1(C=CC2=C(O1)C=CC3=C2OCC(C3)C4=C(C=C(C=C4)O)O)C"],
+  ["alpha-Glucosylrutin", "alpha-Glucosylrutin", "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)OC6C(C(C(C(O6)CO)O)O)O)O)O)O"],
+  ["Melanins", "Melanins", "CC1=C2C3=C(C4=CNC5=C(C(=O)C(=O)C(=C45)C3=CN2)C)C(=O)C1=O"],
+  ["Isostearyl lactate", "Isostearyl lactate", "CC(C)CCCCCCCCCCCCCCCOC(=O)C(C)O"],
+  ["Panthenol triacetate, (+-)-", "Panthenol triacetate, (+-)-", "CC(=O)OCCCNC(=O)C(C(C)(C)COC(=O)C)OC(=O)C"],
+  ["Anvaena", "Anvaena", "CC(C)C(C(=O)NC(C)C(=O)NC(CCC(=O)O)C(=O)NC(CC(=O)N)C(=O)NC(C)C(=O)O)NC(=O)C(CC(=O)N)NC(=O)C(C)N"],
+  ["[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] octanoate", "[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] octanoate", "CCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O"],
+  ["Cyclotetrapeptide-24 aminocyclohexane carboxylate", "Cyclotetrapeptide-24 aminocyclohexane carboxylate", "C1CCC2(CC1)C(=O)NC(C(=O)NCC(=O)NC(C(=O)NC(C(=O)N2)CC3=CC=CC=C3)CC(=O)O)CCCN=C(N)N"],
+  ["7-Methyloctyl 7-methyloctanoate", "7-Methyloctyl 7-methyloctanoate", "CC(C)CCCCCCOC(=O)CCCCCC(C)C"],
+  ["Polyglyceryl-2 Distearate", "Polyglyceryl-2 Distearate", "CCCCCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCCCC)O)O"],
+  ["Palmitoyl Pentapeptide-4", "Palmitoyl Pentapeptide-4", "CCCCCCCCCCCCCCCC(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(C(C)O)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O"],
+  ["Dicaprylyl Carbonate", "Dicaprylyl Carbonate", "CCCCCCCCOC(=O)OCCCCCCCC"],
+  ["Isopropyl lauroyl sarcosinate", "Isopropyl lauroyl sarcosinate", "CCCCCCCCCCCC(=O)N(C)CC(=O)OC(C)C"],
+  ["Pentapeptide-18", "Pentapeptide-18", "CC(C)CC(C(=O)O)NC(=O)C(CC1=CC=CC=C1)NC(=O)CNC(=O)C(C)NC(=O)C(CC2=CC=C(C=C2)O)N"],
+  ["Hexyl 2-(4-(diethylamino)-2-hydroxybenzoyl)benzoate", "Hexyl 2-(4-(diethylamino)-2-hydroxybenzoyl)benzoate", "CCCCCCOC(=O)C1=CC=CC=C1C(=O)C2=C(C=C(C=C2)N(CC)CC)O"],
+  ["Polyglyceryl-2 Diisostearate", "Polyglyceryl-2 Diisostearate", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCC(C)C)O)O"],
+  ["Acetyl hexapeptide-1", "Acetyl hexapeptide-1", "CCCCC(C(=O)NC(C)C(=O)NC(CC1=CN=CN1)C(=O)NC(CC2=CC=CC=C2)C(=O)NC(CCCN=C(N)N)C(=O)NC(CC3=CNC4=CC=CC=C43)C(=O)N)NC(=O)C"],
+  ["Hexapeptide-10", "Hexapeptide-10", "CCC(C)C(C(=O)NC(CCCCN)C(=O)NC(C(C)C)C(=O)NC(C)C(=O)NC(C(C)C)C(=O)O)NC(=O)C(CO)N"],
+  ["Palmitoyl Hexapeptide-12", "Palmitoyl Hexapeptide-12", "CCCCCCCCCCCCCCCC(=O)NC(C(C)C)C(=O)NCC(=O)NC(C(C)C)C(=O)NC(C)C(=O)N1CCCC1C(=O)NCC(=O)O"],
+  ["Decyloxazolidinone", "Decyloxazolidinone", "CCCCCCCCCCC1COC(=O)N1"],
+  ["Octyldodecyl Neopentanoate", "Octyldodecyl Neopentanoate", "CCCCCCCCCCC(CCCCCCCC)COC(=O)C(C)(C)C"],
+  ["Polyglyceryl-3 Distearate", "Polyglyceryl-3 Distearate", "CCCCCCCCCCCCCCCCCC(=O)OCC(COCC(COCC(COC(=O)CCCCCCCCCCCCCCCCC)O)O)O"],
+  ["N~6~-Dodecanoyllysine", "N~6~-Dodecanoyllysine", "CCCCCCCCCCCC(=O)NCCCCC(C(=O)O)N"],
+  ["Isostearyl Palmitate", "Isostearyl Palmitate", "CCCCCCCCCCCCCCCC(=O)OCCCCCCCCCCCCCCCC(C)C"],
+  ["Biotinoyl tripeptide-1", "Biotinoyl tripeptide-1", "C1C2C(C(S1)CCCCC(=O)NCC(=O)NC(CC3=CN=CN3)C(=O)NC(CCCCN)C(=O)O)NC(=O)N2"],
+  ["Idealift", "Idealift", "CCCCCCCCCCCCCCCCOC(=O)C(CCCN=C(N)N)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C"],
+  ["Pentapeptide-3", "Pentapeptide-3", "CC(C(=O)N)NC(=O)C1CCCN1C(=O)C(CCCN=C(N)N)NC(=O)C2CCCN2C(=O)CN"],
+  ["Acetyl tetrapeptide-9", "Acetyl tetrapeptide-9", "CC(C)C(C(=O)NC(CC1=CN=CN1)C(=O)O)NC(=O)C(CC(=O)O)NC(=O)C(CCC(=O)N)NC(=O)C"],
+  ["Acetyl tetrapeptide-5", "Acetyl tetrapeptide-5", "CC(=O)NCCC(=O)NC(CC1=CN=CN1)C(=O)NC(CO)C(=O)NC(CC2=CN=CN2)C(=O)O"],
+  ["Acetyl tetrapeptide-3", "Acetyl tetrapeptide-3", "CC(=O)NC(CCCCN)C(=O)NCC(=O)NC(CC1=CN=CN1)C(=O)NC(CCCCN)C(=O)N"],
+  ["Polyglyceryl-2 Triisostearate", "Polyglyceryl-2 Triisostearate", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCCCCCCC(C)C)O"],
+  ["N(6)-(Octanoyl)lysine", "N(6)-(Octanoyl)lysine", "CCCCCCCC(=O)NCCCCC(C(=O)O)N"],
+  ["5-O-?-D-Glucopyranosyl-D-xylitol", "5-O-?-D-Glucopyranosyl-D-xylitol", "C(C1C(C(C(C(O1)OCC(C(C(CO)O)O)O)O)O)O)O"],
+  ["Kojic acid dipalmitate", "Kojic acid dipalmitate", "CCCCCCCCCCCCCCCC(=O)OCC1=CC(=O)C(=CO1)OC(=O)CCCCCCCCCCCCCCC"],
+  ["Hexapeptide-9", "Hexapeptide-9", "C1CC(N(C1)C(=O)CN)C(=O)NC(CCC(=O)N)C(=O)NCC(=O)N2CCCC2C(=O)NC(CCC(=O)N)C(=O)O"],
+  ["Sorbitan monooctadecanoate", "Sorbitan monooctadecanoate", "CCCCCCCCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O"],
+  ["Octapeptide-2", "Octapeptide-2", "CC(C)CC(C(=O)NC(CCCCN)C(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(CCC(=O)O)C(=O)NC(C(C)O)C(=O)NC(CCC(=O)N)C(=O)O)NC(=O)C(CCCCN)N"],
+  ["Acetyl tetrapeptide-15", "Acetyl tetrapeptide-15", "CC(=O)NC(CC1=CC=C(C=C1)O)C(=O)N2CCCC2C(=O)NC(CC3=CC=CC=C3)C(=O)NC(CC4=CC=CC=C4)C(=O)N"],
+  ["Rtbwwwvnzwfnbv-uhfffaoysa-N", "Rtbwwwvnzwfnbv-uhfffaoysa-N", "C=CCCCCCCCCC(=O)NC(CC1=CC=CC=C1)C(=O)O"],
+  ["Isostearyl Hydroxystearate", "Isostearyl Hydroxystearate", "CCCCCCC(CCCCCCCCCCC(=O)OCCCCCCCCCCCCCCCC(C)C)O"],
+  ["2-Octyldodecyl 5-oxopyrrolidine-2-carboxylate", "2-Octyldodecyl 5-oxopyrrolidine-2-carboxylate", "CCCCCCCCCCC(CCCCCCCC)COC(=O)C1CCC(=O)N1"],
+  ["Glucam E-10", "Glucam E-10", "COC1C(C(C(C(O1)COCCO)OCCO)OCCO)OCCO"],
+  ["Dihydroabietyl behenate", "Dihydroabietyl behenate", "CCCCCCCCCCCCCCCCCCCCCC(=O)OCC1(CCCC2(C1CCC3C2CCC(C3)C(C)C)C)C"],
+  ["Octyldodecyl Octyldodecanoate", "Octyldodecyl Octyldodecanoate", "CCCCCCCCCCCC(CCCCCCCC)OC(=O)C(CCCCCCCC)CCCCCCCCCC"],
+  ["3-((2-Acetamidoacetyl)amino)propanoic acid", "3-((2-Acetamidoacetyl)amino)propanoic acid", "CC(=O)NCC(=O)NCCC(=O)O"],
+  ["Hexapeptide-11", "Hexapeptide-11", "CC(C)C(C(=O)NC(C)C(=O)N1CCCC1C(=O)NC(CC2=CC=CC=C2)C(=O)N3CCCC3C(=O)O)NC(=O)C(CC4=CC=CC=C4)N"],
+  ["N-ACETYLNEURAMINYL-alpha-(2-->6)-LACTOSE", "N-ACETYLNEURAMINYL-alpha-(2-->6)-LACTOSE", "CC(=O)NC1C(CC(OC1C(C(CO)O)O)(C(=O)O)OC2C(C(OC(C2O)OC(C(CO)O)C(C(C=O)O)O)CO)O)O"],
+  ["Deoxyribonucleic Acid", "Deoxyribonucleic Acid", "C1C(C(OC1N)COP(=O)(O)OC2CC(OC2COP(=O)(O)OC3CC(OC3CO)N)N)O"],
+  ["Isocetyl Behenate", "Isocetyl Behenate", "CCCCCCCCCCCCCCCCCCCCCC(=O)OCCCCCCCCCCCCCC(C)C"],
+  ["Acetyl RHH(Cit)", "Acetyl RHH(Cit)", "CC(=O)NC(CCCN=C(N)N)C(=O)NC(CC1=CN=CN1)C(=O)NC(CC2=CN=CN2)C(=O)NC(CCCNC(=O)N)C(=O)O"],
+  ["Octadec-9-EN-1-YL 2-hydroxypropanoate", "Octadec-9-EN-1-YL 2-hydroxypropanoate", "CCCCCCCCC=CCCCCCCCCOC(=O)C(C)O"],
+  ["Vitamin C monostearate", "Vitamin C monostearate", "CCCCCCCCCCCCCCCCCC(=O)OCC(C1C(=C(C(=O)O1)O)O)O"],
+  ["Ascorbyl Dipalmitate", "Ascorbyl Dipalmitate", "CCCCCCCCCCCCCCCC(=O)OCC(C1C(=C(C(=O)O1)OC(=O)CCCCCCCCCCCCCCC)O)O"],
+  ["Methyl undecenoyl leucinate", "Methyl undecenoyl leucinate", "CC(C)CC(C(=O)OC)NC(=O)CCCCCCCCC=C"],
+  ["Subtilisin", "Subtilisin", "CCCCCCCCC1CC(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2CCCC2C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N1)C(C)O)CO)CCC(=O)O)CC(=O)N)CC3=CC=C(C=C3)O)CC(=O)N"],
+  ["Glucam P-20", "Glucam P-20", "COC1C(C(C(C(O1)COCCCO)OCCCO)OCCCO)OCCCO"],
+  ["Acetyl Hexapeptide-39", "Acetyl Hexapeptide-39", "CCC(C)C(C(=O)NC(CC1=CC=C(C=C1)O)C(=O)NC(C(C)C)C(=O)NC(C)C(=O)NC(C(C)O)C(=O)N)NC(=O)C(CO)NC(=O)C"],
+  ["Methyl Undecylenoyl Dipeptide-16", "Methyl Undecylenoyl Dipeptide-16", "CC(C)CC(C(=O)NC(CC(C)C)C(=O)OC)NC(=O)CCCCCCCCC=C"],
+  ["Pyridoxine dipalmitate", "Pyridoxine dipalmitate", "CCCCCCCCCCCCCCCC(=O)OC1=CN=C(C(=C1OC(=O)CCCCCCCCCCCCCCC)O)C"],
+  ["Ascorbyl Tocopheryl Maleate", "Ascorbyl Tocopheryl Maleate", "CC1=C(C(=C(C2=C1OC(CC2)(C)CCCC(C)CCCC(C)CCCC(C)C)C)OC(=O)C=CC(=O)OC3=C(C(OC3=O)C(CO)O)O)C"],
+  ["Acetyl hexapeptide-3", "Acetyl hexapeptide-3", "CC(=O)NC(CCC(=O)O)C(=C)NC(CCC(=O)O)C(=O)NC(CCSC)C(=O)NC(CCC(=O)N)C(=O)NC(CCCN=C(N)N)C(=O)NC(CCCN=C(N)N)C(=O)N"],
+  ["Acetyl octapeptide-3", "Acetyl octapeptide-3", "CC(C(=O)NC(CC(=O)O)C(=O)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCC(=O)N)NC(=O)C(CCSC)NC(=O)C(CCC(=O)O)NC(=C)C(CCC(=O)O)NC(=O)C"],
+  ["Caprooyl tetrapeptide-3", "Caprooyl tetrapeptide-3", "CCCCCC(=O)NCC(=O)NC(CCC(=O)N)C(=O)N1CCCC1C(=O)NC(CCCN=C(N)N)C(=O)O"],
+  ["Acetylarginyltryptophyl diphenylglycine", "Acetylarginyltryptophyl diphenylglycine", "CC(=O)NC(CCCN=C(N)N)C(=O)NC(CC1=CNC2=CC=CC=C21)C(=O)NC(C3=CC=CC=C3)C(=O)NC(C4=CC=CC=C4)C(=O)O"],
+  ["Crill 6", "Crill 6", "CC(C)CCCCCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O"],
+  ["Methoxycinnamidopropyl Hydroxysultaine", "Methoxycinnamidopropyl Hydroxysultaine", "C[N+](C)(CCCNC(=O)C=CC1=CC=C(C=C1)OC)CC(CS(=O)(=O)[O-])O"],
+  ["Ambuchem-CR", "Ambuchem-CR", "CCCCCCCCCCCCCCCCOC(=O)CCCCCCCC=CCC(CCCCCC)O"],
+  ["Pal-KTSKS", "Pal-KTSKS", "CCCCCCCCCCCCCCCC(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(CO)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O"],
+  ["Methyl Glucose Dioleate", "Methyl Glucose Dioleate", "CCCCCCCCC=CCCCCCCCC(=O)OC(C(C(CO)O)O)C(C(=O)C)OC(=O)CCCCCCCC=CCCCCCCCC"],
+  ["Acetyl tetrapeptide-2", "Acetyl tetrapeptide-2", "CC(C)C(C(=O)NC(CC1=CC=C(C=C1)O)C(=O)O)NC(=O)C(CC(=O)O)NC(=O)C(CCCCN)NC(=O)C"],
+  ["Acetyl tetrapeptide-11", "Acetyl tetrapeptide-11", "CC(C)CC(C(=O)O)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C2CCCN2C(=O)C3CCCN3C(=O)C"],
+  ["Panadoxine P", "Panadoxine P", "CC1=NC=C(C2=C1OP(=O)(OC2)O)CO"],
+  ["Palmitoyl Dipeptide-10", "Palmitoyl Dipeptide-10", "CCCCCCCCCCCCCCCC(=O)NC(C)C(=O)NC(CC1=CN=CN1)C(=O)O"],
+  ["Acetyl sh-Heptapeptide-1", "Acetyl sh-Heptapeptide-1", "CC(C(C(=O)NCC(=O)NC(CCC(=O)O)C(=O)NC(CC1=CC=CC=C1)C(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C(CC(=O)O)NC(=O)C)O"],
+  ["Acetyl heptapeptide-4", "Acetyl heptapeptide-4", "CC(C(=O)O)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCC(=O)N)NC(=O)C(CCSC)NC(=O)C(CCC(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C"],
+  ["PPG-3 benzyl ether myristate", "PPG-3 benzyl ether myristate", "CCCCCCCCCCCCCC(=O)OCC(C)OCC(C)OCC(C)OCC1=CC=CC=C1"],
+  ["Acetyl hexapeptide 38", "Acetyl hexapeptide 38", "CC(C)C(C(=O)NC(C(C)C)C(=O)NC(C(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NC(C(C)O)C(=O)O)NC(=O)C(CO)NC(=O)C"],
+  ["Delisens", "Delisens", "CC(C)C(C(=O)O)NC(=O)C(CC1=CN=CN1)NC(=O)C(CC2=CC=CC=C2)NC(=O)C(CC3=CNC4=CC=CC=C43)NC(=O)C(CC5=CC=CC=C5)NC(=O)C(CC6=CC=CC=C6)NC(=O)C"],
+  ["C16-18 alkyl glycosides", "C16-18 alkyl glycosides", "C1CN2CN(C(C3=C(C(=CC=C3)F)OCC=C1)C4=CC=CC=C4)N5C=CC(=O)C(=C5C2=O)O"],
+  ["Myristoyl tetrapeptide Ala-Ala-Pro-Val", "Myristoyl tetrapeptide Ala-Ala-Pro-Val", "CCCCCCCCCCCCCC(=O)NC(C)C(=O)NC(C)C(=O)N1CCCC1C(=O)NC(C(C)C)C(=O)O"],
+  ["Acetyl Dipeptide-3 Aminohexanoate", "Acetyl Dipeptide-3 Aminohexanoate", "CC(C(=O)O)NC(=O)CCCCCNC(=O)C(CCCN=C(N)N)NC(=O)C"],
+  ["Acetyl hexapeptide-37", "Acetyl hexapeptide-37", "CC(C(=O)NCC(=O)NCC(=O)N1CCCC1C(=O)N)NC(=O)C2CCCN2C(=O)C(CO)NC(=O)C"],
+  ["Dihydroxyphenyl benzimidazole carboxylic acid", "Dihydroxyphenyl benzimidazole carboxylic acid", "C1=CC=C(C=C1)C2=C3C(=CC(=C2O)O)NC(=N3)C(=O)O"],
+  ["Tenefrin", "Tenefrin", "CCCCCCCCCCCCCCCC(=O)NC(CC1=CN=CN1)C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)ON"],
+  ["Kttks", "Kttks", "CC(C(C(=O)NC(C(C)O)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O)NC(=O)C(CCCCN)N)O"],
+  ["pal-LSVD", "pal-LSVD", "CCCCCCCCCCCCCCCC(=O)NC(CC(C)C)C(=O)NC(CO)C(=O)NC(C(C)C)C(=O)NC(CC(=O)O)C(=O)O"],
+  ["Pal-GPKG", "Pal-GPKG", "CCCCCCCCCCCCCCCC(=O)NCC(=O)N1CCCC1C(=O)NC(CCCCN)C(=O)NCC(=O)O"],
+  ["Biotinoyl Hexapeptide-2 Amide", "Biotinoyl Hexapeptide-2 Amide", "CC(C(=O)NC(CC1=CNC2=CC=CC=C21)C(=O)NC(CC3=CC=CC=C3)C(=O)NC(CCCCN)C(=O)N)NC(=O)C(CC4=CNC5=CC=CC=C54)NC(=O)C(CC6=CN=CN6)NC(=O)CCCCC7C8C(CS7)NC(=O)N8"],
+  ["Acetyl Hexapeptide-51 Amide", "Acetyl Hexapeptide-51 Amide", "CC(C)CC(C(=O)NC(CCC(=O)N)C(=O)NC(C(C)C)C(=O)N)NC(=O)C(CCCCN)NC(=O)C(CCC(=O)O)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C"],
+  ["Myristoyl Pentapeptide-8", "Myristoyl Pentapeptide-8", "CCCCCCCCCCCCCC(=O)NCC(=O)NC(CCCN=C(N)N)C(=O)NC(CCCCN)C(=O)NCC(=O)NC(CC(=O)O)C(=O)N"],
+  ["Myristoyl tripeptide-31", "Myristoyl tripeptide-31", "CCCCCCCCCCCCCC(=O)NCC(=O)NC(CC(C)C)C(=O)NC(CC1=CC=CC=C1)C(=O)O"]
 ];
 /* INGREDIENTS:END */
 
@@ -613,6 +951,29 @@ function registerMeasured(toxTable) {
     /* a compound that kills cells lowers the signal; that is not antagonism
        and it must not be allowed to teach the read-across */
     if (read.cytotoxic && read.verdict === 'antagonist') continue;
+    /* Nor can something that does not fit the site.
+     *
+     * Growing the dictionary let four new compounds into the pool on the
+     * strength of a Tox21 verdict alone: cytidine (a nucleoside), capric
+     * acid (a C10 fatty acid), gamma-oryzanol and lycopene (615 and 629
+     * A^3, both larger than the cavity). Capric acid then taught every
+     * long-chain lipid in the cosmetic list to read as a possible
+     * antagonist at similarity 0.24-0.30 - ceramide NP, sphingosine,
+     * phytosphingosine. A reporter number says a signal moved; it does
+     * not say the compound occupied the androgen pocket, and only
+     * something that could occupy it has anything to teach about shape. */
+    var pdesc = AR.computeDescriptors(mol);
+    if (AR.mcGowanVolume(mol) > POCKET_VOLUME) continue;
+    /* The AR site is a deep, enclosed, hydrophobic pocket, and every
+     * compound known to occupy it is a ring system of moderate
+     * lipophilicity. Requiring at least one ring and clogP >= 1 drops
+     * capric acid (no ring at all) and cytidine (clogP about -2), while
+     * keeping the polyphenols and parabens the pool exists for. Using
+     * the rule-based pocket verdict instead was tried and collapsed the
+     * pool to one compound - those rules are written around steroid
+     * anchors and call most non-steroids weak, which is exactly the
+     * unreliability already documented for them. */
+    if (!(pdesc.rings >= 1) || !(pdesc.clogp >= 1)) continue;
     var informative = read.informative;
     /* A verdict resting on one assay out of three, with the other two
      * inconclusive, is not enough to let a compound vote on its
@@ -2042,12 +2403,50 @@ function predict(smiles, options) {
     pocket.oversize = true;
     pocket.notes = (pocket.notes || []).concat(
       '분자 부피 ' + Math.round(volume) + ' Å³가 기준 ' + POCKET_VOLUME +
-      ' Å³를 넘습니다. 이 기준은 <b>측정된 공동 부피가 아니라 경험적 컷</b>입니다 — ' +
-      'Tox21 판정이 있는 94종에서 이 선을 넘는 8종이 하나도 활성이 아니었고, ' +
-      '380~420 Å³ 어디에 놓아도 결과가 같습니다. 다만 그 평탄구간은 ' +
-      '활성 최대 376 Å³과 비활성 최소 387 Å³ 사이 11 Å³ 틈이 만든 것이라 ' +
-      '얇습니다. 아래 pKi는 들어가기 어려운 자리에 대한 유사도 추정이므로 ' +
+      ' Å³를 넘습니다. 이 기준은 <b>측정된 공동 부피가 아니라 경험적 컷</b>입니다. ' +
+      '사전이 94종일 때는 이 선을 넘는 것 중 활성이 하나도 없었지만, 201종에서는 ' +
+      '클로르헥시딘·감마오리자놀·라이코펜 3종이 활성입니다(셋 다 예측 pKi 5 미만이라 ' +
+      '이 규칙이 결정한 바는 없습니다). 지금 남는 주장은 더 좁습니다 — ' +
+      '<b>pKi 5 이상으로 결합이라 불릴 물질 중 이 선을 넘는 것은 콜레스테롤과 ' +
+      '베타시토스테롤뿐이고 둘 다 실측 비활성</b>이며, 진짜 결합체는 하나도 ' +
+      '잃지 않습니다. 아래 pKi는 들어가기 어려운 자리에 대한 추정이므로 ' +
       '읽지 마세요.');
+  }
+
+  /* A functional call on something that does not bind is not a weak
+   * answer, it is a meaningless one.
+   *
+   * Expanding the dictionary made this visible. Capric acid carries a
+   * measured antagonist verdict, so it entered the read-across pool, and
+   * every long-chain lipid that arrived with the cosmetic list matched it
+   * at 0.24-0.30 and inherited "길항제 가능성" - ceramide NP,
+   * phytosphingosine, sphingosine. All of them are refused by the pocket
+   * (결합 가능성 낮음, or over the volume cut), so the label was saying
+   * "this would antagonise if it bound, which it does not".
+   *
+   * Two fixes, at different places. The real cause was pool admission:
+   * capric acid should never have been teaching read-across, and that is
+   * handled where the pool is built. Here only the hard physical case is
+   * gated - a molecule larger than the cavity gets no functional call,
+   * because that one is a fact about size rather than a rule-based
+   * guess. Gating on the softer "결합 가능성 낮음" was tried and was far
+   * too broad: it silenced 278 of 538 compounds including fisetin and
+   * kaempferol, where the pocket rules are exactly the weak evidence.
+   * A measured Tox21 verdict is never gated - it is an observation. */
+  if (functionCall.tier !== 'measured' && functionCall.tier !== 'curated' &&
+      functionCall.label !== 'unknown' && pocket.oversize) {
+    functionCall = {
+      label: 'unknown', tier: 'unknown',
+      reason: '포켓에 결합할 근거가 없습니다 (' + pocket.verdict + '). ' +
+              '결합하지 않는 물질에 작용/길항을 붙이는 것은 의미가 없어 ' +
+              '판정하지 않습니다.',
+      support: 0, nearest: functionCall.nearest,
+      neighbours: functionCall.neighbours, evidence: functionCall.evidence,
+      weights: {}, refCount: functionCall.refCount,
+      refAntagonists: functionCall.refAntagonists,
+      measured: false, tox21: functionCall.tox21,
+      gatedByPocket: true
+    };
   }
 
   /* Keep the two verdicts from contradicting each other. The anchor rules

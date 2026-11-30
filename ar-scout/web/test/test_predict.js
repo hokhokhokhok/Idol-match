@@ -93,7 +93,6 @@ function run() {
     ['프탈레이트', 'matches several phthalates'],
     ['스테론', 'a fragment of many steroids'],
     /* the single-edit pass must not reach these either */
-    ['레조르시놀', 'the tail of the resorcinols'],
     ['에스트로', 'starts estrone, estradiol and estriol'],
     ['벤조페논', 'matches several benzophenones']
   ];
@@ -145,6 +144,9 @@ function run() {
     ['케르세틴', 'Quercetin'], ['퀘르세틴', 'Quercetin'],
     ['스피로놀락톤', 'Spironolactone'], ['스피로노락톤', 'Spironolactone'],
     ['페닐에틸레조르시놀', 'Phenylethyl resorcinol'],
+    /* resorcinol itself is now in the dictionary, so it must resolve -
+       it stopped being only the tail of other names */
+    ['레조르시놀', 'Resorcinol'], ['Resorcinol', 'Resorcinol'],
     ['Phenylethyl resorcinol', 'Phenylethyl resorcinol']
   ];
   let missed = 0;
@@ -304,16 +306,29 @@ function run() {
        (114%) came back at pKi 6.4 and sitosterol was called a possible
        antagonist, because the model matches the steroid scaffold and does
        not notice the C17 tail leaves no room. */
+    /* The claim this rule shipped with - "nothing above the cut is
+     * active" - held on 94 compounds and does not hold on 201. Three
+     * oversized compounds are measured active: chlorhexidine,
+     * gamma-oryzanol and lycopene. All three are predicted below pKi 5,
+     * so the rule never decided their fate.
+     *
+     * What survives is narrower and still true: among the compounds the
+     * tool would otherwise call binders, the only oversized ones are
+     * cholesterol and beta-sitosterol, both measured inactive, and no
+     * real binder is lost. That is what is checked. */
     const over = inactive.concat(active).filter(r => r.over);
-    const overActive = active.filter(r => r.over).length;
-    if (over.length >= 5 && overActive === 0) {
+    const lostActive = active.filter(r => r.over && r.pKi >= 5.0);
+    const caughtInactive = inactive.filter(r => r.over && r.pKi >= 5.0);
+    console.log(`        ${over.length} oversized; of those above pKi 5: ` +
+                `${caughtInactive.length} inactive caught, ${lostActive.length} active lost`);
+    if (!lostActive.length && caughtInactive.length >= 2) {
       pass++;
-      console.log(`  ok    ${'nothing oversized is active'.padEnd(34)} ` +
-                  `${over.length} compounds over the cavity, 0 active`);
+      console.log(`  ok    ${'the volume cut costs nothing'.padEnd(34)} ` +
+                  `removes ${caughtInactive.map(r => r.en).join(', ')}`);
     } else {
       fail++;
-      console.log(`  FAIL  ${overActive} of ${over.length} oversized compounds are active — ` +
-                  'the rule needs re-examining');
+      console.log(`  FAIL  volume rule drops ${lostActive.length} measured actives ` +
+                  `(${lostActive.map(r => r.en).join(', ')})`);
     }
     for (const name of ['Cholesterol', 'beta-Sitosterol']) {
       const e = PR.INGREDIENTS.filter(x => x[1] === name)[0];

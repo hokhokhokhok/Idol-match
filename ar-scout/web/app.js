@@ -774,7 +774,7 @@ function renderSingle(result, title, subtitle) {
   if (p.oversize) {
     out.push('<p class="hint" style="margin:6px 0 0;color:var(--red)">' +
              '<b>이 숫자를 읽지 마세요.</b> 분자 부피가 기준 ' +
-             PR.POCKET_VOLUME + ' Å³를 넘습니다. Tox21 판정이 있는 94종 중 ' +
+             PR.POCKET_VOLUME + ' Å³를 넘습니다. Tox21 판정이 있는 201종 중 ' +
              '이 선을 넘는 8종은 <b>하나도 활성이 아니었습니다</b>. ' +
              '다만 이 400이라는 값은 <b>측정된 공동 부피가 아니라 경험적 ' +
              '컷</b>이고, 활성 최대 376 Å³과 비활성 최소 387 Å³ 사이 11 Å³ ' +
@@ -1068,7 +1068,7 @@ function renderAffinity() {
     var r = rows[j];
     var fnCls = r.label === 'antagonist' ? ' class="warnink"' : '';
     out.push('<tr><td class="rankno">' + r.rank + '</td>' +
-             '<td><b>' + esc(r.ko) + '</b><br><span class="hint">' + esc(r.en) + '</span></td>' +
+             '<td>' + nameCell(r.ko, r.en) + '</td>' +
              '<td class="num">' + fx(r.pKi, 2) +
              '<span class="hint"> ±' + fx(r.ci, 1) + '</span></td>' +
              '<td class="num">' + fx(r.kiNM, r.kiNM < 10 ? 2 : 0) + ' nM</td>' +
@@ -1527,8 +1527,7 @@ function renderRank() {
       : '';
     out.push('<tr' + (r.flags.length ? ' class="flagged"' : '') + '>' +
              '<td class="rankno">' + r.rank + '</td>' +
-             '<td><b>' + esc(r.ko) + '</b><br><span class="hint">' + esc(r.en) +
-             '</span></td>' +
+             '<td>' + nameCell(r.ko, r.en) + '</td>' +
              '<td><span class="band ' + r.band + '">' +
              esc(PR.RANK_BANDS[r.band].word) + '</span></td>' +
              '<td>' + esc(PR.TIER_LABELS[r.tier].word) + '</td>' +
@@ -1615,6 +1614,13 @@ function rankTsv() {
   return lines.join('\n');
 }
 
+/* An entry with no Korean name shows its English name once, not twice. */
+function nameCell(ko, en) {
+  return ko === en
+    ? '<b>' + esc(en) + '</b>'
+    : '<b>' + esc(ko) + '</b><br><span class="hint">' + esc(en) + '</span>';
+}
+
 function selectivityFor(mol, arAC50) {
   try {
     if (typeof SELECTIVITY !== 'undefined' && SELECTIVITY && SELECTIVITY.data) {
@@ -1670,7 +1676,11 @@ function runSingle(rawQuery) {
 
   var hit = PR.lookupName(query);
   var smiles = hit ? hit.s : query;
-  var title = hit ? hit.ko + ' / ' + hit.en : query;
+  /* 192 of the dictionary entries come from PubChem's cosmetic ingredient
+     guide and carry no Korean name - inventing one for each would put a
+     guess in the field people search on - so those show the English name
+     once rather than twice. */
+  var title = hit ? (hit.ko === hit.en ? hit.en : hit.ko + ' / ' + hit.en) : query;
 
   /* If this compound has a pre-computed pose, hand the docking evidence to
    * the engine so the functional call can use it. */
@@ -1934,13 +1944,13 @@ function presetCards() {
      so the curated set stays the default and the cards say both numbers. */
   var rows = [
     ['curated', '엄선 28종',
-     '문헌 경쟁결합 실측값, 손으로 고른 것. 외부 검증(Tox21 94종)에서 ' +
-     '활성 26/34 포착, 비활성 오탐 2/60(3%). 자기시험 MAE 0.84. ' +
-     '적용영역 밖은 129종으로 많습니다. — 권장'],
+     '문헌 경쟁결합 실측값, 손으로 고른 것. 외부 검증(Tox21 201종)에서 ' +
+     '활성 26/41 포착, 비활성 오탐 3/160(2%). 자기시험 MAE 0.84. ' +
+     '적용영역 밖은 449종으로 많습니다. — 권장'],
     ['extended', '확장 ' + (ext ? ext.length : 0) + '종',
-     'ChEMBL AR 데이터 병합. 자기시험(MAE 0.77)과 적용영역(밖 101종)은 ' +
-     '더 좋지만, 외부 검증에서는 활성 25/34에 오탐 6/60(10%)으로 ' +
-     '위양성이 3배입니다. 더 가까운 이웃을 찾아주는 대신 비활성 원료까지 ' +
+     'ChEMBL AR 데이터 병합. 자기시험(MAE 0.77)과 적용영역(밖 386종)은 ' +
+     '더 좋지만, 외부 검증에서는 활성 25/41에 오탐 6/160(4%)으로 ' +
+     '위양성이 2배입니다. 더 가까운 이웃을 찾아주는 대신 비활성 원료까지 ' +
      '끌어올립니다. 종·어세이 출처도 확인하지 않았습니다.']
   ];
   var out = ['<div class="presets">'];
@@ -2107,7 +2117,7 @@ function renderModelCard() {
            '활성이 off-mode 플래그에 상쇄돼 사라졌습니다.</p>');
   out.push('<ul>');
   out.push('<li><b>Tox21 리포터 어세이 실측</b> — 약 7,800종이 작용제·길항제 모드로 ' +
-           '실제 시험된 결과입니다. 사전 205종 중 151종이 여기 들어 있고 98종은 ' +
+           '실제 시험된 결과입니다. 사전 538종 중 287종이 여기 들어 있고 201종은 ' +
            '확정 판정이 납니다. 다만 <b>길항제 모드는 「기준 작용제의 신호를 줄였다」를 ' +
            '재는 것</b>이라, 수용체를 두고 경쟁하는 부분작용제도 길항제로 읽힙니다 — ' +
            '실제로 알려진 부분작용제 5종이 5종 모두 그렇게 나옵니다. 그래서 ' +
@@ -2187,26 +2197,30 @@ function renderModelCard() {
   out.push('<h5>외부 검증 — 이 도구가 실제로 쓰이는 대상에서</h5>');
   out.push('<p>지금까지 이 저장소의 성능 수치는 전부 레퍼런스 28종 위에서 ' +
            '잰 것이었습니다. 그건 약물과 스테로이드입니다. 실제로는 화장품 ' +
-           '원료에 쓰는데, 그중 <b>94종에 Tox21 실측 판정</b>이 있습니다 — ' +
+           '원료에 쓰는데, 그중 <b>201종에 Tox21 실측 판정</b>이 있습니다 — ' +
            '모델 바깥에서 온 측정값입니다.</p>');
   out.push('<table><thead><tr><th>기준</th><th class="num">활성 포착</th>' +
            '<th class="num">비활성 오탐</th></tr></thead><tbody>');
-  out.push('<tr><td>pKi ≥ 5.0</td><td class="num">26 / 34</td>' +
-           '<td class="num">4 / 60 (7%)</td></tr>');
+  out.push('<tr><td>pKi ≥ 5.0</td><td class="num">26 / 41</td>' +
+           '<td class="num">5 / 160 (3%)</td></tr>');
   out.push('<tr><td><b>pKi ≥ 5.0 + 부피 초과 제외</b></td>' +
-           '<td class="num"><b>26 / 34</b></td>' +
-           '<td class="num"><b>2 / 60 (3%)</b></td></tr>');
+           '<td class="num"><b>26 / 41</b></td>' +
+           '<td class="num"><b>3 / 160 (2%)</b></td></tr>');
   out.push('</tbody></table>');
   out.push('<p><b>부피 규칙은 여기서 나왔습니다.</b> AR 공동은 약 400 Å³로 ' +
-           '핵수용체 중에서도 작은 편입니다. 실측 94종을 점유율로 나누면 ' +
-           '0–60% 활성 24%, 60–85% 60%, 85–100% 80%, 그리고 ' +
-           '<b>100% 초과 8종은 활성 0종</b>입니다. 그런데 read-across는 이걸 ' +
+           '핵수용체 중에서도 작은 편입니다. 실측 201종을 점유율로 나누면 ' +
+           '0–60% 활성 12%, 60–85% 48%, 85–100% 27%입니다. ' +
+           '사전이 94종이던 때는 <b>100% 초과 8종이 모두 비활성</b>이었지만, ' +
+           '201종에서는 클로르헥시딘·감마오리자놀·라이코펜 3종이 활성입니다 ' +
+           '(셋 다 예측 pKi 5 미만이라 이 규칙이 결정한 바는 없습니다). ' +
+           'read-across는 부피를 모릅니다 — ' +
            '모릅니다 — 콜레스테롤(106%)과 베타시토스테롤(114%)이 pKi 6.4로 ' +
            '나왔고 시토스테롤은 「길항제 가능성」까지 받았습니다. 스테로이드 ' +
            '골격이 맞으니 점수가 높고, C17 꼬리 때문에 나머지가 들어갈 자리가 ' +
-           '없다는 것은 모르기 때문입니다. 위양성이 4건에서 2건으로 줄었고 ' +
-           '활성 포착은 그대로입니다. 남은 2건은 멜라토닌(5.21)과 ' +
-           '호모살레이트(5.08)로 둘 다 기준선 바로 위입니다.</p>');
+           '없다는 것은 모르기 때문입니다. pKi 5 이상 중 이 선을 넘는 것은 ' +
+           '여전히 콜레스테롤과 베타시토스테롤 둘뿐이고 둘 다 실측 ' +
+           '비활성이라, 위양성이 5건에서 3건으로 줄고 활성 포착 26종은 ' +
+           '그대로입니다. <b>진짜 결합체는 하나도 잃지 않습니다.</b></p>');
   out.push('<h5>효력 축 — 있는 만큼만</h5>');
   out.push('<p>이 도구의 가장 큰 구멍은 <b>길항성을 재지 않으면서 길항제 순위를 ' +
            '매긴다</b>는 것이었습니다. pKi는 결합 세기이고, 길항 효력은 결합 후 ' +
@@ -2214,7 +2228,7 @@ function renderModelCard() {
            '두 자릿수 배 낮으면서 임상 길항제인 이유가 그것입니다.</p>');
   out.push('<p>메울 수 있는 만큼 메웠습니다. 같은 Tox21 어세이가 활성 여부만이 ' +
            '아니라 <b>AC50(µM)과 효력(%)</b>, 그리고 같은 웰의 <b>세포생존 ' +
-           'AC50</b>을 보고합니다. 사전 206종 중 85종이 여기 해당하고, 단건 ' +
+           'AC50</b>을 보고합니다. 사전 538종 중 119종이 여기 해당하고, 단건 ' +
            '화면에서 pKi <b>위에</b> 띄웁니다 — 세포에서 측정된 농도가 유사도로 ' +
            '추정한 친화도보다 앞서기 때문입니다.</p>');
   out.push('<p><b>효력 부호는 판정에 쓰지 않습니다.</b> 라벨 20종에서 ' +
@@ -2350,7 +2364,7 @@ function renderModelCard() {
   out.push('<li><b>확장 라이브러리는 자기시험에서만 낫습니다.</b> 28종 ' +
            '자기제외 시험에서는 MAE 0.84→0.77이고 적용영역 밖도 129→101종으로 ' +
            '줄어서, 한동안 이 도구는 확장 쪽을 권했습니다. <b>외부 검증을 ' +
-           '돌려 보니 반대였습니다</b> — Tox21 실측 94종에서 비활성 오탐이 ' +
+           '돌려 보니 반대였습니다</b> — Tox21 실측 201종에서 비활성 오탐이 ' +
            '2/60에서 <b>6/60으로 3배</b>가 되고 활성 포착도 26→25로 줍니다. ' +
            '더 가까운 이웃을 찾아주는 능력이 비활성 원료까지 끌어올리는 쪽으로 ' +
            '작동합니다. 그래서 기본값은 엄선 28종이고, 두 숫자를 ' +

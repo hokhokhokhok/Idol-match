@@ -443,6 +443,57 @@ function run() {
       console.log(`  FAIL  pool is ${pool.length} from ${lib.length} + ${added}, ${shadowed} duplicated`);
     }
 
+    /* Nothing that cannot occupy the pocket may teach read-across.
+     *
+     * Growing the dictionary to 538 let four compounds into the pool on a
+     * Tox21 verdict alone: cytidine, capric acid, gamma-oryzanol and
+     * lycopene. Capric acid then taught every long-chain lipid in the
+     * cosmetic list to read as a possible antagonist at similarity
+     * 0.24-0.30 - ceramide NP, sphingosine, phytosphingosine. The pool
+     * now requires a ring and clogP >= 1, which is what an enclosed
+     * hydrophobic site demands of anything that occupies it. */
+    const implausible = ['Capric Acid', 'Cytidine', 'Lycopene', 'Lauric Acid',
+                         'Myristic Acid', 'Palmitic Acid', 'Stearic Acid'];
+    const inPool = {};
+    for (const e of pool) inPool[e.n] = 1;
+    const leaked2 = implausible.filter(n => inPool[n]);
+    if (!leaked2.length) {
+      pass++;
+      console.log(`  ok    ${'non-ligands do not teach'.padEnd(30)} ` +
+                  'no fatty acids or nucleosides in the pool');
+    } else {
+      fail++;
+      console.log(`  FAIL  teaching read-across: ${leaked2.join(', ')}`);
+    }
+
+    /* and the lipids they used to contaminate must come back clean */
+    for (const name of ['Ceramide NP', 'Sphingosine', 'Phytosphingosine']) {
+      const e = PR.INGREDIENTS.filter(x => x[1] === name)[0];
+      if (!e) continue;
+      const call = PR.predict(e[2], {}).functionCall;
+      if (call.label === 'antagonist') {
+        fail++;
+        console.log(`  FAIL  ${name} still reads as an antagonist ` +
+                    `(nearest ${call.nearest.toFixed(2)})`);
+      } else {
+        pass++;
+        console.log(`  ok    ${(name + ' is not an antagonist').padEnd(30)} ` +
+                    `${call.tier}/${call.label}`);
+      }
+    }
+
+    /* but the polyphenols the pool exists for must survive */
+    for (const name of ['Genistein', 'Apigenin', 'Resveratrol', 'Butylparaben']) {
+      if (!inPool[name]) {
+        fail++;
+        console.log(`  FAIL  ${name} dropped out of the pool — the filter is too tight`);
+      }
+    }
+    if (['Genistein', 'Apigenin', 'Resveratrol', 'Butylparaben'].every(n => inPool[n])) {
+      pass++;
+      console.log(`  ok    ${'the polyphenol coverage survives'.padEnd(30)} pool is ${pool.length}`);
+    }
+
     /* every measured entry must rest on at least two informative assays */
     const thin = pool.filter(e => e.measured && e.assays < 2);
     if (!thin.length) {
