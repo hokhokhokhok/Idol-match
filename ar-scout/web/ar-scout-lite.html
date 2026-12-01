@@ -3938,6 +3938,29 @@ function registerMeasured(toxTable) {
     /* a compound that kills cells lowers the signal; that is not antagonism
        and it must not be allowed to teach the read-across */
     if (read.cytotoxic && read.verdict === 'antagonist') continue;
+    /* Nor can something that does not fit the site.
+     *
+     * Growing the dictionary let four new compounds into the pool on the
+     * strength of a Tox21 verdict alone: cytidine (a nucleoside), capric
+     * acid (a C10 fatty acid), gamma-oryzanol and lycopene (615 and 629
+     * A^3, both larger than the cavity). Capric acid then taught every
+     * long-chain lipid in the cosmetic list to read as a possible
+     * antagonist at similarity 0.24-0.30 - ceramide NP, sphingosine,
+     * phytosphingosine. A reporter number says a signal moved; it does
+     * not say the compound occupied the androgen pocket, and only
+     * something that could occupy it has anything to teach about shape. */
+    var pdesc = AR.computeDescriptors(mol);
+    if (AR.mcGowanVolume(mol) > POCKET_VOLUME) continue;
+    /* The AR site is a deep, enclosed, hydrophobic pocket, and every
+     * compound known to occupy it is a ring system of moderate
+     * lipophilicity. Requiring at least one ring and clogP >= 1 drops
+     * capric acid (no ring at all) and cytidine (clogP about -2), while
+     * keeping the polyphenols and parabens the pool exists for. Using
+     * the rule-based pocket verdict instead was tried and collapsed the
+     * pool to one compound - those rules are written around steroid
+     * anchors and call most non-steroids weak, which is exactly the
+     * unreliability already documented for them. */
+    if (!(pdesc.rings >= 1) || !(pdesc.clogp >= 1)) continue;
     var informative = read.informative;
     /* A verdict resting on one assay out of three, with the other two
      * inconclusive, is not enough to let a compound vote on its
@@ -5375,6 +5398,42 @@ function predict(smiles, options) {
       '베타시토스테롤뿐이고 둘 다 실측 비활성</b>이며, 진짜 결합체는 하나도 ' +
       '잃지 않습니다. 아래 pKi는 들어가기 어려운 자리에 대한 추정이므로 ' +
       '읽지 마세요.');
+  }
+
+  /* A functional call on something that does not bind is not a weak
+   * answer, it is a meaningless one.
+   *
+   * Expanding the dictionary made this visible. Capric acid carries a
+   * measured antagonist verdict, so it entered the read-across pool, and
+   * every long-chain lipid that arrived with the cosmetic list matched it
+   * at 0.24-0.30 and inherited "길항제 가능성" - ceramide NP,
+   * phytosphingosine, sphingosine. All of them are refused by the pocket
+   * (결합 가능성 낮음, or over the volume cut), so the label was saying
+   * "this would antagonise if it bound, which it does not".
+   *
+   * Two fixes, at different places. The real cause was pool admission:
+   * capric acid should never have been teaching read-across, and that is
+   * handled where the pool is built. Here only the hard physical case is
+   * gated - a molecule larger than the cavity gets no functional call,
+   * because that one is a fact about size rather than a rule-based
+   * guess. Gating on the softer "결합 가능성 낮음" was tried and was far
+   * too broad: it silenced 278 of 538 compounds including fisetin and
+   * kaempferol, where the pocket rules are exactly the weak evidence.
+   * A measured Tox21 verdict is never gated - it is an observation. */
+  if (functionCall.tier !== 'measured' && functionCall.tier !== 'curated' &&
+      functionCall.label !== 'unknown' && pocket.oversize) {
+    functionCall = {
+      label: 'unknown', tier: 'unknown',
+      reason: '포켓에 결합할 근거가 없습니다 (' + pocket.verdict + '). ' +
+              '결합하지 않는 물질에 작용/길항을 붙이는 것은 의미가 없어 ' +
+              '판정하지 않습니다.',
+      support: 0, nearest: functionCall.nearest,
+      neighbours: functionCall.neighbours, evidence: functionCall.evidence,
+      weights: {}, refCount: functionCall.refCount,
+      refAntagonists: functionCall.refAntagonists,
+      measured: false, tox21: functionCall.tox21,
+      gatedByPocket: true
+    };
   }
 
   /* Keep the two verdicts from contradicting each other. The anchor rules
