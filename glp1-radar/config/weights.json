@@ -37,7 +37,8 @@
   "preprint": 10,
   "clinical_trial": 9,
   "conference_abstract": 6,
-  "news": 4
+  "news": 4,
+  "commentary": 5
  },
  "novelty": {
   "max": 15,
@@ -47,5 +48,23 @@
   "_comment": "핵심 질문 직접 근거 가산점 (총점 상한 100)",
   "head_to_head": 6,
   "weight_independent": 4
+ },
+ "ai_gate": {
+  "_comment": "AI가 판단한 종합 관련도가 min_relevance 미만이면 브리핑 기준점 아래로 내린다 (규칙 오탐 차단)",
+  "min_relevance": 40
+ },
+ "briefing_requires_axes": {
+  "_comment": "이 축 중 하나라도 규칙 매칭돼야 브리핑(Top 5·메일)에 오른다. D(일반 피부노화)만 걸린 항목은 D 탭·소재 워치에서만 보인다",
+  "axes": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "F"
+  ]
+ },
+ "title_match": {
+  "_comment": "제목만으로 핵심 축(briefing_requires_axes) 매칭되면 가산 — 초록에 지나가듯 언급한 논문과 구분",
+  "points": 10
  }
 }

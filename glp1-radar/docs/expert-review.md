@@ -74,9 +74,30 @@ MVP는 "GLP-1 × 피부"라는 주제를 잘 거르지만, 팀의 핵심 질문�
 - **데모 데이터 생성기**: `python scripts/make_demo.py` — 영업용 시연 데이터(샘플 표시)
 - **라이트/다크 테마 전환**, 인쇄 레이아웃
 
-## 4. 판매 전에 남은 일 (정직한 목록)
+## 4. 실데이터 파일럿 1차 결과 (2026-12-01, AI 요약 없이 규칙 기반만)
 
-1. 실제 API로 2주 파일럿 — 노이즈 비율·Top 5 유용도 측정 (현재 컨테이너는 수집 사이트 접속 차단으로 미검증)
+PubMed·ClinicalTrials.gov 30일 백필(2026-11-02 ~ 12-01)과 bioRxiv·medRxiv 7일 원본으로 측정.
+
+| 항목 | 1차(MVP 키워드) | 보정 후 |
+|---|---|---|
+| 하루 브리핑(12-01) 통과 항목 | 8건 중 관련 0건 (내장지방·흑색종·경피증·고혈압 등) | 오탐 해당 유형 모두 제거 (회귀 테스트로 고정) |
+| PubMed 30일 | — | 95건 통과: 핵심 축 33건(하루 ~1건), 일반 피부노화 62건은 참고용(Top 5 제외) |
+| 60점 이상 | — | 26건, 이 중 명확한 관련 약 60~65% (나머지는 GLP-1을 지나가듯 언급) |
+| ClinicalTrials.gov 1년 | 620건 중 60건 통과(대부분 주사 설명 "under the skin" 오탐) | 26건 통과, 상위는 GLP-1 감량 후 얼굴 볼륨·처짐(PLLA·Radiesse·SofWave)·탈모 영양제 임상 |
+| bioRxiv·medRxiv 7일 | 1,635건 중 0건 | 0건 — GLP-1 언급 자체가 6건, 피부 관련 없음 (정상) |
+
+찾아낸 핵심 문헌 예: GLP-1 RA and Facial Aging, Hair loss with semaglutide/tirzepatide (RCT 사후분석), Alopecia risk (FAERS),
+Cutaneous AE with semaglutide (메타분석), FACE framework, Panniculectomy in the GLP-1 era, dWAT adipogenesis(Wnt5b).
+
+보정 내용: 범용어("weight loss", "adipose tissue", "collagen", "skin laxity", "incretin", "face") 제거·한정, 피부암·자가면역 주제 제외,
+주사 설명 문구 무시, 제목 매칭 +10, 일반 피부노화(D만)는 참고용, AI 관련도 40 미만은 Top 5 제외, 논평·서신 근거 점수 하향, 정정·철회 공지 제외,
+ClinicalTrials.gov 수집 구간 상한 버그 수정.
+
+남은 한계: 규칙만으로는 "GLP-1을 지나가듯 언급한 논문"을 거를 수 없음 → AI 관련도 게이트가 필요. 두피 축(E) 배점 15점이라 탈모 임상은 규칙만으로 60점 근처.
+
+## 5. 판매 전에 남은 일 (정직한 목록)
+
+1. ANTHROPIC_API_KEY를 넣고 AI 포함 2주 파일럿 — Top 5 유용도·AI 요약 정확도 측정
 2. 공개 저장소 → **비공개 저장소 + 접근 제어 호스팅**(Cloudflare Access, Vercel 비밀번호 보호 등). 유료 고객 데이터를 공개 Pages에 둘 수 없음
 3. 특허·제품·트렌드 수집기(2단계)
 4. 이용약관: PubMed·bioRxiv 메타데이터 재배포 조건, AI 요약 면책 문구 확인

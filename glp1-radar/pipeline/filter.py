@@ -25,7 +25,7 @@ def tag_and_filter(items: list[dict], kw: Keywords) -> tuple[list[dict], dict]:
     kept: list[dict] = []
     stats = {"no_axis": 0, "excluded": 0}
     for it in items:
-        text = it.get("match_text") or f"{it.get('title', '')} {it.get('abstract', '')}"
+        text = kw.clean(it.get("match_text") or f"{it.get('title', '')} {it.get('abstract', '')}")
         axes = kw.match_axes(text)
         if not axes:
             stats["no_axis"] += 1
@@ -34,8 +34,11 @@ def tag_and_filter(items: list[dict], kw: Keywords) -> tuple[list[dict], dict]:
             stats["excluded"] += 1
             continue
         it["axes_matched"] = sorted(axes)
+        it["title_axes"] = sorted(kw.match_axes(it.get("title", "")))
         it["axis_evidence"] = axes
         it["models"] = kw.model_tags(text)
+        if it.get("type") == "trial" and "human" not in it["models"]:
+            it["models"].append("human")  # 임상시험은 사람 대상
         it["marker_groups"] = kw.marker_groups(text)
         it["drugs"] = kw.drugs(text)
         flags = kw.design_flags(text)

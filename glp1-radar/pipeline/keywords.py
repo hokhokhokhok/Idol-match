@@ -74,6 +74,12 @@ class Keywords:
         return cls(raw=raw, axes=axes)
 
     # ---- 로컬 판정 -------------------------------------------------------
+    def clean(self, text: str) -> str:
+        """매칭 전에 상투 문구(주사 방법 설명 등)를 지운다."""
+        for ph in (self.raw.get("ignore_phrases") or {}).get("phrases", []):
+            text = compile_term(ph).sub(" ", text)
+        return text
+
     def match_axes(self, text: str) -> dict[str, list[str]]:
         out = {}
         for key, axis in self.axes.items():
@@ -83,10 +89,11 @@ class Keywords:
         return out
 
     def is_excluded(self, text: str) -> bool:
-        ex = self.raw.get("exclude", {})
-        if not ex:
-            return False
-        return any_term(text, ex.get("if_any", [])) and not any_term(text, ex.get("unless_any", []))
+        for key in ("exclude", "exclude_topics"):
+            ex = self.raw.get(key) or {}
+            if ex and any_term(text, ex.get("if_any", [])) and not any_term(text, ex.get("unless_any", [])):
+                return True
+        return False
 
     def model_tags(self, text: str) -> list[str]:
         return [k for k, terms in self.raw.get("model_tags", {}).items() if any_term(text, terms)]

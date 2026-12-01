@@ -39,10 +39,23 @@ def score(item: dict, weights: dict) -> dict:
     wi = ai.get("weight_independent", item.get("weight_independent", "unclear")) == "yes"
     bonus_pts = (bonus_cfg.get("head_to_head", 0) if h2h else 0) + (bonus_cfg.get("weight_independent", 0) if wi else 0)
 
-    total = axis_pts + model_pts + marker_pts + evidence_pts + novelty_pts + bonus_pts
+    req = (weights.get("briefing_requires_axes") or {}).get("axes")
+    title_pts = 0
+    if set(item.get("title_axes") or []) & set(req or weights["axis"].keys()):
+        title_pts = (weights.get("title_match") or {}).get("points", 0)
+    bonus_pts += title_pts
+
+    total = int(min(100, axis_pts + model_pts + marker_pts + evidence_pts + novelty_pts + bonus_pts))
+    gate = weights.get("ai_gate", {}).get("min_relevance")
+    gated = gate is not None and "relevance" in ai and int(ai["relevance"]) < gate
+    reference_only = bool(req) and not (set(item.get("axes_matched") or []) & set(req))
+    if gated or reference_only:
+        total = min(total, weights["briefing_threshold"] - 1)
     return {
         "axis": axis,
-        "score": int(min(100, total)),
+        "score": total,
+        "gated": gated,
+        "reference_only": reference_only,
         "breakdown": {
             "axis": axis_pts,
             "model": model_pts,
@@ -59,5 +72,6 @@ def score(item: dict, weights: dict) -> dict:
 
 
 def prescore(item: dict, weights: dict) -> int:
-    """AI 호출 전 우선순위용 점수 (AI 결과 없이 계산)."""
-    return score({k: v for k, v in item.items() if k != "ai"}, weights)["score"]
+    """AI 호출 전 우선순위용 점수 (AI 결과 없이 계산). 핵심 축 항목을 일반 피부노화 항목보다 항상 앞에 둔다."""
+    s = score({k: v for k, v in item.items() if k != "ai"}, weights)
+    return s["score"] + (0 if s["reference_only"] else 1000)

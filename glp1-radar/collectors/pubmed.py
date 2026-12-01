@@ -111,7 +111,11 @@ def parse_xml(xml_bytes: bytes) -> list[dict]:
         mesh = [_text(m.find("DescriptorName")) for m in mc.findall("MeshHeadingList/MeshHeading")]
 
         lowered = {p.lower() for p in pub_types}
-        if "preprint" in lowered:
+        if lowered & {"published erratum", "retraction of publication", "expression of concern"}:
+            continue  # 정정·철회 공지는 수집하지 않음
+        if lowered & {"comment", "letter", "editorial"}:
+            evidence = "commentary"
+        elif "preprint" in lowered:
             evidence = "preprint"
         elif lowered & {"review", "systematic review", "meta-analysis"}:
             evidence = "review"

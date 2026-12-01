@@ -7,7 +7,7 @@
   var AXES = ["A", "B", "C", "D", "E", "F"];
   var TYPE_LABEL = { paper: "논문", preprint: "프리프린트", trial: "임상시험", patent: "특허", product: "제품" };
   var SOURCE_LABEL = { pubmed: "PubMed", biorxiv: "bioRxiv", medrxiv: "medRxiv", clinicaltrials: "ClinicalTrials.gov", ctgov: "ClinicalTrials.gov" };
-  var EVIDENCE_LABEL = { peer_reviewed: "피어리뷰", review: "리뷰", preprint: "프리프린트", clinical_trial: "임상 등록", conference_abstract: "학회 초록", news: "뉴스" };
+  var EVIDENCE_LABEL = { peer_reviewed: "피어리뷰", review: "리뷰", preprint: "프리프린트", clinical_trial: "임상 등록", conference_abstract: "학회 초록", commentary: "논평·서신", news: "뉴스" };
   var DESIGN_LABEL = { rct: "RCT", observational: "관찰연구", case_report: "증례", pharmacovigilance: "약물감시", in_vitro: "in vitro", ex_vivo: "ex vivo", animal: "동물", review: "리뷰", trial_registration: "임상 등록", other: "기타" };
   var MARKER_LABEL = { COL: "COL 콜라겐", MMP: "MMP·TIMP", SIRT1: "SIRT1", SENESCENCE: "노화·SASP", ELASTIC: "탄력 (ELN·FBN1)", HA: "히알루론산 (HAS2)", ADIPO: "지방생성 (PPARγ)", ENERGY: "AMPK·mTOR·NAD+" };
   var DIR = {
@@ -142,7 +142,7 @@
       ab.appendChild(dot); ab.appendChild(document.createTextNode(it.axis + " " + axisName(it.axis))); badges.appendChild(ab);
     }
     badges.appendChild(el("span", "badge", TYPE_LABEL[it.type] || it.type));
-    if (it.study_design && it.study_design !== "other") badges.appendChild(el("span", "badge", DESIGN_LABEL[it.study_design] || it.study_design));
+    if (it.study_design && ["other", "in_vitro", "ex_vivo", "animal"].indexOf(it.study_design) < 0) badges.appendChild(el("span", "badge", DESIGN_LABEL[it.study_design] || it.study_design));
     if (it.trial_status) badges.appendChild(el("span", "badge", it.trial_status));
     if (it.head_to_head) badges.appendChild(el("span", "badge flag", "직접 비교"));
     if (it.weight_independent === "yes") badges.appendChild(el("span", "badge flag", "체중 독립"));

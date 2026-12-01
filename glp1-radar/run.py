@@ -110,6 +110,8 @@ def run(args) -> dict:
                 "axis": s["axis"],
                 "score": s["score"],
                 "score_breakdown": s["breakdown"],
+                "reference_only": s["reference_only"],
+                "ai_gated": s["gated"],
                 "models": s["models"],
                 "marker_groups": s["marker_groups"],
                 "summary_ko": summary["summary_ko"],

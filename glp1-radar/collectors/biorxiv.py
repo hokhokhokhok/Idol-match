@@ -21,7 +21,7 @@ def fetch_server(server: str, start: date, end: date, max_pages: int = 60) -> li
     rows: list[dict] = []
     while pages < max_pages:
         url = f"{BASE}/{server}/{start.isoformat()}/{end.isoformat()}/{cursor}/json"
-        r = s.get(url, timeout=TIMEOUT)
+        r = s.get(url, timeout=90)  # api.biorxiv.org는 응답이 느릴 때가 많다
         r.raise_for_status()
         data = r.json()
         coll = data.get("collection") or []

@@ -85,15 +85,54 @@ def test_dedupe_prefers_pubmed_and_drops_seen():
 
 
 def test_score_uses_ai_fields():
+    W0 = {k: v for k, v in W.items() if k not in ("briefing_requires_axes", "ai_gate", "title_match")}
     item = {"axes_matched": ["D"], "models": [], "marker_groups": {"COL": ["COL1A1"]}, "evidence": "peer_reviewed"}
-    base = score(item, W)
+    base = score(item, W0)
     assert base["axis"] == "D" and base["score"] == 25 + 0 + 7 + 15 + 5
     item["ai"] = {"axis": "A", "model_category": "cell", "marker_groups": ["MMP"], "novelty": 12}
-    s = score(item, W)
+    s = score(item, W0)
     assert s["axis"] == "A" and s["score"] == 30 + 20 + 12 + 15 + 12
     item["ai"].update(head_to_head=True, weight_independent="yes")
-    s = score(item, W)
+    s = score(item, W0)
     assert s["breakdown"]["bonus"] == 10 and s["score"] == 99 and s["head_to_head"]
+
+
+def test_briefing_gates():
+    th = W["briefing_threshold"]
+    # D(일반 피부노화)만 걸린 항목은 브리핑 기준점 아래로
+    d_only = {"axes_matched": ["D"], "models": ["cell"], "marker_groups": {"COL": [1], "MMP": [1], "SIRT1": [1], "SENESCENCE": [1]}, "evidence": "peer_reviewed"}
+    s = score(d_only, W)
+    assert s["reference_only"] and s["score"] == th - 1
+    # 핵심 축 + 제목 매칭은 가산
+    core = {"axes_matched": ["E"], "title_axes": ["E"], "models": ["human"], "marker_groups": {}, "evidence": "peer_reviewed"}
+    s = score(core, W)
+    assert not s["reference_only"] and s["breakdown"]["bonus"] == W["title_match"]["points"] and s["score"] >= th
+    # AI가 관련도 낮다고 판단하면 기준점 아래로
+    core["ai"] = {"relevance": 10, "novelty": 15}
+    s = score(core, W)
+    assert s["gated"] and s["score"] == th - 1
+
+
+def test_live_noise_regressions():
+    noise = [
+        "Borderline and Malignant NRAS Q61-Driven Melanocytic Neoplasms with dermal CDKN2A loss",
+        "Visceral, not subcutaneous adipose tissue after bariatric surgery and weight loss",
+        "Obesity-related hypertension: incretin effects on vascular fibroblasts",
+        "Hepatic matrix collagen during semaglutide treatment",
+        "Radiofrequency for facial skin laxity",
+        "GLP-1 receptor agonists and cardiorenal outcomes; patients face high risk in diabetes",
+    ]
+    for t in noise:
+        axes = KW.match_axes(t)
+        assert not axes or KW.is_excluded(t), (t, axes)
+    keep = [
+        "GLP-1 Receptor Agonists and Facial Aging: Two Overlooked Mechanisms",
+        "Hair loss with semaglutide and tirzepatide: post-hoc safety data",
+        "Epidermal Wnt5b drives dermal white adipose tissue hyperplasia",
+        "Skin laxity after massive weight loss",
+    ]
+    for t in keep:
+        assert KW.match_axes(t) and not KW.is_excluded(t), t
 
 
 def test_fixture_run_end_to_end(tmp_path, monkeypatch):

@@ -10,11 +10,11 @@ log = logging.getLogger(__name__)
 BASE = "https://clinicaltrials.gov/api/v2/studies"
 
 
-def fetch(term: str, start: date, max_pages: int = 10) -> list[dict]:
+def fetch(term: str, start: date, end: date | None = None, max_pages: int = 10) -> list[dict]:
     s = session()
     params = {
         "query.term": term,
-        "filter.advanced": f"AREA[LastUpdatePostDate]RANGE[{start.isoformat()},MAX]",
+        "filter.advanced": f"AREA[LastUpdatePostDate]RANGE[{start.isoformat()},{end.isoformat() if end else 'MAX'}]",
         "pageSize": 100,
         "format": "json",
     }
@@ -86,4 +86,4 @@ def collect(kw, start: date, end: date) -> list[dict]:
     term = kw.raw.get("ctgov", {}).get("query_term")
     if not term:
         return []
-    return [normalize(st, start) for st in fetch(term, start)]
+    return [normalize(st, start) for st in fetch(term, start, end)]
