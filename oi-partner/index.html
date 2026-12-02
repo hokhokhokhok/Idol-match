@@ -70,6 +70,7 @@ section.tab.active{display:block}
 .badge.hold{background:var(--warn-bg);color:var(--warn-ink)}
 .badge.gate{background:var(--surface-2);color:var(--danger);border:1px solid var(--border)}
 .badge.miss{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.badge.area{background:color-mix(in srgb, var(--accent, #4f6bed) 12%, var(--surface));color:var(--text-2);border:1px solid var(--border);margin-right:3px}
 .tdot{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
 .shape-0{border-radius:50%}
 .shape-2{clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -276,7 +277,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <div class="row">
       <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
       <div><label for="dbType">유형</label><select id="dbType"></select></div>
-      <div style="flex:1 1 180px"><label for="dbQ">검색 (이름·소속·키워드)</label><input id="dbQ" style="width:100%" placeholder="예: hair, 탈모, adipocyte"></div>
+      <div><label for="dbArea">분야</label><select id="dbArea"></select></div>
+      <div style="flex:1 1 180px"><label for="dbQ">검색 (이름·소속·키워드)</label><input id="dbQ" style="width:100%" placeholder="예: hair, 탈모, barrier, senescence"></div>
       <div class="toolbar"><button id="dbAddSel" class="primary">선택 추가</button><button id="dbAddAll">보이는 항목 모두 추가</button><button id="dbCsv">DB CSV 내려받기</button></div>
     </div>
     <div class="scroll" style="margin-top:10px;max-height:480px;overflow-y:auto"><table>
@@ -299,6 +301,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <div class="row">
       <div><label for="flType">유형</label><select id="flType"></select></div>
       <div><label for="flCountry">국가</label><select id="flCountry"></select></div>
+      <div><label for="flArea">분야</label><select id="flArea"></select></div>
       <div><label for="flStatus">컨택 상태</label><select id="flStatus"></select></div>
       <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
       <div><label><input type="checkbox" id="flGated"> 탈락 후보 보기</label></div>
@@ -397,6 +400,9 @@ const DEFAULT_PRESETS = [
   { id: 'p-glp1', name: 'GLP-1 피부·두피 노화', builtin: true,
     keywords: ['GLP-1 receptor agonist', 'semaglutide skin', 'tirzepatide', 'facial fat loss', 'dermal adipose', 'hair shedding weight loss', '급격한 체중감소 피부 처짐'],
     weights: { ...BASE_W, c3: 20, c7: 5 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+  { id: 'p-derma', name: '더마(피부 장벽·염증·마이크로바이옴)', builtin: true,
+    keywords: ['skin barrier', 'atopic dermatitis', 'skin microbiome', 'sensitive skin', 'pigmentation', 'inflammaging', 'filaggrin', '피부 장벽', '아토피', '민감성 피부', '색소'],
+    weights: { ...BASE_W, c3: 15, c7: 15, c1: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
 ];
 
 /* =========================================================
@@ -423,14 +429,15 @@ const Integrations = {
 
 /* =========================================================
    후보 데이터베이스 (실존 연구자·기업, 공개 정보 기반)
-   - 기준일: 2026-11(최초 44건), 2026-12(since 표기된 추가분). 소속·성과는 공개 자료로 확인했으나 바뀔 수 있으므로 컨택 전 재확인.
+   - 기준일: 2026-11(최초 44건), 2026-12(since 표기된 추가분), 2026-12b(스킨 롱지비티·더마 확장).
+   - areas: 분야(scalp 두피·모발 / skin 스킨 롱지비티 / glp1 GLP-1·지방 / derma 더마). 없으면 키워드로 추정. 소속·성과는 공개 자료로 확인했으나 바뀔 수 있으므로 컨택 전 재확인.
    - check: 추가 확인이 필요한 항목 메모
    - d: AI 초안 점수 {c1,c2,c3,c4,c7}. c5(경쟁사 종속)는 내부 정보가 필요해 비워 둠,
         c4(산업체 협업)는 공개 근거가 확인된 경우만 채움, c6(접근성)은 국가 규칙으로 자동 산정.
    - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
 const AUTO_RATER = 'AI초안';
-const DB_VERSION = '2026-12';
+const DB_VERSION = '2026-12b';
 const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
 const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 const CANDIDATE_DB = [
@@ -551,8 +558,8 @@ const CANDIDATE_DB = [
     note: '최강열 대표(연세대 생명공학과). CKR-051 임상 1상 후 2상 준비', d: { c1: 5, c2: 3, c3: 3, c7: 3 } },
   // ── 미국 스타트업 ──
   { id: 'db-us-oneskin', name: 'OneSkin', type: '스타트업', affiliation: 'OneSkin Inc. (샌프란시스코)', country: '미국',
-    keywords: ['senomorphic peptide OS-01', 'skin longevity', 'topical'], links: [gs('OneSkin OS-01 peptide senescence skin')],
-    note: '노화세포 조절 펩타이드 기반 스킨 롱지비티 제품 — 스킨 롱지비티 아젠다', d: { c1: 5, c2: 3, c3: 3, c7: 5 } },
+    keywords: ['senomorphic peptide OS-01', 'skin longevity', 'topical'], links: [gs('OneSkin OS-01 peptide senescence skin'), gs('OneSkin Series A Prelude Unilever Ventures 2025')],
+    partnerCompanies: ['Unilever Ventures(2025 시리즈 A 참여)'], note: '노화세포 조절 펩타이드 OS-01 기반 스킨 롱지비티 제품. 시리즈 A $20M(2025.8, Prelude 리드, Unilever Ventures 참여)', check: '유니레버 벤처스 투자 → c5 검토', d: { c1: 5, c2: 3, c3: 3, c7: 5 } },
   { id: 'db-us-stemson', name: 'Stemson Therapeutics', type: '스타트업', affiliation: 'Stemson Therapeutics (샌디에이고)', country: '미국',
     keywords: ['iPSC-derived dermal papilla', 'engineered follicular unit', 'cell therapy'], links: ['https://www.businesswire.com/news/home/20240206170882/en'],
     partnerCompanies: ['Aderans(라이선스)'], note: 'Sanford Burnham Prebys 기술 기반 iPSC 모낭 재생, 전임상. Aderans와 독점 라이선스', d: { c1: 5, c2: 3, c3: 5, c4: 3, c7: 1 } },
@@ -640,6 +647,111 @@ const CANDIDATE_DB = [
   { id: 'db-kr-exocobio', since: '2026-12', name: '엑소코바이오 (ExoCoBio)', type: '스타트업', affiliation: '엑소코바이오', country: '대한민국',
     keywords: ['ASCE+ HRLV 엑소좀', '두피 재생', '탈모'], links: ['https://prnewswire.com/news-releases/exocobio-launches-asce-hrlv-for-scalp-rejuvenation-and-hair-loss-301523597.html'],
     note: '줄기세포 엑소좀 두피·탈모 제품 상용화, K2인베스트먼트 지분 40% 인수(2023)', d: { c1: 4, c2: 3, c3: 3, c7: 5 } },
+  // ═══ 2026-12b 추가분: 스킨 롱지비티 · 더마(피부과학) ═══
+  // ── 스킨 롱지비티: 재프로그래밍·노화 시계·피부 줄기세포 노화 ──
+  { id: 'db-uk-reik', since: '2026-12b', name: 'Wolf Reik', type: '해외교수', affiliation: 'Altos Labs Cambridge Institute', country: '영국', areas: ['skin'],
+    keywords: ['transient reprogramming', 'dermal fibroblast rejuvenation', 'epigenetic clock', 'collagen'], links: ['https://elifesciences.org/articles/71624', pm('Reik W')],
+    note: '성숙기 일시 재프로그래밍(MPTR)으로 중년 피부섬유아세포를 전사체 기준 약 30년 젊게, 콜라겐 생산 회복(eLife 2022). Altos Labs 케임브리지 연구소장', d: { c1: 5, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-belmonte', since: '2026-12b', name: 'Juan Carlos Izpisua Belmonte', type: '해외교수', affiliation: 'Altos Labs San Diego Institute', country: '미국', areas: ['skin'],
+    keywords: ['partial reprogramming', 'in vivo rejuvenation', 'skin regeneration'], links: [pm('Izpisua Belmonte JC')],
+    note: '생체 내 부분 재프로그래밍으로 피부 등 조직 회춘 연구 선도', check: '현 소속·직위 확인 필요', d: { c1: 4, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-horvath', since: '2026-12b', name: 'Steve Horvath', type: '해외교수', affiliation: 'Altos Labs', country: '미국', areas: ['skin'],
+    keywords: ['epigenetic clock', 'skin & blood clock', 'biological age'], links: [pm('Horvath S')],
+    note: 'DNA 메틸화 노화 시계 개발자(피부·혈액 시계 포함) — 스킨 롱지비티 효능 평가 지표', check: '현 소속 확인 필요', d: { c1: 4, c2: 5, c3: 5, c7: 2 } },
+  { id: 'db-es-benitah', since: '2026-12b', name: 'Salvador Aznar Benitah', type: '해외교수', affiliation: 'IRB Barcelona 노화·대사 프로그램', country: '스페인', areas: ['skin', 'derma'],
+    keywords: ['epidermal stem cell aging', 'circadian clock', 'IL-17 inflammaging', 'BMAL1/YAP'], links: ['https://www.irbbarcelona.org/en/news/scientific/aging-reprograms-skin-genetic-activity-and-promotes-inflammation', pm('Aznar Benitah S')],
+    note: 'IL-17 차단으로 피부 노화 지연(2023), 노화 시 BMAL1·YAP가 표피 염증 유전자 활성화(Nature Aging). 표피 줄기세포 일주기 리듬', d: { c1: 5, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-jp-ishitani', since: '2026-12b', name: 'Tohru Ishitani (石谷太)', type: '해외교수', affiliation: '오사카대학 미생물병연구소', country: '일본', areas: ['skin'],
+    keywords: ['ER stress Ire1-Xbp1s', 'youthful epidermal basal layer', 'killifish aging model'], links: ['https://resou.osaka-u.ac.jp/en/research/2025/20251015_2'],
+    note: '소포체 스트레스 경로가 표피 기저층을 젊게 유지, 노화 표피 줄기세포를 되돌릴 수 있음(Aging Cell 2025)', check: '이름·소속 표기 확인 필요', d: { c1: 5, c2: 4, c3: 4, c7: 1 } },
+  { id: 'db-jp-sada', since: '2026-12b', name: 'Aiko Sada (佐田亜衣子)', type: '해외교수', affiliation: '구마모토대학 국제선도연구기구', country: '일본', areas: ['skin'],
+    keywords: ['skin stem cell dynamics', 'skin aging', 'regeneration'], links: ['https://ewww.kumamoto-u.ac.jp/en/topics/3/'],
+    note: '피부 줄기세포 동태로 피부 노화·재생 기전 연구', check: '소속 부서 확인 필요', d: { c1: 4, c2: 3, c3: 3, c7: 1 } },
+  { id: 'db-kr-leedh', since: '2026-12b', name: '이동훈 (Dong Hun Lee)', type: '국내교수', affiliation: '서울대학교병원 피부과', country: '대한민국', areas: ['skin'],
+    keywords: ['피부 노화 후성유전학', '피부-뇌 축', '광노화', '미용 레이저'], links: ['https://www.snuh.org/vom/50/sub05.html', pm('Lee DH', 'Seoul National University')],
+    note: '내인성·외인성 피부 노화, 피부 노화 후성유전학과 피부-뇌 축 연구', d: { c1: 5, c2: 5, c3: 4, c7: 3 } },
+  // ── 피부 시술·기기 (GLP-1 지방 감소와도 연결) ──
+  { id: 'db-us-manstein', since: '2026-12b', name: 'Dieter Manstein', type: '해외교수', affiliation: 'MGH 피부생물학연구센터(CBRC) / Harvard Medical School', country: '미국', areas: ['skin', 'glp1', 'derma'],
+    keywords: ['selective cryolipolysis', 'fractional photothermolysis', 'adipose cooling', 'dynamic OCT'], links: ['https://research.massgeneralbrigham.org/en/institutes-centers/department-of-dermatology-research/cutaneous-biology-research-center-at-mgh/manstein-lab'],
+    note: 'Anderson과 함께 프랙셔널 레이저·냉동지방분해(CoolSculpting) 발명. 지방조직 냉각·피부 이미징 연구 지속', d: { c1: 4, c2: 5, c3: 4, c4: 4, c7: 4 } },
+  { id: 'db-us-anderson', since: '2026-12b', name: 'R. Rox Anderson', type: '해외교수', affiliation: 'MGH Wellman 광의학센터 / Harvard Medical School', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['selective photothermolysis', 'laser dermatology', 'cryolipolysis'], links: [pm('Anderson RR', 'Massachusetts General')],
+    note: '선택적 광열분해·프랙셔널 레이저·냉동지방분해의 원천 발명자. 기기 산업 사업화 이력 다수', d: { c1: 3, c2: 5, c3: 4, c4: 4, c7: 4 } },
+  { id: 'db-us-draelos', since: '2026-12b', name: 'Zoe Diana Draelos', type: '해외교수', affiliation: 'Dermatology Consulting Services (노스캐롤라이나)', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['cosmetic dermatology', 'cosmeceutical clinical trials', 'skin barrier'], links: [pm('Draelos ZD')],
+    note: '화장품·코스메슈티컬 임상시험과 화장품 피부과학 분야 대표 연구자 — 제품 효능 임상 파트너 후보', check: '기업 연구 수탁 다수 → c5 검토', d: { c1: 3, c2: 4, c3: 4, c7: 5 } },
+  // ── 더마: 아토피·장벽·마이크로바이옴·가려움·색소 ──
+  { id: 'db-us-guttman', since: '2026-12b', name: 'Emma Guttman-Yassky', type: '해외교수', affiliation: 'Icahn School of Medicine at Mount Sinai 피부과', country: '미국', areas: ['derma', 'scalp'],
+    keywords: ['atopic dermatitis', 'skin barrier', 'alopecia areata', 'inflammatory skin disease'], links: ['https://labs.icahn.mssm.edu/guttmanlab', pm('Guttman-Yassky E')],
+    note: '아토피 피부염 면역 기전·두필루맙 장벽 회복 연구, Lancet 아토피 Seminar(2025) 공저. 원형탈모 연구도 병행', d: { c1: 4, c2: 5, c3: 4, c7: 3 } },
+  { id: 'db-us-segre', since: '2026-12b', name: 'Julia A. Segre', type: '해외교수', affiliation: 'NIH 국립인간게놈연구소(NHGRI)', country: '미국', areas: ['derma'],
+    keywords: ['skin microbiome', 'metagenomics', 'atopic dermatitis microbiome'], links: [pm('Segre JA')],
+    note: '피부 마이크로바이옴 지도 작성 선구자', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-kong', since: '2026-12b', name: 'Heidi H. Kong', type: '해외교수', affiliation: 'NIH 국립관절근골격피부질환연구소(NIAMS)', country: '미국', areas: ['derma'],
+    keywords: ['skin microbiome', 'atopic dermatitis flare', 'Staphylococcus aureus'], links: [pm('Kong HH')],
+    note: '아토피 악화와 피부 미생물(황색포도알균) 연구', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-bkim', since: '2026-12b', name: 'Brian S. Kim', type: '해외교수', affiliation: 'Icahn School of Medicine at Mount Sinai 피부과', country: '미국', areas: ['derma'],
+    keywords: ['itch neuroimmunology', 'chronic pruritus', 'atopic dermatitis'], links: [pm('Kim BS', 'Mount Sinai')],
+    note: '가려움 신경면역학 연구 선도', check: '현 소속 확인 필요', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-us-beck', since: '2026-12b', name: 'Lisa A. Beck', type: '해외교수', affiliation: 'University of Rochester Medical Center 피부과', country: '미국', areas: ['derma'],
+    keywords: ['skin barrier dysfunction', 'atopic dermatitis', 'tight junction'], links: [pm('Beck LA', 'Rochester')],
+    note: '아토피 피부장벽(타이트 정션) 기능 이상 연구, 아토피 신약 임상 다수', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 4, c2: 5, c3: 3, c7: 3 } },
+  { id: 'db-us-jharris', since: '2026-12b', name: 'John E. Harris', type: '해외교수', affiliation: 'UMass Chan Medical School 피부과', country: '미국', areas: ['derma'],
+    keywords: ['vitiligo', 'IFN-γ/CXCL10', 'resident memory T cell', 'pigmentation'], links: [pm('Harris JE', 'Massachusetts')],
+    note: '백반증 면역 기전(IFN-γ–CXCL10 축) 규명, 색소 질환 연구', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 3, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-silverberg', since: '2026-12b', name: 'Jonathan I. Silverberg', type: '해외교수', affiliation: 'George Washington University 피부과', country: '미국', areas: ['derma'],
+    keywords: ['atopic dermatitis epidemiology', 'patient-reported outcomes', 'clinical trials'], links: [pm('Silverberg JI')],
+    note: '아토피 피부염 역학·임상 연구 다작. 대규모 환자 데이터', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 3, c2: 5, c3: 4, c7: 3 } },
+  { id: 'db-kr-ahnkim', since: '2026-12b', name: '안강모 · 김지현', type: '국내교수', affiliation: '삼성서울병원 소아청소년과', country: '대한민국', areas: ['derma'],
+    keywords: ['황색포도알균', '피부 지질·ELOVL4', '소아 아토피 피부장벽'], links: [gs('삼성서울병원 안강모 김지현 황색포도알균 피부장벽 ELOVL4')],
+    note: '황색포도알균이 피부 지질 조성을 바꿔 장벽을 약화(ELOVL4 억제)시키는 과정 규명', check: '발표 시점·논문 확인 필요', d: { c1: 4, c2: 4, c3: 4, c7: 2 } },
+  { id: 'db-kr-kimis', since: '2026-12b', name: '김인식 (In-Sik Kim)', type: '국내교수', affiliation: '을지대학교 임상병리학과', country: '대한민국', areas: ['derma'],
+    keywords: ['필라그린', 'SFPQ–S100A8', '피부장벽 약화'], links: ['https://www.newsis.com/view/NISX20251211_0003437945'],
+    note: 'SFPQ–S100A8 결합이 필라그린을 줄여 피부장벽을 약화(Cell Commun Signal 2026)', check: '영문 표기·학과 확인 필요', d: { c1: 4, c2: 3, c3: 3, c7: 2 } },
+  // ── 스타트업: 스킨 롱지비티 ──
+  { id: 'db-us-rapalogix', since: '2026-12b', name: 'Rapalogix Health', type: '스타트업', affiliation: 'Rapalogix Health', country: '미국', areas: ['skin'],
+    keywords: ['RLX-201', 'pro-longevity face serum', 'rapalog topical'], links: ['https://www.businesswire.com/news/home/20260622857282/en/Rapalogix-Health-Closes-%2420-Million-Series-A-Financing-to-Accelerate-Re-Q-Health-Expansion-and-Advance-Prescription-Therapeutics-Pipeline'],
+    note: '지친 피부세포 회복 분자 RLX-201 기반 Re-Q 롱지비티 세럼(2026.5 출시, 피부과 채널). 시리즈 A $20M(2026.6), 처방 치료제 파이프라인', d: { c1: 5, c2: 3, c3: 3, c7: 5 } },
+  { id: 'db-xx-sequential', since: '2026-12b', name: 'Sequential', type: '스타트업', affiliation: 'Sequential (케임브리지)', country: '영국', areas: ['skin', 'derma'],
+    keywords: ['AI ingredient discovery', 'skin microbiome', 'skin health'], links: ['https://longevity.technology/news/sequential-banks-3-5m-for-smarter-skin-health/'],
+    note: 'AI 기반 피부 소재 발굴 엔진, 누적 $7.5M', check: '소재지(영국/미국 케임브리지)·기술 확인 필요', d: { c1: 4, c2: 2, c3: 3, c7: 4 } },
+  { id: 'db-us-outerbio', since: '2026-12b', name: 'Outer Biosciences', type: '스타트업', affiliation: 'Outer Biosciences', country: '미국', areas: ['skin'],
+    keywords: ['AI compound screening', 'ex vivo human skin platform', 'skin longevity ingredients'], links: ['https://dealroom.co/news/147556-outer-bio-exits-stealth-with-23m-and-yuna-a-platform-keeping-human-skin/'],
+    note: '인체 피부를 살려 두는 플랫폼으로 연간 약 7.5억 개 화합물 스크리닝, $23M로 스텔스 해제', check: '세부 확인 필요', d: { c1: 4, c2: 3, c3: 5, c7: 3 } },
+  { id: 'db-ch-timeline', since: '2026-12b', name: 'Timeline (Amazentis)', type: '글로벌OI', affiliation: 'Timeline SA (스위스 로잔)', country: '스위스', areas: ['skin'],
+    keywords: ['urolithin A', 'Mitopure', 'mitochondrial health', 'skin longevity'], links: ['https://www.personalcareinsights.com/news/loreal-ventures-into-skin-longevity-biotech-with-timeline-investment.html'],
+    partnerCompanies: ["L'Oréal(BOLD 리드 투자·공동연구)"], note: '유로리틴 A(Mitopure) 미토콘드리아 소재. 로레알이 CHF 56M 라운드 리드, 데이크림 주름 깊이 15% 감소(회사 발표)', check: '로레알 투자·협업 → c5 검토 필수', d: { c1: 5, c2: 4, c3: 3, c4: 5, c7: 5 } },
+  { id: 'db-us-atropos', since: '2026-12b', name: 'Atropos Therapeutics', type: '글로벌OI', affiliation: 'Atropos Therapeutics', country: '미국', areas: ['skin'],
+    keywords: ['senomodulator discovery', 'high-content screening', 'botanical senescence modulators'], links: ['https://prnewswire.com/news-releases/the-estee-lauder-companies-and-atropos-therapeutics-announce-a-joint-collaboration-agreement-to-discover-senomodulators-301111949.html'],
+    partnerCompanies: ['Estée Lauder Companies(2020 공동연구)'], note: '노화세포 조절 물질 발굴 플랫폼. 에스티로더와 식물성 세노모듈레이터 공동 발굴', check: '에스티로더 협업 → c5 검토, 현재 상태 확인', d: { c1: 5, c2: 3, c3: 4, c4: 5, c7: 3 } },
+  { id: 'db-kr-nanoentek', since: '2026-12b', name: '나노엔텍 (NanoEntek)', type: '글로벌OI', affiliation: '나노엔텍', country: '대한민국', areas: ['skin'],
+    keywords: ['lab-on-a-chip', 'skin longevity biomarker 진단', 'Cell BioPrint'], links: ['https://www.scientificamerican.com/custom-media/loreal/how-longevity-science-is-redefining-aging-and-beauty/'],
+    partnerCompanies: ["L'Oréal(Cell BioPrint 공동개발)"], note: '로레알과 피부 장수 바이오마커 진단 기기 Cell BioPrint 공동 개발', check: '로레알 협업 → c5 검토', d: { c1: 4, c2: 3, c3: 4, c4: 5, c7: 4 } },
+  // ── 스타트업·기업: 더마·피부 재생 ──
+  { id: 'db-kr-tego', since: '2026-12b', name: '테고사이언스 (Tego Science)', type: '스타트업', affiliation: '테고사이언스 (코스닥)', country: '대한민국', areas: ['skin', 'derma'],
+    keywords: ['자기유래 섬유아세포 주름 치료제 로스미르', '피부 세포치료', 'TPX-115'], links: ['https://m.dailypharm.com/user/news/22211', 'https://thevc.kr/tegoscience'],
+    note: '눈밑 주름 세포치료제 로스미르 식약처 허가(세계 최초 표방), 3상 24주 개선율 66.7% vs 5.3%', d: { c1: 5, c2: 3, c3: 4, c7: 5 } },
+  { id: 'db-kr-biosolution', since: '2026-12b', name: '바이오솔루션 (Biosolution)', type: '스타트업', affiliation: '바이오솔루션 (코스닥)', country: '대한민국', areas: ['derma', 'skin'],
+    keywords: ['배양 피부 세포치료제', '3D 인공피부 모델', '화상·창상'], links: [gs('바이오솔루션 피부 세포치료제 인공피부')],
+    note: '피부 세포치료제·인공피부 모델 — 효능 평가 플랫폼 보완 가능', check: '제품·현황 확인 필요', d: { c1: 3, c2: 3, c3: 4, c7: 4 } },
+  { id: 'db-kr-kangstem', since: '2026-12b', name: '강스템바이오텍 (Kangstem Biotech)', type: '스타트업', affiliation: '강스템바이오텍 (코스닥)', country: '대한민국', areas: ['derma'],
+    keywords: ['제대혈 줄기세포 아토피 치료제', '퓨어스템-AD'], links: [gs('강스템바이오텍 퓨어스템 AD 아토피')],
+    note: '줄기세포 기반 아토피 피부염 치료제 개발', check: '임상 단계·현황 확인 필요', d: { c1: 3, c2: 3, c3: 3, c7: 2 } },
+  { id: 'db-kr-immunobiome', since: '2026-12b', name: '이뮤노바이옴 (ImmunoBiome)', type: '스타트업', affiliation: '이뮤노바이옴 (POSTECH 발)', country: '대한민국', areas: ['derma'],
+    keywords: ['항염증 장내공생미생물', '아토피·접촉피부염', '마이크로바이옴 치료제'], links: [gs('이뮤노바이옴 아토피 장내공생미생물 임신혁')],
+    note: '연세대 권호근·POSTECH 임신혁 교수와 항염증 장내 공생균의 아토피·접촉피부염 개선 연구(JACI)', check: '대표·연구 시점 확인 필요', d: { c1: 3, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-jp-jtec', since: '2026-12b', name: 'J-TEC (Japan Tissue Engineering)', type: '스타트업', affiliation: 'Japan Tissue Engineering Co. (후지필름 그룹)', country: '일본', areas: ['derma', 'skin'],
+    keywords: ['자가 배양 표피 JACE', '재생의료 제품', '피부 조직공학'], links: [gs('Japan Tissue Engineering JACE cultured epidermis')],
+    note: '일본 최초 재생의료 제품(자가 배양 표피) 상용화 기업', check: '현 사업 범위 확인 필요', d: { c1: 3, c2: 3, c3: 4, c4: 3, c7: 4 } },
+  { id: 'db-cn-giant', since: '2026-12b', name: 'Giant Biogene (巨子生物)', type: '스타트업', affiliation: 'Giant Biogene (시안, 홍콩 상장)', country: '중국', areas: ['skin', 'derma'],
+    keywords: ['recombinant human collagen', 'Vlock 4D collagen', 'cellular anti-aging'], links: ['https://prnewswire.com/news-releases/giant-biogene-launches-new-brand-vpro-featuring-vlock-4d-recombinant-collagen-for-cellular-anti-aging-302189433.html'],
+    note: '재조합 인간 콜라겐 소재·브랜드. 자체 연구 31명 4주 진피 밀도 증가(회사 발표)', check: '상장 대기업 — 파트너보다 경쟁·벤치마크 성격', d: { c1: 4, c2: 3, c3: 3, c7: 5 } },
+  { id: 'db-cn-bloomage', since: '2026-12b', name: 'Bloomage Biotech (华熙生物)', type: '스타트업', affiliation: 'Bloomage Biotechnology (지난, 상하이 상장)', country: '중국', areas: ['skin', 'derma'],
+    keywords: ['hyaluronic acid', 'recombinant type III collagen Bloomcolla'], links: ['https://manilatimes.net/2025/03/25/tmt-newswire/pr-newswire/bloomage-wins-prestigious-all-award-for-breakthrough-skincare-innovation/2079810'],
+    note: '세계 최대 히알루론산 기업, 재조합 III형 콜라겐(2025 수상)', check: '상장 대기업 — 소재 공급·경쟁 벤치마크 성격', d: { c1: 3, c2: 3, c3: 3, c7: 5 } },
+  { id: 'db-cn-botanee', since: '2026-12b', name: 'Botanee (贝泰妮, WINONA)', type: '스타트업', affiliation: 'Yunnan Botanee Bio-Technology Group (쿤밍)', country: '중국', areas: ['derma'],
+    keywords: ['sensitive skin', 'dermocosmetics', 'WINONA', 'dermatology guidelines'], links: ['https://yicaiglobal.com/news/botanee-to-double-revenue-by-2026-as-chinese-skincare-giant-builds-skin-health-ecosystem'],
+    note: '중국 대표 민감성 피부 더마 브랜드 WINONA(특허 133건, 전문가 가이드라인 15건 참여)', check: '상장 대기업 — 경쟁 벤치마크 성격', d: { c1: 3, c2: 3, c3: 3, c7: 5 } },
 ];
 // c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
 function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
@@ -656,6 +768,24 @@ function dbDraftScores(e) {
   }
   return out;
 }
+const AREAS = { scalp: '두피·모발', skin: '스킨 롱지비티', glp1: 'GLP-1·지방', derma: '더마' };
+const AREA_RX = {
+  scalp: /hair|follic|alopecia|scalp|dermal papilla|모발|모낭|탈모|두피/i,
+  glp1: /GLP-1|semaglutide|tirzepatide|adipo|obesity|cryolipolysis|지방|비만/i,
+  skin: /aging|ageing|senesc|longevity|rejuvenat|reprogramm|collagen|fibroblast|epigenetic clock|노화|회춘|콜라겐|주름|섬유아세포/i,
+  derma: /barrier|atopic|eczema|microbiome|pigment|vitiligo|melan|psoria|itch|prurit|acne|inflamm|sensitive skin|아토피|장벽|마이크로바이옴|색소|백반|건선|가려움|여드름|염증|민감/i,
+};
+// 분야: DB 항목의 areas가 있으면 그대로, 없으면 키워드·요약으로 추정(복수 가능)
+function areasOf(x) {
+  if (!x) return [];
+  if (Array.isArray(x.areas) && x.areas.length) return x.areas;
+  const t = [x.name, ...(x.keywords || []), x.note || ''].join(' ');
+  const a = Object.keys(AREA_RX).filter(k => AREA_RX[k].test(t));
+  return a.length ? a : ['skin'];
+}
+const DB_BY_ID = new Map(CANDIDATE_DB.map(e => [e.id, e]));
+function candAreas(c) { return areasOf(DB_BY_ID.get(c.dbId) || c); }
+function areaBadges(list) { return list.map(a => `<span class="badge area">${h(AREAS[a] || a)}</span>`).join(''); }
 function isAutoRater(r) { return r === AUTO_RATER || /^auto:/.test(r || ''); }
 function seedFromDb(entries) {
   return { candidates: entries.map(dbToCandidate), scores: entries.flatMap(dbDraftScores) };
@@ -677,7 +807,7 @@ function freshState() {
     activePresetId: 'p-scalp',
     scores: s.scores,
     contacts: [],
-    ui: { quadrant: 60, showGated: false, mapMode: 'axis', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
+    ui: { quadrant: 60, showGated: false, mapMode: 'axis', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
   };
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -719,6 +849,8 @@ function normalizeState(d) {
   d.candidates.forEach(c => { c.keywords = c.keywords || []; c.links = c.links || []; c.partnerCompanies = c.partnerCompanies || []; });
   d.contacts.forEach(c => { if (!c.id) c.id = uid('k'); });
   d.presets.forEach(p => { p.weights = p.weights || {}; p.gates = p.gates || []; p.keywords = p.keywords || []; });
+  // 새로 생긴 기본 프리셋은 기존 사용자에게도 추가(삭제했던 것은 DB 버전이 바뀔 때만 다시 생김)
+  if (seenDbVersion !== DB_VERSION) DEFAULT_PRESETS.forEach(dp => { if (!d.presets.some(p => p.id === dp.id)) { const np = clone(dp); d.criteria.forEach(cr => { if (!(cr.id in np.weights)) np.weights[cr.id] = 10; }); d.presets.push(np); } });
   // 이전 버전의 가상 샘플 후보 → 후보 DB로 교체
   const sampleIds = new Set(d.candidates.filter(c => c.sample).map(c => c.id));
   if (sampleIds.size) {
@@ -1035,16 +1167,17 @@ function renderCands() {
       <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
     </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
 }
-const dbUi = { country: '', type: '', q: '' };
+const dbUi = { country: '', type: '', area: '', q: '' };
 function dbVisible() {
   const q = dbUi.q.trim().toLowerCase();
-  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) &&
+  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) &&
     (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...(e.partnerCompanies || [])].join(' ').toLowerCase().includes(q)));
 }
 function renderDb() {
   const countries = [...new Set(CANDIDATE_DB.map(e => e.country))];
   $('#dbCountry').innerHTML = '<option value="">전체</option>' + countries.map(c => `<option ${c === dbUi.country ? 'selected' : ''}>${h(c)}</option>`).join('');
   $('#dbType').innerHTML = '<option value="">전체</option>' + TYPES.map(t => `<option ${t === dbUi.type ? 'selected' : ''}>${t}</option>`).join('');
+  $('#dbArea').innerHTML = '<option value="">전체</option>' + Object.entries(AREAS).map(([k, v]) => `<option value="${k}" ${k === dbUi.area ? 'selected' : ''}>${v} (${CANDIDATE_DB.filter(e => areasOf(e).includes(k)).length})</option>`).join('');
   const have = new Set(state.candidates.map(c => c.dbId).filter(Boolean));
   const vis = dbVisible();
   $('#dbCount').textContent = `(전체 ${CANDIDATE_DB.length}건 · 표시 ${vis.length} · 추가됨 ${CANDIDATE_DB.filter(e => have.has(e.id)).length})`;
@@ -1056,7 +1189,7 @@ function renderDb() {
       <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''}</td>
       <td>${typeDot(e.type)}${h(e.type)}</td><td>${h(e.country)}</td>
       <td style="white-space:normal;min-width:160px">${h(e.affiliation)}</td>
-      <td style="white-space:normal;min-width:220px;font-size:12px">${h(e.note)}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}</td>
+      <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}</td>
       <td>${added ? '<span class="status">추가됨</span>' : '–'}</td></tr>`;
   }).join('') || '<tr><td colspan="7" class="empty-state">조건에 맞는 항목이 없습니다.</td></tr>';
 }
@@ -1070,8 +1203,8 @@ function addFromDb(ids) {
   changed();
 }
 function exportDbCsv() {
-  const head = ['DB_ID', '추가판', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '근거요약', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
-  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.note, e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
+  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '근거요약', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.note, e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
   download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
@@ -1132,6 +1265,7 @@ function filteredResults(includeGatedOverride) {
     if (r.gated && !showGated) return false;
     if (f.type && r.c.type !== f.type) return false;
     if (f.country && r.c.country !== f.country) return false;
+    if (f.area && !candAreas(r.c).includes(f.area)) return false;
     if (f.status && r.status !== f.status) return false;
     if (f.min !== '' && f.min != null && !isNaN(Number(f.min)) && (r.total ?? -1) < Number(f.min)) return false;
     return true;
@@ -1168,6 +1302,7 @@ function renderMatrix() {
   const countries = [...new Set(state.candidates.map(c => c.country).filter(Boolean))].sort();
   $('#flType').innerHTML = '<option value="">전체</option>' + TYPES.map(t => `<option ${t === f.type ? 'selected' : ''}>${t}</option>`).join('');
   $('#flCountry').innerHTML = '<option value="">전체</option>' + countries.map(t => `<option ${t === f.country ? 'selected' : ''}>${h(t)}</option>`).join('');
+  $('#flArea').innerHTML = '<option value="">전체</option>' + Object.entries(AREAS).map(([k, v]) => `<option value="${k}" ${k === f.area ? 'selected' : ''}>${v}</option>`).join('');
   $('#flStatus').innerHTML = '<option value="">전체</option>' + STATUSES.map(t => `<option ${t === f.status ? 'selected' : ''}>${t}</option>`).join('');
   if (document.activeElement !== $('#flMin')) $('#flMin').value = f.min ?? '';
   $('#flGated').checked = !!state.ui.showGated;
@@ -1517,7 +1652,7 @@ function bind() {
     state.presets = state.presets.filter(x => x.id !== p.id); state.activePresetId = state.presets[0].id; changed();
   });
   $('#btnResetPreset').addEventListener('click', () => {
-    if (!confirm('기본 프리셋 3종(스칼프·스킨·GLP-1)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
+    if (!confirm('기본 프리셋 4종(스칼프·스킨·GLP-1·더마)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
     DEFAULT_PRESETS.forEach(dp => {
       const fresh = clone(dp);
       state.criteria.forEach(cr => { if (!(cr.id in fresh.weights)) fresh.weights[cr.id] = 10; });
@@ -1628,6 +1763,7 @@ function bind() {
   });
   $('#dbCountry').addEventListener('change', e => { dbUi.country = e.target.value; renderDb(); });
   $('#dbType').addEventListener('change', e => { dbUi.type = e.target.value; renderDb(); });
+  $('#dbArea').addEventListener('change', e => { dbUi.area = e.target.value; renderDb(); });
   $('#dbQ').addEventListener('input', e => { dbUi.q = e.target.value; renderDb(); });
   $('#dbAllChk').addEventListener('change', e => $$('[data-dbchk]:not(:disabled)').forEach(x => x.checked = e.target.checked));
   $('#dbAddSel').addEventListener('click', () => {
@@ -1641,6 +1777,7 @@ function bind() {
   // 탭3
   $('#flType').addEventListener('change', e => { state.ui.filters.type = e.target.value; changed(); });
   $('#flCountry').addEventListener('change', e => { state.ui.filters.country = e.target.value; changed(); });
+  $('#flArea').addEventListener('change', e => { state.ui.filters.area = e.target.value; changed(); });
   $('#flStatus').addEventListener('change', e => { state.ui.filters.status = e.target.value; changed(); });
   $('#flMin').addEventListener('input', e => { state.ui.filters.min = e.target.value; changed(); });
   $('#flGated').addEventListener('change', e => { state.ui.showGated = e.target.checked; changed(); });
