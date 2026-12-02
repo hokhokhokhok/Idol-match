@@ -1,0 +1,38 @@
+[
+ {
+  "id": "nct:NCT09000001:2026-11-28",
+  "source": "clinicaltrials",
+  "type": "trial",
+  "evidence": "clinical_trial",
+  "title": "[SAMPLE] Skin Quality and Body Composition During Semaglutide Treatment",
+  "abstract": "Interventional study of semaglutide 2.4 mg in adults with obesity. Primary outcomes: skin elasticity (cutometer), dermal thickness; Secondary: body composition by DXA, facial volume.",
+  "url": "https://example.org/sample/ct/1",
+  "nct": "NCT09000001",
+  "doi": "",
+  "journal": "ClinicalTrials.gov · RECRUITING · PHASE4",
+  "published": "2026-11-28",
+  "authors": [
+   "Sample Hospital"
+  ],
+  "affiliation": "Sample Hospital",
+  "trial_status": "신규"
+ },
+ {
+  "id": "nct:NCT09000002:2026-11-29",
+  "source": "clinicaltrials",
+  "type": "trial",
+  "evidence": "clinical_trial",
+  "title": "[SAMPLE] Tirzepatide Cardiovascular Outcomes Extension",
+  "abstract": "Tirzepatide versus placebo; Primary outcomes: MACE, heart failure hospitalization, HbA1c.",
+  "url": "https://example.org/sample/ct/2",
+  "nct": "NCT09000002",
+  "doi": "",
+  "journal": "ClinicalTrials.gov · ACTIVE · PHASE3",
+  "published": "2026-11-29",
+  "authors": [
+   "Sample Pharma"
+  ],
+  "affiliation": "",
+  "trial_status": "업데이트"
+ }
+]

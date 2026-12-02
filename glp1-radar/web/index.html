@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="GLP-1 × 피부·두피 연구 문헌·임상 데일리 인텔리전스">
+<title>GLP-1 뷰티 레이더</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <div id="brandName" class="brand-name">GLP-1 × 뷰티 리서치 레이더</div>
+        <div id="brandSub" class="brand-sub"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="기간">
+        <button type="button" data-period="1" aria-pressed="false">오늘</button>
+        <button type="button" data-period="7" aria-pressed="true">7일</button>
+        <button type="button" data-period="30" aria-pressed="false">30일</button>
+      </div>
+      <select id="dateSelect" aria-label="기준 날짜"></select>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="테마 전환" title="테마 전환"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <nav class="wrap views" id="views" role="tablist" aria-label="화면">
+    <button type="button" role="tab" data-view="brief" aria-selected="true">브리핑</button>
+    <button type="button" role="tab" data-view="evidence" aria-selected="false">근거 지도</button>
+    <button type="button" role="tab" data-view="conditions" aria-selected="false">실험 조건</button>
+    <button type="button" role="tab" data-view="actives" aria-selected="false">소재 워치</button>
+    <button type="button" role="tab" data-view="trends" aria-selected="false">트렌드</button>
+    <button type="button" role="tab" data-view="method" aria-selected="false">방법론</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+  <p id="periodLine" class="period-line"></p>
+
+  <!-- 브리핑 -->
+  <section class="view" id="view-brief">
+    <div id="kpis" class="kpis"></div>
+
+    <div class="sec-head">
+      <h2>Top 5</h2>
+      <div class="sec-actions"><button type="button" id="printBtn">리포트 인쇄 · PDF</button></div>
+    </div>
+    <p class="hint" id="topHint"></p>
+    <div id="top" class="cards"></div>
+
+    <div class="sec-head">
+      <h2>전체 목록</h2>
+      <div class="sec-actions">
+        <button type="button" id="readAllBtn">모두 읽음</button>
+        <button type="button" id="csvBtn">CSV 내보내기</button>
+      </div>
+    </div>
+    <nav id="axisTabs" class="tabs" role="tablist" aria-label="연구 축"></nav>
+    <p id="axisQuestion" class="hint"></p>
+    <div class="filters no-print">
+      <input id="fSearch" type="search" placeholder="키워드 검색 (제목·요약·소재)" aria-label="키워드 검색">
+      <select id="fType" aria-label="소스 종류"><option value="">소스 전체</option><option value="paper">논문</option><option value="preprint">프리프린트</option><option value="trial">임상시험</option></select>
+      <select id="fDesign" aria-label="연구 설계"><option value="">설계 전체</option></select>
+      <select id="fModel" aria-label="실험 모델"><option value="">모델 전체</option></select>
+      <select id="fDrug" aria-label="약물"><option value="">약물 전체</option></select>
+      <select id="fMarker" aria-label="마커"><option value="">마커 전체</option></select>
+      <select id="fSort" aria-label="정렬"><option value="score">점수순</option><option value="date">최신순</option></select>
+      <label class="check"><input type="checkbox" id="fH2H"> 직접 비교</label>
+      <label class="check"><input type="checkbox" id="fWI"> 체중 독립</label>
+      <label class="check"><input type="checkbox" id="fUnread"> 안 읽음</label>
+      <label class="check"><input type="checkbox" id="fHidden"> 숨김 포함</label>
+    </div>
+    <p id="listCount" class="hint"></p>
+    <div id="list" class="cards"></div>
+  </section>
+
+  <!-- 근거 지도 -->
+  <section class="view" id="view-evidence" hidden>
+    <h2>핵심 질문 근거 지도</h2>
+    <p class="hint">GLP-1 투약 감량과 다른 감량 방식(식이 제한·비만대사수술)이 피부에 다른 변화를 남기는가 — 한 연구 안에서 직접 비교한 근거만 모았습니다. 감량 크기가 다르면 비교가 왜곡되므로 감량 열을 함께 보세요.</p>
+    <div id="evTiles" class="kpis"></div>
+    <div class="table-wrap"><table id="evTable"><thead><tr><th>날짜</th><th>연구</th><th>설계</th><th>비교</th><th>피부·모발·지방 결과</th><th>감량 크기</th><th>방향</th></tr></thead><tbody></tbody></table></div>
+    <h2>체중과 독립적인 약물 효과 근거</h2>
+    <p class="hint">pair-fed·weight-matched 대조, 감량이 없는 세포·조직 직접 처리, 피부·지방세포 GLP-1R 발현 근거.</p>
+    <div class="table-wrap"><table id="wiTable"><thead><tr><th>점수</th><th>연구</th><th>설계</th><th>모델</th><th>약물·용량</th><th>핵심 결과</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- 실험 조건 -->
+  <section class="view" id="view-conditions" hidden>
+    <div class="sec-head">
+      <h2>실험 조건 추출표</h2>
+      <div class="sec-actions"><button type="button" id="condCsvBtn">CSV 내보내기</button></div>
+    </div>
+    <p class="hint">초록에 나온 조건만 옮겼습니다. 실험 설계 벤치마크용 — 수치는 원문으로 확인하세요.</p>
+    <div class="filters no-print">
+      <select id="cModel" aria-label="모델"><option value="">모델 전체</option></select>
+      <input id="cSearch" type="search" placeholder="세포주·마커·배지 검색" aria-label="조건 검색">
+    </div>
+    <div class="table-wrap"><table id="condTable"><thead><tr><th>점수</th><th>연구</th><th>설계</th><th>모델·세포주</th><th>약물·농도</th><th>처리 시간</th><th>배지 (glucose / FBS)</th><th>감량</th><th>측정 마커</th><th>측정법</th><th>공여자</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- 소재 워치 -->
+  <section class="view" id="view-actives" hidden>
+    <h2>소재 워치</h2>
+    <p class="hint">기간 내 논문에서 GLP-1 약물 외에 시험된 성분·소재를 모았습니다. 경쟁 소재와 협업 후보를 찾는 용도입니다.</p>
+    <div id="activesList" class="rank"></div>
+    <h2>약물별 언급</h2>
+    <div id="drugList" class="rank"></div>
+  </section>
+
+  <!-- 트렌드 -->
+  <section class="view" id="view-trends" hidden>
+    <div class="sec-head">
+      <h2>최근 30일 신규 항목 (축별)</h2>
+      <div class="sec-actions"><button type="button" id="trendTableBtn" aria-pressed="false">표로 보기</button></div>
+    </div>
+    <div id="trendLegend" class="legend"></div>
+    <div id="trendChart" class="chart viz-root"></div>
+    <div id="trendTable" class="table-wrap" hidden></div>
+    <div id="trendTiles" class="kpis"></div>
+  </section>
+
+  <!-- 방법론 -->
+  <section class="view" id="view-method" hidden>
+    <div id="methodBody" class="method"></div>
+  </section>
+
+  <section class="no-print" aria-labelledby="fbTitle">
+    <h2 id="fbTitle" class="small-h">피드백</h2>
+    <p class="hint">별표·숨김·메모·읽음은 이 브라우저에만 저장됩니다. 월 1회 가중치 보정용으로 내보내 주세요.</p>
+    <div class="filters">
+      <button id="exportBtn" type="button">피드백 JSON 내보내기</button>
+      <span id="fbStat" class="hint"></span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span id="footBrand"></span> · 모든 요약은 초록 기반 AI 요약이며 원문 확인이 필요합니다. 특허·제품·검색 트렌드는 2단계에서 추가됩니다.
+  </footer>
+</main>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<template id="cardTpl">
+  <article class="card">
+    <div class="card-head">
+      <span class="score"></span>
+      <span class="badges"></span>
+      <span class="actions no-print">
+        <button type="button" class="star" aria-label="별표">☆</button>
+        <button type="button" class="hide">숨김</button>
+      </span>
+    </div>
+    <p class="summary"></p>
+    <a class="title" target="_blank" rel="noopener"></a>
+    <div class="src"></div>
+    <ul class="findings"></ul>
+    <p class="implication"></p>
+    <p class="compare"></p>
+    <p class="next"></p>
+    <div class="actives-row"></div>
+    <details class="cond"><summary>실험 조건 · 점수 근거 · 메모</summary><div class="scorebar"></div><dl></dl><textarea class="memo no-print" rows="2" placeholder="메모 (이 브라우저에 저장)"></textarea></details>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
