@@ -166,7 +166,23 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
 .kw-card textarea{width:100%;min-height:76px;border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--surface);resize:vertical;font-size:13px}
 .notice{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
 #loader{max-width:560px;margin:80px auto;padding:24px;background:var(--surface);border:2px dashed var(--border);border-radius:14px;text-align:center}
+.ctl-slot{min-height:0;display:flex}
+.ctl-slot > aside{flex:1}
+.pca-layout{display:grid;grid-template-columns:300px 1fr 300px;height:calc(100vh - 53px)}
+.pca-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
+.pca-main .toolbar select{padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
+.pca-canvas-wrap{flex:1;position:relative;min-height:320px}
+.pca-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.pca-canvas-wrap canvas.drag{cursor:grabbing}
+.pca-side{overflow:auto;border-left:1px solid var(--border);background:var(--surface);padding:6px 16px 30px}
+.pca-side h3{font-size:13px;margin:16px 0 6px;color:var(--text-2)}
+.varbar{display:grid;grid-template-columns:40px 1fr 48px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.varbar .track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.varbar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
 @media (max-width: 860px){
+  .pca-layout{grid-template-columns:1fr;height:auto}
+  .pca-canvas-wrap{height:70vh;flex:none}
+  .pca-side{border-left:0;border-top:1px solid var(--border)}
   .rank-layout{grid-template-columns:1fr;height:auto}
   aside.controls{border-right:0;border-bottom:1px solid var(--border);max-height:none}
   .table-wrap{height:80vh}
@@ -180,6 +196,7 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-view="rank" aria-selected="true">랭킹</button>
     <button class="tab" role="tab" data-view="cart" aria-selected="false">장바구니 <span id="cartN" class="num">0</span></button>
+    <button class="tab" role="tab" data-view="pca" aria-selected="false">PCA 지도</button>
     <button class="tab" role="tab" data-view="kw" aria-selected="false">키워드 사전</button>
   </nav>
   <div class="hdr-meta"><span id="genInfo"></span><button class="icon-btn" id="themeBtn" title="밝게/어둡게">밝게·어둡게</button></div>
@@ -196,7 +213,7 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
   <!-- 랭킹 -->
   <section class="view active" id="view-rank">
     <div class="rank-layout">
-      <aside class="controls">
+      <div id="rankCtlSlot" class="ctl-slot"><aside class="controls" id="controls">
         <div class="ctl-sec">
           <h2>효능 선택 <button id="clearEff">모두 해제</button></h2>
           <div class="chips" id="effChips"></div>
@@ -206,7 +223,7 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
         <div class="ctl-sec">
           <h2>가중치 <button id="resetW">기본값</button></h2>
           <div id="wRows"></div>
-          <p class="hint">V 문헌량 · E 근거수준 · R 최신성 · M 기전적합 · G 규제. 합이 1이 아니어도 비율로 계산합니다.</p>
+          <p class="hint">V 문헌량 · E 근거수준 · R 최신성 · M 기전적합 · T 주제집중(제목에 성분명) · G 규제. 합이 1이 아니어도 비율로 계산합니다.</p>
         </div>
         <div class="ctl-sec">
           <h2>필터</h2>
@@ -225,7 +242,7 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
           </div>
           <div class="field" id="andField" hidden>선택 효능 모두 <input type="number" id="andN" min="0" max="100" value="40" class="num"> 점 이상</div>
         </div>
-      </aside>
+      </aside></div>
 
       <div class="table-wrap">
         <div class="toolbar">
@@ -252,6 +269,46 @@ table.cmp tfoot td{font-weight:700;background:var(--surface-2)}
         <button class="btn primary" id="csvCart">엑셀(CSV) 내보내기</button>
       </div>
       <div class="cmp-wrap"><table class="cmp" id="cmpTable"></table></div>
+    </div>
+  </section>
+
+  <!-- PCA 지도 -->
+  <section class="view" id="view-pca">
+    <div class="pca-layout">
+      <div id="pcaCtlSlot" class="ctl-slot"></div>
+      <div class="pca-main">
+        <div class="toolbar">
+          <label class="field">입력 <select id="pcaInput">
+            <option value="score">효능별 점수 (현재 가중치)</option>
+            <option value="V">효능별 문헌량 V</option>
+            <option value="M">효능별 기전적합 M</option>
+          </select></label>
+          <label class="field">가로축 <select id="pcaX"></select></label>
+          <label class="field">세로축 <select id="pcaY"></select></label>
+          <label class="field">색 <select id="pcaColor">
+            <option value="score">종합 점수(선택 효능)</option>
+            <option value="reg">규제 구분</option>
+          </select></label>
+          <span style="flex:1"></span>
+          <span class="count num" id="pcaN"></span>
+          <button class="btn" id="pcaReset" title="확대·이동 초기화">원래 크기</button>
+          <button class="btn" id="pcaPng">PNG 저장</button>
+        </div>
+        <div class="pca-canvas-wrap" id="pcaWrap"><canvas id="pcaCanvas" aria-label="성분 PCA 산점도"></canvas></div>
+        <div class="legend" id="pcaLegend" style="padding:8px 14px"></div>
+      </div>
+      <aside class="pca-side">
+        <h3>읽는 법</h3>
+        <p class="hint" style="margin-top:0">점 하나가 성분 하나입니다. <b>가까이 있는 성분일수록 8개 효능의 점수 패턴이 비슷</b>합니다.
+        화살표는 각 효능 점수가 높아지는 방향이고, 화살표끼리 각도가 좁으면 두 효능 점수가 함께 움직입니다.
+        점 크기는 논문 수, 왼쪽 필터·가중치·효능 선택이 그대로 반영됩니다. 검색어와 일치하는 성분, 장바구니 성분은 테두리로 강조됩니다.
+        휠로 확대, 끌어서 이동, 점을 누르면 상세 정보가 열립니다.</p>
+        <h3>설명된 분산</h3>
+        <div id="pcaVar"></div>
+        <h3>효능별 적재값</h3>
+        <table class="eff-table" id="pcaLoad"></table>
+        <p class="disclaimer">입력값은 효능별로 표준화(평균 0, 표준편차 1)한 뒤 주성분을 구했습니다. 근거부족(논문 3편 미만) 효능은 0점으로 넣습니다.</p>
+      </aside>
     </div>
   </section>
 
@@ -346,7 +403,8 @@ document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTra
 function showView(v){
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === v));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-"+v));
-  if (v === "rank") renderRows(); if (v === "cart") renderCart();
+  if (v === "rank" || v === "pca") $(v === "rank" ? "#rankCtlSlot" : "#pcaCtlSlot").appendChild($("#controls"));
+  if (v === "rank") renderRows(); if (v === "cart") renderCart(); if (v === "pca") PCA.update();
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => D && showView(t.dataset.view)));
 const savedTheme = LS.get("theme", null);
@@ -355,14 +413,14 @@ $("#themeBtn").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "light" : "dark";
   LS.set("theme", document.documentElement.dataset.theme);
-  renderRows(); if (st.openId != null) openDetail(st.openId);
+  renderRows(); if (st.openId != null) openDetail(st.openId); PCA.draw();
 });
 
 // ------------------------------------------------------------ 점수
 function effScore(e){
   if (!e || e.count < MIN_COUNT) return null;
-  const w = st.w, ws = (w.V + w.E + w.R + w.M + w.G) || 1;
-  return 100 * (w.V*e.V + w.E*e.E + w.R*e.R + w.M*e.M + w.G*e.G) / ws;
+  const w = st.w, ws = (w.V + w.E + w.R + w.M + (w.T || 0) + w.G) || 1;
+  return 100 * (w.V*e.V + w.E*e.E + w.R*e.R + w.M*e.M + (w.T || 0)*(e.T || 0) + w.G*e.G) / ws;
 }
 function effDisc(e){ return (!e || e.count < MIN_COUNT) ? null : 100 * (0.5*e.R + 0.5*e.M) * (1 - e.V); }
 function activeEffects(){
@@ -376,18 +434,18 @@ function recompute(){
   const impSum = act.reduce((a, [, i]) => a + i, 0) || 1;
   const q = st.q.trim().toLowerCase();
   const f = st.f;
-  const out = [];
+  const out = [], all = [];
   for (const ing of D.ingredients){
     if (f.notified && !ing.notified) continue;
     if (f.noRestrict && ing.restricted) continue;
-    if (q && !ing._search.includes(q)) continue;
+    const qok = !q || ing._search.includes(q);
     let s = 0, d = 0, papers = 0, any = false, recent = false, human = false, andOk = true;
     const per = {};
     for (const [e, imp] of act){
       const x = ing.effects[e];
       const sc = effScore(x);
       per[e] = sc;
-      if (x){ papers += x.count; if (x.count && x.R > 0) recent = true; if (x.rct || x.human) human = true; }
+      if (x){ papers += x.count; if (x.recent ?? (x.count && x.R > 0)) recent = true; if (x.rct || x.human) human = true; }
       if (sc == null){ andOk = false; continue; }
       any = true;
       s += imp * sc; d += imp * effDisc(x);
@@ -398,10 +456,15 @@ function recompute(){
     if (f.recent && !recent) continue;
     if (f.human && !human) continue;
     if (papers < (f.minPapers || 0)) continue;
-    out.push({ing, score: s / impSum, disc: d / impSum, papers, per});
+    const row = {ing, score: s / impSum, disc: d / impSum, papers, per};
+    all.push(row);
+    if (qok) out.push(row);
   }
   sortRows(out);
   st.rows = out;
+  st.allRows = all;
+  st.qIds = q ? new Set(out.map(r => r.ing.id)) : null;
+  if ($("#view-pca").classList.contains("active")) PCA.update();
   $("#rowCount").textContent = `${out.length.toLocaleString()}개 성분`;
   renderHead();
   renderRows(true);
@@ -438,8 +501,9 @@ function buildControls(){
     imp.appendChild(row);
   }
   const wr = $("#wRows"); wr.innerHTML = "";
-  const names = {V:"V 문헌량", E:"E 근거", R:"R 최신성", M:"M 기전", G:"G 규제"};
-  for (const k of ["V","E","R","M","G"]){
+  const names = {V:"V 문헌량", E:"E 근거", R:"R 최신성", M:"M 기전", T:"T 주제", G:"G 규제"};
+  for (const k of ["V","E","R","M","T","G"]){
+    if (st.w[k] == null) st.w[k] = 0;
     const row = document.createElement("div"); row.className = "w-row";
     row.innerHTML = `<span>${names[k]}</span><input type="range" min="0" max="1" step="0.05" value="${st.w[k]}" aria-label="${names[k]} 가중치"><span class="val num">${(+st.w[k]).toFixed(2)}</span>`;
     const r = row.querySelector("input");
@@ -586,11 +650,11 @@ function openDetail(id){
   const act = activeEffects().map(([e]) => e);
   const effRows = EFFECTS.map(e => {
     const x = ing.effects[e];
-    if (!x) return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td colspan="7" style="color:var(--text-3)">미수집</td></tr>`;
+    if (!x) return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td colspan="8" style="color:var(--text-3)">미수집</td></tr>`;
     const s = effScore(x);
-    return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td class="num">${x.count.toLocaleString()}</td>
+    return `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td class="num" title="${x.n_rct ?? 0}편 RCT·임상 / ${x.n_human ?? 0}편 인체">${x.count.toLocaleString()}</td>
       <td class="num">${x.V.toFixed(2)}</td><td class="num">${x.E.toFixed(2)}</td><td class="num">${x.R.toFixed(2)}</td>
-      <td class="num">${x.M.toFixed(2)}</td><td class="num">${x.G.toFixed(1)}</td>
+      <td class="num">${x.M.toFixed(2)}</td><td class="num">${(x.T ?? 0).toFixed(2)}</td><td class="num">${x.G.toFixed(1)}</td>
       <td class="num"><b>${s == null ? '<span class="badge lack">근거부족</span>' : s.toFixed(1)}</b></td></tr>`;
   }).join("");
   // 대표 논문: 선택 효능 우선, 근거수준 순으로 저장된 top_pmids를 차례로
@@ -622,7 +686,7 @@ function openDetail(id){
     </dl>
     <h3>효능 레이더 (현재 가중치 기준 점수, 근거부족 = 0)</h3>
     <div class="chart-box" id="radarBox"><canvas id="radar" aria-label="효능별 점수 레이더 차트"></canvas></div>
-    <table class="eff-table"><thead><tr><th>효능</th><th>논문</th><th>V</th><th>E</th><th>R</th><th>M</th><th>G</th><th>점수</th></tr></thead><tbody>${effRows}</tbody></table>
+    <table class="eff-table"><thead><tr><th>효능</th><th>논문</th><th>V</th><th>E</th><th>R</th><th>M</th><th title="제목에 성분명이 나오는 논문 비율">T</th><th>G</th><th>점수</th></tr></thead><tbody>${effRows}</tbody></table>
     <h3>연도별 논문 수 (수집된 논문, 효능 합집합)</h3>
     ${years.length ? `<div class="chart-box small" id="yearBox"><canvas id="yearChart" aria-label="연도별 논문 수 막대 차트"></canvas></div>` : `<p class="hint">연도 정보가 없습니다.</p>`}
     <h3>대표 논문</h3>${paperHtml}
@@ -631,6 +695,7 @@ function openDetail(id){
   $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false");
   drawCharts(ing);
   renderRows(true);
+  PCA.draw();
 }
 function drawCharts(ing){
   charts.forEach(c => c.destroy()); charts = [];
@@ -668,7 +733,7 @@ function drawCharts(ing){
     }));
   }
 }
-function closeDetail(){ $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); st.openId = null; renderRows(true); }
+function closeDetail(){ $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); st.openId = null; renderRows(true); PCA.draw(); }
 $("#dClose").onclick = closeDetail;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
 $("#dCart").onclick = () => { const id = st.openId; toggleCart(id, !st.cart.has(id)); $("#dCart").textContent = st.cart.has(id) ? "담김 ✓" : "장바구니 담기"; renderRows(true); };
@@ -755,6 +820,272 @@ $("#kwDownload").onclick = () => {
   if (empty.length && !confirm(`core 키워드가 비어 있는 효능이 있습니다: ${empty.join(", ")}\n이 효능은 검색되지 않습니다. 그래도 받을까요?`)) return;
   downloadBlob("keywords.json", new Blob([JSON.stringify(KW, null, 2)], {type: "application/json"}));
 };
+
+
+// ------------------------------------------------------------ PCA 지도
+const PCA = (() => {
+  const cv = $("#pcaCanvas"), wrap = $("#pcaWrap");
+  let res = null, pts = [], view = {k: 1, x: 0, y: 0}, hover = null, drag = null;
+  const cfg = {input: LS.get("pca_input", "score"), x: 0, y: 1, color: LS.get("pca_color", "score")};
+
+  // 대칭 행렬 고유분해 (야코비 회전)
+  function eig(A){
+    const n = A.length, a = A.map(r => r.slice()), V = a.map((_, i) => a.map((_, j) => +(i === j)));
+    for (let sweep = 0; sweep < 100; sweep++){
+      let off = 0;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
+      if (off < 1e-12) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){
+        if (Math.abs(a[p][q]) < 1e-15) continue;
+        const th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+        const t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+        const c = 1 / Math.sqrt(t * t + 1), sn = t * c;
+        for (let k = 0; k < n; k++){
+          const akp = a[k][p], akq = a[k][q];
+          a[k][p] = c * akp - sn * akq; a[k][q] = sn * akp + c * akq;
+        }
+        for (let k = 0; k < n; k++){
+          const apk = a[p][k], aqk = a[q][k];
+          a[p][k] = c * apk - sn * aqk; a[q][k] = sn * apk + c * aqk;
+        }
+        for (let k = 0; k < n; k++){
+          const vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - sn * vkq; V[k][q] = sn * vkp + c * vkq;
+        }
+      }
+    }
+    return a.map((_, i) => ({val: a[i][i], vec: V.map(r => r[i])})).sort((u, v) => v.val - u.val);
+  }
+
+  function value(ing, e){
+    const x = ing.effects[e];
+    if (cfg.input === "score") return effScore(x) ?? 0;
+    if (!x) return 0;
+    return cfg.input === "V" ? x.V : (x.count >= MIN_COUNT ? x.M : 0);
+  }
+
+  function compute(){
+    const rows = (st.allRows || []).filter(r => EFFECTS.some(e => effScore(r.ing.effects[e]) != null));
+    const effs = EFFECTS.filter(e => rows.some(r => r.ing.effects[e]));
+    if (rows.length < 3 || effs.length < 2) return null;
+    const X = rows.map(r => effs.map(e => value(r.ing, e)));
+    const m = effs.map((_, j) => X.reduce((a, r) => a + r[j], 0) / X.length);
+    const sd = effs.map((_, j) => Math.sqrt(X.reduce((a, r) => a + (r[j] - m[j]) ** 2, 0) / (X.length - 1)) || 0);
+    const keep = effs.map((_, j) => sd[j] > 1e-9);
+    const E2 = effs.filter((_, j) => keep[j]);
+    const Z = X.map(r => r.map((v, j) => (v - m[j]) / sd[j]).filter((_, j) => keep[j]));
+    const p = E2.length;
+    if (p < 2) return null;
+    const C = Array.from({length: p}, (_, i) => Array.from({length: p}, (_, j) => Z.reduce((a, r) => a + r[i] * r[j], 0) / (Z.length - 1)));
+    const ev = eig(C);
+    for (const comp of ev){ // 부호: 적재값 합이 양수가 되도록
+      if (comp.vec.reduce((a, b) => a + b, 0) < 0) comp.vec = comp.vec.map(v => -v);
+    }
+    const tot = ev.reduce((a, c) => a + Math.max(c.val, 0), 0) || 1;
+    const scores = Z.map(z => ev.map(c => z.reduce((a, v, j) => a + v * c.vec[j], 0)));
+    return {rows, effs: E2, ev, tot, scores,
+            load: E2.map((e, j) => ev.map(c => c.vec[j] * Math.sqrt(Math.max(c.val, 0))))};
+  }
+
+  function axisOptions(){
+    const n = res ? Math.min(res.effs.length, 6) : 2;
+    for (const [id, cur] of [["#pcaX", cfg.x], ["#pcaY", cfg.y]]){
+      const sel = $(id);
+      sel.innerHTML = Array.from({length: n}, (_, i) => `<option value="${i}" ${i === cur ? "selected" : ""}>PC${i + 1}${res ? ` (${(100 * Math.max(res.ev[i].val, 0) / res.tot).toFixed(1)}%)` : ""}</option>`).join("");
+    }
+  }
+
+  function side(){
+    if (!res){ $("#pcaVar").innerHTML = ""; $("#pcaLoad").innerHTML = ""; return; }
+    let cum = 0;
+    $("#pcaVar").innerHTML = res.ev.slice(0, Math.min(6, res.ev.length)).map((c, i) => {
+      const pct = 100 * Math.max(c.val, 0) / res.tot; cum += pct;
+      return `<div class="varbar"><span>PC${i + 1}</span><span class="track"><i style="width:${pct.toFixed(1)}%"></i></span><span class="num" title="누적 ${cum.toFixed(1)}%">${pct.toFixed(1)}%</span></div>`;
+    }).join("");
+    const a = cfg.x, b = cfg.y;
+    $("#pcaLoad").innerHTML = `<thead><tr><th>효능</th><th>PC${a + 1}</th><th>PC${b + 1}</th></tr></thead><tbody>` +
+      res.effs.map((e, j) => `<tr><td><span style="color:var(${EFF_VAR[e]})">●</span> ${esc(e)}</td><td class="num">${res.load[j][a].toFixed(2)}</td><td class="num">${res.load[j][b].toFixed(2)}</td></tr>`).join("") + "</tbody>";
+  }
+
+  function update(){
+    if (!D) return;
+    res = compute();
+    if (res){ const n = Math.min(res.effs.length, 6); if (cfg.x >= n) cfg.x = 0; if (cfg.y >= n) cfg.y = 1; }
+    axisOptions(); side();
+    $("#pcaN").textContent = res ? `${res.rows.length.toLocaleString()}개 성분` : "";
+    draw();
+  }
+
+  function sizeCanvas(){
+    const r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    return {w: r.width, h: r.height, dpr};
+  }
+
+  function colorFor(r, maxS){
+    if (cfg.color === "reg"){
+      if (r.ing.notified) return css("--e1");
+      if (r.ing.restricted) return css("--e2");
+      return css("--text-3");
+    }
+    const t = maxS > 0 ? r.score / maxS : 0;
+    const step = t >= .8 ? 5 : t >= .6 ? 4 : t >= .4 ? 3 : t >= .2 ? 2 : 1;
+    return css(`--seq-${step}`);
+  }
+
+  function legend(maxS){
+    const L = $("#pcaLegend");
+    if (cfg.color === "reg"){
+      L.innerHTML = `<span><i style="background:var(--e1);border-radius:50%"></i>고시 원료</span><span><i style="background:var(--e2);border-radius:50%"></i>사용제한</span><span><i style="background:var(--text-3);border-radius:50%"></i>기타</span><span>· 점 크기 = 논문 수</span>`;
+    } else {
+      const steps = [1,2,3,4,5].map(s => `<i style="background:var(--seq-${s});border-radius:2px"></i>`).join("");
+      L.innerHTML = `<span>종합 점수 낮음 ${steps} 높음 (최고 ${maxS.toFixed(0)}점 기준)</span><span>· 점 크기 = 논문 수</span><span>· 화살표 = 효능 방향</span>`;
+    }
+  }
+
+  function draw(){
+    if (!$("#view-pca").classList.contains("active")) return;
+    const {w, h, dpr} = sizeCanvas();
+    const g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = css("--surface"); g.fillRect(0, 0, w, h);
+    pts = [];
+    if (!res){
+      g.fillStyle = css("--text-2"); g.font = "14px sans-serif"; g.textAlign = "center";
+      g.fillText("점수가 있는 성분이 3개 이상 필요합니다. 필터를 줄여 보세요.", w / 2, h / 2);
+      $("#pcaLegend").innerHTML = ""; return;
+    }
+    const a = cfg.x, b = cfg.y, pad = 44;
+    const xs = res.scores.map(s => s[a]), ys = res.scores.map(s => s[b]);
+    const ext = Math.max(...xs.map(Math.abs), ...ys.map(Math.abs), 1e-6) * 1.08;
+    const base = Math.min(w - 2 * pad, h - 2 * pad) / (2 * ext);
+    const k = base * view.k, cx = w / 2 + view.x, cy = h / 2 + view.y;
+    const X = v => cx + v * k, Y = v => cy - v * k;
+    const grid = css("--border"), t2 = css("--text-2"), t3 = css("--text-3"), surf = css("--surface"), txt = css("--text");
+
+    // 축(원점) — 차분하게
+    g.strokeStyle = grid; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.moveTo(X(0), 0); g.lineTo(X(0), h); g.stroke();
+    g.fillStyle = t3; g.font = "12px sans-serif";
+    g.textAlign = "right"; g.fillText(`PC${a + 1} (${(100 * Math.max(res.ev[a].val, 0) / res.tot).toFixed(1)}%) →`, w - 10, Math.min(h - 8, Y(0) - 6));
+    g.save(); g.translate(Math.max(14, X(0) + 14), 10); g.rotate(Math.PI / 2); g.textAlign = "left";
+    g.fillText(`↑ PC${b + 1} (${(100 * Math.max(res.ev[b].val, 0) / res.tot).toFixed(1)}%)`, 0, 0); g.restore();
+
+    // 점
+    const maxS = Math.max(...res.rows.map(r => r.score), 1);
+    const order = res.rows.map((r, i) => i).sort((i, j) => res.rows[i].score - res.rows[j].score);
+    for (const i of order){
+      const r = res.rows[i];
+      const px = X(xs[i]), py = Y(ys[i]);
+      const rad = Math.min(9, 4 + Math.log10(r.papers + 1) * 1.4);
+      pts.push({i, px, py, rad, r});
+      g.beginPath(); g.arc(px, py, rad, 0, Math.PI * 2);
+      g.fillStyle = colorFor(r, maxS); g.fill();
+      g.lineWidth = 2; g.strokeStyle = surf; g.stroke();
+    }
+    // 강조: 검색 일치·장바구니·선택
+    for (const p of pts){
+      const id = p.r.ing.id;
+      const hit = (st.qIds && st.qIds.has(id)) || st.cart.has(id) || st.openId === id;
+      if (!hit) continue;
+      g.beginPath(); g.arc(p.px, p.py, p.rad + 3, 0, Math.PI * 2);
+      g.lineWidth = 2; g.strokeStyle = st.openId === id ? css("--e8") : txt; g.stroke();
+    }
+
+    // 화살표(적재값)
+    const lmax = Math.max(...res.load.map(l => Math.hypot(l[a], l[b])), 1e-6);
+    const as = (Math.min(w, h) / 2 - pad) * 0.62 / lmax;
+    const ox = X(0), oy = Y(0);   // 화살표는 데이터 원점에서 시작, 길이는 확대와 무관
+    const arrowLabels = [];
+    res.effs.forEach((e, j) => {
+      const dx = res.load[j][a] * as, dy = -res.load[j][b] * as;
+      const col = css(EFF_VAR[e]);
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + dx, oy + dy); g.stroke();
+      const ang = Math.atan2(dy, dx);
+      g.beginPath(); g.moveTo(ox + dx, oy + dy);
+      g.lineTo(ox + dx - 8 * Math.cos(ang - .4), oy + dy - 8 * Math.sin(ang - .4));
+      g.lineTo(ox + dx - 8 * Math.cos(ang + .4), oy + dy - 8 * Math.sin(ang + .4)); g.closePath(); g.fill();
+      arrowLabels.push({e, lx: ox + dx + 10 * Math.cos(ang), ly: oy + dy + 10 * Math.sin(ang), left: Math.cos(ang) >= 0});
+    });
+    // 화살표 이름표: 겹치면 위아래로 밀어서 배치
+    g.font = "600 12px sans-serif"; g.textBaseline = "middle";
+    const placed = [];
+    for (const L of arrowLabels.sort((u, v) => u.ly - v.ly)){
+      const tw = g.measureText(L.e).width, x0 = L.left ? L.lx - 2 : L.lx - tw - 2;
+      let y = L.ly;
+      for (let t = 0; t < 12 && placed.some(q => x0 < q[0] + q[2] && x0 + tw + 4 > q[0] && Math.abs(y - q[1]) < 16); t++) y += 16;
+      placed.push([x0, y, tw + 4]);
+      g.fillStyle = surf; g.globalAlpha = .85; g.fillRect(x0, y - 8, tw + 4, 16); g.globalAlpha = 1;
+      g.fillStyle = txt; g.textAlign = L.left ? "left" : "right"; g.fillText(L.e, L.lx, y);
+    }
+
+    // 라벨: 종합 상위 10 + 강조 성분 (겹치면 생략)
+    const want = new Set(order.slice(-10).map(i => res.rows[i].ing.id));
+    for (const p of pts){ const id = p.r.ing.id; if (st.cart.has(id) || st.openId === id || (st.qIds && st.qIds.size <= 30 && st.qIds.has(id))) want.add(id); }
+    const boxes = placed.map(q => [q[0], q[1] - 8, q[2], 16]);
+    g.font = "12px sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
+    for (const p of [...pts].reverse()){
+      if (!want.has(p.r.ing.id)) continue;
+      const label = p.r.ing.name_ko || p.r.ing.inci;
+      const tw = g.measureText(label).width, bx = p.px + p.rad + 4, by = p.py - 8, bw = tw + 6, bh = 16;
+      if (bx + bw > w || boxes.some(q => bx < q[0] + q[2] && bx + bw > q[0] && by < q[1] + q[3] && by + bh > q[1])) continue;
+      boxes.push([bx, by, bw, bh]);
+      g.fillStyle = surf; g.globalAlpha = .85; g.fillRect(bx, by, bw, bh); g.globalAlpha = 1;
+      g.fillStyle = txt; g.fillText(label, bx + 3, p.py);
+    }
+    if (hover){
+      g.beginPath(); g.arc(hover.px, hover.py, hover.rad + 3, 0, Math.PI * 2);
+      g.lineWidth = 2; g.strokeStyle = txt; g.stroke();
+    }
+    legend(maxS);
+  }
+
+  function pick(ev){
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = null, bd = 1e9;
+    for (const p of pts){ const d = Math.hypot(p.px - mx, p.py - my); if (d < Math.max(10, p.rad + 4) && d < bd){ bd = d; best = p; } }
+    return best;
+  }
+  cv.addEventListener("mousemove", ev => {
+    if (drag){
+      view.x = drag.vx + ev.clientX - drag.x; view.y = drag.vy + ev.clientY - drag.y; drag.moved = true; draw(); return;
+    }
+    const p = pick(ev);
+    if (p !== hover){ hover = p; draw(); }
+    if (p){
+      const ing = p.r.ing, top = EFFECTS.map(e => [e, effScore(ing.effects[e])]).filter(x => x[1] != null).sort((u, v) => v[1] - u[1]).slice(0, 3);
+      tip.innerHTML = `<b>${esc(ing.name_ko || ing.inci)}</b><br>${esc(ing.inci)}<br>종합 ${p.r.score.toFixed(1)}점 · 논문 ${p.r.papers.toLocaleString()}편<br>` +
+        `상위 효능: ${top.map(([e, v]) => `${esc(e)} ${v.toFixed(0)}`).join(", ") || "—"}<br>PC${cfg.x + 1} ${res.scores[p.i][cfg.x].toFixed(2)} · PC${cfg.y + 1} ${res.scores[p.i][cfg.y].toFixed(2)}`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(ev.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (ev.clientY + 14) + "px";
+    } else tip.style.display = "none";
+  });
+  cv.addEventListener("mouseleave", () => { hover = null; tip.style.display = "none"; draw(); });
+  cv.addEventListener("mousedown", ev => { drag = {x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false}; cv.classList.add("drag"); });
+  window.addEventListener("mouseup", ev => {
+    if (!drag) return;
+    const moved = drag.moved; drag = null; cv.classList.remove("drag");
+    if (!moved && ev.target === cv){ const p = pick(ev); if (p) openDetail(p.r.ing.id); }
+  });
+  cv.addEventListener("wheel", ev => {
+    ev.preventDefault();
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left - r.width / 2, my = ev.clientY - r.top - r.height / 2;
+    const f = ev.deltaY < 0 ? 1.15 : 1 / 1.15, nk = Math.min(20, Math.max(.5, view.k * f)), ratio = nk / view.k;
+    view.x = mx - (mx - view.x) * ratio; view.y = my - (my - view.y) * ratio; view.k = nk; draw();
+  }, {passive: false});
+  cv.addEventListener("dblclick", () => { view = {k: 1, x: 0, y: 0}; draw(); });
+  $("#pcaReset").onclick = () => { view = {k: 1, x: 0, y: 0}; draw(); };
+  $("#pcaInput").value = cfg.input;
+  $("#pcaColor").value = cfg.color;
+  $("#pcaInput").onchange = e => { cfg.input = e.target.value; LS.set("pca_input", cfg.input); update(); };
+  $("#pcaColor").onchange = e => { cfg.color = e.target.value; LS.set("pca_color", cfg.color); draw(); };
+  $("#pcaX").onchange = e => { cfg.x = +e.target.value; side(); draw(); };
+  $("#pcaY").onchange = e => { cfg.y = +e.target.value; side(); draw(); };
+  $("#pcaPng").onclick = () => cv.toBlob(b => b && downloadBlob("성분_PCA지도.png", b));
+  window.addEventListener("resize", () => draw());
+  return {update, draw};
+})();
 
 // ------------------------------------------------------------ 시작
 if (window.CE_DATA) boot(window.CE_DATA);

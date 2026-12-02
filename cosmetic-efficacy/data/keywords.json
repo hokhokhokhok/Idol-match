@@ -1,42 +1,179 @@
 {
   "미백": {
-    "core": ["hyperpigmentation", "melanin", "skin lightening", "whitening", "melasma"],
-    "mech": ["tyrosinase", "MITF", "melanosome", "TRP-1", "TRP-2"],
-    "cosing": ["BLEACHING", "SKIN LIGHTENING"]
+    "core": [
+      "hyperpigmentation",
+      "melanin",
+      "skin lightening",
+      "whitening",
+      "melasma",
+      "pigmentation",
+      "melanogenesis"
+    ],
+    "mech": [
+      "tyrosinase",
+      "MITF",
+      "melanosome",
+      "TRP-1",
+      "TRP-2",
+      "melanogenesis",
+      "PKA",
+      "CREB"
+    ],
+    "cosing": [
+      "BLEACHING",
+      "SKIN LIGHTENING"
+    ]
   },
   "주름": {
-    "core": ["wrinkle", "skin aging", "photoaging", "collagen"],
-    "mech": ["MMP-1", "procollagen", "elastin", "fibroblast"],
+    "core": [
+      "wrinkle",
+      "skin aging",
+      "photoaging",
+      "skin elasticity",
+      "collagen synthesis"
+    ],
+    "mech": [
+      "MMP-1",
+      "procollagen",
+      "elastin",
+      "fibroblast",
+      "collagen",
+      "MMP-3",
+      "TGF-beta"
+    ],
     "cosing": []
   },
   "장벽": {
-    "core": ["skin barrier", "transepidermal water loss", "TEWL", "ceramide"],
-    "mech": ["filaggrin", "loricrin", "involucrin", "claudin-1", "tight junction"],
-    "cosing": ["SKIN PROTECTING", "EMOLLIENT"]
+    "core": [
+      "skin barrier",
+      "transepidermal water loss",
+      "TEWL",
+      "ceramide",
+      "barrier function",
+      "stratum corneum"
+    ],
+    "mech": [
+      "filaggrin",
+      "loricrin",
+      "involucrin",
+      "claudin-1",
+      "tight junction",
+      "ceramide synthase",
+      "aquaporin"
+    ],
+    "cosing": [
+      "SKIN PROTECTING",
+      "EMOLLIENT"
+    ]
   },
   "항노화": {
-    "core": ["cellular senescence", "longevity", "epigenetic age", "anti-aging"],
-    "mech": ["p16INK4a", "SASP", "NAD+", "sirtuin", "autophagy", "senolytic"],
+    "core": [
+      "cellular senescence",
+      "longevity",
+      "epigenetic age",
+      "anti-aging",
+      "senescence",
+      "healthspan"
+    ],
+    "mech": [
+      "p16INK4a",
+      "SASP",
+      "NAD+",
+      "sirtuin",
+      "autophagy",
+      "senolytic",
+      "mTOR",
+      "AMPK",
+      "telomere"
+    ],
     "cosing": []
   },
   "항염": {
-    "core": ["inflammation", "anti-inflammatory", "dermatitis"],
-    "mech": ["IL-6", "IL-1beta", "TNF-alpha", "NF-kappaB", "COX-2", "PGE2"],
-    "cosing": ["SOOTHING"]
+    "core": [
+      "inflammation",
+      "anti-inflammatory",
+      "dermatitis",
+      "erythema",
+      "skin irritation"
+    ],
+    "mech": [
+      "IL-6",
+      "IL-1beta",
+      "TNF-alpha",
+      "NF-kappaB",
+      "COX-2",
+      "PGE2",
+      "IL-8",
+      "MAPK",
+      "histamine"
+    ],
+    "cosing": [
+      "SOOTHING"
+    ]
   },
   "항산화": {
-    "core": ["oxidative stress", "antioxidant", "reactive oxygen species"],
-    "mech": ["Nrf2", "HO-1", "SOD", "lipid peroxidation"],
-    "cosing": ["ANTIOXIDANT"]
+    "core": [
+      "oxidative stress",
+      "antioxidant",
+      "reactive oxygen species",
+      "free radical",
+      "radical scavenging"
+    ],
+    "mech": [
+      "Nrf2",
+      "HO-1",
+      "SOD",
+      "lipid peroxidation",
+      "glutathione peroxidase",
+      "catalase"
+    ],
+    "cosing": [
+      "ANTIOXIDANT"
+    ]
   },
   "두피탈모": {
-    "core": ["alopecia", "hair growth", "hair loss", "hair follicle"],
-    "mech": ["dermal papilla", "5-alpha reductase", "androgen receptor", "Wnt", "beta-catenin"],
-    "cosing": ["ANTIDANDRUFF", "ANTISEBORRHOEIC", "HAIR CONDITIONING"]
+    "core": [
+      "alopecia",
+      "hair growth",
+      "hair loss",
+      "hair follicle",
+      "androgenetic alopecia"
+    ],
+    "mech": [
+      "dermal papilla",
+      "5-alpha reductase",
+      "androgen receptor",
+      "Wnt",
+      "beta-catenin",
+      "IGF-1",
+      "VEGF",
+      "anagen"
+    ],
+    "cosing": [
+      "ANTIDANDRUFF",
+      "ANTISEBORRHOEIC",
+      "HAIR CONDITIONING"
+    ]
   },
   "보습": {
-    "core": ["moisturizing", "hydration", "skin moisture"],
-    "mech": ["aquaporin-3", "hyaluronic acid synthase", "NMF"],
-    "cosing": ["HUMECTANT", "MOISTURISING"]
+    "core": [
+      "moisturizing",
+      "hydration",
+      "skin moisture",
+      "moisturizer",
+      "humectant",
+      "stratum corneum hydration"
+    ],
+    "mech": [
+      "aquaporin-3",
+      "hyaluronic acid synthase",
+      "NMF",
+      "filaggrin",
+      "hyaluronan"
+    ],
+    "cosing": [
+      "HUMECTANT",
+      "MOISTURISING"
+    ]
   }
 }

@@ -18,7 +18,7 @@ KEYWORDS_PATH = DATA / "keywords.json"
 EXCLUDE_PATH = DATA / "exclude.txt"
 CONFIG_PATH = ROOT / "config.yaml"
 
-DEFAULT_WEIGHTS = {"V": 0.25, "E": 0.30, "R": 0.15, "M": 0.15, "G": 0.15}
+DEFAULT_WEIGHTS = {"V": 0.25, "E": 0.30, "R": 0.15, "M": 0.15, "T": 0.10, "G": 0.15}
 PILOT_N_INGREDIENTS = 200
 PILOT_EFFECTS = ["미백", "주름", "장벽", "항염", "항산화"]
 
@@ -36,7 +36,7 @@ def _default_config_text(api_key: str = "") -> str:
         "# 자동 생성된 설정 파일입니다. 직접 수정하지 않아도 됩니다.\n"
         "ncbi_email: youknow@lghnh.com\n"
         f'ncbi_api_key: "{api_key}"        # 비어 있으면 키 없이 동작(초당 3회), 있으면 초당 10회\n'
-        "weights: {V: 0.25, E: 0.30, R: 0.15, M: 0.15, G: 0.15}\n"
+        "weights: {V: 0.25, E: 0.30, R: 0.15, M: 0.15, T: 0.10, G: 0.15}\n"
     )
 
 

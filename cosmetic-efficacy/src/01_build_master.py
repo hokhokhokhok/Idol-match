@@ -286,6 +286,8 @@ BOTANICAL_RE = re.compile(r"\b(extract|oil|butter|juice|ferment|filtrate|lysate|
 NOT_SPECIES = {"secretion", "ferment", "jelly", "extract", "oil", "butter", "kernel", "seed", "leaf", "root",
                "flower", "fruit", "bark", "stem", "water", "juice", "powder", "filtrate", "lysate", "bran",
                "acid", "peel", "callus", "cell", "wax", "sprout", "whole", "plant"}
+# 'Yeast Extract' → 'yeast' 처럼 너무 흔한 단어만 남는 경우는 동의어로 쓰지 않음
+GENERIC_STEMS = {"yeast", "pearl", "plankton", "milk", "goat", "honey", "sugar", "salt", "clay", "mud"}
 CODE_RE = re.compile(r"^(unii|chembl|dtxsid|dtxcid|schembl|nsc|einecs|ec |cas|zinc|akos|mfcd|hms|smr|brd|"
                      r"ccris|hsdb|bidd|bdbm|ncgc|cid|ks-|kbio|spectrum|prestwick|lopac|tox21|s\d|ac-|as-|"
                      r"db\d|d\d{5}|c\d{5}|fema|ins |e\d{3}|sr-|q\d|wln|bspbio|nci|mls|cpd|hy-|en300)", re.I)
@@ -297,7 +299,7 @@ PRODUCT_WORDS = re.compile(
     r"shower|pads?|skincare|skin|hair|facial|face|body|powder|solution|standard|crs|impurity|analytical|"
     r"trade|mark|technical|methanol|ethanol|water|mg|ml|tablets?|capsules?|injection|usp|ep|bp|grade|"
     r"reagent|labeled|label|sulfate\s+salt|hydrate|anhydrous|sodium salt|radiolabeled|d\d|13c|14c|3h|"
-    r"collagen|anti|aging|acne|spot|dark|cosmetic|derma|intimate|moistur\w*|hydrating|oil|shampoo|conditioner|kit|set)\b", re.I)
+    r"collagen|anti|aging|acne|spot|dark|cosmetic|derma|intimate|moistur\w*|hydrating|oil|shampoo|conditioner|kit|set|slim|from)\b", re.I)
 INCHIKEY_RE = re.compile(r"^[A-Z]{14}-[A-Z]{8,10}(-[A-Z])?$")
 
 
@@ -338,7 +340,7 @@ def botanical_names(inci: str) -> list[str]:
     elif words and words[0].isalpha() and len(words) >= 2:
         # 'Propolis Extract' → 'propolis'
         stem = [w for w in words if w.lower() not in NOT_SPECIES]
-        if stem and len(stem) < len(words):
+        if stem and len(stem) < len(words) and " ".join(stem).lower() not in GENERIC_STEMS:
             out.append(" ".join(stem).lower())
     for c in common:
         c = c.strip()

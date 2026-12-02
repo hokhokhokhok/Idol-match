@@ -1,6 +1,6 @@
 """4단계: 화면용 JSON 내보내기.
 
-web/scores.json : 성분별 기본정보 + 효능별 {V,E,R,M,G,count,top_pmids[5]} (+필터용 플래그)
+web/scores.json : 성분별 기본정보 + 효능별 {V,E,R,M,T,G,count,top_pmids[5]} (+필터용 플래그)
 web/scores.js   : 같은 내용을 window.CE_DATA 로 감싼 파일.
                   브라우저는 file:// 로 연 페이지에서 fetch()로 JSON을 못 읽기 때문에
                   index.html은 이 파일을 <script>로 불러온다.
@@ -45,9 +45,9 @@ def main():
         for e, s in scores.get(iid, {}).items():
             top = [p for p in (s["top_pmids"] or "").split(",") if p]
             top_all.update(top)
-            eff[e] = {"V": r3(s["V"]), "E": r3(s["E"]), "R": r3(s["R"]), "M": r3(s["M"]), "G": r3(s["G"]),
-                      "count": s["count"], "top_pmids": top,
-                      "rct": s["has_rct"], "human": s["has_human"],
+            eff[e] = {"V": r3(s["V"]), "E": r3(s["E"]), "R": r3(s["R"]), "M": r3(s["M"]), "T": r3(s["T"]),
+                      "G": r3(s["G"]), "count": s["count"], "n": s["n_papers"], "top_pmids": top,
+                      "rct": s["has_rct"], "human": s["has_human"], "n_rct": s["n_rct"], "n_human": s["n_human"], "recent": s["has_recent"],
                       "mech": json.loads(s["mech"] or "{}")}
         ycount = {}
         for p in hits_pmids.get(iid, ()):
