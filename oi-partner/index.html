@@ -72,6 +72,7 @@ section.tab.active{display:block}
 .badge.miss{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
 .chip.mol{border-color:color-mix(in srgb, var(--accent) 45%, var(--border));color:var(--accent);text-decoration:none;font-size:11px}
 .chip.mol.lon{background:color-mix(in srgb, var(--t2, #c2185b) 14%, var(--surface));border-color:color-mix(in srgb, var(--t2, #c2185b) 60%, var(--border));color:var(--text);font-weight:600}
+.badge.via{background:var(--surface-2);color:var(--text-2);border:1px dashed var(--border)}
 .badge.area{background:color-mix(in srgb, var(--accent, #4f6bed) 12%, var(--surface));color:var(--text-2);border:1px solid var(--border);margin-right:3px}
 .tdot{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
 .shape-0{border-radius:50%}
@@ -280,6 +281,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
       <div><label for="dbType">유형</label><select id="dbType"></select></div>
       <div><label for="dbArea">분야</label><select id="dbArea"></select></div>
+      <div><label for="dbVia">발굴 경로</label><select id="dbVia"><option value="">전체</option><option value="NCS">Nature·Cell·Science</option><option value="BRIC">BRIC 한빛사</option></select></div>
       <div><label for="dbLon">롱지비티</label><label style="display:flex;gap:4px;align-items:center;font-weight:400;height:32px"><input type="checkbox" id="dbLon"> 관련 분자 보유만</label></div>
       <div style="flex:1 1 180px"><label for="dbQ">검색 (이름·소속·키워드·핵심 분자)</label><input id="dbQ" style="width:100%" placeholder="예: PDK1, JAK, 탈모, barrier"></div>
       <div class="toolbar"><button id="dbAddSel" class="primary">선택 추가</button><button id="dbAddAll">보이는 항목 모두 추가</button><button id="dbCsv">DB CSV 내려받기</button></div>
@@ -442,7 +444,7 @@ const Integrations = {
    - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
 const AUTO_RATER = 'AI초안';
-const DB_VERSION = '2026-12b';
+const DB_VERSION = '2026-12c';
 const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
 const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 const CANDIDATE_DB = [
@@ -537,10 +539,10 @@ const CANDIDATE_DB = [
     keywords: ['KX-826 pyrilutamide', 'topical AR antagonist', 'androgenetic alopecia'], links: [gs('Kintor KX-826 pyrilutamide androgenetic alopecia')],
     note: '홍콩 상장 바이오텍. 국소 안드로겐수용체 길항제 탈모 임상', check: '임상 단계·현황 확인 필요', d: { c1: 4, c2: 3, c3: 2, c7: 4 } },
   // ── 한국 ──
-  { id: 'db-kr-chungjh', mol: ['MMP-1@37569820#피부 노화(ECM 분해·광노화)','procollagen@37021598#피부 노화(콜라겐 합성 저하)','TRPV1@19675547#피부 노화(열 노화)'], name: '정진호 (Jin Ho Chung)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
+  { id: 'db-kr-chungjh', mol: ['MMP-1@37569820#피부 노화(ECM 분해·광노화)','procollagen@37021598#피부 노화(콜라겐 합성 저하)','TRPV1@19675547#피부 노화(열 노화)','EZH2@37031807#피부 노화(ECM 분해·광노화)'], name: '정진호 (Jin Ho Chung)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
     keywords: ['피부 노화', '광노화', '콜라겐', '자외선'], links: [pm('Chung JH', 'Seoul National University')],
     note: '피부 노화·광노화 분야 국내 대표 연구자', d: { c1: 5, c2: 5, c3: 4, c7: 3 } },
-  { id: 'db-kr-kwono', name: '권오상 (Ohsang Kwon)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
+  { id: 'db-kr-kwono', mol: ['ALDH2(미토콘드리아)@37972887#미토콘드리아 기능 이상', 'Twist2@35584664'], name: '권오상 (Ohsang Kwon)', type: '국내교수', affiliation: '서울대학교 의과대학 피부과', country: '대한민국',
     keywords: ['탈모', '모낭', '모발 성장', '남성형 탈모'], links: [pm('Kwon O', 'Seoul National University')],
     note: '모발·탈모 기초·임상 연구', d: { c1: 5, c2: 4, c3: 4, c7: 3 } },
   { id: 'db-kr-huhch', name: '허창훈 (Chang-Hun Huh)', type: '국내교수', affiliation: '분당서울대학교병원 피부과', country: '대한민국',
@@ -555,7 +557,7 @@ const CANDIDATE_DB = [
   { id: 'db-kr-chokh', mol: ['PDK1@33229519#세포 노화(노화 세포 역전)','mTOR@33229519#영양 감지 이상','NF-κB@33229519#만성 염증(SASP)'], name: '조광현 (Kwang-Hyun Cho)', type: '글로벌OI', affiliation: 'KAIST 바이오및뇌공학과', country: '대한민국',
     keywords: ['시스템생물학', '진피섬유아세포 역노화', 'PDK1', 'mTOR/NF-κB'], links: ['https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=66110', pm('Cho KH', 'KAIST')],
     partnerCompanies: ['아모레퍼시픽'], note: '아모레퍼시픽 공동연구로 노화 진피섬유아세포 역노화 기술(PNAS 2020). 뷰티 대기업 OI 이력', d: { c1: 4, c2: 5, c3: 4, c4: 4, c7: 2 } },
-  { id: 'db-kr-epibiotech', mol: ['CXCL12'], name: '에피바이오텍 (Epibiotech)', type: '스타트업', affiliation: '에피바이오텍 (연세대 기술지주 출신)', country: '대한민국',
+  { id: 'db-kr-epibiotech', mol: ['CXCL12', 'DKK3–CKAP4@42370170'], name: '에피바이오텍 (Epibiotech)', type: '스타트업', affiliation: '에피바이오텍 (연세대 기술지주 출신)', country: '대한민국',
     keywords: ['모유두세포 치료제 EPI-001/008', 'CXCL12 항체 EPI-005', '탈모 AI 플랫폼'], links: ['https://www.hankyung.com/article/202602279644i', 'https://thevc.kr/epibiotech'],
     note: '성종혁 대표(전 연세대 약대 교수) 2015년 창업. 모유두세포 기반 탈모 치료제', d: { c1: 5, c2: 3, c3: 4, c7: 3 } },
   { id: 'db-kr-ckregeon', mol: ['CXXC5–Dishevelled@28595998'], name: '씨케이리제온 (CK Regeon)', type: '스타트업', affiliation: '씨케이리제온 (연세대 교원창업)', country: '대한민국',
@@ -757,6 +759,169 @@ const CANDIDATE_DB = [
   { id: 'db-cn-botanee', since: '2026-12b', name: 'Botanee (贝泰妮, WINONA)', type: '스타트업', affiliation: 'Yunnan Botanee Bio-Technology Group (쿤밍)', country: '중국', areas: ['derma'],
     keywords: ['sensitive skin', 'dermocosmetics', 'WINONA', 'dermatology guidelines'], links: ['https://yicaiglobal.com/news/botanee-to-double-revenue-by-2026-as-chinese-skincare-giant-builds-skin-health-ecosystem'],
     note: '중국 대표 민감성 피부 더마 브랜드 WINONA(특허 133건, 전문가 가이드라인 15건 참여)', check: '상장 대기업 — 경쟁 벤치마크 성격', d: { c1: 3, c2: 3, c3: 3, c7: 5 } },
+  // ═══ 2026-12c 추가분: Nature·Cell·Science 2019~2026 피부·모발 논문 교신저자 분석 + BRIC 한빛사(2022~2026) ═══
+  // via: 'NCS' = Nature·Cell·Science 본지 논문, 'BRIC' = BRIC 한빛사 등재 논문. 링크 첫 번째는 대표 논문(PubMed)
+  // ── 스킨 롱지비티 (NCS) ──
+  { id: 'db-cn-wanghl', since: '2026-12c', via: 'NCS', mol: ['글루타메이트성 피부 신경@42468523#세포 간 신호 변화(신경-피부 축)'], name: 'Honglin Wang (王宏林)', type: '해외교수', affiliation: '상하이교통대학 난치병 정밀연구센터', country: '중국', areas: ['skin'],
+    keywords: ['skin-innervating neurons', 'skin aging', 'neuro-cutaneous axis'], links: ['https://pubmed.ncbi.nlm.nih.gov/42468523/', pm('Wang H', 'Shanghai Jiao Tong')],
+    note: '피부에 분포한 글루타메이트성 신경이 노화를 조절(Cell 2026)', d: { c1: 5, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-littman', since: '2026-12c', via: 'NCS', mol: ['진피 대식세포 니치@41094141#세포 간 신호 변화(모세혈관 노화)'], name: 'Dan R. Littman', type: '해외교수', affiliation: 'NYU Grossman School of Medicine 세포생물학', country: '미국', areas: ['skin'],
+    keywords: ['dermal macrophage', 'skin capillary ageing', 'tissue niche'], links: ['https://pubmed.ncbi.nlm.nih.gov/41094141/', pm('Littman DR')],
+    note: '니치 특이적 진피 대식세포 감소가 피부 모세혈관 노화를 촉진(Nature 2025)', d: { c1: 5, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-brunet', since: '2026-12c', via: 'NCS', name: 'Anne Brunet', type: '해외교수', affiliation: 'Stanford University 유전학과 / Glenn 노화생물학 연구소', country: '미국', areas: ['skin'],
+    keywords: ['old fibroblast heterogeneity', 'reprogramming', 'wound healing', 'aging biology'], links: ['https://pubmed.ncbi.nlm.nih.gov/31645721/', pm('Brunet A', 'Stanford')],
+    note: '노화 섬유아세포의 이질성이 재프로그래밍·상처 치유 편차와 연결(Nature 2019). 노화생물학 대표 연구자', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-juliaoh', since: '2026-12c', via: 'NCS', mol: ['표피포도알균@32004459'], name: 'Julia Oh', type: '해외교수', affiliation: 'Duke University School of Medicine 피부과', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['skin microbiome', 'Staphylococcus epidermidis', 'skin aging microbiome'], links: ['https://pubmed.ncbi.nlm.nih.gov/42658951/', 'https://pubmed.ncbi.nlm.nih.gov/32004459/'],
+    note: '표피포도알균의 숙주별 진화(Cell 2020), 피부 노화 관련 Science 기고 "Beyond wrinkles"(2026). JAX에서 Duke로 이동', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-be-blanpain', since: '2026-12c', via: 'NCS', name: 'Cédric Blanpain', type: '해외교수', affiliation: 'Université Libre de Bruxelles(ULB) 줄기세포·암 연구실 / WEL Research Institute', country: '벨기에', areas: ['skin'],
+    keywords: ['epidermal stem cell dynamics', 'wound healing', 'skin expansion', 'sexual dimorphism'], links: ['https://pubmed.ncbi.nlm.nih.gov/42875501/', pm('Blanpain C')],
+    note: 'NCS 본지 8편(2019~2026). 표피 줄기세포 동태의 성별 차이(Nature 2026), 상처 치유 시 조직 유동성(Cell 2024)', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-greco', since: '2026-12c', via: 'NCS', name: 'Valentina Greco', type: '해외교수', affiliation: 'Yale School of Medicine 유전학과', country: '미국', areas: ['skin'],
+    keywords: ['live imaging', 'epidermal stem cell', 'skin vasculature', 'mutant clone'], links: ['https://pubmed.ncbi.nlm.nih.gov/37344586/', pm('Greco V', 'Yale')],
+    note: '생체 피부 장기 실시간 이미징. 손상이 돌연변이 세포 확장을 억제(Nature 2023), 피부 혈관 성숙(Cell 2023)', d: { c1: 3, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-khavari', since: '2026-12c', via: 'NCS', mol: ['NEDD8@42348677', 'SUMO2@42348677'], name: 'Paul A. Khavari', type: '해외교수', affiliation: 'Stanford University 상피생물학 프로그램 / 피부과', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['epidermal homeostasis', 'regeneration', 'inflammation', 'RNA-protein'], links: ['https://pubmed.ncbi.nlm.nih.gov/42348677/', pm('Khavari PA')],
+    note: 'NCS 본지 5편. NEDD8·SUMO2가 상피 항상성·재생·염증 조절(Science 2026)', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-driskell', since: '2026-12c', via: 'NCS', name: 'Ryan R. Driskell', type: '해외교수', affiliation: 'Washington State University 분자생명과학부', country: '미국', areas: ['skin'],
+    keywords: ['rete ridges', 'dermal fibroblast lineage', 'skin architecture'], links: ['https://pubmed.ncbi.nlm.nih.gov/41639458/', pm('Driskell RR')],
+    note: '피부 망상능선(rete ridge) 형성 기전(Nature 2026) — 노화로 평탄해지는 표피-진피 경계와 직결', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-ch-dangelo', since: '2026-12c', via: 'NCS', mol: ['스핑고지질@35420948'], name: "Giovanni D'Angelo", type: '해외교수', affiliation: 'EPFL 생명공학연구소', country: '스위스', areas: ['skin', 'derma'],
+    keywords: ['sphingolipids', 'dermal fibroblast heterogeneity', 'lipid metabolism'], links: ['https://pubmed.ncbi.nlm.nih.gov/35420948/', pm("D'Angelo G", 'Lausanne')],
+    note: '스핑고지질이 진피 섬유아세포 이질성을 결정(Science 2022) — 지질 소재와 연결', d: { c1: 4, c2: 5, c3: 3, c7: 2 } },
+  // ── 피부 재생·흉터 (NCS) ──
+  { id: 'db-us-longaker', since: '2026-12c', via: 'NCS', mol: ['Engrailed-1@33888614'], name: 'Michael T. Longaker', type: '해외교수', affiliation: 'Stanford University School of Medicine 성형외과', country: '미국', areas: ['skin'],
+    keywords: ['scarless wound regeneration', 'fibroblast origin', 'Engrailed-1'], links: ['https://pubmed.ncbi.nlm.nih.gov/33888614/', 'https://pubmed.ncbi.nlm.nih.gov/41576949/'],
+    note: '섬유아세포 En1 활성화 차단으로 흉터 없는 재생(Science 2021), 발생 기원별 흉터 잠재력(Cell 2026)', d: { c1: 3, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-us-garza', since: '2026-12c', via: 'NCS', name: 'Luis A. Garza', type: '해외교수', affiliation: 'Johns Hopkins University School of Medicine 피부과', country: '미국', areas: ['skin', 'scalp'],
+    keywords: ['volar fibroblast', 'skin identity', 'wound-induced hair neogenesis'], links: ['https://pubmed.ncbi.nlm.nih.gov/39236183/', pm('Garza LA')],
+    note: '손발바닥 섬유아세포 이식으로 피부 정체성 변경(Science 2024). 존스홉킨스 피부과(아모레퍼시픽 협업 학과)', check: '아모레퍼시픽과 같은 학과 → c5 검토', d: { c1: 4, c2: 5, c3: 4, c7: 2 } },
+  { id: 'db-de-rinkevich', since: '2026-12c', via: 'NCS', mol: ['CD201@37968392'], name: 'Yuval Rinkevich', type: '해외교수', affiliation: 'Helmholtz Munich 재생생물학·의학연구소', country: '독일', areas: ['skin'],
+    keywords: ['fascia progenitors', 'wound repair', 'scar'], links: ['https://pubmed.ncbi.nlm.nih.gov/37968392/', pm('Rinkevich Y')],
+    note: 'CD201⁺ 근막 전구세포가 손상 복구를 지휘(Nature 2023)', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-ca-biernaskie', since: '2026-12c', via: 'NCS', name: 'Jeff Biernaskie', type: '해외교수', affiliation: 'University of Calgary 수의대·의대', country: '캐나다', areas: ['skin'],
+    keywords: ['regenerative vs fibrotic repair', 'fibroblast priming', 'reindeer skin model'], links: ['https://pubmed.ncbi.nlm.nih.gov/36493752/', pm('Biernaskie J')],
+    note: '순록 피부로 재생형·흉터형 회복을 가르는 섬유아세포 염증 프라이밍 규명(Cell 2022)', d: { c1: 3, c2: 5, c3: 4, c7: 1 } },
+  // ── 두피·모발 (NCS) ──
+  { id: 'db-cn-zhangb', since: '2026-12c', via: 'NCS', name: 'Bing Zhang (张兵)', type: '해외교수', affiliation: '시후대학(Westlake University) 생명과학원', country: '중국', areas: ['scalp', 'glp1'],
+    keywords: ['intermittent fasting', 'hair follicle regeneration', 'interorgan communication', 'sympathetic nerve'], links: ['https://pubmed.ncbi.nlm.nih.gov/39674178/', 'https://pubmed.ncbi.nlm.nih.gov/41616781/'],
+    note: '간헐적 단식이 장기 간 신호로 모낭 재생을 억제(Cell 2025) — 체중 감량·GLP-1 탈모 기전 가설과 직결', d: { c1: 5, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-koehler', since: '2026-12c', via: 'NCS', name: 'Karl R. Koehler', type: '해외교수', affiliation: "Boston Children's Hospital / Harvard Medical School", country: '미국', areas: ['scalp', 'skin'],
+    keywords: ['hair-bearing skin organoid', 'human pluripotent stem cell', 'in vitro skin model'], links: ['https://pubmed.ncbi.nlm.nih.gov/32494013/', 'https://pubmed.ncbi.nlm.nih.gov/37612404/'],
+    note: '인간 만능줄기세포로 모발이 나는 피부 오가노이드 생성(Nature 2020, Nat Protoc 2022) — 효능 평가 플랫폼', d: { c1: 5, c2: 5, c3: 5, c7: 2 } },
+  { id: 'db-us-rendl', since: '2026-12c', via: 'NCS', name: 'Michael Rendl', type: '해외교수', affiliation: 'Icahn School of Medicine at Mount Sinai 블랙 패밀리 줄기세포연구소', country: '미국', areas: ['scalp'],
+    keywords: ['dermal sheath', 'hair cycle regression', 'dermal papilla niche'], links: ['https://pubmed.ncbi.nlm.nih.gov/31857493/', pm('Rendl M')],
+    note: '진피초 수축이 모발 퇴행기 줄기세포 니치를 이동시킴(Science 2020)', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-nagao', since: '2026-12c', via: 'NCS', name: 'Keisuke Nagao', type: '해외교수', affiliation: 'NIH NIAMS 피부과 분과', country: '미국', areas: ['scalp', 'derma'],
+    keywords: ['sebaceous gland', 'innate lymphoid cells', 'commensal bacteria', 'hair follicle immunity'], links: ['https://pubmed.ncbi.nlm.nih.gov/30712873/', pm('Nagao K')],
+    note: '선천 림프구가 피지선을 조절해 상재균 균형 유지(Cell 2019) — 두피 피지·마이크로바이옴', d: { c1: 4, c2: 5, c3: 3, c7: 2 } },
+  // ── GLP-1·지방·대사 (NCS) ──
+  { id: 'db-us-kambayashi', since: '2026-12c', via: 'NCS', mol: ['TSLP@34326208'], name: 'Taku Kambayashi', type: '해외교수', affiliation: 'University of Pennsylvania 병리·검사의학과', country: '미국', areas: ['glp1', 'derma'],
+    keywords: ['TSLP', 'sebum hypersecretion', 'adipose loss', 'T cells'], links: ['https://pubmed.ncbi.nlm.nih.gov/34326208/', pm('Kambayashi T')],
+    note: 'TSLP가 T세포를 통해 피지 과분비를 일으켜 지방을 감소(Science 2021) — 피부를 통한 지방 대사', d: { c1: 4, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-cn-luoxh', since: '2026-12c', via: 'NCS', name: 'Xiang-Hang Luo (罗湘杭)', type: '해외교수', affiliation: '중남대학 샹야병원 내분비과', country: '중국', areas: ['glp1', 'skin'],
+    keywords: ['skin-hypothalamus axis', 'heat stress', 'metabolic dysfunction'], links: ['https://pubmed.ncbi.nlm.nih.gov/42019490/', pm('Luo XH', 'Xiangya')],
+    note: '피부-시상하부 축이 열 스트레스와 대사 이상을 연결(Cell 2026)', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-cn-liji', since: '2026-12c', via: 'NCS', mol: ['OXGR1@41791372'], name: 'Ji Li (李吉)', type: '해외교수', affiliation: '중남대학 샹야병원 피부과 / 후난성 노화생물학 중점실험실', country: '중국', areas: ['derma'],
+    keywords: ['rosacea', 'OXGR1 agonist', 'vascular contractility', 'facial erythema'], links: ['https://pubmed.ncbi.nlm.nih.gov/41791372/', pm('Li J', 'Xiangya')],
+    note: '대사물질 수용체 OXGR1 작용제로 주사(rosacea) 홍조 치료 기전(Cell 2026)', check: '동명이인 많음 — 소속 확인', d: { c1: 4, c2: 5, c3: 3, c7: 3 } },
+  // ── 더마: 염증·가려움·장벽·색소 (NCS) ──
+  { id: 'db-us-kaplan', since: '2026-12c', via: 'NCS', name: 'Daniel H. Kaplan', type: '해외교수', affiliation: 'University of Pittsburgh 피부과·면역학과', country: '미국', areas: ['derma'],
+    keywords: ['neuro-immune', 'scratching', 'mast cell', 'Langerhans cell'], links: ['https://pubmed.ncbi.nlm.nih.gov/39883751/', pm('Kaplan DH', 'Pittsburgh')],
+    note: '긁기가 신경성 비만세포 활성화로 알레르기 염증 촉진(Science 2025) 등 NCS 3편', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-us-naik', since: '2026-12c', via: 'NCS', name: 'Shruti Naik', type: '해외교수', affiliation: 'Icahn School of Medicine at Mount Sinai 정밀면역연구소', country: '미국', areas: ['derma'],
+    keywords: ['inflammatory memory', 'early-life allergy', 'dendritic cells'], links: ['https://pubmed.ncbi.nlm.nih.gov/41741647/', pm('Naik S')],
+    note: '말초 면역유도 수지상세포가 유아기 알레르기 염증 유발(Nature 2026). 상피 염증 기억 연구', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-chiu', since: '2026-12c', via: 'NCS', mol: ['V8 단백분해효소–PAR1@37995657'], name: 'Isaac M. Chiu', type: '해외교수', affiliation: 'Harvard Medical School 면역학과', country: '미국', areas: ['derma'],
+    keywords: ['S. aureus itch', 'PAR1', 'neuro-immune'], links: ['https://pubmed.ncbi.nlm.nih.gov/37995657/', pm('Chiu IM')],
+    note: '황색포도알균이 V8 프로테아제–PAR1 축으로 가려움·긁기 손상 유발(Cell 2023)', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-us-rosenblum', since: '2026-12c', via: 'NCS', name: 'Michael D. Rosenblum', type: '해외교수', affiliation: 'UCSF 피부과', country: '미국', areas: ['derma'],
+    keywords: ['Th2-fibroblast niche', 'regulatory T cells', 'early-life inflammation'], links: ['https://pubmed.ncbi.nlm.nih.gov/34707292/', pm('Rosenblum MD')],
+    note: '유아기 염증이 피부에 Th2–섬유아세포 니치를 각인(Nature 2021)', d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-fr-gaudenzio', since: '2026-12c', via: 'NCS', name: 'Nicolas Gaudenzio', type: '해외교수', affiliation: 'INSERM·CNRS 툴루즈 감염·염증질환연구소(Infinity)', country: '프랑스', areas: ['derma'],
+    keywords: ['maternal stress', 'fetal mast cell', 'early-life eczema'], links: ['https://pubmed.ncbi.nlm.nih.gov/40866704/', pm('Gaudenzio N')],
+    note: '산모 스트레스가 태아 비만세포를 프로그래밍해 유아 습진 유발(Nature 2025)', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-de-pasparakis', since: '2026-12c', via: 'NCS', mol: ['ZBP1@32296175'], name: 'Manolis Pasparakis', type: '해외교수', affiliation: 'University of Cologne 유전학연구소 / CECAD(노화 관련 질환 세포스트레스 클러스터)', country: '독일', areas: ['derma', 'skin'],
+    keywords: ['necroptosis', 'ZBP1', 'skin inflammation', 'keratinocyte death'], links: ['https://pubmed.ncbi.nlm.nih.gov/32296175/', pm('Pasparakis M')],
+    note: 'Z-핵산 감지가 ZBP1 의존 괴사성 세포사·피부 염증 유발(Nature 2020)', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-sg-zhong', since: '2026-12c', via: 'NCS', mol: ['ZAKα@35857590', 'NLRP1 인플라마좀@35857590'], name: 'Franklin L. Zhong', type: '해외교수', affiliation: '싱가포르 피부연구소(SRIS) / NTU 의대', country: '싱가포르', areas: ['derma', 'skin'],
+    keywords: ['NLRP1 inflammasome', 'UV ribotoxic stress', 'keratinocyte'], links: ['https://pubmed.ncbi.nlm.nih.gov/35857590/', pm('Zhong FL')],
+    note: 'ZAKα 리보독성 스트레스(자외선)가 인간 NLRP1 인플라마좀 활성화(Science 2022). SRIS는 산업체 협력형 피부 연구소', d: { c1: 4, c2: 5, c3: 3, c7: 2 } },
+  { id: 'db-us-wysocka', since: '2026-12c', via: 'NCS', name: 'Joanna Wysocka', type: '해외교수', affiliation: 'Stanford University 화학·시스템생물학과', country: '미국', areas: ['derma'],
+    keywords: ['genome-wide CRISPR screen', 'human pigmentation', 'melanin'], links: ['https://pubmed.ncbi.nlm.nih.gov/37561850/', pm('Wysocka J')],
+    note: '전장 유전체 스크린으로 인간 색소 결정 인자 발굴(Science 2023) — 미백·색소 타깃', d: { c1: 3, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-uk-haniffa', since: '2026-12c', via: 'NCS', name: 'Muzlifah Haniffa', type: '해외교수', affiliation: 'Wellcome Sanger Institute / Newcastle University', country: '영국', areas: ['derma', 'skin'],
+    keywords: ['human skin cell atlas', 'prenatal skin', 'inflammatory skin disease', 'single-cell'], links: ['https://pubmed.ncbi.nlm.nih.gov/39415002/', pm('Haniffa M')],
+    note: '인간 태아 피부 아틀라스(Nature 2024), 염증성 피부질환의 발생 프로그램 재사용(Science 2021) — 단일세포 참조 데이터', d: { c1: 3, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-fr-belkaid', since: '2026-12c', via: 'NCS', name: 'Yasmine Belkaid', type: '해외교수', affiliation: 'Institut Pasteur (전 NIH NIAID)', country: '프랑스', areas: ['derma'],
+    keywords: ['skin microbiota', 'commensal immunity', 'tissue repair'], links: ['https://pubmed.ncbi.nlm.nih.gov/39662506/', pm('Belkaid Y')],
+    note: 'NCS 본지 7편. 피부 자율 항체 생산이 상재균 상호작용 조절(Nature 2025)', check: '파스퇴르연구소 원장 취임 여부·로레알 파트너십(기존 DB 항목) 확인 → c5 검토', partnerCompanies: ["L'Oréal(파스퇴르연구소 파트너십)"], d: { c1: 3, c2: 5, c3: 3, c7: 2 } },
+  // ── 전달 기술 (NCS) ──
+  { id: 'db-cn-shenyq', since: '2026-12c', via: 'NCS', name: 'Youqing Shen (申有青)', type: '해외교수', affiliation: '저장대학 스마트 바이오소재 중점실험실', country: '중국', areas: ['skin', 'derma'],
+    keywords: ['skin-permeable polymer', 'transdermal delivery', 'non-invasive'], links: ['https://pubmed.ncbi.nlm.nih.gov/41261125/', pm('Shen Y', 'Zhejiang')],
+    note: '피부 투과성 고분자로 인슐린 비침습 경피 전달(Nature 2025) — 고분자량 유효성분 전달 플랫폼', d: { c1: 3, c2: 5, c3: 5, c7: 3 } },
+
+  // ── 국내 (BRIC 한빛사 2022~2026, 교신저자는 PubMed 마지막 저자로 확인) ──
+  { id: 'db-kr-choisk', since: '2026-12c', via: 'BRIC', mol: ['부분 재프로그래밍@41617708#후성유전 변화(재프로그래밍 회춘)'], name: '최세규 (Sekyu Choi)', type: '국내교수', affiliation: '포항공과대학교 생명과학과', country: '대한민국', areas: ['skin', 'scalp'],
+    keywords: ['부분 표피 재프로그래밍', '모낭 줄기세포', '피부 항상성'], links: ['https://pubmed.ncbi.nlm.nih.gov/41617708/', 'https://pubmed.ncbi.nlm.nih.gov/38182654/'],
+    note: '모자이크 부분 표피 재프로그래밍이 주변 세포·니치를 재편해 피부 항상성 개선(Nat Commun 2026). 모낭 줄기세포 동태 연구', d: { c1: 5, c2: 4, c3: 4, c7: 1 } },
+  { id: 'db-kr-kanghy', since: '2026-12c', via: 'BRIC', mol: ['ATG7@41453137#자가포식 저하', '해당과정 변화@37554281#세포 노화(노화 멜라닌세포)', '메트포르민@41453137#영양 감지 이상'], name: '강희영 (Hee Young Kang)', type: '국내교수', affiliation: '아주대학교 의과대학 피부과학교실', country: '대한민국', areas: ['skin', 'derma'],
+    keywords: ['노화 멜라닌세포', '멜라노좀 수송', '저색소', '자가포식'], links: ['https://pubmed.ncbi.nlm.nih.gov/41453137/', 'https://pubmed.ncbi.nlm.nih.gov/37554281/'],
+    note: '노화 멜라닌세포의 ATG7 기능 이상과 메트포르민에 의한 회복(BJD 2025), 해당과정 변화로 멜라노좀 수송 장애(Theranostics 2023) — 노화 색소', d: { c1: 5, c2: 4, c3: 4, c7: 3 } },
+  { id: 'db-kr-jeongjh', since: '2026-12c', via: 'BRIC', mol: ['mTOR(라파마이신 전처리)@40585981#영양 감지 이상'], name: '정지헌 (Jee-Heon Jeong)', type: '국내교수', affiliation: '성균관대학교 의과대학 정밀의학교실', country: '대한민국', areas: ['scalp'],
+    keywords: ['라파마이신 전처리 MSC 엑소좀', '모발 재성장', '세포 유래 소포'], links: ['https://pubmed.ncbi.nlm.nih.gov/40585981/'],
+    note: '라파마이신으로 전처리한 중간엽줄기세포 엑소좀이 모발 재성장 강화(Theranostics 2025)', d: { c1: 5, c2: 3, c3: 3, c7: 3 } },
+  { id: 'db-kr-jungch', since: '2026-12c', via: 'BRIC', name: '정창화 (Chang Hwa Jung)', type: '국내교수', affiliation: '한국식품연구원 노화연구단', country: '대한민국', areas: ['scalp'],
+    keywords: ['쥐꼬리망초(Justicia procumbens)', '모발 노화', '이너뷰티 소재'], links: ['https://pubmed.ncbi.nlm.nih.gov/41319615/'],
+    note: '쥐꼬리망초 추출물이 모발 성장 촉진·노화성 모발 건강 저하 개선(Phytomedicine 2025) — 식품 소재', d: { c1: 4, c2: 3, c3: 2, c7: 4 } },
+  { id: 'db-kr-jinej', since: '2026-12c', via: 'BRIC', mol: ['퍼옥시좀@41800692'], name: '진은정 (Eun-Jung Jin)', type: '국내교수', affiliation: '원광대학교 통합오믹스연구소', country: '대한민국', areas: ['scalp'],
+    keywords: ['나노자임', '퍼옥시좀 붕괴', '모낭 무결성'], links: ['https://pubmed.ncbi.nlm.nih.gov/41800692/'],
+    note: '나노자임 촉매로 퍼옥시좀 붕괴를 되돌려 모낭 무결성 회복(ACS Nano 2026)', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-kimsh', since: '2026-12c', via: 'BRIC', mol: ['IP-10(CXCL10)@37548260'], name: '김상현 (Sang-Hyun Kim)', type: '국내교수', affiliation: '경북대학교 의과대학 약리학교실', country: '대한민국', areas: ['derma', 'scalp'],
+    keywords: ['아토피 Th2 증폭', 'IRF3', '저온 플라스마 모낭 재생'], links: ['https://pubmed.ncbi.nlm.nih.gov/37548260/', 'https://pubmed.ncbi.nlm.nih.gov/43061263/'],
+    note: 'IP-10이 Th2 면역을 증폭해 아토피 악화(Allergy 2024), IRF3–TNF-α 염증 증폭(2026), 저온 플라스마 모낭 재생(2026) — 한빛사 3편', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-parkco', since: '2026-12c', via: 'BRIC', mol: ['RORγt⁺ 피부 상주 Treg@40435216'], name: '박창욱 (Chang Ook Park)', type: '국내교수', affiliation: '연세대학교 의과대학 피부과학교실', country: '대한민국', areas: ['derma', 'scalp'],
+    keywords: ['아토피 면역치료', '피부 상주 Treg', '모발 재생 소재'], links: ['https://pubmed.ncbi.nlm.nih.gov/40435216/', 'https://pubmed.ncbi.nlm.nih.gov/40289658/'],
+    note: 'RORγt⁺ 피부 상주 조절T세포가 알레르겐 면역치료 효과 매개(Sci Transl Med 2025). 치아씨 다당 캡슐 모발 재생 공동연구(Small 2025)', d: { c1: 4, c2: 4, c3: 3, c7: 3 } },
+  { id: 'db-kr-kimtg', since: '2026-12c', via: 'BRIC', mol: ['Pellino-1@36646143', 'IL-17A@36646143'], name: '김태균 (Tae-Gyun Kim)', type: '국내교수', affiliation: '연세대학교 의과대학 피부과학교실(세브란스병원)', country: '대한민국', areas: ['derma'],
+    keywords: ['건선', '피부 상주 IL-17A T세포', 'Pellino-1'], links: ['https://pubmed.ncbi.nlm.nih.gov/36646143/'],
+    note: 'Pellino-1이 피부 상주 IL-17A 생산 T세포를 활성화해 건선 촉진(JACI 2023)', d: { c1: 3, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-ohsh', since: '2026-12c', via: 'BRIC', mol: ['IFN-γ@41913313'], name: '오상호 (Sang Ho Oh)', type: '국내교수', affiliation: '연세대학교 의과대학 피부과학교실', country: '대한민국', areas: ['derma'],
+    keywords: ['백반증', '멜라닌세포 부착', '기계적 스트레스'], links: ['https://pubmed.ncbi.nlm.nih.gov/41913313/'],
+    note: 'IFN-γ와 기계적 스트레스가 함께 멜라닌세포 부착을 약화(BJD 2026) — 백반증·색소', d: { c1: 3, c2: 3, c3: 3, c7: 2 } },
+  { id: 'db-kr-ryujh', since: '2026-12c', via: 'BRIC', mol: ['TSLP@38198924', 'ILC2@38198924'], name: '류지환 (Ji-Hwan Ryu)', type: '국내교수', affiliation: '연세대학교 의과대학 의생명과학부', country: '대한민국', areas: ['derma'],
+    keywords: ['피부 미생물', '유아기 TSLP–ILC2', '알레르기 염증'], links: ['https://pubmed.ncbi.nlm.nih.gov/38198924/', 'https://pubmed.ncbi.nlm.nih.gov/40164684/'],
+    note: '유아기 피부 미생물 의존 TSLP–ILC2 축이 알레르기 염증에 재사용(Cell Host Microbe 2024)', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-parkjm', since: '2026-12c', via: 'BRIC', mol: ['SspA@42949958', 'IL-22@42949958'], name: '박진모 (Jin Mo Park)', type: '해외교수', affiliation: 'MGH 피부생물학연구센터(CBRC) / Harvard Medical School', country: '미국', areas: ['derma'],
+    keywords: ['포도알균 단백분해효소 SspA', '표피 장벽', 'IL-22 염증'], links: ['https://pubmed.ncbi.nlm.nih.gov/42949958/'],
+    note: '포도알균 단백분해효소 SspA가 표피 장벽을 교란하고 IL-22 염증 유발(PNAS 2026). 한국계, MGH CBRC 소속', check: 'CBRC(시세이도 협업) 소속 → c5 검토', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-shinsy', since: '2026-12c', via: 'BRIC', mol: ['FRA1:c-JUN:HDAC1@36067301', '필라그린@36067301'], name: '신순영 (Soon Young Shin)', type: '국내교수', affiliation: '건국대학교 생명과학과', country: '대한민국', areas: ['derma'],
+    keywords: ['필라그린 발현 조절', 'TNFα/IFNγ', '각질형성세포'], links: ['https://pubmed.ncbi.nlm.nih.gov/36067301/'],
+    note: 'FRA1:c-JUN:HDAC1 복합체가 염증 조건에서 필라그린 발현 억제(PNAS 2022)', d: { c1: 3, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-choidh', since: '2026-12c', via: 'BRIC', mol: ['PTK2–ITCH–MLANA–OPTN@39477686'], name: '조동형 (Dong-Hyung Cho)', type: '국내교수', affiliation: '경북대학교 생명과학부', country: '대한민국', areas: ['derma'],
+    keywords: ['멜라노파지', '멜라노좀 선택적 자가포식', '미백 타깃'], links: ['https://pubmed.ncbi.nlm.nih.gov/39477686/'],
+    note: 'PTK2–ITCH–MLANA–OPTN 경로의 멜라노파지 조절 규명(Autophagy 2024). 경상국립대 김광동 교수의 RCHY1·OPTN 멜라노파지 연구(PNAS 2024)와 같은 축', d: { c1: 3, c2: 4, c3: 3, c7: 3 } },
+  { id: 'db-kr-jungyj', since: '2026-12c', via: 'BRIC', name: '정윤재 (YunJae Jung)', type: '국내교수', affiliation: '가천대학교 이길여암당뇨연구원 / 보건과학기술학과', country: '대한민국', areas: ['derma', 'glp1'],
+    keywords: ['비만 동반 건선', '지방조직 재편', '생물학제제 저항'], links: ['https://pubmed.ncbi.nlm.nih.gov/40860129/', 'https://pubmed.ncbi.nlm.nih.gov/40172874/'],
+    note: '전신 염증이 지방조직을 재편해 비만 건선 악화(Theranostics 2025), 비만·선천면역 지표와 생물학제제 저항(JAMA Dermatol 2025) — 한빛사 4편', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
+  { id: 'db-kr-kimwook', since: '2026-12c', via: 'BRIC', mol: ['CB1 수용체@42875876'], name: '김욱 (Wook Kim)', type: '국내교수', affiliation: '아주대학교 분자과학기술학과', country: '대한민국', areas: ['derma'],
+    keywords: ['건선 대식세포 CB1', '히알루론산 나노입자 국소제'], links: ['https://pubmed.ncbi.nlm.nih.gov/42875876/', 'https://pubmed.ncbi.nlm.nih.gov/36373736/'],
+    note: '대식세포 CB1 수용체 표적으로 건선 염증 완화(Adv Sci 2026), 히알루론산 나노입자 국소 건선 치료(ACS Nano 2022)', d: { c1: 3, c2: 4, c3: 3, c7: 3 } },
+  { id: 'db-kr-hongsj', since: '2026-12c', via: 'BRIC', name: '홍수종 (Soo-Jong Hong)', type: '국내교수', affiliation: '울산대학교 의과대학 서울아산병원 소아청소년과', country: '대한민국', areas: ['derma'],
+    keywords: ['COCOA 출생 코호트', '산전 PM2.5', '아토피 후성유전'], links: ['https://pubmed.ncbi.nlm.nih.gov/42702610/', 'https://pubmed.ncbi.nlm.nih.gov/39547281/'],
+    note: '산전 PM2.5 노출이 태아 대식세포를 후성유전적으로 재프로그래밍해 아토피와 연결(Nat Commun 2026). COCOA 출생 코호트 보유', d: { c1: 3, c2: 4, c3: 4, c7: 2 } },
+  { id: 'db-kr-leese', since: '2026-12c', via: 'BRIC', mol: ['COL7A1 염기·프라임 교정@35690907'], name: '이상은 (Sang Eun Lee)', type: '국내교수', affiliation: '연세대학교 의과대학 강남세브란스병원 피부과', country: '대한민국', areas: ['derma'],
+    keywords: ['이영양성 수포성 표피박리증', '염기 교정', '프라임 교정'], links: ['https://pubmed.ncbi.nlm.nih.gov/35690907/'],
+    note: 'COL7A1 돌연변이의 염기·프라임 교정 치료(Mol Ther 2022)', d: { c1: 2, c2: 4, c3: 3, c7: 1 } },
+  { id: 'db-kr-shinwj', since: '2026-12c', via: 'BRIC', name: '신우정 (Woojung Shin)', type: '국내교수', affiliation: 'KAIST 바이오및뇌공학과', country: '대한민국', areas: ['derma', 'skin'],
+    keywords: ['피부–마이크로바이옴 체외 플랫폼', '장기칩', '공동배양'], links: ['https://pubmed.ncbi.nlm.nih.gov/41881738/'],
+    note: '피부–미생물 상호작용을 재현하는 체외 플랫폼(Trends Biotechnol 2026) — 마이크로바이옴 소재 평가 모델', check: '리뷰 논문 근거 — 자체 플랫폼 확인', d: { c1: 3, c2: 3, c3: 5, c7: 2 } },
+  { id: 'db-kr-kangks', since: '2026-12c', via: 'BRIC', name: '강경선 (Kyung-Sun Kang)', type: '국내교수', affiliation: '서울대학교 수의과대학', country: '대한민국', areas: ['skin', 'derma'],
+    keywords: ['혈관화 인간 피부 어셈블로이드', '면역 반응 모델', '줄기세포'], links: ['https://pubmed.ncbi.nlm.nih.gov/42816545/'],
+    note: '혈관화 인간 피부 어셈블로이드로 구획별 피부 구조·면역 반응 재현(Exp Mol Med 2026) — 효능 평가 플랫폼', d: { c1: 3, c2: 3, c3: 5, c7: 2 } },
+  { id: 'db-kr-chosy', since: '2026-12c', via: 'BRIC', name: '조수연 (Soo-Yeon Cho)', type: '국내교수', affiliation: '성균관대학교', country: '대한민국', areas: ['skin'],
+    keywords: ['광노화 비표지 실시간 모니터링', '고시공간 분해능', '효능 측정'], links: ['https://pubmed.ncbi.nlm.nih.gov/40938995/'],
+    note: '광노화를 표지 없이 실시간·고해상도로 모니터링(Nat Commun 2025) — 안티에이징 효능 측정 기술', check: '학과 확인 필요', d: { c1: 4, c2: 4, c3: 5, c7: 3 } },
 ];
 // c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
 function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
@@ -791,6 +956,8 @@ function areasOf(x) {
 // 핵심 분자: 'PDK1@33229519' = PubMed에서 저자+분자로 확인한 논문 PMID, '@' 없음 = 항목 자체 출처(회사 발표·뉴스)에 근거
 // '#' 뒤 = 롱지비티(노화의 특징) 관련 분자와 그 범주
 function molOf(e) { return ((e && e.mol) || []).map(m => { const [body, lon] = m.split('#'); const [name, pmid] = body.split('@'); return { name, pmid: pmid || '', lon: lon || '' }; }); }
+const VIA = { NCS: 'Nature·Cell·Science', BRIC: 'BRIC 한빛사' };
+function viaBadge(e) { return e && e.via ? `<span class="badge via" title="${e.via === 'NCS' ? 'Nature·Cell·Science 본지 2019~2026 피부·모발 논문 교신저자' : 'BRIC 한빛사 등재 논문(2022~2026), 교신저자는 PubMed로 확인'}">${VIA[e.via]}</span>` : ''; }
 function hasLonMol(e) { return molOf(e).some(m => m.lon); }
 function molChips(e) {
   return molOf(e).map(m => m.pmid
@@ -1181,10 +1348,10 @@ function renderCands() {
       <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
     </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
 }
-const dbUi = { country: '', type: '', area: '', q: '', lon: false };
+const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '' };
 function dbVisible() {
   const q = dbUi.q.trim().toLowerCase();
-  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) &&
+  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) &&
     (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...molOf(e).map(m => m.name), ...(e.partnerCompanies || [])].join(' ').toLowerCase().includes(q)));
 }
 function renderDb() {
@@ -1200,7 +1367,7 @@ function renderDb() {
     const added = have.has(e.id); const u = safeUrl(e.links[0]);
     return `<tr>
       <td><input type="checkbox" data-dbchk="${h(e.id)}" ${added ? 'disabled' : ''} aria-label="${h(e.name)} 선택"></td>
-      <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''}</td>
+      <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''} ${viaBadge(e)}</td>
       <td>${typeDot(e.type)}${h(e.type)}</td><td>${h(e.country)}</td>
       <td style="white-space:normal;min-width:160px">${h(e.affiliation)}</td>
       <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.mol ? `<div style="margin-top:3px"><span class="muted">핵심 분자</span> ${molChips(e)}</div>` : ''}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}</td>
@@ -1217,8 +1384,8 @@ function addFromDb(ids) {
   changed();
 }
 function exportDbCsv() {
-  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
-  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
+  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
   download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
@@ -1782,6 +1949,7 @@ function bind() {
   });
   $('#dbCountry').addEventListener('change', e => { dbUi.country = e.target.value; renderDb(); });
   $('#dbType').addEventListener('change', e => { dbUi.type = e.target.value; renderDb(); });
+  $('#dbVia').addEventListener('change', e => { dbUi.via = e.target.value; renderDb(); });
   $('#dbLon').addEventListener('change', e => { dbUi.lon = e.target.checked; renderDb(); });
   $('#dbArea').addEventListener('change', e => { dbUi.area = e.target.value; renderDb(); });
   $('#dbQ').addEventListener('input', e => { dbUi.q = e.target.value; renderDb(); });
