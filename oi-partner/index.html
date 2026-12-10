@@ -73,6 +73,16 @@ section.tab.active{display:block}
 .chip.mol{border-color:color-mix(in srgb, var(--accent) 45%, var(--border));color:var(--accent);text-decoration:none;font-size:11px}
 .chip.mol.lon{background:color-mix(in srgb, var(--t2, #c2185b) 14%, var(--surface));border-color:color-mix(in srgb, var(--t2, #c2185b) 60%, var(--border));color:var(--text);font-weight:600}
 .badge.via{background:var(--surface-2);color:var(--text-2);border:1px dashed var(--border)}
+.badge.elite{background:color-mix(in srgb, #b8860b 18%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, #b8860b 55%, var(--border));margin-left:0;margin-right:3px}
+.badge.elite.t2{background:var(--surface-2);border-color:var(--border)}
+.badge.kol{background:color-mix(in srgb, var(--accent, #4f6bed) 16%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, var(--accent, #4f6bed) 50%, var(--border));margin-left:0;margin-right:3px}
+.badge.media{background:color-mix(in srgb, #2e7d32 16%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, #2e7d32 50%, var(--border));margin-left:0;margin-right:3px}
+.badge.co{background:color-mix(in srgb, #c2185b 12%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, #c2185b 45%, var(--border));margin-left:0;margin-right:3px}
+.kolbox{font-size:12px;line-height:1.5}.kolbox>div{margin:3px 0}.kolbox ul{margin:2px 0 4px;padding-left:16px}
+.kolbox .kk{display:inline-block;font-weight:600;color:var(--text-2)}.kolbox .lv{display:inline-block;min-width:14px;text-align:center;border-radius:4px;background:var(--surface-2);border:1px solid var(--border);font-size:10px}
+.chip.co{text-decoration:none;font-size:11px}.chip.co.beauty{border-color:color-mix(in srgb, #c2185b 55%, var(--border));font-weight:600}
+.koldet{margin-top:3px}.koldet summary{cursor:pointer;color:var(--accent);font-size:12px}
+.kolrow .kolhead{flex-basis:100%;font-size:12px;color:var(--text-2)}
 .badge.area{background:color-mix(in srgb, var(--accent, #4f6bed) 12%, var(--surface));color:var(--text-2);border:1px solid var(--border);margin-right:3px}
 .tdot{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
 .shape-0{border-radius:50%}
@@ -276,15 +286,22 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   </div>
   <div class="card">
     <h2>후보 데이터베이스 <span class="muted" id="dbCount"></span></h2>
-    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6)가 함께 들어갑니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
+    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6, 영향력 c8·c9)가 함께 들어갑니다. <b>해외 KOL 영향력</b> 필터로 명문 기관(아이비+ = 아이비리그·스탠퍼드·UC버클리·UCLA) 재직, 편집장·학회장·좌장, 방송·언론·팟캐스트 출연, 뷰티·제약 협업 기업(논문 이해상충 공시)을 골라 볼 수 있습니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
     <div class="row">
       <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
       <div><label for="dbType">유형</label><select id="dbType"></select></div>
       <div><label for="dbArea">분야</label><select id="dbArea"></select></div>
-      <div><label for="dbVia">발굴 경로</label><select id="dbVia"><option value="">전체</option><option value="NCS">Nature·Cell·Science</option><option value="BRIC">BRIC 한빛사</option></select></div>
+      <div><label for="dbVia">발굴 경로</label><select id="dbVia"><option value="">전체</option><option value="NCS">Nature·Cell·Science</option><option value="BRIC">BRIC 한빛사</option><option value="KOL">해외 KOL 조사</option></select></div>
       <div><label for="dbLon">롱지비티</label><label style="display:flex;gap:4px;align-items:center;font-weight:400;height:32px"><input type="checkbox" id="dbLon"> 관련 분자 보유만</label></div>
       <div style="flex:1 1 180px"><label for="dbQ">검색 (이름·소속·키워드·핵심 분자)</label><input id="dbQ" style="width:100%" placeholder="예: PDK1, JAK, 탈모, barrier"></div>
       <div class="toolbar"><button id="dbAddSel" class="primary">선택 추가</button><button id="dbAddAll">보이는 항목 모두 추가</button><button id="dbCsv">DB CSV 내려받기</button></div>
+    </div>
+    <div class="row kolrow" style="margin-top:8px">
+      <div class="kolhead"><b>해외 KOL 영향력</b></div>
+      <div><label for="dbElite">명문 기관</label><select id="dbElite"><option value="">전체</option><option value="1">아이비+ (아이비리그·스탠퍼드·UC버클리·UCLA)</option><option value="12">아이비+ 또는 최상위 연구기관</option></select></div>
+      <div><label for="dbAcad">학계 영향력</label><select id="dbAcad"><option value="">전체</option><option value="eic">편집장</option><option value="editor">편집장·에디터·편집위원</option><option value="pres">학회장(전·현)</option><option value="chair">좌장·학술대회 의장·학회장</option><option value="dept">학과장·센터장</option><option value="any">학계 직책 근거 있음</option></select></div>
+      <div><label for="dbMedia">대중 영향력(연사·미디어)</label><select id="dbMedia"><option value="">전체</option><option value="tv">TV·유튜브</option><option value="news">언론·매거진·칼럼</option><option value="pod">팟캐스트·유튜브</option><option value="book">대중서</option><option value="any">미디어 근거 있음</option></select></div>
+      <div><label for="dbCo">협업 기업</label><select id="dbCo"><option value="">전체</option><option value="beauty">뷰티·더마 기업(COI)</option><option value="pharma">제약사(COI 2건 이상)</option><option value="founder">창업·기술 이전</option><option value="any">기업 관계 근거 있음</option></select></div>
     </div>
     <div class="scroll" style="margin-top:10px;max-height:480px;overflow-y:auto"><table>
       <thead><tr><th><input type="checkbox" id="dbAllChk" aria-label="보이는 항목 전체 선택"></th><th>이름</th><th>유형</th><th>국가</th><th>소속</th><th>근거 요약</th><th>상태</th></tr></thead>
@@ -309,6 +326,10 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <div><label for="flArea">분야</label><select id="flArea"></select></div>
       <div><label for="flLon">롱지비티</label><label style="display:flex;gap:4px;align-items:center;font-weight:400;height:32px"><input type="checkbox" id="flLon"> 관련 분자 보유만</label></div>
       <div><label for="flQ">검색(이름·키워드·분자)</label><input id="flQ" style="width:150px" placeholder="예: PDK1"></div>
+      <div><label for="flElite">명문 기관</label><select id="flElite"><option value="">전체</option><option value="1">아이비+ (아이비리그·스탠퍼드·UC버클리·UCLA)</option><option value="12">아이비+ 또는 최상위 연구기관</option></select></div>
+      <div><label for="flAcad">학계 영향력</label><select id="flAcad"><option value="">전체</option><option value="eic">편집장</option><option value="editor">편집장·에디터·편집위원</option><option value="pres">학회장(전·현)</option><option value="chair">좌장·학술대회 의장·학회장</option><option value="dept">학과장·센터장</option><option value="any">학계 직책 근거 있음</option></select></div>
+      <div><label for="flMedia">대중 영향력</label><select id="flMedia"><option value="">전체</option><option value="tv">TV·유튜브</option><option value="news">언론·매거진·칼럼</option><option value="pod">팟캐스트·유튜브</option><option value="book">대중서</option><option value="any">미디어 근거 있음</option></select></div>
+      <div><label for="flCo">협업 기업</label><select id="flCo"><option value="">전체</option><option value="beauty">뷰티·더마 기업(COI)</option><option value="pharma">제약사(COI 2건 이상)</option><option value="founder">창업·기술 이전</option><option value="any">기업 관계 근거 있음</option></select></div>
       <div><label for="flStatus">컨택 상태</label><select id="flStatus"></select></div>
       <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
       <div><label><input type="checkbox" id="flGated"> 탈락 후보 보기</label></div>
@@ -331,6 +352,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
         <button id="modePca" aria-pressed="false">PCA biplot</button>
       </div>
       <div id="quadCtl"><label for="quadT">사분면 경계 <b id="quadV"></b></label><input type="range" id="quadT" min="20" max="90" step="1"></div>
+      <div id="mapYCtl"><label for="mapY">세로축</label><select id="mapY"><option value="협업가능성">협업가능성</option><option value="영향력">영향력(학계·대중)</option></select></div>
       <div><label><input type="checkbox" id="mapGated"> 탈락 후보 회색 표시</label></div>
       <div style="margin-left:auto"><button id="btnPng">지도 PNG 저장</button></div>
     </div>
@@ -381,7 +403,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 const STORE_KEY = 'oi-partner-explorer-v1';
 const TYPES = ['국내교수', '해외교수', '스타트업', '글로벌OI'];
 const TYPE_SHAPES = ['circle', 'rect', 'triangle', 'rectRot']; // 색 외의 2차 부호화
-const AXES = ['적합도', '협업가능성', '사업성'];
+const AXES = ['적합도', '협업가능성', '사업성', '영향력'];
 const STATUSES = ['미컨택', '컨택', '미팅', 'NDA', '과제'];
 const OPS = ['<=', '<', '>=', '>', '=='];
 const SENS_RUNS = 200, SENS_JITTER = 0.10;
@@ -395,8 +417,10 @@ const DEFAULT_CRITERIA = [
   { id: 'c5', name: '경쟁사 종속 리스크', axis: '협업가능성', high: '독점 계약 흔적 없음', low: '경쟁사와 장기 독점 과제 중', reverse: true },
   { id: 'c6', name: '접근성(지역·언어·기존 인맥)', axis: '협업가능성', high: '기존 컨택 있음 또는 국내', low: '단서 없음', reverse: false },
   { id: 'c7', name: '제품화 거리(TRL)', axis: '사업성', high: '바로 제형 적용 가능', low: '기초 기전 단계', reverse: false },
+  { id: 'c8', name: '학계 영향력(편집장·학회장·좌장)', axis: '영향력', high: '주요 저널 편집장·학회장, 명문대 재직', low: '공개 근거 없음', reverse: false },
+  { id: 'c9', name: '대중 영향력(연사·미디어)', axis: '영향력', high: '전국 방송·주요 일간지·베스트셀러·인기 팟캐스트', low: '공개 근거 없음', reverse: false },
 ];
-const BASE_W = { c1: 25, c2: 15, c3: 10, c4: 20, c5: 10, c6: 10, c7: 10 };
+const BASE_W = { c1: 25, c2: 15, c3: 10, c4: 20, c5: 10, c6: 10, c7: 10, c8: 0, c9: 0 };
 const DEFAULT_PRESETS = [
   { id: 'p-scalp', name: '스칼프 롱지비티', builtin: true,
     keywords: ['scalp aging', 'hair follicle stem cell', 'hair longevity', 'follicle senescence', '두피 노화', '모낭 줄기세포', '탈모 예방'],
@@ -410,6 +434,9 @@ const DEFAULT_PRESETS = [
   { id: 'p-derma', name: '더마(피부 장벽·염증·마이크로바이옴)', builtin: true,
     keywords: ['skin barrier', 'atopic dermatitis', 'skin microbiome', 'sensitive skin', 'pigmentation', 'inflammaging', 'filaggrin', '피부 장벽', '아토피', '민감성 피부', '색소'],
     weights: { ...BASE_W, c3: 15, c7: 15, c1: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+  { id: 'p-kol', name: '해외 KOL(스킨 롱지비티·더마)', builtin: true,
+    keywords: ['skin longevity', 'skin aging', 'atopic dermatitis', 'skin barrier', 'pigmentation', 'cosmetic dermatology', '스킨 롱지비티', '더마'],
+    weights: { c1: 15, c2: 15, c3: 5, c4: 10, c5: 5, c6: 0, c7: 5, c8: 25, c9: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
 ];
 
 /* =========================================================
@@ -444,7 +471,7 @@ const Integrations = {
    - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
 const AUTO_RATER = 'AI초안';
-const DB_VERSION = '2026-12c';
+const DB_VERSION = '2026-12d';
 const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
 const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 const CANDIDATE_DB = [
@@ -662,9 +689,9 @@ const CANDIDATE_DB = [
   { id: 'db-us-belmonte', mol: ['OSKM 부분 재프로그래밍@27984723#후성유전 변화(재프로그래밍 회춘)'], since: '2026-12b', name: 'Juan Carlos Izpisua Belmonte', type: '해외교수', affiliation: 'Altos Labs San Diego Institute', country: '미국', areas: ['skin'],
     keywords: ['partial reprogramming', 'in vivo rejuvenation', 'skin regeneration'], links: [pm('Izpisua Belmonte JC')],
     note: '생체 내 부분 재프로그래밍으로 피부 등 조직 회춘 연구 선도', check: '현 소속·직위 확인 필요', d: { c1: 4, c2: 5, c3: 4, c7: 1 } },
-  { id: 'db-us-horvath', mol: ['DNA 메틸화 시계@30048243#후성유전 변화(노화 시계)'], since: '2026-12b', name: 'Steve Horvath', type: '해외교수', affiliation: 'Altos Labs', country: '미국', areas: ['skin'],
+  { id: 'db-us-horvath', mol: ['DNA 메틸화 시계@30048243#후성유전 변화(노화 시계)'], since: '2026-12b', name: 'Steve Horvath', type: '해외교수', affiliation: 'UCLA Health(2026 복귀 발표) / 前 Altos Labs', country: '미국', areas: ['skin'],
     keywords: ['epigenetic clock', 'skin & blood clock', 'biological age'], links: [pm('Horvath S')],
-    note: 'DNA 메틸화 노화 시계 개발자(피부·혈액 시계 포함) — 스킨 롱지비티 효능 평가 지표', check: '현 소속 확인 필요', d: { c1: 4, c2: 5, c3: 5, c7: 2 } },
+    note: 'DNA 메틸화 노화 시계 개발자(피부·혈액 시계 포함) — 스킨 롱지비티 효능 평가 지표. Clock Foundation 공동 창업', check: 'UCLA Health 복귀 발표(2026) — Altos Labs 겸직 여부 확인', d: { c1: 4, c2: 5, c3: 5, c7: 2 } },
   { id: 'db-es-benitah', mol: ['BMAL1@38696572#줄기세포 노화(일주기 리듬 재편)','YAP@42618772#줄기세포 노화','IL-17@37291218#만성 염증(인플라메이징)'], since: '2026-12b', name: 'Salvador Aznar Benitah', type: '해외교수', affiliation: 'IRB Barcelona 노화·대사 프로그램', country: '스페인', areas: ['skin', 'derma'],
     keywords: ['epidermal stem cell aging', 'circadian clock', 'IL-17 inflammaging', 'BMAL1/YAP'], links: ['https://www.irbbarcelona.org/en/news/scientific/aging-reprograms-skin-genetic-activity-and-promotes-inflammation', pm('Aznar Benitah S')],
     note: 'IL-17 차단으로 피부 노화 지연(2023), 노화 시 BMAL1·YAP가 표피 염증 유전자 활성화(Nature Aging). 표피 줄기세포 일주기 리듬', d: { c1: 5, c2: 5, c3: 4, c7: 1 } },
@@ -703,9 +730,9 @@ const CANDIDATE_DB = [
   { id: 'db-us-beck', mol: ['Claudin-1@21163515'], since: '2026-12b', name: 'Lisa A. Beck', type: '해외교수', affiliation: 'University of Rochester Medical Center 피부과', country: '미국', areas: ['derma'],
     keywords: ['skin barrier dysfunction', 'atopic dermatitis', 'tight junction'], links: [pm('Beck LA', 'Rochester')],
     note: '아토피 피부장벽(타이트 정션) 기능 이상 연구, 아토피 신약 임상 다수', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 4, c2: 5, c3: 3, c7: 3 } },
-  { id: 'db-us-jharris', mol: ['IFN-γ@30021889','CXCL10/CXCR3@24523323','IL-15@32017656'], since: '2026-12b', name: 'John E. Harris', type: '해외교수', affiliation: 'UMass Chan Medical School 피부과', country: '미국', areas: ['derma'],
+  { id: 'db-us-jharris', mol: ['IFN-γ@30021889','CXCL10/CXCR3@24523323','IL-15@32017656'], since: '2026-12b', name: 'John E. Harris', type: '해외교수', affiliation: 'Mass General Brigham / Harvard Medical School 피부과 학과장(2025.11~) · 前 UMass Chan', country: '미국', areas: ['derma'],
     keywords: ['vitiligo', 'IFN-γ/CXCL10', 'resident memory T cell', 'pigmentation'], links: [pm('Harris JE', 'Massachusetts')],
-    note: '백반증 면역 기전(IFN-γ–CXCL10 축) 규명, 색소 질환 연구', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 3, c2: 5, c3: 4, c7: 2 } },
+    note: '백반증 면역 기전(IFN-γ–CXCL10 축) 규명, 색소 질환 연구. 2025.11부터 Mass General Brigham 통합 피부과 학과장, Villaris(Incyte 인수) 창업', d: { c1: 3, c2: 5, c3: 4, c7: 2 } },
   { id: 'db-us-silverberg', since: '2026-12b', name: 'Jonathan I. Silverberg', type: '해외교수', affiliation: 'George Washington University 피부과', country: '미국', areas: ['derma'],
     keywords: ['atopic dermatitis epidemiology', 'patient-reported outcomes', 'clinical trials'], links: [pm('Silverberg JI')],
     note: '아토피 피부염 역학·임상 연구 다작. 대규모 환자 데이터', check: '공개 출처 미확인(검색 링크) — 소속 재확인 필요', d: { c1: 3, c2: 5, c3: 4, c7: 3 } },
@@ -922,6 +949,37 @@ const CANDIDATE_DB = [
   { id: 'db-kr-chosy', since: '2026-12c', via: 'BRIC', name: '조수연 (Soo-Yeon Cho)', type: '국내교수', affiliation: '성균관대학교', country: '대한민국', areas: ['skin'],
     keywords: ['광노화 비표지 실시간 모니터링', '고시공간 분해능', '효능 측정'], links: ['https://pubmed.ncbi.nlm.nih.gov/40938995/'],
     note: '광노화를 표지 없이 실시간·고해상도로 모니터링(Nat Commun 2025) — 안티에이징 효능 측정 기술', check: '학과 확인 필요', d: { c1: 4, c2: 4, c3: 5, c7: 3 } },
+  // ── 해외 KOL 보강 (2026-12d): 명문대 재직 스킨 롱지비티·더마 리더, 영향력(KOL)은 아래 KOL 표 참고 ──
+  { id: 'db-us-alchang', since: '2026-12d', via: 'KOL', name: 'Anne Lynn S. Chang', type: '해외교수', affiliation: 'Stanford University School of Medicine 피부과 / Stanford Skin Longevity Program', country: '미국', areas: ['skin'],
+    keywords: ['skin longevity', 'healthy skin aging genetics', 'skin frailty', 'facial youthfulness GWAS'], links: ['https://pubmed.ncbi.nlm.nih.gov/24037343/', 'https://pubmed.ncbi.nlm.nih.gov/27107374/', 'https://profiles.stanford.edu/annelynn-chang'],
+    note: 'Stanford 스킨 롱지비티 프로그램 공동 창립 소장. 장수 코호트(아슈케나지 노년층) GWAS로 피부를 젊어 보이게 하는 유전자 탐색(JID 2014), 피부 노쇠 지표 개발', d: { c1: 5, c2: 4, c3: 4, c4: 3, c7: 3 } },
+  { id: 'db-us-jennykim', since: '2026-12d', via: 'KOL', mol: ['NLRP3 인플라마좀/IL-1β@23884315'], name: 'Jenny J. Kim', type: '해외교수', affiliation: 'UCLA David Geffen School of Medicine 피부과', country: '미국', areas: ['derma'],
+    keywords: ['acne', 'Cutibacterium acnes', 'innate immunity', 'acne vaccine'], links: ['https://pubmed.ncbi.nlm.nih.gov/23884315/', 'https://pubmed.ncbi.nlm.nih.gov/27377696/', 'https://uclahealth.org/departments/medicine/dermatology/research/jenny-kim-lab/jenny-kim-lab-about-pi'],
+    note: 'C. acnes가 NLRP3 인플라마좀으로 IL-1β 분비 유도(JID 2014), 균주 계통별 면역 반응 차이(JID 2016) — 여드름 선천면역 기전', check: '동명이인이 많아 PubMed 기업 관계 추출은 제외. UCLA 프로필로 현 직함 확인', d: { c1: 4, c2: 4, c3: 3, c7: 3 } },
+  { id: 'db-us-lowry', since: '2026-12d', via: 'KOL', mol: ['LDHA(젖산 대사)@28812580#미토콘드리아·대사 노화', 'MPC 억제제@33534563'], name: 'William E. Lowry', type: '해외교수', affiliation: 'UCLA 분자세포발생생물학과 / Broad 줄기세포연구센터', country: '미국', areas: ['scalp'],
+    keywords: ['hair follicle stem cell metabolism', 'lactate', 'MPC inhibitor', 'PP405'], links: ['https://pubmed.ncbi.nlm.nih.gov/28812580/', 'https://pubmed.ncbi.nlm.nih.gov/33534563/'], partnerCompanies: ['Pelage Pharmaceuticals'],
+    note: 'LDH 활성이 모낭 줄기세포를 깨움(Nat Cell Biol 2017) → MPC 억제제 탈모 치료(J Med Chem 2021) → Pelage PP405의 기반 기술', check: 'Pelage 내 역할(공동창업·자문)은 회사 발표로 확인', d: { c1: 5, c2: 4, c3: 3, c4: 4, c7: 4 } },
+  { id: 'db-us-christofk', since: '2026-12d', via: 'KOL', mol: ['LDHA(젖산 대사)@28812580#미토콘드리아·대사 노화'], name: 'Heather R. Christofk', type: '해외교수', affiliation: 'UCLA 생물화학과 / Jonsson 종합암센터', country: '미국', areas: ['scalp'],
+    keywords: ['cell metabolism', 'hair follicle stem cell', 'lactate'], links: ['https://pubmed.ncbi.nlm.nih.gov/28812580/'], partnerCompanies: ['Pelage Pharmaceuticals'],
+    note: 'Lowry와 공동 교신저자로 모낭 줄기세포 젖산 대사 규명(Nat Cell Biol 2017). 논문 이해상충 공시에 Pelage 기재', d: { c1: 4, c2: 5, c3: 3, c4: 3, c7: 3 } },
+  { id: 'db-us-leungth', since: '2026-12d', via: 'KOL', mol: ['TRPA1@32859683', '카르노신산(로즈마리)@41129748', 'G-CSF@39306847'], name: 'Thomas H. Leung', type: '해외교수', affiliation: 'University of Pennsylvania 피부과', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['scarless regeneration', 'TRPA1 nociceptor', 'rosemary extract', 'skin repair'], links: ['https://pubmed.ncbi.nlm.nih.gov/32859683/', 'https://pubmed.ncbi.nlm.nih.gov/41129748/'],
+    note: 'TRPA1 통각수용체 활성화로 성체 피부 재생(Sci Immunol 2020), 로즈마리 추출물의 카르노신산이 TRPA1로 피부 회복 촉진(JCI Insight 2025) — 화장품 소재로 바로 연결', d: { c1: 4, c2: 4, c3: 3, c7: 4 } },
+  { id: 'db-us-conboy', since: '2026-12d', via: 'KOL', mol: ['혈장 희석(전신 노화 인자)@33191466#세포 간 신호 변화', 'ALK5 억제+옥시토신@40536399#세포 간 신호 변화'], name: 'Irina M. Conboy', type: '해외교수', affiliation: 'UC Berkeley 생명공학과 / QB3', country: '미국', areas: ['skin'],
+    keywords: ['heterochronic parabiosis', 'plasma dilution', 'systemic rejuvenation'], links: ['https://pubmed.ncbi.nlm.nih.gov/15716955/', 'https://pubmed.ncbi.nlm.nih.gov/33191466/'],
+    note: '젊은 혈액 환경이 늙은 줄기세포를 회춘(Nature 2005 공동 제1저자), 혈장 희석만으로 노화 지표 개선(2020~) — 전신 노화 신호 연구', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-kupper', since: '2026-12d', via: 'KOL', mol: ['조직상주 기억 T세포(TRM) 지질대사@28219080'], name: 'Thomas S. Kupper', type: '해외교수', affiliation: "Brigham and Women's Hospital / Harvard Medical School 피부과", country: '미국', areas: ['derma'],
+    keywords: ['tissue-resident memory T cell', 'skin immunity', 'cutaneous oncology'], links: ['https://pubmed.ncbi.nlm.nih.gov/28219080/', 'https://kupperlab.bwh.harvard.edu/who-we-are/'],
+    note: '피부 상주 기억 T세포 개념 정립, TRM 생존에 외부 지질 섭취 필요(Nature 2017). BWH 피부과 前 학과장(현 명예)', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-mavram', since: '2026-12d', via: 'KOL', name: 'Mathew M. Avram', type: '해외교수', affiliation: 'MGH Dermatology Laser & Cosmetic Center / Harvard Medical School', country: '미국', areas: ['skin', 'glp1'],
+    keywords: ['laser', 'cryolipolysis', 'body contouring', 'cosmetic dermatology'], links: ['https://pubmed.ncbi.nlm.nih.gov/24049927/', 'https://pubmed.ncbi.nlm.nih.gov/26566568/', 'https://www.massgeneral.org/doctors/17408'],
+    note: 'MGH 레이저·미용 센터장. 냉동지방분해·비침습 바디 컨투어링 임상 리뷰(2013·2015) — GLP-1 이후 피부·체형 관리와 연결', d: { c1: 4, c2: 4, c3: 3, c7: 5 } },
+  { id: 'db-us-sinclair', since: '2026-12d', via: 'KOL', mol: ['OSK 부분 재프로그래밍@33268865#후성유전 변화(재프로그래밍 회춘)', '후성유전 정보 상실(ICE)@36638792#후성유전 변화(노화 시계)'], name: 'David A. Sinclair', type: '해외교수', affiliation: 'Harvard Medical School 유전학과 / Blavatnik Institute', country: '미국', areas: ['skin'],
+    keywords: ['information theory of aging', 'epigenetic reprogramming', 'NAD+', 'chemical reprogramming'], links: ['https://pubmed.ncbi.nlm.nih.gov/36638792/', 'https://pubmed.ncbi.nlm.nih.gov/33268865/'], partnerCompanies: ['Life Biosciences', 'Tally Health'],
+    note: '후성유전 정보 상실이 노화 원인(Cell 2023), OSK 재프로그래밍으로 시력 회복(Nature 2020), 화학적 재프로그래밍(2023). 대중 영향력 최상위', check: '일부 주장에 대한 학계 비판(공동 창립 학회 임원 사임 사태) — 평판 리스크 검토', d: { c1: 4, c2: 5, c3: 3, c4: 4, c7: 2 } },
+  { id: 'db-us-paller', since: '2026-12d', via: 'KOL', mol: ['연령별 아토피 분자 특징(Th2/Th17)@33453290'], name: 'Amy S. Paller', type: '해외교수', affiliation: 'Northwestern University Feinberg School of Medicine 피부과·소아과', country: '미국', areas: ['derma'],
+    keywords: ['pediatric atopic dermatitis', 'genodermatoses', 'skin barrier', 'biologics'], links: ['https://pubmed.ncbi.nlm.nih.gov/33453290/', 'https://news.feinberg.northwestern.edu/2026/02/12/transitions-in-dermatology-leadership-dr-amy-s-paller-to-step-down-as-chair/'],
+    note: '영유아~성인 아토피 피부 분자 특징(JACI 2021), 소아 피부질환 임상 다수. SID 등 3개 학회 前 회장', check: '학과장 퇴임 예정(2026.2 발표, 후임 선정 때까지 유지)', d: { c1: 4, c2: 5, c3: 3, c4: 5, c7: 3 } },
 ];
 // c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
 function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
@@ -930,11 +988,13 @@ function dbToCandidate(e) {
     partnerCompanies: (e.partnerCompanies || []).slice(), note: e.note || '', check: e.check || '', source: 'db:' + DB_VERSION };
 }
 function dbDraftScores(e) {
-  const out = [], d = { ...e.d, c6: accessScore(e.country) };
+  const kd = kolDraft(e), ks = (KOL[e.id] && KOL[e.id].s) || [];
+  const out = [], d = { ...e.d, c6: accessScore(e.country), c8: kd.c8, c9: kd.c9 };
+  const coi4 = d.c4 == null ? coiC4(e) : null; if (coi4) d.c4 = coi4.score;
   for (const crId in d) {
     out.push({ candidateId: e.id, criterionId: crId, score: d[crId],
-      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정 — 기존 컨택이 있으면 5` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
-      url: crId === 'c6' ? '' : (e.links[0] || ''), rater: AUTO_RATER, date: (e.since || '2026-11') + '-01' });
+      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정 — 기존 컨택이 있으면 5` : crId === 'c8' ? `학계 영향력 AI 초안(검증 필요): ${kd.ev8}` : crId === 'c9' ? `대중 영향력 AI 초안(검증 필요): ${kd.ev9}` : (crId === 'c4' && coi4) ? `산업체 협업 AI 초안(논문 이해상충 공시 기반, 검증 필요): ${coi4.ev}` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
+      url: crId === 'c6' ? '' : (crId === 'c8' || crId === 'c9') ? (ks[0] || '') : (e.links[0] || ''), rater: AUTO_RATER, date: (e.since || '2026-11') + '-01' });
   }
   return out;
 }
@@ -956,8 +1016,8 @@ function areasOf(x) {
 // 핵심 분자: 'PDK1@33229519' = PubMed에서 저자+분자로 확인한 논문 PMID, '@' 없음 = 항목 자체 출처(회사 발표·뉴스)에 근거
 // '#' 뒤 = 롱지비티(노화의 특징) 관련 분자와 그 범주
 function molOf(e) { return ((e && e.mol) || []).map(m => { const [body, lon] = m.split('#'); const [name, pmid] = body.split('@'); return { name, pmid: pmid || '', lon: lon || '' }; }); }
-const VIA = { NCS: 'Nature·Cell·Science', BRIC: 'BRIC 한빛사' };
-function viaBadge(e) { return e && e.via ? `<span class="badge via" title="${e.via === 'NCS' ? 'Nature·Cell·Science 본지 2019~2026 피부·모발 논문 교신저자' : 'BRIC 한빛사 등재 논문(2022~2026), 교신저자는 PubMed로 확인'}">${VIA[e.via]}</span>` : ''; }
+const VIA = { NCS: 'Nature·Cell·Science', BRIC: 'BRIC 한빛사', KOL: '해외 KOL 조사' };
+function viaBadge(e) { return e && e.via ? `<span class="badge via" title="${e.via === 'NCS' ? 'Nature·Cell·Science 본지 2019~2026 피부·모발 논문 교신저자' : e.via === 'KOL' ? '명문대 재직 해외 KOL 보강 조사(2026-12d)' : 'BRIC 한빛사 등재 논문(2022~2026), 교신저자는 PubMed로 확인'}">${VIA[e.via]}</span>` : ''; }
 function hasLonMol(e) { return molOf(e).some(m => m.lon); }
 function molChips(e) {
   return molOf(e).map(m => m.pmid
@@ -970,6 +1030,181 @@ function areaBadges(list) { return list.map(a => `<span class="badge area">${h(A
 function isAutoRater(r) { return r === AUTO_RATER || /^auto:/.test(r || ''); }
 function seedFromDb(entries) {
   return { candidates: entries.map(dbToCandidate), scores: entries.flatMap(dbDraftScores) };
+}
+
+/* =========================================================
+   해외 KOL 영향력 (2026-12d, 공개 웹 자료 + PubMed 이해상충 공시)
+   - a 학계: '종류+등급|내용'. 종류 eic 편집장 · ed 에디터(부·섹션) · board 편집위원 · pres 학회장 · soc 학회 임원·창립 · chair 좌장·학술대회 의장 · dept 학과장·센터장 · award 주요 수상·선출
+   - m 대중: tv 방송 · news 일간지·언론 · mag 뷰티·소비자 매거진 · pod 팟캐스트 · yt 유튜브 · book 대중서 · trade 업계지 기고·칼럼
+   - f 기업 역할: founder 창업 · sab 자문위원 · lic 기술 이전
+   - 등급 1~5(5 최고). 학계 4 = 편집장·학회장급, 대중 4 = 전국 방송·주요 일간지 다수, 5 = 베스트셀러·TIME 100급
+   - coi: PubMed 최근 논문 COI 공시에서 추출한 '회사:언급 논문 수:분류:예시 PMID' (분류 beauty 뷰티·더마 소비재·에스테틱 / pharma / device / biotech).
+     언급 1건은 약한 근거. 이름이 흔한 연구자는 제외.
+   - 없는 항목 = '공개 근거 미확인'(없다는 뜻은 아님). 컨택 전 현직 여부 재확인.
+   ========================================================= */
+const KOL = {
+  'db-us-guttman': { a: ['pres4|International Eczema Council 공동 창립·前 회장(2018–2021)', 'dept3|Mount Sinai 피부과 시스템 학과장', 'award3|ASCI·미국피부과학회(ADA) 회원 선출', 'soc2|American Skin Association 이사', 'board2|Healio Peer Perspective Board'], m: ['tv4|NYT·ABC·CBS 등 인용·출연'], f: ['sab|Amgen 과학자문위원회'], s: ['https://profiles.mountsinai.org/emma-guttman'] },
+  'db-us-draelos': { a: ['eic4|Journal of Cosmetic Dermatology 편집장(10년)', 'eic4|Dermatology Times 前 편집장(명예)', 'board2|Cosmetics & Toiletries 자문위원'], m: ['trade3|Dermatology Times·Cosmetics & Toiletries 정기 기고(화장품 업계지)'], s: ['https://en.wikipedia.org/wiki/Journal_of_Cosmetic_Dermatology'] },
+  'db-us-cotsarelis': { a: ['dept3|Penn 피부과 학과장(2010~), Milton B. Hartzell 석좌교수'], f: ['founder|Follica 공동 창업'], s: ['https://www.pennmedicine.org/providers/george-cotsarelis'] },
+  'db-us-christiano': { a: ['dept2|Columbia 피부과 연구 부학과장'], m: ['news2|MedlinePlus Magazine·Columbia Magazine 인터뷰(본인 원형탈모 경험 공개)'], f: ['founder|Rapunzel Bioscience 공동 창업', 'lic|JAK 억제제 원형탈모 특허 → Aclaris 라이선스'], s: [gs('Angela Christiano Rapunzel Bioscience alopecia')] },
+  'db-us-king': { a: ['award3|AAD Patient Care Hero(2022)', 'board2|Healio Dermatology 편집위원'], m: ['pod3|Healio 팟캐스트 진행', 'news2|Yale News 등 원형탈모 JAK 치료 보도'], s: [gs('Brett King Yale AAD Patient Care Hero 2022')] },
+  'db-us-hsu': { a: ['award2|Harvard Roslyn Abramson 교육상'], m: ['news3|Harvard Gazette·세계 언론 보도(스트레스와 흰머리, Nature 2020)'], s: ['https://news.harvard.edu/gazette/tag/ya-chieh-hsu/'] },
+  'db-us-dfisher': { a: ['pres4|Society for Melanoma Research 前 회장', 'dept3|MGH 피부과 과장(Chief)·CBRC 소장, Edward Wigglesworth 석좌'], m: ['news2|대중 자외선 안전 교육 활동'], s: ['https://giving.massgeneral.org/stories/david-e-fisher-md-phd'] },
+  'db-us-kang': { a: ['eic4|Fitzpatrick\'s Dermatology(9판) 편집장', 'pres4|Photomedicine Society·American Acne & Rosacea Society 前 회장', 'dept3|Johns Hopkins 피부과 학과장(Noxell 석좌)', 'award3|AAD 회장 표창, SID Galderma 여드름 연구상'], s: ['https://professorships.jhu.edu/?p=1301'] },
+  'db-us-chien': { a: ['dept2|Johns Hopkins 피부과 부학과장(질·안전·서비스)'], s: ['https://www.hopkinsmedicine.org/profiles/details/anna-chien'] },
+  'db-us-garza': { a: ['ed3|Journal of Investigative Dermatology 부편집장', 'award3|ASCI 선출(2023), American Skin Association 연구업적상'], m: ['news2|Johns Hopkins 미디어 전문가 명단'], s: ['https://hub.jhu.edu/experts/profiles/luis-garza/'] },
+  'db-us-anderson': { a: ['award4|미국 발명가 명예의 전당(2022), 미국발명가학회(NAI) 펠로, SID Rothman 상(2016)', 'dept2|MGH Wellman 광의학센터 소장, Lancer 석좌'], f: ['founder|Cytrellis·Follica·Olivo Labs·R2 Dermatology·Seven Oaks·Seventh Sense·Freedom-2 공동 창업', 'lic|선택적 광열분해·냉동지방분해(CoolSculpting 원천) 발명'], s: ['https://www.invent.org/inductees/rox-anderson', 'https://en.wikipedia.org/wiki/R._Rox_Anderson'] },
+  'db-us-manstein': { f: ['lic|냉동지방분해 공동 발명(Zeltiq/CoolSculpting → 현 AbbVie)'], s: [] },
+  'db-us-bkim': { a: ['ed3|Journal of Immunology 섹션 에디터, eLife 리뷰 에디터', 'board2|Journal of Allergy and Clinical Immunology 편집위원', 'award3|ASCI(2022)·ADA(2023) 선출', 'dept2|Mount Sinai 피부과 연구 부학과장, Lebwohl 신경염증·감각 센터장'], s: ['https://profiles.mountsinai.org/brian-s-kim'] },
+  'db-us-beck': { a: ['soc3|National Eczema Association·International Eczema Council·SID 임원', 'dept2|NIH 아토피피부염 연구 네트워크(ADRN) 책임연구자, Rochester 피부과 임상시험센터 창립 소장'], s: ['https://www.hmpgloballearningnetwork.com/site/thederm/content/qa-lisa-beck-md'] },
+  'db-us-silverberg': { a: ['ed3|JAAD·British Journal of Dermatology 부편집장', 'chair3|Revolutionizing Atopic Dermatitis 학술대회 의장'], m: ['news2|HealthDay 등 습진 관련 언론 인용'], s: ['https://iec.memberclicks.net/assets/Speakers/Silverberg_Jonathan-BIO.pdf', 'https://smhs.gwu.edu/news/healthday-frequent-hand-washing-tough-those-eczema'] },
+  'db-us-jharris': { a: ['dept4|Mass General Brigham 통합 피부과 학과장(2025.11~), 前 UMass 피부과 학과장', 'soc3|Vitiligo Working Group 공동 창립·이사, Skin of Color Society 이사'], f: ['founder|Villaris Therapeutics 창업(2022 Incyte 인수) 외 4개사'], s: ['https://giving.massgeneral.org/stories/john-e-harris-md-phd-named-mgb-chair-of-dermatology', 'https://umassmed.edu/vitiligo/about/director-john-e-harris-md-phd/'] },
+  'db-us-gallo': { a: ['dept3|UC San Diego 피부과 창립 학과장·석학교수'], s: ['https://dermatology.ucsd.edu/faculty/richard-gallo.html'] },
+  'db-us-fuchs': { a: ['award5|미국 국가과학훈장(2008), 국립과학원·의학원 회원, ISSCR 혁신상(2017), HHMI 연구원'], s: ['https://www.nsf.gov/honorary-awards/national-medal-science/recipients/elaine-fuchs'] },
+  'db-us-khavari': { a: ['dept3|Stanford 피부과 학과장(2010~), 상피생물학 프로그램 공동 창립', 'award3|SID Kligman-Frost 리더십상(2018)·Montagna 상(2004)'], s: ['https://en.wikipedia.org/wiki/Paul_Khavari'] },
+  'db-us-horvath': { a: ['award3|PMWC Luminary Award(2026), Schober 상(2019), Allen Distinguished Investigator'], m: ['news3|Quanta Magazine 등 노화 시계 보도, 미 하원 과학위원회 서면 증언'], f: ['founder|Clock Foundation 공동 창업(UCLA 스핀아웃 비영리)', 'sab|Altos Labs 책임연구자(PI)'], s: ['https://www.uclahealth.org/news/article/leader-study-longevity-returning-ucla-health', 'https://clockfoundation.org/about-the-clock-foundation'] },
+  'db-us-plikus': { m: ['news2|UCI·지역 경제지 탈모 연구 보도'], s: ['https://news.uci.edu/2022/06/30/uci-led-team-discovers-signaling-molecule-that-potently-stimulates-hair-growth/'] },
+  'db-us-alchang': { a: ['dept2|Stanford 스킨 롱지비티 프로그램 공동 창립 소장, 피부과 임상시험 디렉터', 'board2|JAAD Reviews 편집위원(2024~)'], m: ['news2|Stanford Medicine 매거진 특집 「Wither youth」'], s: ['https://profiles.stanford.edu/annelynn-chang', 'https://stanmed.stanford.edu/wither-youth'] },
+  'db-us-jennykim': { a: ['ed2|Journal of Cosmetic and Laser Surgery 에디터(연구실 소개 기준)'], m: ['news2|미국피부과학회 연례학회 보도자료 인용(여드름·주사)'], s: ['https://uclahealth.org/departments/medicine/dermatology/research/jenny-kim-lab/jenny-kim-lab-about-pi'] },
+  'db-us-christofk': { f: ['founder|Pelage Pharmaceuticals 관련(논문 COI 공시)'], s: [] },
+  'db-us-lowry': { f: ['lic|모낭 줄기세포 대사 기술 → Pelage Pharmaceuticals(UCLA 라이선스)'], s: [] },
+  'db-us-kupper': { a: ['dept3|BWH·Dana-Farber 피부과 前 학과장(현 명예), Thomas B. Fitzpatrick 석좌, Dana-Farber Brigham 피부종양센터장', 'award3|SID Montagna 상, ASCI 선출'], s: ['https://kupperlab.bwh.harvard.edu/who-we-are/'] },
+  'db-us-mavram': { a: ['pres4|American Society for Laser Medicine and Surgery 회장(2017–18), 미국피부외과학회(ASDS) 회장 역임', 'dept2|MGH 레이저·미용 센터장, 피부외과 디렉터'], m: ['tv4|ABC·NBC·CNN·CBS·FOX 출연, NYT·WSJ·WaPo 인용'], s: ['https://aslms.org/about-aslms/media-center/news/2017/05/22/american-society-for-laser-medicine-and-surgery-announces-new-officers', 'https://www.imcas.com/en/profile/dr-mathew-avram'] },
+  'db-us-sinclair': { a: ['soc2|Academy for Health and Lifespan Research 공동 창립'], m: ['book5|『Lifespan』 NYT 베스트셀러(2019), TIME 100(2014)', 'pod4|Lifespan 팟캐스트 진행, Huberman Lab·Lex Fridman 등 출연'], f: ['founder|노화 바이오 기업 10여 곳 공동 창업(Life Biosciences·Tally Health 등)'], s: ['https://en.wikipedia.org/wiki/David_A._Sinclair', 'https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging'] },
+  'db-us-paller': { a: ['pres4|SID·Society for Pediatric Dermatology·Women\'s Dermatologic Society 前 회장', 'ed3|Journal of Investigative Dermatology 섹션 에디터', 'dept3|Northwestern 피부과 학과장(퇴임 예정)'], s: ['https://news.feinberg.northwestern.edu/2026/02/12/transitions-in-dermatology-leadership-dr-amy-s-paller-to-step-down-as-chair/', 'https://psoriasiscouncil.org/people/amy-paller/'] },
+};
+const KOL_COI = {
+  "db-us-cotsarelis": "Follica:2:biotech:36153062,Eli Lilly:1:pharma:41802724",
+  "db-us-christiano": "Almirall:1:pharma:36203601,Janssen:1:pharma:36203601,Aclaris:1:pharma:36203601",
+  "db-us-horsley": "Boehringer Ingelheim:1:pharma:41712383",
+  "db-us-king": "Pfizer:9:pharma:36262356,Eli Lilly:9:pharma:36262356,Dermavant:8:pharma:36262356,Aclaris:8:pharma:36262356,Concert:8:pharma:36262356,Sanofi:7:pharma:36262356,Regeneron:7:pharma:36262356,Incyte:6:pharma:36262356",
+  "db-us-dfisher": "Pierre Fabre:4:beauty:42737661",
+  "db-us-gallo": "MatriSys:14:biotech:43069228,Regeneron:2:pharma:31252032,Colgate-Palmolive:1:beauty:31252032,Roche/Genentech:1:pharma:31252032",
+  "db-us-kang": "Unilever:5:beauty:40100381,Galderma:5:beauty:40100381,Amorepacific:2:beauty:40100381,Eli Lilly:2:pharma:40100381,Almirall:2:pharma:36924935,Allergan Aesthetics:1:beauty:35675051,Menlo:1:pharma:31405223",
+  "db-us-chien": "Galderma:2:beauty:31502207,Amorepacific:1:beauty:35675051,Unilever:1:beauty:30758497",
+  "db-us-manstein": "Shiseido:2:beauty:42423492,AbbVie:1:pharma:42423492,Candela:1:device:42423492",
+  "db-us-draelos": "Arcutis:6:pharma:41175336,Beiersdorf:4:beauty:38638188,Bausch/Ortho Derm:3:pharma:38724841,Sun Pharma:2:pharma:41014471,Estée Lauder:2:beauty:38638188,Galderma:2:beauty:38638188,Roche/Genentech:2:pharma:38638188,Colgate-Palmolive:2:beauty:37861918",
+  "db-us-guttman": "Pfizer:60:pharma:43051629,Regeneron:60:pharma:43051629,AbbVie:58:pharma:43051629,Eli Lilly:57:pharma:43051629,LEO Pharma:57:pharma:43051629,Sanofi:56:pharma:43051629,Amgen:56:pharma:43051629,Galderma:55:beauty:43051629",
+  "db-us-bkim": "AbbVie:20:pharma:41204825,Pfizer:20:pharma:41204825,Sanofi:19:pharma:41204825,Cara Therapeutics:19:pharma:41204825,Regeneron:18:pharma:41204825,Eli Lilly:18:pharma:41204825,Novartis:17:pharma:41204825,Galderma:16:beauty:41204825",
+  "db-us-jharris": "Incyte:10:pharma:42955645,Villaris:9:biotech:42955645,AbbVie:8:pharma:42955645,Aclaris:7:pharma:42955645,Pfizer:6:pharma:42955645,Sanofi:6:pharma:42955645,LEO Pharma:6:pharma:42955645,Janssen:6:pharma:42955645",
+  "db-us-littman": "Vedanta:2:biotech:39761015,Pfizer:1:pharma:39761015",
+  "db-us-brunet": "Calico:9:biotech:42999150,Amgen:1:pharma:42686898",
+  "db-us-khavari": "Novartis:1:pharma:32379046",
+  "db-us-garza": "Eli Lilly:1:pharma:42949724,Sun Pharma:1:pharma:42949724",
+  "db-us-kaplan": "Beiersdorf:1:beauty:41468295,Galderma:1:beauty:41468295,AbbVie:1:pharma:41468295,Janssen:1:pharma:41468295",
+  "db-us-naik": "Takeda:5:pharma:41076641,Incyte:1:pharma:41741647",
+  "db-us-chiu": "GSK:4:pharma:40759286,Allergan Aesthetics:4:beauty:40759286,AbbVie:3:pharma:40311282",
+  "db-us-rosenblum": "TRex Bio:6:biotech:42995807,Celgene:1:pharma:30277008",
+  "db-us-belmonte": "Altos Labs:20:biotech:41875394",
+  "db-uk-reik": "Altos Labs:9:biotech:42318073",
+  "db-de-pasparakis": "Sanofi:6:pharma:34625557,Boehringer Ingelheim:6:pharma:34625557,Roche/Genentech:6:pharma:34625557,GSK:6:pharma:34625557",
+  "db-jp-amagai": "Maruho:5:pharma:41705302,Torii:4:pharma:41705302,Kosé:1:beauty:34116898",
+  "db-jp-kabashima": "Maruho:24:pharma:43112881,LEO Pharma:22:pharma:43112881,Procter & Gamble:20:beauty:43112881,Mitsubishi Tanabe:20:pharma:43112881,Eli Lilly:16:pharma:43112881,Kyowa Kirin:16:pharma:43112881,Amgen:14:pharma:43112881,AbbVie:12:pharma:43112881",
+  "db-ca-gupta": "Bausch/Ortho Derm:1:pharma:40396391",
+  "db-us-alphonse": "Kiniksa:1:pharma:33771530",
+  "db-us-beck": "Regeneron:28:pharma:42413781,Pfizer:27:pharma:42413781,Sanofi:27:pharma:42413781,LEO Pharma:26:pharma:42413781,AbbVie:24:pharma:42413781,Eli Lilly:18:pharma:42413781,Novartis:16:pharma:42413781,Galderma:15:beauty:42413781",
+  "db-us-silverberg": "Eli Lilly:43:pharma:42532434,Regeneron:42:pharma:42532434,Galderma:41:beauty:42532434,AbbVie:41:pharma:42532434,Pfizer:41:pharma:42532434,Celgene:41:pharma:42532434,GSK:40:pharma:42532434,Boehringer Ingelheim:38:pharma:42532434",
+  "db-kr-parkjm": "Pfizer:1:pharma:38866636",
+  "db-us-horvath": "Altos Labs:24:biotech:41547678",
+  "db-us-alchang": "Merck:11:pharma:42315796,Regeneron:9:pharma:40028913,Novartis:7:pharma:39245360,Sun Pharma:6:pharma:40028913,Galderma:3:beauty:42315796,Amgen:3:pharma:42315796,Roche/Genentech:2:pharma:37268390,AbbVie:1:pharma:42315796",
+  "db-us-christofk": "Pelage:1:biotech:42523271",
+  "db-us-sinclair": "Elysium Health:7:biotech:32934233,Life Biosciences:3:biotech:42294499,Tally Health:1:biotech:42294499,GSK:1:pharma:31489782,Bayer:1:pharma:31489782",
+  "db-us-paller": "Dermavant:47:pharma:43024188,AbbVie:43:pharma:43024188,Eli Lilly:42:pharma:43024188,Incyte:40:pharma:43024188,Boehringer Ingelheim:30:pharma:42678322,Janssen:26:pharma:40971133,Regeneron:25:pharma:40971133,UCB:25:pharma:40971133",
+};
+const ACAD_KIND = { eic: '편집장', ed: '에디터', board: '편집위원', pres: '학회장', soc: '학회 임원·창립', chair: '좌장·학술대회 의장', dept: '학과장·센터장', award: '주요 수상·선출' };
+const MEDIA_KIND = { tv: 'TV·방송', news: '언론', mag: '매거진', pod: '팟캐스트', yt: '유튜브', book: '대중서', trade: '업계지 칼럼' };
+const ROLE_KIND = { founder: '창업', sab: '자문', lic: '기술 이전' };
+const COI_CAT = { beauty: '뷰티·더마', pharma: '제약', device: '기기', biotech: '바이오' };
+// 명문 기관: 1 = 아이비리그 + 스탠퍼드·UC버클리·UCLA(하버드 계열 병원 포함), 2 = 그 밖의 최상위 연구기관
+const ELITE1 = /Harvard|Massachusetts General|\bMGH\b|Brigham|Boston Children|Dana-Farber|Yale|Pennsylvania|Penn\b|Princeton|Columbia|Brown University|Dartmouth|Cornell|Stanford|UC Berkeley|University of California, Berkeley|UCLA|University of California, Los Angeles/i;
+const ELITE2 = /Johns Hopkins|Massachusetts Institute of Technology|\bMIT\b|UCSF|University of California, San Francisco|University of California, San Diego|UC San Diego|Duke|Northwestern|NYU|Mount Sinai|Rockefeller|University of Michigan|(?<!George )Washington University|University of Chicago|Caltech|Salk|\bNIH\b|Broad Institute|Oxford|University of Cambridge|Imperial College|Karolinska|Sanger|Institut Pasteur|Max Planck|ETH Z|University of Toronto|도쿄대학|교토대학|싱가포르국립대|칭화|베이징대|IRB Barcelona|Université Libre de Bruxelles|Cologne/i;
+const ELITE_LABEL = { 1: '아이비+', 2: '최상위' };
+function eliteTier(x) { if (!x || x.country === '대한민국' && x.type === '국내교수') return 0; const s = x.affiliation || ''; return ELITE1.test(s) ? 1 : ELITE2.test(s) ? 2 : 0; }
+function kolItems(list) { return (list || []).map(s => { const m = /^([a-z]+)(\d)?\|(.*)$/.exec(s); return m ? { k: m[1], lv: Number(m[2] || 0), t: m[3] } : { k: '', lv: 0, t: s }; }); }
+const KOL_CACHE = new Map();
+function kolOf(e) {
+  if (!e) return null;
+  if (KOL_CACHE.has(e.id)) return KOL_CACHE.get(e.id);
+  const k = KOL[e.id] || {};
+  const acad = kolItems(k.a), media = kolItems(k.m), roles = kolItems(k.f);
+  const coi = (KOL_COI[e.id] || '').split(',').filter(Boolean).map(s => { const [name, n, cat, pmid] = s.split(':'); return { name, n: Number(n), cat, pmid }; });
+  const o = { acad, media, roles, coi, src: k.s || [], tier: eliteTier(e),
+    acadLv: Math.max(0, ...acad.map(i => i.lv)), mediaLv: Math.max(0, ...media.map(i => i.lv)),
+    has: kind => acad.some(i => i.k === kind) || media.some(i => i.k === kind) || roles.some(i => i.k === kind),
+    beauty: coi.filter(c => c.cat === 'beauty' && c.n >= 1).map(c => c.name), pharma: coi.filter(c => c.cat === 'pharma' && c.n >= 2).map(c => c.name),
+    any: !!(acad.length || media.length || roles.length || coi.length) };
+  KOL_CACHE.set(e.id, o); return o;
+}
+// c4가 비어 있을 때 PubMed COI 공시로 산업체 협업 초안: 2건 이상 언급 기업이 있으면 3, 다수(5건+)·뷰티 기업·창업 이력마다 +1(최대 5)
+function coiC4(e) {
+  const k = kolOf(e), strong = k.coi.filter(c => c.n >= 2);
+  if (!strong.length && !k.roles.length) return null;
+  const sc = Math.min(5, (strong.length ? 3 : 2) + (k.coi.some(c => c.n >= 5) ? 1 : 0) + (k.beauty.length ? 1 : 0) + (k.roles.some(i => i.k === 'founder') ? 1 : 0));
+  return { score: sc, ev: k.coi.slice(0, 5).map(c => c.name + ' ' + c.n + '편').concat(k.roles.map(i => i.t)).join(', ') };
+}
+// AI 초안 c8(학계 영향력)·c9(대중 영향력): 근거 등급 최댓값, c8은 아이비+ 재직 시 +1(최대 5). 근거 미확인은 1
+function kolDraft(e) {
+  const k = kolOf(e);
+  const c8 = Math.min(5, (k.acadLv || 1) + (k.tier === 1 ? 1 : 0)), c9 = Math.min(5, k.mediaLv || 1);
+  const ev8 = (k.acad.length ? k.acad.map(i => i.t).join(' / ') : '공개 근거 미확인') + (k.tier === 1 ? ' · 아이비+ 재직 +1' : '');
+  const ev9 = k.media.length ? k.media.map(i => i.t).join(' / ') : '공개 근거 미확인';
+  return { c8, c9, ev8, ev9 };
+}
+// 필터 공통: f = { elite: ''|'1'|'12', acad: ''|'eic'|'editor'|'pres'|'chair'|'dept'|'any', media: ''|'tv'|'news'|'pod'|'book'|'any', co: ''|'beauty'|'pharma'|'founder'|'any' }
+function kolMatch(e, f) {
+  if (!f.elite && !f.acad && !f.media && !f.co) return true;
+  const k = kolOf(e); if (!k) return false;
+  if (f.elite === '1' && k.tier !== 1) return false;
+  if (f.elite === '12' && !k.tier) return false;
+  if (f.acad) {
+    const A = k.acad.map(i => i.k);
+    if (f.acad === 'eic' && !A.includes('eic')) return false;
+    if (f.acad === 'editor' && !A.some(x => x === 'eic' || x === 'ed' || x === 'board')) return false;
+    if (f.acad === 'pres' && !A.includes('pres')) return false;
+    if (f.acad === 'chair' && !A.some(x => x === 'chair' || x === 'pres')) return false;
+    if (f.acad === 'dept' && !A.includes('dept')) return false;
+    if (f.acad === 'any' && !A.length) return false;
+  }
+  if (f.media) {
+    const M = k.media.map(i => i.k);
+    if (f.media === 'tv' && !M.some(x => x === 'tv' || x === 'yt')) return false;
+    if (f.media === 'news' && !M.some(x => x === 'news' || x === 'mag' || x === 'trade' || x === 'tv')) return false;
+    if (f.media === 'pod' && !M.some(x => x === 'pod' || x === 'yt')) return false;
+    if (f.media === 'book' && !M.includes('book')) return false;
+    if (f.media === 'any' && !M.length) return false;
+  }
+  if (f.co) {
+    if (f.co === 'beauty' && !k.beauty.length) return false;
+    if (f.co === 'pharma' && !k.pharma.length) return false;
+    if (f.co === 'founder' && !k.roles.some(i => i.k === 'founder' || i.k === 'lic')) return false;
+    if (f.co === 'any' && !k.roles.length && !k.coi.length && !(e.partnerCompanies || []).length) return false;
+  }
+  return true;
+}
+function kolBadges(e) {
+  const k = kolOf(e); if (!k) return '';
+  const b = [];
+  if (k.tier) b.push(`<span class="badge elite t${k.tier}" title="${k.tier === 1 ? '아이비리그·스탠퍼드·UC버클리·UCLA(하버드 계열 병원 포함)' : '최상위 연구기관'}">${ELITE_LABEL[k.tier]}</span>`);
+  if (k.has('eic')) b.push('<span class="badge kol" title="저널·교과서 편집장">편집장</span>');
+  else if (k.has('ed')) b.push('<span class="badge kol" title="저널 부·섹션 에디터">에디터</span>');
+  if (k.has('pres')) b.push('<span class="badge kol" title="학회장(전·현)">학회장</span>');
+  if (k.mediaLv >= 4) b.push(`<span class="badge media" title="${h(k.media.map(i => i.t).join(' / '))}">미디어 ${k.mediaLv}</span>`);
+  if (k.beauty.length) b.push(`<span class="badge co" title="PubMed COI 공시: ${h(k.beauty.join(', '))}">뷰티 협업</span>`);
+  if (k.roles.some(i => i.k === 'founder')) b.push('<span class="badge co" title="창업 이력">창업</span>');
+  return b.join('');
+}
+function kolBlock(e, compact) {
+  const k = kolOf(e); if (!k || (!k.any && !k.tier)) return compact ? '' : '<span class="muted">공개 근거 미확인</span>';
+  const li = (items, kinds) => items.map(i => `<li><span class="kk">${h(kinds[i.k] || i.k)}${i.lv ? ` <span class="lv">${i.lv}</span>` : ''}</span> ${h(i.t)}</li>`).join('');
+  const coi = k.coi.map(c => `<a class="chip co ${c.cat}" href="https://pubmed.ncbi.nlm.nih.gov/${h(c.pmid)}/" target="_blank" rel="noopener noreferrer" title="${h(COI_CAT[c.cat] || c.cat)} · 이해상충 공시 언급 논문 ${c.n}건(예시 PMID ${h(c.pmid)})${c.n < 2 ? ' · 약한 근거' : ''}">${h(c.name)} ${c.n}</a>`).join('');
+  return `<div class="kolbox">
+    ${k.tier ? `<div><b>재직 기관</b> ${ELITE_LABEL[k.tier]} ${k.tier === 1 ? '(아이비리그·스탠퍼드·UC버클리·UCLA)' : '(최상위 연구기관)'}</div>` : ''}
+    ${k.acad.length ? `<div><b>학계 영향력</b><ul>${li(k.acad, ACAD_KIND)}</ul></div>` : ''}
+    ${k.media.length ? `<div><b>대중 영향력(연사·미디어)</b><ul>${li(k.media, MEDIA_KIND)}</ul></div>` : ''}
+    ${k.roles.length ? `<div><b>기업 역할</b><ul>${li(k.roles, ROLE_KIND)}</ul></div>` : ''}
+    ${k.coi.length ? `<div><b>협업 기업(논문 COI 공시)</b> <span class="muted">숫자 = 언급 논문 수</span><div>${coi}</div></div>` : ''}
+    ${!compact && k.src.length ? `<div class="muted" style="font-size:12px">출처: ${k.src.map(u => `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48))}</a>`).join(' · ')}</div>` : ''}
+  </div>`;
 }
 
 
@@ -988,7 +1223,7 @@ function freshState() {
     activePresetId: 'p-scalp',
     scores: s.scores,
     contacts: [],
-    ui: { quadrant: 60, showGated: false, mapMode: 'axis', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
+    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
   };
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1030,6 +1265,8 @@ function normalizeState(d) {
   d.candidates.forEach(c => { c.keywords = c.keywords || []; c.links = c.links || []; c.partnerCompanies = c.partnerCompanies || []; });
   d.contacts.forEach(c => { if (!c.id) c.id = uid('k'); });
   d.presets.forEach(p => { p.weights = p.weights || {}; p.gates = p.gates || []; p.keywords = p.keywords || []; });
+  // 2026-12d: 영향력 축(c8 학계·c9 대중) 추가 — 기존 프리셋에는 가중치 0으로 넣어 순위가 바뀌지 않게
+  ['c8', 'c9'].forEach(id => { if (!d.criteria.some(c => c.id === id)) { d.criteria.push(clone(DEFAULT_CRITERIA.find(c => c.id === id))); d.presets.forEach(p => { if (!(id in p.weights)) p.weights[id] = 0; }); } });
   // 새로 생긴 기본 프리셋은 기존 사용자에게도 추가(삭제했던 것은 DB 버전이 바뀔 때만 다시 생김)
   if (seenDbVersion !== DB_VERSION) DEFAULT_PRESETS.forEach(dp => { if (!d.presets.some(p => p.id === dp.id)) { const np = clone(dp); d.criteria.forEach(cr => { if (!(cr.id in np.weights)) np.weights[cr.id] = 10; }); d.presets.push(np); } });
   // 이전 버전의 가상 샘플 후보 → 후보 DB로 교체
@@ -1348,11 +1585,12 @@ function renderCands() {
       <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
     </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
 }
-const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '' };
+const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '', elite: '', acad: '', media: '', co: '' };
+function kolText(e) { const k = kolOf(e); return k ? [...k.acad, ...k.media, ...k.roles].map(i => i.t).concat(k.coi.map(c => c.name)).join(' ') : ''; }
 function dbVisible() {
   const q = dbUi.q.trim().toLowerCase();
-  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) &&
-    (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...molOf(e).map(m => m.name), ...(e.partnerCompanies || [])].join(' ').toLowerCase().includes(q)));
+  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) && kolMatch(e, dbUi) &&
+    (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...molOf(e).map(m => m.name), ...(e.partnerCompanies || []), kolText(e)].join(' ').toLowerCase().includes(q)));
 }
 function renderDb() {
   const countries = [...new Set(CANDIDATE_DB.map(e => e.country))];
@@ -1367,10 +1605,10 @@ function renderDb() {
     const added = have.has(e.id); const u = safeUrl(e.links[0]);
     return `<tr>
       <td><input type="checkbox" data-dbchk="${h(e.id)}" ${added ? 'disabled' : ''} aria-label="${h(e.name)} 선택"></td>
-      <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''} ${viaBadge(e)}</td>
+      <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''} ${viaBadge(e)}<div>${kolBadges(e)}</div></td>
       <td>${typeDot(e.type)}${h(e.type)}</td><td>${h(e.country)}</td>
       <td style="white-space:normal;min-width:160px">${h(e.affiliation)}</td>
-      <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.mol ? `<div style="margin-top:3px"><span class="muted">핵심 분자</span> ${molChips(e)}</div>` : ''}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}</td>
+      <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.mol ? `<div style="margin-top:3px"><span class="muted">핵심 분자</span> ${molChips(e)}</div>` : ''}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}${kolOf(e).any ? `<details class="koldet"><summary>영향력·협업 기업 보기</summary>${kolBlock(e, true)}</details>` : ''}</td>
       <td>${added ? '<span class="status">추가됨</span>' : '–'}</td></tr>`;
   }).join('') || '<tr><td colspan="7" class="empty-state">조건에 맞는 항목이 없습니다.</td></tr>';
 }
@@ -1384,8 +1622,8 @@ function addFromDb(ids) {
   changed();
 }
 function exportDbCsv() {
-  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7'];
-  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '']);
+  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7', '명문기관', '학계영향력', '대중영향력', '기업역할', '협업기업_COI', 'AI초안_c8', 'AI초안_c9', 'KOL출처'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '', ...(k => { const kd = kolDraft(e); return [k.tier ? ELITE_LABEL[k.tier] : '', k.acad.map(i => `[${ACAD_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.media.map(i => `[${MEDIA_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.roles.map(i => `[${ROLE_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.coi.map(c => `${c.name}(${COI_CAT[c.cat] || c.cat}, ${c.n}편, PMID ${c.pmid})`).join('; '), kd.c8, kd.c9, k.src.join(' ')]; })(kolOf(e))]);
   download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
@@ -1448,6 +1686,7 @@ function filteredResults(includeGatedOverride) {
     if (f.country && r.c.country !== f.country) return false;
     if (f.area && !candAreas(r.c).includes(f.area)) return false;
     if (f.lon && !hasLonMol(DB_BY_ID.get(r.c.dbId))) return false;
+    if (!kolMatch(DB_BY_ID.get(r.c.dbId) || r.c, f)) return false;
     if (f.q && f.q.trim()) { const q = f.q.trim().toLowerCase(); if (![r.c.name, r.c.affiliation, r.c.note || '', ...r.c.keywords, ...molOf(DB_BY_ID.get(r.c.dbId)).map(m => m.name)].join(' ').toLowerCase().includes(q)) return false; }
     if (f.status && r.status !== f.status) return false;
     if (f.min !== '' && f.min != null && !isNaN(Number(f.min)) && (r.total ?? -1) < Number(f.min)) return false;
@@ -1489,6 +1728,7 @@ function renderMatrix() {
   $('#flStatus').innerHTML = '<option value="">전체</option>' + STATUSES.map(t => `<option ${t === f.status ? 'selected' : ''}>${t}</option>`).join('');
   if (document.activeElement !== $('#flMin')) $('#flMin').value = f.min ?? '';
   $('#flLon').checked = !!f.lon;
+  ['Elite', 'Acad', 'Media', 'Co'].forEach(k => { $('#fl' + k).value = f[k.toLowerCase()] || ''; });
   if (document.activeElement !== $('#flQ')) $('#flQ').value = f.q ?? '';
   $('#flGated').checked = !!state.ui.showGated;
   if (document.activeElement !== $('#topN')) $('#topN').value = state.ui.topN;
@@ -1506,7 +1746,7 @@ function renderMatrix() {
     html += `<tr class="${r.gated ? 'gated' : ''}">
       <td class="num">${r.gated ? '<span class="badge gate">탈락</span>' : (r.rank ?? '–')}</td>
       <td class="namecol"><button class="linkish" data-open="${h(r.id)}">${h(r.c.name)}</button>
-        ${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}
+        ${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${kolBadges(DB_BY_ID.get(r.c.dbId) || r.c)}
         <div class="muted" style="font-size:11px">${h(r.c.affiliation)}</div></td>
       <td>${typeDot(r.c.type)}${h(r.c.type)}</td>`;
     state.criteria.forEach(cr => {
@@ -1631,7 +1871,7 @@ const bgPlugin = {
   beforeDraw(chart, args, o) { const { ctx, width, height } = chart; ctx.save(); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = o.color || '#fff'; ctx.fillRect(0, 0, width, height); ctx.restore(); },
 };
 function tooltipLines(r) {
-  const lines = [r.c.affiliation || '', `적합도 ${fmt(r.axis['적합도'])} · 협업 ${fmt(r.axis['협업가능성'])} · 사업성 ${fmt(r.axis['사업성'])}`, `총점 ${fmt(r.total)}${r.rank ? ` (${r.rank}위)` : r.gated ? ' (탈락)' : ''}`];
+  const lines = [r.c.affiliation || '', `적합도 ${fmt(r.axis['적합도'])} · 협업 ${fmt(r.axis['협업가능성'])} · 사업성 ${fmt(r.axis['사업성'])} · 영향력 ${fmt(r.axis['영향력'])}`, `총점 ${fmt(r.total)}${r.rank ? ` (${r.rank}위)` : r.gated ? ' (탈락)' : ''}`];
   state.criteria.forEach(cr => lines.push(`${cr.id} ${cr.name}: ${r.sc[cr.id] == null ? '미채점' : fmt(r.sc[cr.id], Number.isInteger(r.sc[cr.id]) ? 0 : 1)}`));
   return lines.filter(Boolean);
 }
@@ -1671,7 +1911,8 @@ function renderMap() {
   if (typeof Chart === 'undefined') { $('#mapNote').textContent = '차트 라이브러리(Chart.js)를 불러오지 못했습니다. 인터넷 연결을 확인하세요.'; return; }
   const mode = state.ui.mapMode;
   $('#modeAxis').setAttribute('aria-pressed', mode === 'axis'); $('#modePca').setAttribute('aria-pressed', mode === 'pca');
-  $('#quadCtl').style.display = mode === 'axis' ? '' : 'none';
+  $('#quadCtl').style.display = mode === 'axis' ? '' : 'none'; $('#mapYCtl').style.display = mode === 'axis' ? '' : 'none';
+  const Y = AXES.includes(state.ui.mapY) ? state.ui.mapY : '협업가능성'; $('#mapY').value = Y;
   $('#quadT').value = state.ui.quadrant; $('#quadV').textContent = state.ui.quadrant;
   $('#mapGated').checked = !!state.ui.showGated;
   if (mapChart) { mapChart.destroy(); mapChart = null; }
@@ -1679,10 +1920,10 @@ function renderMap() {
   const surface = css('--surface');
   const showGated = !!state.ui.showGated;
   if (mode === 'axis') {
-    const pool = R.results.filter(r => r.axis['적합도'] != null && r.axis['협업가능성'] != null && (showGated || !r.gated));
+    const pool = R.results.filter(r => r.axis['적합도'] != null && r.axis[Y] != null && (showGated || !r.gated));
     const topIds = new Set(R.results.filter(r => r.rank != null && r.rank <= 5).map(r => r.id));
     const sizeK = Math.max(0.45, Math.min(1, (ctx.parentElement.clientWidth || 900) / 900)); // 좁은 화면에선 점을 줄임
-    const mk = r => ({ x: r.axis['적합도'], y: r.axis['협업가능성'], r: (5 + (r.total || 0) / 100 * 15) * sizeK, id: r.id, r_: r, label: topIds.has(r.id) ? r.c.name : '' , biz: r.axis['사업성'] });
+    const mk = r => ({ x: r.axis['적합도'], y: r.axis[Y], r: (5 + (r.total || 0) / 100 * 15) * sizeK, id: r.id, r_: r, label: topIds.has(r.id) ? r.c.name : '' , biz: r.axis['사업성'] });
     const datasets = TYPES.map((t, i) => ({
       label: t, data: pool.filter(r => !r.gated && r.c.type === t).map(mk),
       backgroundColor: typeColor(t) + 'b3', borderColor: surface, pointStyle: TYPE_SHAPES[i],
@@ -1695,13 +1936,13 @@ function renderMap() {
     const opts = baseChartOptions();
     opts.scales.x.min = 0; opts.scales.x.max = 100; opts.scales.y.min = 0; opts.scales.y.max = 100;
     opts.layout.padding = { top: 24, right: 28, bottom: 8, left: 8 }; // 경계(0·100)에 걸친 큰 점이 잘리지 않게
-    opts.scales.x.title.text = '적합도 축 점수 (0~100)'; opts.scales.y.title.text = '협업가능성 축 점수 (0~100)';
+    opts.scales.x.title.text = '적합도 축 점수 (0~100)'; opts.scales.y.title.text = `${Y} 축 점수 (0~100)`;
     opts.plugins.quadrants = { enabled: true, t: state.ui.quadrant, line: css('--text-2'), text: css('--text-2') };
     opts.plugins.pointLabels = { enabled: true, color: css('--text') };
     mapChart = new Chart(ctx, { type: 'bubble', data: { datasets }, options: opts, plugins: [quadrantPlugin, pointLabelPlugin, bgPlugin] });
     renderLegend(`<span class="muted">· 점 크기 = 총점 · 테두리 두께 = 사업성 · 이름 표시 = 상위 5위${showGated ? ' · ✕ 회색 = 탈락' : ''}</span>`);
-    const excl = R.results.filter(r => (showGated || !r.gated) && (r.axis['적합도'] == null || r.axis['협업가능성'] == null)).length;
-    $('#mapNote').textContent = `점을 누르면 상세 화면으로 이동합니다.${excl ? ` 축 점수가 비어 표시되지 않은 후보 ${excl}명.` : ''}`;
+    const excl = R.results.filter(r => (showGated || !r.gated) && (r.axis['적합도'] == null || r.axis[Y] == null)).length;
+    $('#mapNote').textContent = `점을 누르면 상세 화면으로 이동합니다.${excl ? ` 축 점수가 비어 표시되지 않은 후보 ${excl}명${Y === '영향력' ? '(현재 프리셋의 c8·c9 가중치가 0이면 영향력 축이 비어 있음 — "해외 KOL" 프리셋 사용)' : ''}.` : ''}`;
   } else {
     const pca = computePCA(showGated);
     if (pca.error) {
@@ -1761,6 +2002,7 @@ function renderDetail() {
           <dt>소속</dt><dd>${h(c.affiliation) || '–'}</dd>
           <dt>국가</dt><dd>${h(c.country) || '–'}</dd>
           ${DB_BY_ID.get(c.dbId) && DB_BY_ID.get(c.dbId).mol ? `<dt>핵심 분자</dt><dd>${molChips(DB_BY_ID.get(c.dbId))}</dd>` : ''}
+          ${c.type !== '스타트업' ? `<dt>영향력(KOL)</dt><dd>${kolBadges(DB_BY_ID.get(c.dbId) || c)}${kolBlock(DB_BY_ID.get(c.dbId) || c)}</dd>` : ''}
           <dt>키워드</dt><dd>${c.keywords.map(k => `<span class="chip">${h(k)}</span>`).join('') || '–'}</dd>
           <dt>협업기업</dt><dd>${h(c.partnerCompanies.join(', ')) || '–'}</dd>
           <dt>대표 성과</dt><dd>${c.links.map(u => safeUrl(u) ? `<div><a href="${h(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${h(u)}</a></div>` : `<div>${h(u)}</div>`).join('') || '–'}</dd>
@@ -1838,7 +2080,7 @@ function bind() {
     state.presets = state.presets.filter(x => x.id !== p.id); state.activePresetId = state.presets[0].id; changed();
   });
   $('#btnResetPreset').addEventListener('click', () => {
-    if (!confirm('기본 프리셋 4종(스칼프·스킨·GLP-1·더마)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
+    if (!confirm('기본 프리셋 5종(스칼프·스킨·GLP-1·더마·해외 KOL)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
     DEFAULT_PRESETS.forEach(dp => {
       const fresh = clone(dp);
       state.criteria.forEach(cr => { if (!(cr.id in fresh.weights)) fresh.weights[cr.id] = 10; });
@@ -1968,6 +2210,10 @@ function bind() {
   $('#flLon').addEventListener('change', e => { state.ui.filters.lon = e.target.checked; changed(); });
   $('#flQ').addEventListener('input', e => { state.ui.filters.q = e.target.value; changed(); });
   $('#flArea').addEventListener('change', e => { state.ui.filters.area = e.target.value; changed(); });
+  ['Elite', 'Acad', 'Media', 'Co'].forEach(k => {
+    $('#fl' + k).addEventListener('change', e => { state.ui.filters[k.toLowerCase()] = e.target.value; changed(); });
+    $('#db' + k).addEventListener('change', e => { dbUi[k.toLowerCase()] = e.target.value; renderDb(); });
+  });
   $('#flStatus').addEventListener('change', e => { state.ui.filters.status = e.target.value; changed(); });
   $('#flMin').addEventListener('input', e => { state.ui.filters.min = e.target.value; changed(); });
   $('#flGated').addEventListener('change', e => { state.ui.showGated = e.target.checked; changed(); });
@@ -2006,6 +2252,7 @@ function bind() {
   // 탭4
   $('#modeAxis').addEventListener('click', () => { state.ui.mapMode = 'axis'; save(); renderMap(); });
   $('#modePca').addEventListener('click', () => { state.ui.mapMode = 'pca'; save(); renderMap(); });
+  $('#mapY').addEventListener('change', e => { state.ui.mapY = e.target.value; save(); renderMap(); });
   $('#quadT').addEventListener('input', e => {
     state.ui.quadrant = Number(e.target.value); $('#quadV').textContent = state.ui.quadrant; save();
     if (mapChart && mapChart.options.plugins.quadrants) { mapChart.options.plugins.quadrants.t = state.ui.quadrant; mapChart.update('none'); }
