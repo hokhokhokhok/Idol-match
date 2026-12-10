@@ -83,6 +83,11 @@ section.tab.active{display:block}
 .chip.co{text-decoration:none;font-size:11px}.chip.co.beauty{border-color:color-mix(in srgb, #c2185b 55%, var(--border));font-weight:600}
 .koldet{margin-top:3px}.koldet summary{cursor:pointer;color:var(--accent);font-size:12px}
 .kolrow .kolhead{flex-basis:100%;font-size:12px;color:var(--text-2)}
+.badge.deg{background:var(--surface);color:var(--text);border:1px solid var(--text-2);margin-left:0;margin-right:3px;font-weight:700}
+.badge.deg.md{border-color:#1565c0;color:#1565c0}.badge.deg.mdphd{border-color:#6a1b9a;color:#6a1b9a}
+:root[data-theme="dark"] .badge.deg.md{color:#90caf9;border-color:#90caf9}:root[data-theme="dark"] .badge.deg.mdphd{color:#ce93d8;border-color:#ce93d8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.deg.md{color:#90caf9;border-color:#90caf9}:root:not([data-theme="light"]) .badge.deg.mdphd{color:#ce93d8;border-color:#ce93d8}}
+.badge.kr{background:color-mix(in srgb, #0047a0 14%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, #cd2e3a 50%, var(--border));margin-left:0;margin-right:3px}
 .badge.area{background:color-mix(in srgb, var(--accent, #4f6bed) 12%, var(--surface));color:var(--text-2);border:1px solid var(--border);margin-right:3px}
 .tdot{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
 .shape-0{border-radius:50%}
@@ -286,7 +291,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   </div>
   <div class="card">
     <h2>후보 데이터베이스 <span class="muted" id="dbCount"></span></h2>
-    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6, 영향력 c8·c9)가 함께 들어갑니다. <b>해외 KOL 영향력</b> 필터로 명문 기관(아이비+ = 아이비리그·스탠퍼드·UC버클리·UCLA) 재직, 편집장·학회장·좌장, 방송·언론·팟캐스트 출연, 뷰티·제약 협업 기업(논문 이해상충 공시)을 골라 볼 수 있습니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
+    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6, 영향력 c8·c9)가 함께 들어갑니다. <b>학위</b>(MD·PhD) 배지·필터, <b>한국 연구자 공동연구</b>(PubMed 한국 소속 공저자) 필터, <b>해외 KOL 영향력</b> 필터로 명문 기관(아이비+ = 아이비리그·스탠퍼드·UC버클리·UCLA) 재직, 편집장·학회장·좌장, 방송·언론·팟캐스트 출연, 뷰티·제약 협업 기업(논문 이해상충 공시)을 골라 볼 수 있습니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
     <div class="row">
       <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
       <div><label for="dbType">유형</label><select id="dbType"></select></div>
@@ -301,6 +306,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <div><label for="dbElite">명문 기관</label><select id="dbElite"><option value="">전체</option><option value="1">아이비+ (아이비리그·스탠퍼드·UC버클리·UCLA)</option><option value="12">아이비+ 또는 최상위 연구기관</option></select></div>
       <div><label for="dbAcad">학계 영향력</label><select id="dbAcad"><option value="">전체</option><option value="eic">편집장</option><option value="editor">편집장·에디터·편집위원</option><option value="pres">학회장(전·현)</option><option value="chair">좌장·학술대회 의장·학회장</option><option value="dept">학과장·센터장</option><option value="any">학계 직책 근거 있음</option></select></div>
       <div><label for="dbMedia">대중 영향력(연사·미디어)</label><select id="dbMedia"><option value="">전체</option><option value="tv">TV·유튜브</option><option value="news">언론·매거진·칼럼</option><option value="pod">팟캐스트·유튜브</option><option value="book">대중서</option><option value="any">미디어 근거 있음</option></select></div>
+      <div><label for="dbDeg">학위</label><select id="dbDeg"><option value="">전체</option><option value="md">MD 보유(임상의, MD·PhD 포함)</option><option value="phd">PhD 보유(MD·PhD 포함)</option><option value="mdphd">MD·PhD</option><option value="phdonly">PhD만(기초 연구자)</option></select></div>
+      <div><label for="dbKr">한국 연구자 공동연구</label><select id="dbKr"><option value="">전체</option><option value="any">한국 소속 공저자 있음</option><option value="strong">공동연구 뚜렷함(2편+ 또는 DB 연결)</option><option value="db">DB 국내 연구자와 공저</option></select></div>
       <div><label for="dbCo">협업 기업</label><select id="dbCo"><option value="">전체</option><option value="beauty">뷰티·더마 기업(COI)</option><option value="pharma">제약사(COI 2건 이상)</option><option value="founder">창업·기술 이전</option><option value="any">기업 관계 근거 있음</option></select></div>
     </div>
     <div class="scroll" style="margin-top:10px;max-height:480px;overflow-y:auto"><table>
@@ -329,6 +336,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <div><label for="flElite">명문 기관</label><select id="flElite"><option value="">전체</option><option value="1">아이비+ (아이비리그·스탠퍼드·UC버클리·UCLA)</option><option value="12">아이비+ 또는 최상위 연구기관</option></select></div>
       <div><label for="flAcad">학계 영향력</label><select id="flAcad"><option value="">전체</option><option value="eic">편집장</option><option value="editor">편집장·에디터·편집위원</option><option value="pres">학회장(전·현)</option><option value="chair">좌장·학술대회 의장·학회장</option><option value="dept">학과장·센터장</option><option value="any">학계 직책 근거 있음</option></select></div>
       <div><label for="flMedia">대중 영향력</label><select id="flMedia"><option value="">전체</option><option value="tv">TV·유튜브</option><option value="news">언론·매거진·칼럼</option><option value="pod">팟캐스트·유튜브</option><option value="book">대중서</option><option value="any">미디어 근거 있음</option></select></div>
+      <div><label for="flDeg">학위</label><select id="flDeg"><option value="">전체</option><option value="md">MD 보유(임상의, MD·PhD 포함)</option><option value="phd">PhD 보유(MD·PhD 포함)</option><option value="mdphd">MD·PhD</option><option value="phdonly">PhD만(기초 연구자)</option></select></div>
+      <div><label for="flKr">한국 공동연구</label><select id="flKr"><option value="">전체</option><option value="any">한국 소속 공저자 있음</option><option value="strong">공동연구 뚜렷함(2편+ 또는 DB 연결)</option><option value="db">DB 국내 연구자와 공저</option></select></div>
       <div><label for="flCo">협업 기업</label><select id="flCo"><option value="">전체</option><option value="beauty">뷰티·더마 기업(COI)</option><option value="pharma">제약사(COI 2건 이상)</option><option value="founder">창업·기술 이전</option><option value="any">기업 관계 근거 있음</option></select></div>
       <div><label for="flStatus">컨택 상태</label><select id="flStatus"></select></div>
       <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
@@ -436,7 +445,7 @@ const DEFAULT_PRESETS = [
     weights: { ...BASE_W, c3: 15, c7: 15, c1: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
   { id: 'p-kol', name: '해외 KOL(스킨 롱지비티·더마)', builtin: true,
     keywords: ['skin longevity', 'skin aging', 'atopic dermatitis', 'skin barrier', 'pigmentation', 'cosmetic dermatology', '스킨 롱지비티', '더마'],
-    weights: { c1: 15, c2: 15, c3: 5, c4: 10, c5: 5, c6: 0, c7: 5, c8: 25, c9: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+    weights: { c1: 15, c2: 15, c3: 5, c4: 10, c5: 5, c6: 5, c7: 5, c8: 20, c9: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
 ];
 
 /* =========================================================
@@ -471,7 +480,7 @@ const Integrations = {
    - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
 const AUTO_RATER = 'AI초안';
-const DB_VERSION = '2026-12d';
+const DB_VERSION = '2026-12e';
 const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
 const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 const CANDIDATE_DB = [
@@ -980,6 +989,16 @@ const CANDIDATE_DB = [
   { id: 'db-us-paller', since: '2026-12d', via: 'KOL', mol: ['연령별 아토피 분자 특징(Th2/Th17)@33453290'], name: 'Amy S. Paller', type: '해외교수', affiliation: 'Northwestern University Feinberg School of Medicine 피부과·소아과', country: '미국', areas: ['derma'],
     keywords: ['pediatric atopic dermatitis', 'genodermatoses', 'skin barrier', 'biologics'], links: ['https://pubmed.ncbi.nlm.nih.gov/33453290/', 'https://news.feinberg.northwestern.edu/2026/02/12/transitions-in-dermatology-leadership-dr-amy-s-paller-to-step-down-as-chair/'],
     note: '영유아~성인 아토피 피부 분자 특징(JACI 2021), 소아 피부질환 임상 다수. SID 등 3개 학회 前 회장', check: '학과장 퇴임 예정(2026.2 발표, 후임 선정 때까지 유지)', d: { c1: 4, c2: 5, c3: 3, c4: 5, c7: 3 } },
+  // ── 2026-12e: 스킨 롱지비티·더마 해외 교수 추가, 한국 공동연구 사례 기준 국내 연구자 추가 ──
+  { id: 'db-us-quan', since: '2026-12e', via: 'KOL', mol: ['CCN1@37245186#피부 노화(광노화)', 'YAP/TAZ@38816974#피부 노화(콜라겐 합성 저하)', 'TGFBR2(섬유아세포)@41130513#피부 노화(콜라겐 합성 저하)'], name: 'Taihao Quan', type: '해외교수', affiliation: 'University of Michigan Medical School 피부과(연구교수)', country: '미국', areas: ['skin'],
+    keywords: ['dermal aging', 'collagen', 'fibroblast collapse', 'CCN1', 'YAP/TAZ', 'elastin fragments'], links: ['https://pubmed.ncbi.nlm.nih.gov/42586406/', 'https://pubmed.ncbi.nlm.nih.gov/41130513/', 'https://medresearch.umich.edu/profile/1771/taihao-quan'],
+    note: '진피 노화 기전의 대표 연구자(Gary Fisher 그룹). 노화 피부의 섬유아세포 위축(JID 2026), 섬유아세포 Tgfbr2 결손이 진피 노화를 재현(JID 2026), CCN1·YAP/TAZ 축. 한국 연구자와 공저 6편', d: { c1: 5, c2: 4, c3: 4, c7: 3 } },
+  { id: 'db-us-abaci', since: '2026-12e', via: 'KOL', name: 'Hasan Erbil Abaci', type: '해외교수', affiliation: 'Columbia University Irving Medical Center 피부과 / 생명공학과', country: '미국', areas: ['skin', 'scalp', 'derma'],
+    keywords: ['skin organoid', 'bioengineered hair follicle', 'skin-on-a-chip', 'vascularized skin model'], links: ['https://pubmed.ncbi.nlm.nih.gov/38452278/', 'https://pubmed.ncbi.nlm.nih.gov/41521965/', 'https://www.dermatology.columbia.edu/profile/hasan-e-abaci-phd'],
+    note: '피부·모낭 조직공학. 줄기세포 유래 피부 오가노이드(Adv Healthc Mater 2024), 피부 섬유화 칩(Lab Chip 2026), 환자 맞춤 건선 3D 피부 모델. Christiano 연구실 출신 — 효능 평가 플랫폼 파트너', d: { c1: 4, c2: 4, c3: 5, c7: 3 } },
+  { id: 'db-kr-shinjw', since: '2026-12e', name: '신정원 (Jung-Won Shin)', type: '국내교수', affiliation: '서울대학교 의과대학 분당서울대학교병원 피부과', country: '대한민국', areas: ['skin', 'scalp'],
+    keywords: ['미세먼지 피부 영향', '피부 회춘 레이저', '진피 지방 전구세포', '두피'], links: ['https://pubmed.ncbi.nlm.nih.gov/40912233/', 'https://pubmed.ncbi.nlm.nih.gov/39337376/', 'https://pubmed.ncbi.nlm.nih.gov/37632290/'],
+    note: 'UC Irvine Plikus 연구실 방문 연구 중 진피 지방 전구세포 논평 공저(Cell Stem Cell 2025). 미세먼지의 피부 영향(IJMS 2024), 무침 레이저 주입 피부 회춘 임상(2023) — 해외 KOL 연결 창구', check: '"신정우 교수"를 PubMed상 신정원(Jung-Won Shin)으로 판단 — 본인 확인 필요', d: { c1: 4, c2: 3, c3: 3, c7: 4 } },
 ];
 // c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
 function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
@@ -989,11 +1008,12 @@ function dbToCandidate(e) {
 }
 function dbDraftScores(e) {
   const kd = kolDraft(e), ks = (KOL[e.id] && KOL[e.id].s) || [];
-  const out = [], d = { ...e.d, c6: accessScore(e.country), c8: kd.c8, c9: kd.c9 };
+  const kk = e.country !== '대한민국' ? krOf(e) : null, acc = Math.min(4, accessScore(e.country) + (kk ? (kk.strong ? 2 : 1) : 0));
+  const out = [], d = { ...e.d, c6: acc, c8: kd.c8, c9: kd.c9 };
   const coi4 = d.c4 == null ? coiC4(e) : null; if (coi4) d.c4 = coi4.score;
   for (const crId in d) {
     out.push({ candidateId: e.id, criterionId: crId, score: d[crId],
-      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정 — 기존 컨택이 있으면 5` : crId === 'c8' ? `학계 영향력 AI 초안(검증 필요): ${kd.ev8}` : crId === 'c9' ? `대중 영향력 AI 초안(검증 필요): ${kd.ev9}` : (crId === 'c4' && coi4) ? `산업체 협업 AI 초안(논문 이해상충 공시 기반, 검증 필요): ${coi4.ev}` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
+      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정${kk ? ` + 한국 연구자 공동저자(한국 소속 공저 ${kk.total}편${kk.db.length ? ', ' + kk.db.map(c => c[0]).join('·') : ''}) +${kk.strong ? 2 : 1}` : ''} — 기존 컨택이 있으면 5` : crId === 'c8' ? `학계 영향력 AI 초안(검증 필요): ${kd.ev8}` : crId === 'c9' ? `대중 영향력 AI 초안(검증 필요): ${kd.ev9}` : (crId === 'c4' && coi4) ? `산업체 협업 AI 초안(논문 이해상충 공시 기반, 검증 필요): ${coi4.ev}` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
       url: crId === 'c6' ? '' : (crId === 'c8' || crId === 'c9') ? (ks[0] || '') : (e.links[0] || ''), rater: AUTO_RATER, date: (e.since || '2026-11') + '-01' });
   }
   return out;
@@ -1111,6 +1131,118 @@ const KOL_COI = {
   "db-us-sinclair": "Elysium Health:7:biotech:32934233,Life Biosciences:3:biotech:42294499,Tally Health:1:biotech:42294499,GSK:1:pharma:31489782,Bayer:1:pharma:31489782",
   "db-us-paller": "Dermavant:47:pharma:43024188,AbbVie:43:pharma:43024188,Eli Lilly:42:pharma:43024188,Incyte:40:pharma:43024188,Boehringer Ingelheim:30:pharma:42678322,Janssen:26:pharma:40971133,Regeneron:25:pharma:40971133,UCB:25:pharma:40971133",
 };
+/* 학위: 공개 프로필·약력 기준. 없으면 소속으로 추정(의대 임상과 → MD 추정)하고 '추정'으로 표시 */
+const DEG = {
+  'db-us-cotsarelis': 'MD', 'db-us-christiano': 'PhD', 'db-us-horsley': 'PhD', 'db-us-king': 'MD, PhD', 'db-us-hsu': 'PhD', 'db-us-dfisher': 'MD, PhD', 'db-us-avram': 'MD',
+  'db-us-fuchs': 'PhD', 'db-us-millar': 'PhD', 'db-us-ito': 'MD, PhD', 'db-us-plikus': 'PhD', 'db-us-chuong': 'MD, PhD', 'db-us-gallo': 'MD, PhD', 'db-us-oro': 'MD, PhD',
+  'db-us-grice': 'PhD', 'db-us-gfisher': 'PhD', 'db-us-yi': 'PhD', 'db-jp-nishimura': 'MD, PhD', 'db-jp-fukuda': 'PhD', 'db-jp-ohyama': 'MD, PhD', 'db-jp-amagai': 'MD, PhD',
+  'db-jp-kabashima': 'MD, PhD', 'db-cn-chent': 'PhD', 'db-cn-lei': 'PhD', 'db-cn-liu': 'PhD', 'db-us-kang': 'MD', 'db-us-chien': 'MD', 'db-us-alphonse': 'PhD', 'db-us-phillip': 'PhD',
+  'db-us-ychen': 'PhD', 'db-ca-gupta': 'MD, PhD', 'db-cn-zhangl': 'PhD', 'db-uk-reik': 'MD', 'db-us-belmonte': 'PhD', 'db-us-horvath': 'PhD', 'db-es-benitah': 'PhD', 'db-jp-ishitani': 'PhD',
+  'db-jp-sada': 'PhD', 'db-us-manstein': 'MD, PhD', 'db-us-anderson': 'MD', 'db-us-draelos': 'MD', 'db-us-guttman': 'MD, PhD', 'db-us-segre': 'PhD', 'db-us-kong': 'MD', 'db-us-bkim': 'MD',
+  'db-us-beck': 'MD', 'db-us-jharris': 'MD, PhD', 'db-us-silverberg': 'MD, PhD', 'db-us-littman': 'MD, PhD', 'db-us-brunet': 'PhD', 'db-us-juliaoh': 'PhD', 'db-be-blanpain': 'MD, PhD',
+  'db-us-greco': 'PhD', 'db-us-khavari': 'MD, PhD', 'db-us-driskell': 'PhD', 'db-us-longaker': 'MD', 'db-us-garza': 'MD, PhD', 'db-de-rinkevich': 'PhD', 'db-ca-biernaskie': 'PhD',
+  'db-cn-zhangb': 'PhD', 'db-us-rendl': 'MD', 'db-us-nagao': 'MD, PhD', 'db-us-kambayashi': 'MD, PhD', 'db-us-kaplan': 'MD, PhD', 'db-us-naik': 'PhD', 'db-us-chiu': 'PhD',
+  'db-us-rosenblum': 'MD, PhD', 'db-fr-gaudenzio': 'PhD', 'db-de-pasparakis': 'PhD', 'db-sg-zhong': 'PhD', 'db-us-wysocka': 'PhD', 'db-uk-haniffa': 'MBBS(MD), PhD', 'db-fr-belkaid': 'PhD',
+  'db-cn-shenyq': 'PhD', 'db-kr-parkjm': 'PhD', 'db-us-koehler': 'PhD', 'db-us-alchang': 'MD', 'db-us-jennykim': 'MD, PhD', 'db-us-lowry': 'PhD', 'db-us-christofk': 'PhD',
+  'db-us-leungth': 'MD, PhD', 'db-us-conboy': 'PhD', 'db-us-kupper': 'MD', 'db-us-mavram': 'MD, JD', 'db-us-sinclair': 'PhD', 'db-us-paller': 'MD', 'db-us-quan': 'MD, PhD', 'db-us-abaci': 'PhD',
+};
+const CLIN_RX = /피부과|소아청소년과|성형외과|내분비과|내과|병원|Hospital|Dermatology Consulting|Clinic|임상/;
+function degOf(x) {
+  if (!x || x.type === '스타트업') return null;
+  if (DEG[x.id]) { const t = DEG[x.id]; return { t, md: /MD|MBBS/.test(t), phd: /PhD/.test(t), est: false }; }
+  if (/그룹|센터|연구소\b|Institute|Center|Labs|Program/.test(x.name)) return null;
+  if (x.type === '국내교수' || x.type === '해외교수') { const md = CLIN_RX.test(x.affiliation || '') && /의과대학|의학부|병원|Hospital|Medical|Medicine|의대/.test(x.affiliation || ''); return { t: md ? 'MD(추정)' : 'PhD(추정)', md, phd: !md, est: true }; }
+  return null;
+}
+function degBadge(x) { const g = degOf(x); return g ? `<span class="badge deg ${g.md && g.phd ? 'mdphd' : g.md ? 'md' : 'phd'}" title="${g.est ? '소속으로 추정 — 확인 필요' : '공개 프로필·약력 기준'}">${h(g.t.replace(', ', '·'))}</span>` : ''; }
+/* 한국 연구자 공동연구: PubMed에서 '해외 연구자 + Korea[ad]' 최근 논문 최대 60편의 저자 소속을 읽어 한국 소속 공저자를 집계(2026-12).
+   c = [이름, 공저 편수, 그중 저자 30명 이하 논문 수, 논문 기재 소속, 예시 PMID, 연결된 DB 국내 연구자 id]. 한국 성씨 공저자만, 동명이인 쿼리는 소속 조건으로 보정.
+   한계: 해외 기관에 방문·재직 중이던 한국 연구자는 소속이 해외로 적혀 빠질 수 있음(신정원–Plikus는 수동 추가). */
+const KR_CO = {
+  "db-us-cotsarelis": { t: 7, c: [["Won-Soo Lee", 5, 0, "Yonsei Wonju University", "40698981", ""], ["W-S Lee", 1, 0, "Yonsei University", "34105768", ""], ["Ji Won Oh", 1, 0, "Sue and Bill Gross Stem Cell Research Center", "28059714", ""]] },
+  "db-us-christiano": { t: 2, c: [["Jung U Shin", 1, 1, "Columbia University Medical Center", "32139717", ""], ["Jong-Won Kim", 1, 0, "Samsung Medical Center", "28241208", ""], ["Chaeyoung Lee", 1, 0, "Soongsil University", "28241208", ""]] },
+  "db-us-hsu": { t: 3, c: [["Young In Lee", 1, 1, "Cutaneous Biology Research Institute", "33598985", ""], ["Ah-Ram Kim", 1, 1, "Korea Advanced Institute of Science and Technology", "27151460", ""], ["Kwang-Wook Choi", 1, 1, "Korea Advanced Institute of Science and Technology", "27151460", ""]] },
+  "db-us-dfisher": { t: 6, c: [["Ju Hee Lee", 2, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "34233163", ""], ["Young In Lee", 1, 1, "Cutaneous Biology Research Institute", "33598985", ""], ["Dong-Seok Kim", 1, 1, "College of Medicine", "21749389", ""], ["Eun-Ju Chang", 1, 1, "Seoul National University", "17164294", ""], ["Kabsun Kim", 1, 1, "Medical Research Center for Gene Regulation", "16109714", ""], ["Chong Hyun Won", 1, 0, "Asan Medical Center", "34233163", ""]] },
+  "db-us-fuchs": { t: 8, c: [["Yun Ha Hur", 1, 1, "Howard Hughes Medical Institute", "39169186", ""], ["Inwha Baek", 1, 1, "Howard Hughes Medical Institute", "37488435", ""], ["Hanseul Yang", 1, 1, "The Rockefeller University", "36450983", ""], ["Jeong E Kim", 1, 1, "College of Medicine", "32393888", ""], ["Joo Y Ko", 1, 1, "College of Medicine", "32393888", ""], ["Seung S Paik", 1, 1, "College of Medicine", "32393888", ""], ["Mee Kum Kim", 2, 0, "Seoul National University College of Medicine", "34763988", ""], ["Eung Jin Chun", 1, 0, "Korea Institute for Advanced Study", "31185458", ""], ["Sunghoon Jung", 1, 0, "Center for Theoretical Physics", "31185458", ""]] },
+  "db-us-millar": { t: 2, c: [["Sang-Seok Kim", 1, 1, "University of Pennsylvania Perelman School of Medicine", "30509557", ""], ["Ji Won Oh", 1, 0, "Sue and Bill Gross Stem Cell Research Center", "28059714", ""]] },
+  "db-us-ito": { t: 2, c: [["Ji Won Oh", 2, 1, "University of California", "29317265", ""]] },
+  "db-us-plikus": { t: 16, c: [["Jung-Won Shin (신정원)", 1, 1, "분당서울대병원 피부과 (UC Irvine Plikus 연구실 방문 연구)", "40912233", "db-kr-shinjw"], ["Ji Won Oh", 12, 8, "Yonsei University College of Medicine", "42173276", ""], ["Jung Min Park", 3, 2, "Yonsei University College of Medicine", "42173276", ""], ["Jung Chul Kim", 2, 1, "Hair Transplantation Center", "28695824", ""], ["Moonkyu Kim", 2, 1, "Hair Transplantation Center", "28695824", ""], ["Soung-Hoon Lee", 1, 1, "Yonsei University College of Medicine", "42173276", ""], ["Areum Cho", 1, 1, "Yonsei University College of Medicine", "42173276", ""], ["Ohsang Kwon", 1, 1, "College of Medicine", "41068174", "db-kr-kwono"], ["Jung Eun Kim", 1, 1, "University of California", "35728520", ""], ["Min Ji Kim", 1, 1, "Kyungpook National University School of Medicine", "26763421", ""]] },
+  "db-us-chuong": { t: 1, c: [["Yongji Chung", 1, 1, "Caregen Co.", "38718895", ""], ["Eunmi Kim", 1, 1, "Caregen Co.", "38718895", ""]] },
+  "db-us-gallo": { t: 5, c: [["Hyun Jeong Park", 2, 2, "St Mary's Hospital", "18923445", ""], ["Seung-Phil Hong", 1, 1, "University of California", "39353440", ""], ["Jun Hwan Yoo", 1, 1, "Inflammatory Bowel Disease Center", "25729764", ""], ["Eun Jung Choi", 1, 0, "Kyungpook National University", "35355021", ""], ["Jae Myoung Suh", 1, 0, "KAIST", "35355021", ""], ["In-Kyu Lee", 1, 0, "Kyungpook National University", "35355021", ""]] },
+  "db-us-grice": { t: 1, c: [["Dongwon Kim", 1, 1, "Johns Hopkins University School of Medicine", "36598999", ""]] },
+  "db-us-gfisher": { t: 2, c: [["Jun Young Kim", 1, 1, "University of Michigan Medical School", "41130513", ""], ["Jin Ho Chung", 1, 1, "Seoul National University College of Medicine", "12190877", "db-kr-chungjh"]] },
+  "db-us-yi": { t: 1, c: [["Kun-Young Park", 1, 1, "Chongqing Collaborative Innovation Center for Functional Foo", "30053505", ""]] },
+  "db-us-kang": { t: 11, c: [["Dae Hun Suh", 3, 2, "Seoul National University College of Medicine", "29127053", ""], ["Sooyoung Kim", 2, 2, "Department of Dermatology, Johns Hopkins School of Medicine,", "35861041", ""], ["Youn Ho Shin", 2, 2, "CHA Gangnam Medical Center", "36602289", ""], ["Jae Il Shin", 2, 2, "Severance Hospital", "36602289", ""], ["Jung U Shin", 2, 2, "CHA Bundang Medical Center", "36602289", ""], ["Hyungrye Noh", 2, 2, "Samsung Medical Center", "36602289", ""], ["Chan Yeong Heo", 2, 2, "Seoul National University Bundang Hospital", "36602289", ""], ["Ju-Young Shin", 2, 2, "Sungkyunkwan University", "36602289", ""], ["Han Eol Jeong", 2, 2, "Sungkyunkwan University", "36602289", ""], ["Jung-Hyun Kim", 2, 2, "Korean Armed Forces Capital Hospital", "36602289", ""]] },
+  "db-us-chien": { t: 6, c: [["Sooyoung Kim", 3, 3, "Department of Dermatology, Johns Hopkins School of Medicine,", "35861041", ""], ["Jeonghyun Shin", 1, 1, "Department of Dermatology, Johns Hopkins, Baltimore, Marylan", "35675051", ""], ["Hoseok Suh", 1, 1, "Department of Dermatology, Johns Hopkins, Baltimore, Marylan", "35675051", ""], ["Hei Sung Kim", 1, 0, "Incheon St Mary's Hospital", "38656294", ""], ["Dae Hun Suh", 1, 0, "Seoul National University College of Medicine", "38656294", ""]] },
+  "db-us-manstein": { t: 1, c: [["Jeong Eun Kim", 1, 1, "Asan Medical Center", "23489371", ""]] },
+  "db-us-draelos": { t: 2, c: [["Jihee Kim", 2, 2, "Yongin Severance Hospital", "42087526", ""], ["Jemin Kim", 1, 1, "Severance Hospital", "36204969", ""], ["Yun Na Lee", 1, 1, "Severance Hospital", "36204969", ""], ["Joohee Lee", 1, 1, "Severance Hospital", "36204969", ""], ["Sang Gyu Lee", 1, 1, "Severance Hospital", "36204969", ""], ["Hyun Kim", 1, 1, "Yongin Severance Hospital", "36204969", ""], ["Ye Seul Choi", 1, 1, "Yongin Severance Hospital", "36204969", ""]] },
+  "db-us-guttman": { t: 11, c: [["Hyun Je Kim", 2, 2, "Seoul National University Graduate School", "38817208", ""], ["Jung U Shin", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Hemin Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Kwang-Hoon Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Ohsang Kwon", 1, 1, "Seoul National University College of Medicine", "42584887", "db-kr-kwono"], ["Seon-Pil Jin", 1, 1, "Seoul National University Hospital", "38817208", ""], ["Kyungchun Lee", 1, 1, "Yonsei University", "38817208", ""], ["Yoon Ji Bang", 1, 1, "Seoul National University Graduate School", "38817208", ""], ["Yun-Hui Jeon", 1, 1, "Seoul National University Hospital", "38817208", ""], ["Sunyoung Jung", 1, 1, "Seoul National University Graduate School", "38817208", ""]] },
+  "db-us-segre": { t: 1, c: [["Jin Park", 1, 1, "National Institute of Arthritis and Musculoskeletal and Skin", "34252398", ""]] },
+  "db-us-kong": { t: 3, c: [["Jin Park", 1, 1, "National Institute of Arthritis and Musculoskeletal and Skin", "34252398", ""], ["Doyoung Kim", 1, 1, "National Institute of Arthritis and Musculoskeletal and Skin", "31959990", ""], ["Do Young Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "30712873", ""]] },
+  "db-us-bkim": { t: 4, c: [["Do-Hyun Kim", 2, 2, "Washington University School of Medicine", "40326866", ""], ["Jiehyun Jeon", 1, 1, "Washington University School of Medicine", "33557654", ""], ["Jinok Baek", 1, 1, "Washington University School of Medicine", "33450207", ""]] },
+  "db-us-beck": { t: 1, c: [["Seong Jun Seo", 1, 1, "Chung-Ang University Hospital", "35503163", ""]] },
+  "db-us-jharris": { t: 7, c: [["Jung Min Bae", 6, 3, "St Vincent's Hospital", "41879771", ""], ["Hee Young Kang", 2, 2, "Ajou University School of Medicine", "31678332", "db-kr-kanghy"], ["Sang Ho Oh", 2, 0, "Severance Hospital", "37746876", "db-kr-ohsh"], ["Ai-Young Lee", 2, 0, "College of Medicine", "37746876", ""], ["Hyun Jeong Ju", 1, 0, "St Vincent's Hospital", "41879771", ""]] },
+  "db-us-silverberg": { t: 5, c: [["Sang Wook Son", 1, 1, "Korea University Ansan Hospital", "41081535", ""], ["Jiyoung Ahn", 1, 1, "National Medical Center", "38989857", ""], ["Moon Bum Kim", 1, 1, "Pusan National University Hospital", "36723913", ""]] },
+  "db-us-littman": { t: 1, c: [["Bo-Ram Kim", 1, 1, "Yonsei University College of Medicine", "36243007", ""], ["Seung Yong Kim", 1, 1, "Yonsei University College of Medicine", "36243007", ""], ["June-Yong Lee", 1, 1, "The Kimmel Center for Biology and Medicine of the Skirball I", "36243007", ""]] },
+  "db-us-khavari": { t: 1, c: [["Namyoung Jung", 1, 1, "Stanford University School of Medicine", "36742369", ""]] },
+  "db-us-longaker": { t: 1, c: [["Kyu Yun Jang", 1, 1, "Stanford University School of Medicine", "27505251", ""]] },
+  "db-us-garza": { t: 6, c: [["Dongwon Kim", 5, 5, "Dongseo University", "40203898", ""], ["Sooah Kim", 2, 2, "Department of Dermatology and. | Department of Environment S", "39903537", ""], ["Yukyung Park", 2, 2, "Dongseo University", "37442736", ""], ["Janghwan Jung", 1, 1, "Kosin University College of Medicine", "37442736", ""], ["Sunmun Jeong", 1, 1, "Kosin University College of Medicine", "37442736", ""], ["Minsoo Jang", 1, 1, "Kosin University College of Medicine", "37442736", ""], ["Jongbin Park", 1, 1, "Kosin University College of Medicine", "37442736", ""], ["Sooyoung Kim", 1, 1, "Department of Dermatology, Johns Hopkins School of Medicine,", "35861041", ""]] },
+  "db-us-naik": { t: 1, c: [["Tae-Gyun Kim", 1, 1, "Yonsei University College of Medicine", "40730902", "db-kr-kimtg"]] },
+  "db-us-chiu": { t: 3, c: [["Sena Chung", 1, 1, "Seoul National University", "42789707", ""], ["Doyun Kim", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Yeon Kyeong Ko", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Kihwan Lee", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Hayun Kim", 1, 1, "Seoul National University", "42789707", ""], ["Hyun Young Kim", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Youngnim Choi", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Seog Bae Oh", 1, 1, "School of Dentistry and Dental Research Institute", "42789707", ""], ["Youngjin Cho", 1, 1, "Seoul National University Bundang Hospital", "40413058", ""], ["Ji-Won Jung", 1, 1, "Center for Biomedical Sciences", "24702994", ""]] },
+  "db-us-nagao": { t: 2, c: [["Doyoung Kim", 1, 1, "National Institute of Arthritis and Musculoskeletal and Skin", "31959990", ""], ["Do Young Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "30712873", ""]] },
+  "db-kr-parkjm": { t: 6, c: [["Joohon Sung", 2, 2, "Seoul National University", "36240952", ""], ["GwangPyo Ko", 2, 2, "Seoul National University", "36240952", ""], ["Hyun Ju You", 1, 1, "Seoul National University", "36240952", ""], ["Jinwook Kim", 1, 1, "Seoul National University", "36240952", ""], ["Sunghyun Yoon", 1, 1, "Seoul National University", "36240952", ""], ["Kwang Hyun Cha", 1, 1, "Natural Product Informatics Research Center", "36240952", ""], ["Hyo Shin Yoon", 1, 1, "Seoul National University", "36240952", ""], ["Giljae Lee", 1, 1, "Seoul National University", "36240952", ""], ["Junsun Yu", 1, 1, "Seoul National University", "36240952", ""], ["Joon-Sun Choi", 1, 1, "Seoul National University", "36240952", ""]] },
+  "db-us-belmonte": { t: 1, c: [["Sungtae Kim", 1, 1, "Korea University", "21448589", ""]] },
+  "db-uk-haniffa": { t: 6, c: [["Jong-Eun Park", 2, 1, "Korea Advanced Institute of Science and Technology", "37590359", ""], ["Jongeun Park", 1, 1, "Wellcome Sanger Institute", "34930412", ""], ["Kyungtae Lim", 1, 0, "Wellcome Trust/CRUK Gurdon Institute and Department of Physi", "38100545", ""], ["Ok Hwa Kim", 1, 0, "Ajou University Hospital", "31530938", ""]] },
+  "db-de-pasparakis": { t: 3, c: [["Bon-Kyoung Koo", 1, 1, "Center for Genome Engineering", "39633049", ""], ["Chun Kim", 1, 1, "Institute for Genetics", "38744293", ""]] },
+  "db-jp-amagai": { t: 5, c: [["Soo-Chan Kim", 3, 2, "Gangnam Severance Hospital", "35860447", ""], ["Hee Young Kang", 1, 1, "Ajou University School of Medicine", "42257642", "db-kr-kanghy"], ["Jong Hee Lee", 1, 1, "Samsung Medical Center", "42257642", ""], ["Dawoon Han", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "32311391", ""], ["Ji Young Choi", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "32311391", ""], ["Song-Ee Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "32311391", ""], ["Seong-Hoon Seo", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "32311391", ""], ["Su-Hyung Park", 1, 1, "Korea Advanced Institute of Science and Technology", "32311391", ""], ["Eui-Cheol Shin", 1, 1, "Korea Advanced Institute of Science and Technology", "32311391", ""], ["Jong Hoon Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "32311391", ""]] },
+  "db-jp-kabashima": { t: 10, c: [["Jung U Shin", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Hemin Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Kwang-Hoon Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Eori Nam", 1, 1, "JW C&C Research Laboratories, Seoul, Republic of Korea.", "40678986", ""], ["Ji Eun Lee", 1, 1, "JW C&C Research Laboratories, Seoul, Republic of Korea.", "40678986", ""], ["Moon Bum Kim", 1, 1, "Pusan National University Hospital", "36723913", ""], ["Minji Park", 1, 1, "Chung-Ang University", "32873759", ""], ["Yong-Joon Cho", 1, 1, "The Research Institute of Basic Sciences", "32873759", ""], ["Donggyu Kim", 1, 1, "Hanyang University", "32873759", ""], ["Chul-Su Yang", 1, 1, "Hanyang University", "32873759", ""]] },
+  "db-us-phillip": { t: 2, c: [["Jong Seob Choi", 1, 1, "Johns Hopkins University", "40938106", ""], ["Dong-Hwee Kim", 1, 1, "Johns Hopkins Physical Sciences-Oncology Center", "26243474", ""]] },
+  "db-us-alphonse": { t: 2, c: [["Dongwon Kim", 2, 2, "Department of Dermatology and. | Department of Biochemical E", "39903537", ""], ["Sooah Kim", 1, 1, "Department of Dermatology and. | Department of Environment S", "39903537", ""]] },
+  "db-us-conboy": { t: 4, c: [["Ok Hee Jeon", 3, 3, "Korea University College of Medicine", "40189139", ""], ["Tae-Hwan Gil", 2, 2, "Korea University College of Medicine", "40189139", ""], ["Ji-Won Shin", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Dong-Hyun Jang", 1, 1, "Korea University College of Medicine", "40189139", ""], ["So Young Kim", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Je-Jung Lee", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Eunha Shim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Ji Yeon Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Hyeon Soo Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Jeon-Soo Shin", 1, 1, "Yonsei University College of Medicine", "40189139", ""]] },
+  "db-us-kupper": { t: 5, c: [["Ji Hye Kim", 4, 4, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Chang Ook Park", 4, 4, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", "db-kr-parkco"], ["Seo Hyeong Kim", 3, 3, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Kwang Hoon Lee", 3, 3, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Tae-Gyun Kim", 2, 2, "Yonsei University College of Medicine", "40730902", "db-kr-kimtg"], ["Hye Li Kim", 2, 2, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Jung-Won Park", 2, 2, "Yonsei University College of Medicine", "40435216", ""], ["Su Min Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Ho-Keun Kwon", 1, 1, "Yonsei University College of Medicine", "40435216", ""], ["Ryeo Won Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""]] },
+  "db-us-sinclair": { t: 3, c: [["Junwon Lee", 1, 1, "Paul F. Glenn Center for Biology of Aging Research", "41577329", ""], ["Minseok Han", 1, 1, "Yonsei University College of Medicine", "41577329", ""], ["Kyo Han Ahn", 1, 1, "Postech", "29570992", ""], ["Eun Young Kim", 1, 1, "National Institute on Aging", "29514072", ""]] },
+  "db-us-paller": { t: 8, c: [["Jiyoung Ahn", 1, 1, "National Medical Center", "41163262", ""], ["Jaeho Shin", 1, 1, "Querrey-Simpson Institute for Bioelectronics", "40205217", ""], ["Seongmin Jeong", 1, 1, "Center for Advanced Molecular Recognition", "40205217", ""], ["Jiwon Lee", 1, 1, "Center for Climate and Carbon Cycle Research", "40205217", ""], ["Sooyeol Phyo", 1, 1, "Center for Climate and Carbon Cycle Research", "40205217", ""], ["Ji-Hoon Kim", 1, 1, "Center for Advanced Molecular Recognition", "40205217", ""], ["Moon Bum Kim", 1, 1, "Pusan National University Hospital", "36723913", ""], ["Jungil Choi", 1, 1, "Kookmin University", "32561424", ""], ["Jongwon Kim", 2, 0, "Photo-Electronic Hybrids Research Center", "32161411", ""], ["Sang Eun Lee", 1, 0, "Gangnam Severance Hospital", "32682031", "db-kr-leese"]] },
+  "db-us-quan": { t: 6, c: [["Jun Young Kim", 3, 3, "University of Michigan Medical School", "41130513", ""], ["Moon Kyun Cho", 2, 2, "Soonchunhyang University College of Medicine", "26296527", ""], ["Sang-Heon Kim", 1, 1, "Brigham and Women's Hospital", "24973403", ""]] },
+  "db-us-abaci": { t: 2, c: [["Eun Y Jeon", 1, 1, "Korea Food Research Institute", "38452278", ""], ["Jung U Shin", 1, 1, "Columbia University Medical Center", "32139717", ""]] },
+  "db-jp-fukuda": { t: 14, c: [["Yang-Sook Chun", 14, 14, "Seoul National University College of Medicine", "42533371", ""], ["Jong-Wan Park", 7, 7, "Seoul National University College of Medicine", "42287085", ""], ["Ki Yong Hong", 5, 5, "Seoul National University Hospital", "42533371", ""], ["Jieun Seo", 4, 4, "Seoul National University College of Medicine", "37828054", ""], ["Geon Ho Moon", 3, 3, "Seoul National University College of Medicine", "42533371", ""], ["Jeong-Eun Yun", 3, 3, "Seoul National University College of Medicine", "42287085", ""], ["Do-Won Jeong", 3, 3, "Seoul National University College of Medicine", "40097484", ""], ["Yeseon Son", 2, 2, "Seoul National University College of Medicine", "42287085", ""], ["Jun Bum Park", 2, 2, "Seoul National University College of Medicine", "38272982", ""], ["Kyeong Seog Kim", 2, 2, "Seoul National University College of Medicine", "37828054", ""]] },
+  "db-jp-ohyama": { t: 3, c: [["Ohsang Kwon", 2, 2, "Seoul National University College of Medicine", "42584887", "db-kr-kwono"], ["Justin Ko", 1, 1, "Kyorin University Faculty of Medicine", "35334197", ""], ["Guanglei Yu", 1, 1, "Kyorin University Faculty of Medicine", "35334197", ""]] },
+  "db-jp-fujiwara": { t: 1, c: [["Kyungmin Ahn", 1, 1, "RIKEN Center for Biosystems Dynamics Research", "40884793", ""]] },
+  "db-cn-lei": { t: 1, c: [["Yongji Chung", 1, 1, "Caregen Co.", "38718895", ""], ["Eunmi Kim", 1, 1, "Caregen Co.", "38718895", ""]] },
+  "db-jp-ishitani": { t: 3, c: [["Seung-Ju Cho", 1, 1, "Sogang University", "28185954", ""], ["Bok-Sik Cha", 1, 1, "University of Seoul", "28185954", ""], ["Ok-Seon Kwon", 1, 1, "Sogang University", "28185954", ""], ["Jisun Lim", 1, 1, "Asan Medical Center", "28185954", ""], ["Dong-Myung Shin", 1, 1, "Asan Medical Center", "28185954", ""], ["Dong Wook Han", 1, 1, "Bio-Organ Research Center", "28185954", ""], ["Hyuk-Jin Cha", 1, 1, "Sogang University", "28185954", ""], ["Yeup Yoon", 1, 1, "Samsung Advanced Institute for Health Science & Technology (", "26023737", ""], ["Misuk Kim", 1, 1, "Samsung Biomedical Research Institute", "26023737", ""], ["Hee Jin Cho", 1, 1, "Samsung Advanced Institute for Health Science & Technology (", "26023737", ""]] },
+  "db-jp-sada": { t: 1, c: [["Sohyeon Lee", 1, 1, "IVIM Technology Inc.", "42304106", ""], ["Jungyeon Yoon", 1, 1, "IVIM Technology Inc.", "42304106", ""], ["Pilhan Kim", 1, 1, "IVIM Technology Inc.", "42304106", ""]] },
+  "db-us-driskell": { t: 1, c: [["Dong N Heo", 1, 1, "Kyung Hee University", "34421475", ""]] },
+  "db-ca-biernaskie": { t: 1, c: [["Min-Young Noh", 1, 1, "College of Medicine", "43039413", ""], ["Wonjae Sung", 1, 1, "College of Medicine", "43039413", ""], ["Bugyeong Son", 1, 1, "Cell Therapy Center", "43039413", ""], ["Seung Hyun Kim", 1, 1, "College of Medicine", "43039413", ""]] },
+  "db-fr-gaudenzio": { t: 2, c: [["Hail Kim", 1, 1, "Korea Advanced Institute of Science and Technology", "39178277", ""], ["Dongmin Kang", 1, 1, "Stanford University School of Medicine", "28982129", ""]] },
+  "db-sg-zhong": { t: 2, c: [["Deok-Chun Yang", 2, 2, "Korean Ginseng Center Most Valuable Product and Ginseng Gene", "29021702", ""]] },
+};
+
+function krOf(e) {
+  const k = e && KR_CO[e.id]; if (!k) return null;
+  const db = k.c.filter(c => c[5]), small = k.c.reduce((a, c) => a + c[2], 0);
+  return { total: k.t, co: k.c, db, strong: db.length > 0 || k.c.some(c => c[1] >= 2) || small >= 3 };
+}
+// 국내 연구자 → 이 사람과 공저한 해외 연구자
+function krRev(id) { const out = []; for (const k in KR_CO) KR_CO[k].c.forEach(c => { if (c[5] === id) out.push({ id: k, n: c[1], pm: c[4] }); }); return out; }
+function krBadge(e) {
+  const k = krOf(e); if (k) return `<span class="badge kr" title="한국 소속 공저 논문 ${k.total}편${k.db.length ? ' · DB 국내 연구자: ' + h(k.db.map(c => c[0]).join(', ')) : ''}">🇰🇷 공동연구 ${k.total}${k.strong ? '' : '(약)'}</span>`;
+  const r = e && krRev(e.id); return r && r.length ? `<span class="badge kr" title="해외 KOL 공동저자: ${h(r.map(x => (DB_BY_ID.get(x.id) || {}).name).join(', '))}">해외 KOL 공저 ${r.length}</span>` : '';
+}
+function krBlock(e) {
+  const k = krOf(e), r = e ? krRev(e.id) : [];
+  if (!k && !r.length) return '';
+  const nm = id => { const x = DB_BY_ID.get(id); return x ? h(x.name) : h(id); };
+  let html = '<div class="kolbox">';
+  if (k) html += `<div><b>한국 연구자와 공동연구</b> <span class="muted">한국 소속 공저 논문 ${k.total}편 · 숫자 = 공저 편수(소규모 논문 수)</span><ul>${k.co.map(c => `<li>${c[5] ? `<b>${nm(c[5])}</b> <span class="badge kr">DB 국내 연구자</span>` : h(c[0])} <span class="muted">${h(c[3])}</span> — ${c[1]}편(${c[2]}) <a href="https://pubmed.ncbi.nlm.nih.gov/${h(c[4])}/" target="_blank" rel="noopener noreferrer">PMID ${h(c[4])}</a></li>`).join('')}</ul></div>`;
+  if (r.length) html += `<div><b>공동저자인 해외 연구자</b><ul>${r.map(x => `<li>${nm(x.id)} — ${x.n}편 <a href="https://pubmed.ncbi.nlm.nih.gov/${h(x.pm)}/" target="_blank" rel="noopener noreferrer">PMID ${h(x.pm)}</a></li>`).join('')}</ul></div>`;
+  return html + '</div>';
+}
+function degKrMatch(e, f) {
+  if (f.deg) { const g = degOf(e); if (!g) return false;
+    if (f.deg === 'md' && !g.md) return false; if (f.deg === 'phd' && !g.phd) return false; if (f.deg === 'mdphd' && !(g.md && g.phd)) return false; if (f.deg === 'phdonly' && (g.md || !g.phd)) return false; }
+  if (f.kr) { const k = krOf(e);
+    if (f.kr === 'any' && !k) return false; if (f.kr === 'strong' && !(k && k.strong)) return false; if (f.kr === 'db' && !(k && k.db.length) && !(e && krRev(e.id).length)) return false; }
+  return true;
+}
 const ACAD_KIND = { eic: '편집장', ed: '에디터', board: '편집위원', pres: '학회장', soc: '학회 임원·창립', chair: '좌장·학술대회 의장', dept: '학과장·센터장', award: '주요 수상·선출' };
 const MEDIA_KIND = { tv: 'TV·방송', news: '언론', mag: '매거진', pod: '팟캐스트', yt: '유튜브', book: '대중서', trade: '업계지 칼럼' };
 const ROLE_KIND = { founder: '창업', sab: '자문', lic: '기술 이전' };
@@ -1152,6 +1284,7 @@ function kolDraft(e) {
 }
 // 필터 공통: f = { elite: ''|'1'|'12', acad: ''|'eic'|'editor'|'pres'|'chair'|'dept'|'any', media: ''|'tv'|'news'|'pod'|'book'|'any', co: ''|'beauty'|'pharma'|'founder'|'any' }
 function kolMatch(e, f) {
+  if (!degKrMatch(e || {}, f)) return false;
   if (!f.elite && !f.acad && !f.media && !f.co) return true;
   const k = kolOf(e); if (!k) return false;
   if (f.elite === '1' && k.tier !== 1) return false;
@@ -1183,7 +1316,7 @@ function kolMatch(e, f) {
 }
 function kolBadges(e) {
   const k = kolOf(e); if (!k) return '';
-  const b = [];
+  const b = [degBadge(e)];
   if (k.tier) b.push(`<span class="badge elite t${k.tier}" title="${k.tier === 1 ? '아이비리그·스탠퍼드·UC버클리·UCLA(하버드 계열 병원 포함)' : '최상위 연구기관'}">${ELITE_LABEL[k.tier]}</span>`);
   if (k.has('eic')) b.push('<span class="badge kol" title="저널·교과서 편집장">편집장</span>');
   else if (k.has('ed')) b.push('<span class="badge kol" title="저널 부·섹션 에디터">에디터</span>');
@@ -1191,6 +1324,7 @@ function kolBadges(e) {
   if (k.mediaLv >= 4) b.push(`<span class="badge media" title="${h(k.media.map(i => i.t).join(' / '))}">미디어 ${k.mediaLv}</span>`);
   if (k.beauty.length) b.push(`<span class="badge co" title="PubMed COI 공시: ${h(k.beauty.join(', '))}">뷰티 협업</span>`);
   if (k.roles.some(i => i.k === 'founder')) b.push('<span class="badge co" title="창업 이력">창업</span>');
+  b.push(krBadge(e));
   return b.join('');
 }
 function kolBlock(e, compact) {
@@ -1223,7 +1357,7 @@ function freshState() {
     activePresetId: 'p-scalp',
     scores: s.scores,
     contacts: [],
-    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
+    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '', deg: '', kr: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
   };
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1585,8 +1719,8 @@ function renderCands() {
       <td><button class="small" data-edit="${h(c.id)}">수정</button> <button class="small danger" data-del="${h(c.id)}">삭제</button></td>
     </tr>`).join('') || `<tr><td colspan="8" class="empty-state">후보가 없습니다. 폼이나 CSV로 추가하세요.</td></tr>`;
 }
-const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '', elite: '', acad: '', media: '', co: '' };
-function kolText(e) { const k = kolOf(e); return k ? [...k.acad, ...k.media, ...k.roles].map(i => i.t).concat(k.coi.map(c => c.name)).join(' ') : ''; }
+const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '', elite: '', acad: '', media: '', co: '', deg: '', kr: '' };
+function kolText(e) { const k = kolOf(e); return k ? [...k.acad, ...k.media, ...k.roles].map(i => i.t).concat(k.coi.map(c => c.name), (KR_CO[e.id] ? KR_CO[e.id].c.map(c => c[0] + ' ' + c[3]) : []), krRev(e.id).map(x => (DB_BY_ID.get(x.id) || {}).name || '')).join(' ') : ''; }
 function dbVisible() {
   const q = dbUi.q.trim().toLowerCase();
   return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) && kolMatch(e, dbUi) &&
@@ -1608,7 +1742,7 @@ function renderDb() {
       <td style="white-space:normal;min-width:150px">${u ? `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(e.name)}</a>` : h(e.name)}${e.check ? ` <span class="badge hold" title="${h(e.check)}">확인 필요</span>` : ''} ${viaBadge(e)}<div>${kolBadges(e)}</div></td>
       <td>${typeDot(e.type)}${h(e.type)}</td><td>${h(e.country)}</td>
       <td style="white-space:normal;min-width:160px">${h(e.affiliation)}</td>
-      <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.mol ? `<div style="margin-top:3px"><span class="muted">핵심 분자</span> ${molChips(e)}</div>` : ''}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}${kolOf(e).any ? `<details class="koldet"><summary>영향력·협업 기업 보기</summary>${kolBlock(e, true)}</details>` : ''}</td>
+      <td style="white-space:normal;min-width:220px;font-size:12px">${areaBadges(areasOf(e))} ${h(e.note)}${e.mol ? `<div style="margin-top:3px"><span class="muted">핵심 분자</span> ${molChips(e)}</div>` : ''}${e.partnerCompanies && e.partnerCompanies.length ? `<div class="muted">협업: ${h(e.partnerCompanies.join(', '))}</div>` : ''}${kolOf(e).any || krOf(e) || krRev(e.id).length ? `<details class="koldet"><summary>영향력·협업 기업·한국 공동연구 보기</summary>${kolBlock(e, true)}${krBlock(e)}</details>` : ''}</td>
       <td>${added ? '<span class="status">추가됨</span>' : '–'}</td></tr>`;
   }).join('') || '<tr><td colspan="7" class="empty-state">조건에 맞는 항목이 없습니다.</td></tr>';
 }
@@ -1622,8 +1756,8 @@ function addFromDb(ids) {
   changed();
 }
 function exportDbCsv() {
-  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7', '명문기관', '학계영향력', '대중영향력', '기업역할', '협업기업_COI', 'AI초안_c8', 'AI초안_c9', 'KOL출처'];
-  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '', ...(k => { const kd = kolDraft(e); return [k.tier ? ELITE_LABEL[k.tier] : '', k.acad.map(i => `[${ACAD_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.media.map(i => `[${MEDIA_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.roles.map(i => `[${ROLE_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.coi.map(c => `${c.name}(${COI_CAT[c.cat] || c.cat}, ${c.n}편, PMID ${c.pmid})`).join('; '), kd.c8, kd.c9, k.src.join(' ')]; })(kolOf(e))]);
+  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7', '명문기관', '학계영향력', '대중영향력', '기업역할', '협업기업_COI', 'AI초안_c8', 'AI초안_c9', 'KOL출처', '학위', '한국공동연구'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '', ...(k => { const kd = kolDraft(e); return [k.tier ? ELITE_LABEL[k.tier] : '', k.acad.map(i => `[${ACAD_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.media.map(i => `[${MEDIA_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.roles.map(i => `[${ROLE_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.coi.map(c => `${c.name}(${COI_CAT[c.cat] || c.cat}, ${c.n}편, PMID ${c.pmid})`).join('; '), kd.c8, kd.c9, k.src.join(' '), (degOf(e) || {}).t || '', (kr => kr ? `한국 소속 공저 ${kr.total}편: ` + kr.co.map(c => `${c[0]}(${c[3]}, ${c[1]}편, PMID ${c[4]})`).join('; ') : krRev(e.id).map(x => `${(DB_BY_ID.get(x.id) || {}).name}(${x.n}편, PMID ${x.pm})`).join('; '))(krOf(e))]; })(kolOf(e))]);
   download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
@@ -1728,7 +1862,7 @@ function renderMatrix() {
   $('#flStatus').innerHTML = '<option value="">전체</option>' + STATUSES.map(t => `<option ${t === f.status ? 'selected' : ''}>${t}</option>`).join('');
   if (document.activeElement !== $('#flMin')) $('#flMin').value = f.min ?? '';
   $('#flLon').checked = !!f.lon;
-  ['Elite', 'Acad', 'Media', 'Co'].forEach(k => { $('#fl' + k).value = f[k.toLowerCase()] || ''; });
+  ['Elite', 'Acad', 'Media', 'Co', 'Deg', 'Kr'].forEach(k => { $('#fl' + k).value = f[k.toLowerCase()] || ''; });
   if (document.activeElement !== $('#flQ')) $('#flQ').value = f.q ?? '';
   $('#flGated').checked = !!state.ui.showGated;
   if (document.activeElement !== $('#topN')) $('#topN').value = state.ui.topN;
@@ -2002,6 +2136,7 @@ function renderDetail() {
           <dt>소속</dt><dd>${h(c.affiliation) || '–'}</dd>
           <dt>국가</dt><dd>${h(c.country) || '–'}</dd>
           ${DB_BY_ID.get(c.dbId) && DB_BY_ID.get(c.dbId).mol ? `<dt>핵심 분자</dt><dd>${molChips(DB_BY_ID.get(c.dbId))}</dd>` : ''}
+          ${krBlock(DB_BY_ID.get(c.dbId)) ? `<dt>한국 공동연구</dt><dd>${krBlock(DB_BY_ID.get(c.dbId))}</dd>` : ''}
           ${c.type !== '스타트업' ? `<dt>영향력(KOL)</dt><dd>${kolBadges(DB_BY_ID.get(c.dbId) || c)}${kolBlock(DB_BY_ID.get(c.dbId) || c)}</dd>` : ''}
           <dt>키워드</dt><dd>${c.keywords.map(k => `<span class="chip">${h(k)}</span>`).join('') || '–'}</dd>
           <dt>협업기업</dt><dd>${h(c.partnerCompanies.join(', ')) || '–'}</dd>
@@ -2210,7 +2345,7 @@ function bind() {
   $('#flLon').addEventListener('change', e => { state.ui.filters.lon = e.target.checked; changed(); });
   $('#flQ').addEventListener('input', e => { state.ui.filters.q = e.target.value; changed(); });
   $('#flArea').addEventListener('change', e => { state.ui.filters.area = e.target.value; changed(); });
-  ['Elite', 'Acad', 'Media', 'Co'].forEach(k => {
+  ['Elite', 'Acad', 'Media', 'Co', 'Deg', 'Kr'].forEach(k => {
     $('#fl' + k).addEventListener('change', e => { state.ui.filters[k.toLowerCase()] = e.target.value; changed(); });
     $('#db' + k).addEventListener('change', e => { dbUi[k.toLowerCase()] = e.target.value; renderDb(); });
   });
