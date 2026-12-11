@@ -167,3 +167,8 @@ Skin Longevity 해외 석학 공동연구를 위한 단일 HTML 도구입니다.
 - `sources.pubmed` / `sources.openalex` — 프리셋 키워드 검색 결과를 `importCandidates(rows, { source })`로 적재 (CSV 업로드와 같은 함수)
 - `autoScorers.c1` / `autoScorers.c4` — 초벌 점수를 `rater: 'auto:<source>'` 행으로 기록. 점수는 후보×항목×채점자 긴 형식이고 `buildScoreIndex()`가 채점자 평균을 내므로 사람 보정·다중 채점자 평균이 그대로 동작
 - `storage.load/save` — 팀 공유 저장소로 교체
+
+## 보고 자료 (report/)
+
+- `Skin_Longevity_파트너선정_검토보고_v4.pptx` — 담당 보고용 11장 덱. 기존 6인 재평가, 평가 방법(10개 기준·두 가중치), 후보 지형, 순위·민감도(ρ=0.91), Skin longevity 상위 15명, 한국 공저·COI, 우선 협력 대상(안) 8+2명, 연구 설계·P0~P4 Go 기준, 한계·의사결정 요청. 수치는 2026-12f DB 기준이며 모든 점수는 AI 초안.
+- `build_deck.js` — 위 덱을 만드는 pptxgenjs 스크립트. `APPLY_THEME`에 pptx 스킬의 `apply_theme.js` 경로를 지정하고 `node build_deck.js`로 실행.
