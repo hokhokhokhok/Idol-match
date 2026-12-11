@@ -3,62 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OI 파트너 탐색</title>
-<meta name="description" content="연구 아젠다별 오픈 이노베이션 파트너 후보를 채점·순위화하고 포지셔닝 맵과 컨택 이력으로 관리하는 단일 HTML 도구">
+<title>Skin Longevity 파트너 탐색</title>
+<meta name="description" content="Skin Longevity 해외 석학 공동연구: 4대 기준(영향력·스피커·공동연구·COI)으로 KOL을 검증하고 선정 근거와 P0~P4 실행 프로세스를 관리하는 단일 HTML 도구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
   color-scheme: light;
-  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7;
-  --text:#191919; --text-2:#5f6670; --accent:#1f6fd1; --accent-ink:#ffffff;
-  --seq:#1f6fd1; --danger:#c7372f; --warn-bg:#fff4d6; --warn-ink:#6b4a00;
-  --ok:#0f7a35; --gray-mark:#a3a9b2;
-  --t1:#257de0; --t2:#f2a600; --t3:#00b894; --t4:#ee7fac;
-  --radius:10px;
+  --bg:#f3f1ec; --surface:#ffffff; --surface-2:#f7f5f0; --border:#e7e3da;
+  --text:#191919; --text-2:#6f6b64; --accent:#d6455d; --accent-ink:#ffffff;
+  --ink:#191919; --ink-text:#ffffff; --rose-bg:#fbedf0; --amber-bg:#fdf3df; --green-bg:#e8f5ee;
+  --seq:#d6455d; --danger:#c8323f; --warn-bg:#fff3d9; --warn-ink:#6b4a00;
+  --ok:#14804a; --gray-mark:#b2ada4;
+  --t1:#3a6fd8; --t2:#e09c00; --t3:#0f9d76; --t4:#9b5de5;
+  --radius:20px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#111214; --surface:#1b1c1f; --surface-2:#25272b; --border:#34373c;
-    --text:#efefef; --text-2:#a2a7ae; --accent:#4b93ee; --accent-ink:#0d0d0d;
-    --seq:#4b93ee; --danger:#f0706a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
-    --ok:#3ccf6d; --gray-mark:#5d636b;
-    --t1:#338ced; --t2:#d28e05; --t3:#00a888; --t4:#e24d8b;
+    --bg:#121110; --surface:#1d1c1a; --surface-2:#272623; --border:#393733;
+    --text:#f3f1ec; --text-2:#aaa69e; --accent:#f0697f; --accent-ink:#141312;
+    --ink:#f3f1ec; --ink-text:#141312; --rose-bg:#3b2025; --amber-bg:#3a2f14; --green-bg:#173325;
+    --seq:#f0697f; --danger:#f2727a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
+    --ok:#3ccf6d; --gray-mark:#5f5b55;
+    --t1:#5b8cf0; --t2:#d9a018; --t3:#22b98d; --t4:#b07cf0;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#111214; --surface:#1b1c1f; --surface-2:#25272b; --border:#34373c;
-  --text:#efefef; --text-2:#a2a7ae; --accent:#4b93ee; --accent-ink:#0d0d0d;
-  --seq:#4b93ee; --danger:#f0706a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
-  --ok:#3ccf6d; --gray-mark:#5d636b;
-  --t1:#338ced; --t2:#d28e05; --t3:#00a888; --t4:#e24d8b;
+  --bg:#121110; --surface:#1d1c1a; --surface-2:#272623; --border:#393733;
+    --text:#f3f1ec; --text-2:#aaa69e; --accent:#f0697f; --accent-ink:#141312;
+    --ink:#f3f1ec; --ink-text:#141312; --rose-bg:#3b2025; --amber-bg:#3a2f14; --green-bg:#173325;
+    --seq:#f0697f; --danger:#f2727a; --warn-bg:#3a2f12; --warn-ink:#f3d58a;
+    --ok:#3ccf6d; --gray-mark:#5f5b55;
+    --t1:#5b8cf0; --t2:#d9a018; --t3:#22b98d; --t4:#b07cf0;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
-header.top{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-header.top h1{font-size:17px;margin:0;font-weight:700}
+header.top{background:var(--bg);padding:18px 16px 10px;max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+header.top h1{font-size:21px;margin:2px 0 2px;font-weight:800;letter-spacing:-.02em}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
 .sub{color:var(--text-2);font-size:12px}
 .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-button,.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 11px;cursor:pointer;line-height:1.3}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:7px 12px;font-weight:600;cursor:pointer;line-height:1.3}
 button:hover{background:var(--surface-2)}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--ink-text);font-weight:700}
+button.primary:hover{background:var(--ink);opacity:.88}
 button.danger{color:var(--danger)}
 button.small{padding:3px 8px;font-size:12px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,td.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-input,select,textarea{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 8px;max-width:100%}
+input,select,textarea{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 9px;max-width:100%}
 textarea{width:100%;min-height:60px;resize:vertical}
 label{font-size:12px;color:var(--text-2);display:block;margin-bottom:3px}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);padding:0 12px;position:sticky;top:0;z-index:20}
-nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:11px 12px;white-space:nowrap;color:var(--text-2);font-weight:600}
-nav.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;background:color-mix(in srgb, var(--bg) 90%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:8px 16px;position:sticky;top:0;z-index:20;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;border-radius:999px;background:transparent;padding:8px 13px;white-space:nowrap;color:var(--text-2);font-weight:700}
+nav.tabs button:hover{background:var(--surface)}
+nav.tabs button .n{color:var(--accent);margin-right:5px;font-weight:800;font-variant-numeric:tabular-nums}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--ink-text)}
 main{padding:16px;max-width:1400px;margin:0 auto}
 section.tab{display:none}
 section.tab.active{display:block}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;min-width:0}
-.card h2{font-size:15px;margin:0 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;min-width:0;box-shadow:0 1px 2px rgb(0 0 0 / .03)}
+.card h2{font-size:17px;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
 .card h3{font-size:13px;margin:14px 0 8px;color:var(--text-2)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
@@ -96,7 +105,7 @@ section.tab.active{display:block}
 .muted{color:var(--text-2)}
 .right{text-align:right}
 .num{font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;white-space:nowrap}
 th{background:var(--surface-2);font-weight:600;font-size:12px;color:var(--text-2);position:sticky;top:0}
@@ -127,19 +136,20 @@ tr.gated td.namecol{opacity:.6}
 .chart-wrap{position:relative;width:100%;height:min(72vh,620px);min-height:340px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text);margin:6px 0 10px}
 .legend span{display:inline-flex;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .seg button{border:0;border-radius:0}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:16px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ink-text)}
+dialog{border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);padding:16px;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 .scorepick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .scorepick button{min-width:42px;font-weight:700}
-.scorepick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.scorepick button[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
 .crit-desc{font-size:12px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:8px 10px}
 .timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--border)}
 .timeline li{position:relative;padding:4px 0 12px 10px}
 .timeline li::before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
-.status{font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:6px;padding:0 6px;background:var(--surface-2)}
+.status{font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:1px 8px;background:var(--surface-2);white-space:nowrap}
+.status.on{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
 .empty-state{padding:30px;text-align:center;color:var(--text-2)}
 .hint{font-size:12px;color:var(--text-2);margin:6px 0 0}
 .dupwarn{color:var(--danger);font-size:12px;min-height:18px}
@@ -152,7 +162,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .kv dt{color:var(--text-2)}
 .kv dd{margin:0;word-break:break-word}
 .stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-.stat div{background:var(--surface-2);border-radius:8px;padding:6px 10px;min-width:80px}
+.stat div{background:var(--surface-2);border-radius:14px;padding:8px 12px;min-width:80px}
 .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .stat small{color:var(--text-2);font-size:11px}
 @media (max-width:860px){
@@ -165,12 +175,196 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   header.top{padding:10px 16px}
   .card{padding:12px}
 }
+/* ===== 2026-12f: 성공방정식 홈 · 프로세스 · 선정 근거 리포트 ===== */
+.procwrap{border-bottom:1px solid var(--border);background:var(--bg)}
+.procbar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 16px;max-width:1400px;margin:0 auto;scrollbar-width:none}
+.procbar::-webkit-scrollbar{display:none}
+.procbar .pb-l{font-size:11px;font-weight:800;color:var(--text-2);white-space:nowrap;margin-right:2px}
+.procbar .ph{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;background:var(--surface);white-space:nowrap}
+.procbar .ph .pid{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.procbar .ph b{font-variant-numeric:tabular-nums}
+.procbar .ph.cur{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.procbar .ph.cur .pid{color:var(--ink-text)}
+.procbar .arr{color:var(--gray-mark);font-size:11px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;flex-wrap:wrap}
+.sec-h .no{color:var(--accent);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.sec-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sec-sub{color:var(--text-2);font-size:13px;margin:0 0 16px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);margin:2px 4px 2px 0;white-space:nowrap}
+.pill.dark{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.pill.rose{background:var(--rose-bg);color:var(--accent);border-color:transparent}
+.pill.amber{background:var(--amber-bg);color:var(--warn-ink);border-color:transparent}
+.pill.green{background:var(--green-bg);color:var(--ok);border-color:transparent}
+.hero{background:var(--ink);color:var(--ink-text);border-radius:24px;padding:28px 26px 24px;margin-bottom:16px}
+.hero .eyebrow{color:color-mix(in srgb, var(--accent) 80%, var(--ink-text))}
+.hero h1{font-size:clamp(22px,3.4vw,34px);line-height:1.25;margin:8px 0 10px;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;max-width:760px;opacity:.82;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:20px}
+.kpi{background:color-mix(in srgb, var(--ink-text) 9%, transparent);border-radius:16px;padding:12px 14px;text-align:left;color:inherit;border:0;cursor:pointer}
+.kpi:hover{background:color-mix(in srgb, var(--ink-text) 15%, transparent)}
+.kpi b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi small{opacity:.75;font-size:12px}
+.hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero-cta button{background:var(--ink-text);color:var(--ink);border-color:var(--ink-text);font-weight:800}
+.hero-cta button.ghost{background:transparent;color:var(--ink-text);border-color:color-mix(in srgb, var(--ink-text) 35%, transparent)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow button{display:block;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:16px;padding:14px;height:100%}
+.flow button:hover{border-color:var(--border);background:var(--surface-2)}
+.flow .no{color:var(--accent);font-weight:800;font-size:12px}
+.flow b{display:block;font-size:14px;margin:2px 0}
+.flow small{color:var(--text-2);font-size:12px;line-height:1.45;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pcard{background:var(--surface-2);border-radius:18px;padding:16px 16px 14px;min-width:0}
+.pcard .no{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.06em}
+.pcard h3{font-size:16px;margin:4px 0 6px;color:var(--text);font-weight:800}
+.pcard p{margin:0 0 8px;font-size:13px;color:var(--text-2)}
+.pcard ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.pcard li{margin:2px 0}
+.who{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.who button{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.step{display:block;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:12px 14px}
+.step .no{color:var(--accent);font-weight:800;font-size:18px;display:block;line-height:1.1}
+.step b{display:block;font-size:14px}
+.step small{color:var(--text-2);font-size:11px;letter-spacing:.02em}
+.step[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.step[aria-pressed="true"] small{color:inherit;opacity:.75}
+.steppanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.prompt{background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:13px;white-space:pre-wrap;word-break:break-word;margin:6px 0 8px;border:1px dashed var(--border)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.funnel div{background:var(--surface-2);border-radius:14px;padding:10px 12px;position:relative}
+.funnel div b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.funnel div small{color:var(--text-2);font-size:12px}
+.funnel div:last-child{background:var(--rose-bg)}
+.funnel div:last-child b{color:var(--accent)}
+.gantt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 14px;align-items:center}
+.gantt .gl b{display:block;font-size:13px}
+.gantt .gl small{color:var(--text-2);font-size:11px}
+.gantt .gtrack{position:relative;height:30px;background:var(--surface-2);border-radius:10px}
+.gantt .gbar{position:absolute;top:4px;bottom:4px;border-radius:7px;background:var(--ink);color:var(--ink-text);font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;min-width:28px}
+.gantt .gbar.p0{background:var(--accent);color:var(--accent-ink)}
+.gantt .gbar.p2,.gantt .gbar.p4{background:color-mix(in srgb, var(--ink) 70%, var(--surface))}
+.gantt .gout{grid-column:2;margin-top:-6px;font-size:12px;color:var(--text-2)}
+.gscale{grid-column:2;position:relative;height:16px;font-size:10px;color:var(--text-2)}
+.gscale span{position:absolute;transform:translateX(-50%)}
+.bench{border-radius:18px;background:var(--surface-2);padding:16px}
+.bench .co{font-size:12px;font-weight:800;color:var(--accent)}
+.bench h3{margin:2px 0 8px;font-size:15px;color:var(--text)}
+.bench dl{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 8px;font-size:12.5px;margin:0}
+.bench dt{color:var(--text-2);font-weight:700}
+.bench dd{margin:0}
+.callout{border-radius:16px;background:var(--rose-bg);color:var(--text);padding:12px 14px;font-size:13px;margin-top:12px}
+.callout b{color:var(--accent)}
+.callout.ink{background:var(--ink);color:var(--ink-text)}
+.callout.ink b{color:inherit}
+/* 리포트 */
+.rep-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.rep-head h1{font-size:clamp(20px,2.6vw,28px);margin:4px 0 4px;font-weight:800;letter-spacing:-.02em}
+.dream{border-top:2px solid var(--ink)}
+.drow{display:grid;grid-template-columns:52px minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.1fr) minmax(0,2.3fr);gap:14px;padding:16px 4px;border-bottom:1px solid var(--border);align-items:start}
+.drow.head{font-size:12px;color:var(--text-2);font-weight:800;padding:10px 4px;background:var(--surface-2)}
+.drow.off{opacity:.62}
+.rk-big{font-size:30px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.drow .nm{font-weight:800;font-size:15px}
+.drow .nm button{font:inherit;font-weight:800;background:none;border:0;padding:0;color:var(--text);cursor:pointer;text-align:left}
+.drow .nm button:hover,.mdcard h3 button:hover,.sugg .t button:hover{text-decoration:underline;background:none}
+.mdcard h3 button,.sugg .t button{font:inherit;font-weight:800;background:none;border:0;padding:0;color:var(--text);cursor:pointer;text-align:left}
+.drow .lbl{display:block;font-size:11px;font-weight:800;color:var(--accent);margin:8px 0 2px;letter-spacing:.02em}
+.drow .lbl:first-child{margin-top:0}
+.drow p{margin:0;font-size:13px}
+.p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.p4 div{background:var(--surface-2);border-radius:8px;padding:3px 5px;font-size:10.5px;color:var(--text-2);text-align:center}
+.p4 div b{display:block;font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+.keystrat{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:var(--ink-text);border-radius:18px;padding:14px 18px;margin-top:14px;font-size:13.5px}
+.keystrat .k{font-weight:800;color:var(--accent);white-space:nowrap;font-size:12px;letter-spacing:.08em;padding-top:2px}
+.mdcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mdcard{border:1px solid var(--border);border-radius:20px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-width:0}
+.mdcard .top{display:flex;align-items:center;gap:10px}
+.mdcard .rk-big{font-size:34px}
+.mdcard h3{margin:0;font-size:17px;font-weight:800;color:var(--text)}
+.mdcard .aff{font-size:12px;color:var(--text-2)}
+.mdcard .lbl{font-size:11px;font-weight:800;color:var(--accent);margin-top:6px}
+.mdcard p{margin:0;font-size:13px}
+.mdcard.virtual{background:var(--surface-2);border-style:dashed}
+.coibox{border-radius:12px;padding:9px 11px;font-size:12.5px;margin-top:6px}
+.coibox b{font-weight:800}
+.coibox.g-hi{background:var(--rose-bg);color:var(--text)}
+.coibox.g-hi b{color:var(--accent)}
+.coibox.g-mid{background:var(--amber-bg)}
+.coibox.g-low{background:var(--green-bg)}
+.badge.coi-hi{background:var(--rose-bg);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 40%, transparent)}
+.badge.coi-mid{background:var(--amber-bg);color:var(--warn-ink)}
+.badge.coi-low{background:var(--green-bg);color:var(--ok)}
+.badge.arch{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.badge.track{background:var(--ink);color:var(--ink-text)}
+.badge.dec{background:var(--text-2);color:var(--surface)}
+.badge.pin{background:var(--rose-bg);color:var(--accent)}
+.eqbar{background:var(--ink);color:var(--ink-text);border-radius:22px;padding:22px 18px;text-align:center;font-weight:800;font-size:clamp(16px,2.4vw,22px);letter-spacing:-.02em;margin:4px 0 16px}
+.eqbar em{font-style:normal;color:var(--accent);margin:0 8px}
+.eqbar small{display:block;font-size:12px;font-weight:600;opacity:.7;margin-top:6px;letter-spacing:0}
+.sugg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sugg .sc{border:1px solid var(--border);border-radius:16px;padding:12px 14px;background:var(--surface)}
+.sugg .sc .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sugg .sc .t b{font-size:14px}
+.sugg .sc .tot{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.sugg .sc small{color:var(--text-2);font-size:12px;display:block;margin:2px 0 6px}
+/* 상세: 단계 스테퍼 */
+.phstep{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.phstep button{display:block;text-align:left;border-radius:14px;padding:10px 10px 8px;background:var(--surface-2);border:1px solid transparent;min-width:0}
+.phstep button .pid{font-weight:800;color:var(--accent);font-size:12px}
+.phstep button b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phstep button .pg{height:4px;border-radius:2px;background:var(--border);margin-top:6px;overflow:hidden}
+.phstep button .pg i{display:block;height:100%;background:var(--accent)}
+.phstep button.done{background:color-mix(in srgb, var(--ink) 8%, var(--surface-2))}
+.phstep button.cur{background:var(--ink);color:var(--ink-text)}
+.phstep button.cur .pid{color:var(--ink-text)}
+.phstep button.view{border-color:var(--accent)}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.checks h3{margin:0 0 6px!important}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text);padding:5px 0;margin:0;border-bottom:1px dashed var(--border)}
+.checks label input{margin-top:3px}
+.pbar4{display:grid;gap:8px}
+.pbar4 .r{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:12.5px}
+.pbar4 .tr{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.pbar4 .tr i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.pbar4 .r.coi .tr i{background:var(--accent)}
+.kit details{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--surface)}
+.kit summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.kit summary .no{color:var(--accent);margin-right:6px}
+.copybtn{font-size:12px;padding:4px 10px}
+@media (max-width:860px){
+  .grid3,.grid4,.mdcards,.steppanel,.checks{grid-template-columns:minmax(0,1fr)}
+  .flow,.steps,.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phstep{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .drow{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}
+  .drow > .wide{grid-column:1/-1}
+  .drow.head{display:none}
+  .gantt{grid-template-columns:minmax(0,1fr)}
+  .gantt .gout,.gscale{grid-column:1}
+  .pbar4 .r{grid-template-columns:110px minmax(0,1fr) 34px}
+}
+@media (max-width:480px){
+  .hero{padding:22px 18px;border-radius:20px}
+  .drow{grid-template-columns:36px minmax(0,1fr)}
+  .drow > .mid{grid-column:2}
+}
+@media print{
+  header.top .toolbar,nav.tabs,.procwrap,.noprint,#banner{display:none!important}
+  section.tab{display:none!important}
+  section.tab.active{display:block!important}
+  body{background:#fff;color:#111}
+  .card,.mdcard,.drow{box-shadow:none;break-inside:avoid}
+  main{max-width:none;padding:0}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div>
-    <h1>오픈 이노베이션 파트너 탐색</h1>
+    <div class="eyebrow">SKIN LONGEVITY · STRATEGIC PARTNERSHIP</div>
+    <h1>해외 석학 공동연구 파트너 탐색</h1>
     <div class="sub" id="summary"></div>
   </div>
   <div class="toolbar">
@@ -182,16 +376,23 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 </header>
 <div class="banner" id="banner" role="status"></div>
 <nav class="tabs" role="tablist" aria-label="화면">
-  <button role="tab" data-tab="agenda" aria-selected="true">1. 아젠다 설정</button>
-  <button role="tab" data-tab="cands" aria-selected="false">2. 후보 입력</button>
-  <button role="tab" data-tab="matrix" aria-selected="false">3. 점수 매트릭스</button>
-  <button role="tab" data-tab="map" aria-selected="false">4. 포지셔닝 맵</button>
-  <button role="tab" data-tab="detail" aria-selected="false">5. 상세·컨택 이력</button>
+  <button role="tab" data-tab="home" aria-selected="true"><span class="n">00</span>성공방정식</button>
+  <button role="tab" data-tab="agenda" aria-selected="false"><span class="n">01</span>평가 기준</button>
+  <button role="tab" data-tab="cands" aria-selected="false"><span class="n">02</span>후보 DB</button>
+  <button role="tab" data-tab="matrix" aria-selected="false"><span class="n">03</span>점수 매트릭스</button>
+  <button role="tab" data-tab="map" aria-selected="false"><span class="n">04</span>포지셔닝 맵</button>
+  <button role="tab" data-tab="detail" aria-selected="false"><span class="n">05</span>상세·실행</button>
+  <button role="tab" data-tab="report" aria-selected="false"><span class="n">06</span>선정 근거 리포트</button>
 </nav>
+<div class="procwrap"><div class="procbar" id="procBar" aria-label="실행 프로세스"></div></div>
 
 <main>
+<!-- 홈 -->
+<section class="tab active" id="tab-home" role="tabpanel"><div id="homeBody"></div></section>
+<!-- 리포트 -->
+<section class="tab" id="tab-report" role="tabpanel"><div id="reportBody"></div></section>
 <!-- 탭1 -->
-<section class="tab active" id="tab-agenda" role="tabpanel">
+<section class="tab" id="tab-agenda" role="tabpanel">
   <div class="grid2">
     <div>
       <div class="card">
@@ -200,7 +401,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
           <div style="flex:1 1 200px"><label for="presetSel">프리셋 선택</label><select id="presetSel" style="width:100%"></select></div>
           <div class="toolbar">
             <button id="btnNewPreset">새 프리셋</button>
-            <button id="btnResetPreset" title="기본 프리셋 3종을 처음 값으로">기본값 복원</button>
+            <button id="btnResetPreset" title="기본 프리셋 6종을 처음 값으로">기본값 복원</button>
             <button id="btnDelPreset" class="danger">삭제</button>
           </div>
         </div>
@@ -291,7 +492,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   </div>
   <div class="card">
     <h2>후보 데이터베이스 <span class="muted" id="dbCount"></span></h2>
-    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6, 영향력 c8·c9)가 함께 들어갑니다. <b>학위</b>(MD·PhD) 배지·필터, <b>한국 연구자 공동연구</b>(PubMed 한국 소속 공저자) 필터, <b>해외 KOL 영향력</b> 필터로 명문 기관(아이비+ = 아이비리그·스탠퍼드·UC버클리·UCLA) 재직, 편집장·학회장·좌장, 방송·언론·팟캐스트 출연, 뷰티·제약 협업 기업(논문 이해상충 공시)을 골라 볼 수 있습니다. c5(경쟁사 종속)는 비워 두었습니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
+    <p class="hint" style="margin-top:0">공개 자료로 확인한 실존 연구자·기업 목록(기준 2026-12, 미국·한국·일본·중국 중심). <b>⟳ 표시 분자</b>는 롱지비티(노화의 특징) 관련 분자입니다(마우스를 올리면 범주). <b>확인 필요</b> 배지는 출처가 약하거나 세부 정보가 덜 확인된 항목입니다. 추가하면 <b>AI 초안 점수</b>(c1·c2·c3·c7, 근거 확인된 c4, 국가 규칙 c6, 영향력 c8·c9)가 함께 들어갑니다. <b>학위</b>(MD·PhD) 배지·필터, <b>한국 연구자 공동연구</b>(PubMed 한국 소속 공저자) 필터, <b>해외 KOL 영향력</b> 필터로 명문 기관(아이비+ = 아이비리그·스탠퍼드·UC버클리·UCLA) 재직, 편집장·학회장·좌장, 방송·언론·팟캐스트 출연, 뷰티·제약 협업 기업(논문 이해상충 공시)을 골라 볼 수 있습니다. c5(경쟁사 종속)는 <b>④ COI 등급</b>(상 2 · 중 3 · 하 4점)으로 초안을 넣고 확인 안 된 후보는 비워 둡니다. c10(스피커·PR)은 미디어 근거·뷰티 협업·키워드 일치로 초안을 만듭니다. 컨택 전 소속·성과를 다시 확인하세요.</p>
     <div class="row">
       <div><label for="dbCountry">국가</label><select id="dbCountry"></select></div>
       <div><label for="dbType">유형</label><select id="dbType"></select></div>
@@ -339,7 +540,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <div><label for="flDeg">학위</label><select id="flDeg"><option value="">전체</option><option value="md">MD 보유(임상의, MD·PhD 포함)</option><option value="phd">PhD 보유(MD·PhD 포함)</option><option value="mdphd">MD·PhD</option><option value="phdonly">PhD만(기초 연구자)</option></select></div>
       <div><label for="flKr">한국 공동연구</label><select id="flKr"><option value="">전체</option><option value="any">한국 소속 공저자 있음</option><option value="strong">공동연구 뚜렷함(2편+ 또는 DB 연결)</option><option value="db">DB 국내 연구자와 공저</option></select></div>
       <div><label for="flCo">협업 기업</label><select id="flCo"><option value="">전체</option><option value="beauty">뷰티·더마 기업(COI)</option><option value="pharma">제약사(COI 2건 이상)</option><option value="founder">창업·기술 이전</option><option value="any">기업 관계 근거 있음</option></select></div>
-      <div><label for="flStatus">컨택 상태</label><select id="flStatus"></select></div>
+      <div><label for="flStatus">실행 단계</label><select id="flStatus"></select></div>
       <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
       <div><label><input type="checkbox" id="flGated"> 탈락 후보 보기</label></div>
       <div style="margin-left:auto" class="toolbar">
@@ -413,7 +614,47 @@ const STORE_KEY = 'oi-partner-explorer-v1';
 const TYPES = ['국내교수', '해외교수', '스타트업', '글로벌OI'];
 const TYPE_SHAPES = ['circle', 'rect', 'triangle', 'rectRot']; // 색 외의 2차 부호화
 const AXES = ['적합도', '협업가능성', '사업성', '영향력'];
-const STATUSES = ['미컨택', '컨택', '미팅', 'NDA', '과제'];
+const STATUSES = ['미착수', 'P0 전략적 접근', 'P1 관계 형성', 'P2 협력 심화', 'P3 본격 연구', 'P4 성과 확산'];
+const STATUS_MIGRATE = { '미컨택': '미착수', '컨택': 'P0 전략적 접근', '미팅': 'P1 관계 형성', 'NDA': 'P1 관계 형성', '과제': 'P3 본격 연구' };
+/* 실행 프로세스(36개월): 제안서 8번 장표 기준 */
+const PHASES = [
+  { id: 'P0', name: '전략적 접근', en: 'Strategic Approach', m: [1, 2], goal: '교수의 연구 맥락을 이해하고 첫 접점을 만든다',
+    act: ['내부 비전·협력 목표 정렬', '교수 최근 1~2년 논문 심층 리서치(4대 기준 스크리닝)', 'Research Gap 도출 — 당사 스크리닝 플랫폼·AI로 풀 수 있는 지점', '접촉 채널 확보(한국 공저자 Warm Intro·학회)'],
+    out: ['First Call Letter(1차 영문 아웃리치 메일)', '30분 화상 미팅'] },
+  { id: 'P1', name: '관계 형성', en: 'Relationship', m: [3, 5], goal: '신뢰를 쌓고 협력의 틀을 문서로 남긴다',
+    act: ['탐색 미팅(과제 아이디어 교환)', 'Lab Visit', 'LOI/MOU 협의', '초기 기프트(조건 없는 연구 기부)'], out: ['NDA·LOI/MOU', '최초 보도자료'] },
+  { id: 'P2', name: '협력 심화', en: 'Deepening', m: [6, 15], goal: '자문·강연으로 관계를 공식화한다',
+    act: ['초청 강연·기자 간담회', 'SAB(과학자문위원회) 출범', '공동 심포지엄', '연구 인력 파견'], out: ['SAB 계약·출범 보도', '공동 백서·기고문'] },
+  { id: 'P3', name: '본격 연구', en: 'Joint Research', m: [16, 27], goal: '계약 기반 공동연구로 데이터를 만든다',
+    act: ['SRA(기초)·CTA(인체적용) 체결', '공동 실험 수행', '정기 리뷰 미팅', '공동 특허 출원'], out: ['SRA/CTA 본계약', '학회 포스터', '공동 특허'] },
+  { id: 'P4', name: '성과 확산', en: 'Dissemination', m: [28, 36], goal: '논문·학회·제품으로 권위를 확산한다',
+    act: ['Nature·Cell 계열 공동 논문 투고', 'SID·WCD·AAD 구두 발표', '성과 발표회', '원료·제품 컨셉 연계'], out: ['Top-tier 공동 논문', '미디어 키트·상용화'] },
+];
+/* KOL 4대 평가 기준(해외 피부노화 KOL 컨택 기준 & Gemini 활용 방법론) ↔ 평가항목 */
+const PILLARS = [
+  { no: '①', short: '영향력', name: '기본 스펙·영향력', en: 'Authority & Reach', crit: ['c2', 'c8', 'c9'],
+    checks: ['학술 위상 — 소속 기관 순위, 학회장·임원·편집위원', '연구 파급력 — 논문 수, 최근 3년 피인용, h-index', '대중 인지 — NYT·WSJ 등 언론, 방송·유튜브·팟캐스트'],
+    prompt: '아래 [교수명]의 기관 프로필과 논문 목록을 바탕으로 ① 소속 및 주요 학회 직책, ② 피부노화/장벽 관련 핵심 연구 성과 3줄 요약, ③ 최근 3년간 언론·방송·유튜브 인터뷰 이력을 표로 정리해 줘.',
+    out: '학계 권위 vs 대중 노출도 비교 요약표' },
+  { no: '②', short: '스피커·PR', name: '스피커·PR 적합성', en: 'Speaker & PR Fit', crit: ['c10'],
+    checks: ['메시지 전달력 — 어려운 노화 기전을 대중 언어로 설명하는가', '성분·기술 접점 — 당사 원료 메커니즘과 연구 키워드가 맞닿는가', '상업적 친화도 — SAB, 론칭 심포지엄·웨비나 연사 경험'],
+    prompt: '첨부한 [우리 성분 소개서]의 핵심 메커니즘과 아래 [교수명]의 인터뷰·강연 내용을 비교해 줘. 이 교수가 우리 성분의 스피커로 나선다면 어떤 스토리라인(예: 노화 기전 설명, 성분 효능 뒷받침)을 강조할 수 있을지 3가지 메시지로 제안해 줘.',
+    out: 'PR 키메시지·심포지엄 강연 주제안' },
+  { no: '③', short: '공동연구', name: '공동연구·학회 연계성', en: 'R&D & Academic Synergy', crit: ['c1', 'c3', 'c6', 'c7'],
+    checks: ['연구·검증 인프라 — in-vitro / ex-vivo / in-vivo 모델', '학회 발표력 — AAD·SID·EADV 구두 발표·좌장', '네트워크 접근성 — 국내 연구진 공저 이력(Warm Intro)'],
+    prompt: '다음 [교수명]의 최근 5년 논문 초록 리스트에서 ① 주로 사용하는 피부노화 평가 지표·실험 모델, ② 한국 소속 연구자와 공저한 논문 내역, ③ 우리 원료와 결합해 공동연구 및 학회 발표로 발전시킬 수 있는 아젠다 2가지를 도출해 줘.',
+    out: '공동연구 아젠다 및 Warm Intro 루트' },
+  { no: '④', short: 'COI·실현성', name: '경쟁사 리스크(COI)·실현성', en: 'Feasibility & Conflict Check', crit: ['c5', 'c4'],
+    checks: ['경쟁사 COI — 로레알·에스티로더·갈더마 등 SAB·독점 계약', '컨택 현실성 — 산학 규정, 은퇴·보직 변경, 응답 가능성', '등급 — 상(독점·핵심 자문) / 중(단발성 연구비·과거 공동연구) / 하(이슈 없음)'],
+    prompt: '아래 [교수명]의 최신 논문 5편의 COI 공시 내역과 보도자료 텍스트를 분석해 줘. 글로벌 뷰티·더마 경쟁사와의 자문·연구 이력을 기업별로 정리하고, 우리 회사와 협업 시 충돌 리스크가 있는지(상/중/하) 판정해 줘.',
+    out: 'COI 리스크 등급표 및 1차 영문 아웃리치 메일 초안' },
+];
+const TRACK = { PhD: 'PhD 발견형', MD: 'MD 검증형' };
+/* 팀 우선순위(안): 제안서 6·7번 장표의 예시 교수 = 이 정도 레벨을 기준선으로 */
+const DEFAULT_PINS = {
+  'db-us-conboy': { track: 'PhD', rank: 1 }, 'db-us-sinclair': { track: 'PhD', rank: 2 }, 'db-us-campisi': { track: 'PhD', rank: 3 }, 'db-us-rando': { track: 'PhD', rank: 4 },
+  'db-us-rahman': { track: 'MD', rank: 1 }, 'db-sg-maier': { track: 'MD', rank: 2 },
+};
 const OPS = ['<=', '<', '>=', '>', '=='];
 const SENS_RUNS = 200, SENS_JITTER = 0.10;
 const DEFAULT_RATER = '기본';
@@ -428,8 +669,9 @@ const DEFAULT_CRITERIA = [
   { id: 'c7', name: '제품화 거리(TRL)', axis: '사업성', high: '바로 제형 적용 가능', low: '기초 기전 단계', reverse: false },
   { id: 'c8', name: '학계 영향력(편집장·학회장·좌장)', axis: '영향력', high: '주요 저널 편집장·학회장, 명문대 재직', low: '공개 근거 없음', reverse: false },
   { id: 'c9', name: '대중 영향력(연사·미디어)', axis: '영향력', high: '전국 방송·주요 일간지·베스트셀러·인기 팟캐스트', low: '공개 근거 없음', reverse: false },
+  { id: 'c10', name: '스피커·PR 활용도', axis: '영향력', high: '강연·미디어 경험 풍부 + 당사 성분·기술 접점 명확(론칭 심포지엄·웨비나 연사 가능)', low: '대외 활동 근거 없음', reverse: false },
 ];
-const BASE_W = { c1: 25, c2: 15, c3: 10, c4: 20, c5: 10, c6: 10, c7: 10, c8: 0, c9: 0 };
+const BASE_W = { c1: 25, c2: 15, c3: 10, c4: 20, c5: 10, c6: 10, c7: 10, c8: 0, c9: 0, c10: 0 };
 const DEFAULT_PRESETS = [
   { id: 'p-scalp', name: '스칼프 롱지비티', builtin: true,
     keywords: ['scalp aging', 'hair follicle stem cell', 'hair longevity', 'follicle senescence', '두피 노화', '모낭 줄기세포', '탈모 예방'],
@@ -445,7 +687,11 @@ const DEFAULT_PRESETS = [
     weights: { ...BASE_W, c3: 15, c7: 15, c1: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
   { id: 'p-kol', name: '해외 KOL(스킨 롱지비티·더마)', builtin: true,
     keywords: ['skin longevity', 'skin aging', 'atopic dermatitis', 'skin barrier', 'pigmentation', 'cosmetic dermatology', '스킨 롱지비티', '더마'],
-    weights: { c1: 15, c2: 15, c3: 5, c4: 10, c5: 5, c6: 5, c7: 5, c8: 20, c9: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+    weights: { c1: 15, c2: 15, c3: 5, c4: 10, c5: 5, c6: 5, c7: 5, c8: 20, c9: 20, c10: 0 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
+  // 4대 기준 배점: ① 영향력 30(c2·c8·c9) ② 스피커·PR 20(c10) ③ 공동연구·학회 30(c1·c3·c6·c7) ④ COI·실현성 20(c5·c4)
+  { id: 'p-sl', name: 'Skin Longevity 석학 공동연구(4대 기준)', builtin: true,
+    keywords: ['skin longevity', 'skin aging', 'cellular senescence', 'rejuvenation', 'stem cell aging', 'epigenetic clock', '스킨 롱지비티', '피부 노화'],
+    weights: { c1: 10, c2: 10, c3: 8, c4: 6, c5: 14, c6: 7, c7: 5, c8: 12, c9: 8, c10: 20 }, gates: [{ criterionId: 'c5', op: '<=', value: 1 }] },
 ];
 
 /* =========================================================
@@ -480,7 +726,7 @@ const Integrations = {
    - 사람이 같은 셀을 채점하면 사람 점수가 AI 초안보다 우선합니다.
    ========================================================= */
 const AUTO_RATER = 'AI초안';
-const DB_VERSION = '2026-12e';
+const DB_VERSION = '2026-12f';
 const pm = (au, aff) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(`${au}[Author]` + (aff ? ` AND ${aff}[Affiliation]` : ''));
 const gs = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 const CANDIDATE_DB = [
@@ -999,6 +1245,22 @@ const CANDIDATE_DB = [
   { id: 'db-kr-shinjw', since: '2026-12e', name: '신정원 (Jung-Won Shin)', type: '국내교수', affiliation: '서울대학교 의과대학 분당서울대학교병원 피부과', country: '대한민국', areas: ['skin', 'scalp'],
     keywords: ['미세먼지 피부 영향', '피부 회춘 레이저', '진피 지방 전구세포', '두피'], links: ['https://pubmed.ncbi.nlm.nih.gov/40912233/', 'https://pubmed.ncbi.nlm.nih.gov/39337376/', 'https://pubmed.ncbi.nlm.nih.gov/37632290/'],
     note: 'UC Irvine Plikus 연구실 방문 연구 중 진피 지방 전구세포 논평 공저(Cell Stem Cell 2025). 미세먼지의 피부 영향(IJMS 2024), 무침 레이저 주입 피부 회춘 임상(2023) — 해외 KOL 연결 창구', check: '"신정우 교수"를 PubMed상 신정원(Jung-Won Shin)으로 판단 — 본인 확인 필요', d: { c1: 4, c2: 3, c3: 3, c7: 4 } },
+  // ── 2026-12f: 공동연구 제안서의 팀 우선순위(안) 교수 — Rando·Campisi(작고)·Rahman·Maier, Conboy·Campisi 연결 국내 연구자 ──
+  { id: 'db-us-rando', since: '2026-12f', via: 'KOL', mol: ['젊은 전신 환경(이종 개체 결합)@15716955#세포 간 신호 변화', '근육 줄기세포 노화 생존 편향@41610257#줄기세포 고갈'], name: 'Thomas A. Rando', type: '해외교수', affiliation: 'UCLA Broad Stem Cell Research Center 소장 (전 Stanford)', country: '미국', areas: ['skin'],
+    keywords: ['stem cell aging', 'quiescence', 'heterochronic parabiosis', 'tissue regeneration', 'muscle stem cell'], links: ['https://pubmed.ncbi.nlm.nih.gov/15716955/', 'https://pubmed.ncbi.nlm.nih.gov/41610257/', 'https://newsroom.ucla.edu/releases/thomas-rando-ucla-broad-stem-cell-research-center'],
+    note: '줄기세포 노화의 대가(MD·PhD). 젊은 전신 환경이 늙은 줄기세포를 회춘(Nature 2005 교신), 근육 줄기세포 노화의 생존 편향(Science 2026). UCLA Broad 줄기세포센터 소장(2021~), 스탠퍼드 Glenn 노화생물학센터 창립 소장 출신', d: { c1: 3, c2: 5, c3: 4, c7: 1 } },
+  { id: 'db-us-campisi', since: '2026-12f', via: 'KOL', dec: '2024-01-19', mol: ['SASP(노화세포 분비 표현형)@19053174#세포 노화'], name: 'Judith Campisi', type: '해외교수', affiliation: 'Buck Institute for Research on Aging', country: '미국', areas: ['skin'],
+    keywords: ['cellular senescence', 'SASP', 'senolytics', 'aging'], links: ['https://pubmed.ncbi.nlm.nih.gov/19053174/', 'https://www.nature.com/articles/s41556-024-01396-w'],
+    note: '세포노화 분비 표현형(SASP) 개념 정립(PLoS Biol 2008), 노화세포 제거 연구의 기틀. 미국국립과학원 회원', check: '2024년 1월 19일 작고 — 순위에서 제외. 계보를 잇는 연구자(고려대 전옥희 등)를 대체 후보로 검토', d: { c1: 4, c2: 5, c3: 3, c7: 1 } },
+  { id: 'db-us-rahman', since: '2026-12f', via: 'KOL', name: 'Zakia Rahman', type: '해외교수', affiliation: 'Stanford University School of Medicine 피부과(임상교수)', country: '미국', areas: ['skin', 'derma'],
+    keywords: ['skin longevity', 'cosmetic dermatology', 'laser', 'skin of color'], links: ['https://pubmed.ncbi.nlm.nih.gov/37806678/', 'https://pubmed.ncbi.nlm.nih.gov/35050945/', 'https://med.stanford.edu/profiles/zakia-rahman'], partnerCompanies: ['Estée Lauder(Longevity Collective, 2023~)'],
+    note: '스탠퍼드 피부과 임상교수, 레지던트 레이저·미용 클리닉 디렉터. 피부 생화학 리뷰(2023), 레이저 시술 권고(2022). 에스티로더 Longevity Collective 창립 멤버', check: '경쟁사 COI 상 — 에스티로더 장기 파트너(에스티로더가 스탠퍼드 장수센터 미용·문화 프로그램 후원)', d: { c1: 4, c2: 3, c3: 3, c7: 5 } },
+  { id: 'db-sg-maier', since: '2026-12f', via: 'KOL', mol: ['혈액 생화학 노화 시계@42437599#후성유전 변화(노화 시계)'], name: 'Andrea B. Maier', type: '해외교수', affiliation: 'National University of Singapore(싱가포르국립대) 의대 Academy for Healthy Longevity', country: '싱가포르', areas: ['skin'],
+    keywords: ['healthy longevity', 'geriatrics', 'biological age', 'aging clock'], links: ['https://pubmed.ncbi.nlm.nih.gov/42437599/', 'https://pubmed.ncbi.nlm.nih.gov/42735812/', 'https://www.loreal.com/en/singapore/press-releases/commitment/nus/'], partnerCompanies: ["L'Oréal(NUS 스킨 롱지비티 공동연구소, 2026~)"],
+    note: '노화의학자(MD·PhD). NUS 건강장수아카데미를 이끌며 혈액 생화학 노화 시계(2026), DNA 메틸화 시계 리뷰 등 생물학적 나이 측정 연구', check: "경쟁사 COI 상 — 로레알–NUS 의대 스킨 롱지비티 공동연구소(2026), 결과가 로레알 Longevity Integrative Science로 연결", d: { c1: 3, c2: 4, c3: 4, c7: 2 } },
+  { id: 'db-kr-jeonoh', since: '2026-12f', mol: ['노화 표현형 전파(HMGB1 산화환원)@40189139#세포 노화', '이종 혈액 교환 노화 유도@35902645#세포 간 신호 변화'], name: '전옥희 (Ok Hee Jeon)', type: '국내교수', affiliation: '고려대학교 의과대학 의생명과학과', country: '대한민국', areas: ['skin'],
+    keywords: ['cellular senescence', 'senolytic', 'SASP', 'HMGB1', '세포노화'], links: ['https://pubmed.ncbi.nlm.nih.gov/40189139/', 'https://pubmed.ncbi.nlm.nih.gov/35902645/', 'https://pubmed.ncbi.nlm.nih.gov/28436958/'],
+    note: '세포노화 연구자. 노화세포 국소 제거로 관절염 완화(Nat Med 2017, Campisi 공동), 젊은 쥐에 늙은 혈액 1회 교환으로 노화 유도(Nat Metab 2022 제1저자, Campisi·Conboy 공동), 노화 표현형 전파(Metabolism 2025 교신, Conboy 공저) — Conboy 연결 창구', d: { c1: 4, c2: 4, c3: 3, c7: 2 } },
 ];
 // c6 접근성 규칙: 국내 4(기존 컨택 확인 시 5로 올릴 것), 일본·중국 2, 그 외 1
 function accessScore(country) { return country === '대한민국' ? 4 : (country === '일본' || country === '중국') ? 2 : 1; }
@@ -1011,10 +1273,12 @@ function dbDraftScores(e) {
   const kk = e.country !== '대한민국' ? krOf(e) : null, acc = Math.min(4, accessScore(e.country) + (kk ? (kk.strong ? 2 : 1) : 0));
   const out = [], d = { ...e.d, c6: acc, c8: kd.c8, c9: kd.c9 };
   const coi4 = d.c4 == null ? coiC4(e) : null; if (coi4) d.c4 = coi4.score;
+  const cg = coiGrade(e); if (cg && d.c5 == null) d.c5 = COI_SCORE[cg.g];
+  const c10 = c10Draft(e, d); d.c10 = c10.v;
   for (const crId in d) {
     out.push({ candidateId: e.id, criterionId: crId, score: d[crId],
-      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정${kk ? ` + 한국 연구자 공동저자(한국 소속 공저 ${kk.total}편${kk.db.length ? ', ' + kk.db.map(c => c[0]).join('·') : ''}) +${kk.strong ? 2 : 1}` : ''} — 기존 컨택이 있으면 5` : crId === 'c8' ? `학계 영향력 AI 초안(검증 필요): ${kd.ev8}` : crId === 'c9' ? `대중 영향력 AI 초안(검증 필요): ${kd.ev9}` : (crId === 'c4' && coi4) ? `산업체 협업 AI 초안(논문 이해상충 공시 기반, 검증 필요): ${coi4.ev}` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
-      url: crId === 'c6' ? '' : (crId === 'c8' || crId === 'c9') ? (ks[0] || '') : (e.links[0] || ''), rater: AUTO_RATER, date: (e.since || '2026-11') + '-01' });
+      evidence: crId === 'c6' ? `국가 규칙(${e.country})으로 산정${kk ? ` + 한국 연구자 공동저자(한국 소속 공저 ${kk.total}편${kk.db.length ? ', ' + kk.db.map(c => c[0]).join('·') : ''}) +${kk.strong ? 2 : 1}` : ''} — 기존 컨택이 있으면 5` : crId === 'c8' ? `학계 영향력 AI 초안(검증 필요): ${kd.ev8}` : crId === 'c9' ? `대중 영향력 AI 초안(검증 필요): ${kd.ev9}` : (crId === 'c4' && coi4) ? `산업체 협업 AI 초안(논문 이해상충 공시 기반, 검증 필요): ${coi4.ev}` : (crId === 'c5' && cg) ? `④ 경쟁사 COI 등급 ${cg.g}(상 2·중 3·하 4점, 검증 필요): ${cg.why}${cg.co ? ' — ' + cg.co : ''}` : crId === 'c10' ? `② 스피커·PR AI 초안(검증 필요): ${c10.ev}` : `공개 정보 기반 AI 초안(검증 필요): ${e.note}`,
+      url: crId === 'c6' ? '' : (crId === 'c5' && cg && cg.src) ? cg.src[0] : (crId === 'c8' || crId === 'c9' || crId === 'c10') ? (ks[0] || '') : (e.links[0] || ''), rater: AUTO_RATER, date: (e.since || '2026-11') + '-01' });
   }
   return out;
 }
@@ -1091,6 +1355,10 @@ const KOL = {
   'db-us-kupper': { a: ['dept3|BWH·Dana-Farber 피부과 前 학과장(현 명예), Thomas B. Fitzpatrick 석좌, Dana-Farber Brigham 피부종양센터장', 'award3|SID Montagna 상, ASCI 선출'], s: ['https://kupperlab.bwh.harvard.edu/who-we-are/'] },
   'db-us-mavram': { a: ['pres4|American Society for Laser Medicine and Surgery 회장(2017–18), 미국피부외과학회(ASDS) 회장 역임', 'dept2|MGH 레이저·미용 센터장, 피부외과 디렉터'], m: ['tv4|ABC·NBC·CNN·CBS·FOX 출연, NYT·WSJ·WaPo 인용'], s: ['https://aslms.org/about-aslms/media-center/news/2017/05/22/american-society-for-laser-medicine-and-surgery-announces-new-officers', 'https://www.imcas.com/en/profile/dr-mathew-avram'] },
   'db-us-sinclair': { a: ['soc2|Academy for Health and Lifespan Research 공동 창립'], m: ['book5|『Lifespan』 NYT 베스트셀러(2019), TIME 100(2014)', 'pod4|Lifespan 팟캐스트 진행, Huberman Lab·Lex Fridman 등 출연'], f: ['founder|노화 바이오 기업 10여 곳 공동 창업(Life Biosciences·Tally Health 등)'], s: ['https://en.wikipedia.org/wiki/David_A._Sinclair', 'https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging'] },
+  'db-us-rando': { a: ['dept4|UCLA Eli and Edythe Broad 줄기세포연구센터 소장(2021~)', 'dept3|Stanford Glenn 노화생물학센터 창립 소장·Stanford Center on Longevity 부소장 역임'], s: ['https://newsroom.ucla.edu/releases/thomas-rando-ucla-broad-stem-cell-research-center', 'https://randolab.healthsciences.ucla.edu/people/thomas-rando-md-phd'] },
+  'db-us-campisi': { a: ['award4|미국국립과학원(NAS) 회원', 'award3|세포노화 분비 표현형(SASP) 개념 정립'], s: ['https://www.nature.com/articles/s41556-024-01396-w', 'https://www.aacr.org/professionals/membership/in-memoriam/judith-campisi/'] },
+  'db-us-rahman': { a: ['dept2|Stanford 피부과 임상교수, 레지던트 레이저·미용 클리닉 디렉터'], m: ['trade3|에스티로더 Skin Longevity 캠페인 공식 전문가로 공개 활동'], f: ['sab|Estée Lauder Longevity Collective 창립 멤버·장기 파트너(2023~)'], s: ['https://med.stanford.edu/profiles/zakia-rahman', 'https://www.esteelauder.com/skin-longevity/experts'] },
+  'db-sg-maier': { a: ['dept4|NUS Academy for Healthy Longevity 이끔(노화의학)'], f: ["sab|L'Oréal–NUS 의대 스킨 롱지비티 공동연구소(2026~)"], s: ['https://www.loreal.com/en/singapore/press-releases/commitment/nus/', 'https://www.globalcosmeticsnews.com/loreal-and-nus-medicine-partner-to-advance-skin-longevity-science/'] },
   'db-us-paller': { a: ['pres4|SID·Society for Pediatric Dermatology·Women\'s Dermatologic Society 前 회장', 'ed3|Journal of Investigative Dermatology 섹션 에디터', 'dept3|Northwestern 피부과 학과장(퇴임 예정)'], s: ['https://news.feinberg.northwestern.edu/2026/02/12/transitions-in-dermatology-leadership-dr-amy-s-paller-to-step-down-as-chair/', 'https://psoriasiscouncil.org/people/amy-paller/'] },
 };
 const KOL_COI = {
@@ -1145,6 +1413,7 @@ const DEG = {
   'db-us-rosenblum': 'MD, PhD', 'db-fr-gaudenzio': 'PhD', 'db-de-pasparakis': 'PhD', 'db-sg-zhong': 'PhD', 'db-us-wysocka': 'PhD', 'db-uk-haniffa': 'MBBS(MD), PhD', 'db-fr-belkaid': 'PhD',
   'db-cn-shenyq': 'PhD', 'db-kr-parkjm': 'PhD', 'db-us-koehler': 'PhD', 'db-us-alchang': 'MD', 'db-us-jennykim': 'MD, PhD', 'db-us-lowry': 'PhD', 'db-us-christofk': 'PhD',
   'db-us-leungth': 'MD, PhD', 'db-us-conboy': 'PhD', 'db-us-kupper': 'MD', 'db-us-mavram': 'MD, JD', 'db-us-sinclair': 'PhD', 'db-us-paller': 'MD', 'db-us-quan': 'MD, PhD', 'db-us-abaci': 'PhD',
+  'db-us-rando': 'MD, PhD', 'db-us-campisi': 'PhD', 'db-us-rahman': 'MD', 'db-sg-maier': 'MD, PhD', 'db-kr-jeonoh': 'PhD',
 };
 const CLIN_RX = /피부과|소아청소년과|성형외과|내분비과|내과|병원|Hospital|Dermatology Consulting|Clinic|임상/;
 function degOf(x) {
@@ -1198,7 +1467,7 @@ const KR_CO = {
   "db-jp-kabashima": { t: 10, c: [["Jung U Shin", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Hemin Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Kwang-Hoon Lee", 2, 2, "Department of Dermatology & Cutaneous Biology Research Insti", "29653116", ""], ["Eori Nam", 1, 1, "JW C&C Research Laboratories, Seoul, Republic of Korea.", "40678986", ""], ["Ji Eun Lee", 1, 1, "JW C&C Research Laboratories, Seoul, Republic of Korea.", "40678986", ""], ["Moon Bum Kim", 1, 1, "Pusan National University Hospital", "36723913", ""], ["Minji Park", 1, 1, "Chung-Ang University", "32873759", ""], ["Yong-Joon Cho", 1, 1, "The Research Institute of Basic Sciences", "32873759", ""], ["Donggyu Kim", 1, 1, "Hanyang University", "32873759", ""], ["Chul-Su Yang", 1, 1, "Hanyang University", "32873759", ""]] },
   "db-us-phillip": { t: 2, c: [["Jong Seob Choi", 1, 1, "Johns Hopkins University", "40938106", ""], ["Dong-Hwee Kim", 1, 1, "Johns Hopkins Physical Sciences-Oncology Center", "26243474", ""]] },
   "db-us-alphonse": { t: 2, c: [["Dongwon Kim", 2, 2, "Department of Dermatology and. | Department of Biochemical E", "39903537", ""], ["Sooah Kim", 1, 1, "Department of Dermatology and. | Department of Environment S", "39903537", ""]] },
-  "db-us-conboy": { t: 4, c: [["Ok Hee Jeon", 3, 3, "Korea University College of Medicine", "40189139", ""], ["Tae-Hwan Gil", 2, 2, "Korea University College of Medicine", "40189139", ""], ["Ji-Won Shin", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Dong-Hyun Jang", 1, 1, "Korea University College of Medicine", "40189139", ""], ["So Young Kim", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Je-Jung Lee", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Eunha Shim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Ji Yeon Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Hyeon Soo Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Jeon-Soo Shin", 1, 1, "Yonsei University College of Medicine", "40189139", ""]] },
+  "db-us-conboy": { t: 4, c: [["Ok Hee Jeon", 3, 3, "Korea University College of Medicine", "40189139", "db-kr-jeonoh"], ["Tae-Hwan Gil", 2, 2, "Korea University College of Medicine", "40189139", ""], ["Ji-Won Shin", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Dong-Hyun Jang", 1, 1, "Korea University College of Medicine", "40189139", ""], ["So Young Kim", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Je-Jung Lee", 1, 1, "Yonsei University College of Medicine", "40189139", ""], ["Eunha Shim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Ji Yeon Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Hyeon Soo Kim", 1, 1, "Korea University College of Medicine", "40189139", ""], ["Jeon-Soo Shin", 1, 1, "Yonsei University College of Medicine", "40189139", ""]] },
   "db-us-kupper": { t: 5, c: [["Ji Hye Kim", 4, 4, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Chang Ook Park", 4, 4, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", "db-kr-parkco"], ["Seo Hyeong Kim", 3, 3, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Kwang Hoon Lee", 3, 3, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Tae-Gyun Kim", 2, 2, "Yonsei University College of Medicine", "40730902", "db-kr-kimtg"], ["Hye Li Kim", 2, 2, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Jung-Won Park", 2, 2, "Yonsei University College of Medicine", "40435216", ""], ["Su Min Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""], ["Ho-Keun Kwon", 1, 1, "Yonsei University College of Medicine", "40435216", ""], ["Ryeo Won Kim", 1, 1, "Department of Dermatology and Cutaneous Biology Research Ins", "40435216", ""]] },
   "db-us-sinclair": { t: 3, c: [["Junwon Lee", 1, 1, "Paul F. Glenn Center for Biology of Aging Research", "41577329", ""], ["Minseok Han", 1, 1, "Yonsei University College of Medicine", "41577329", ""], ["Kyo Han Ahn", 1, 1, "Postech", "29570992", ""], ["Eun Young Kim", 1, 1, "National Institute on Aging", "29514072", ""]] },
   "db-us-paller": { t: 8, c: [["Jiyoung Ahn", 1, 1, "National Medical Center", "41163262", ""], ["Jaeho Shin", 1, 1, "Querrey-Simpson Institute for Bioelectronics", "40205217", ""], ["Seongmin Jeong", 1, 1, "Center for Advanced Molecular Recognition", "40205217", ""], ["Jiwon Lee", 1, 1, "Center for Climate and Carbon Cycle Research", "40205217", ""], ["Sooyeol Phyo", 1, 1, "Center for Climate and Carbon Cycle Research", "40205217", ""], ["Ji-Hoon Kim", 1, 1, "Center for Advanced Molecular Recognition", "40205217", ""], ["Moon Bum Kim", 1, 1, "Pusan National University Hospital", "36723913", ""], ["Jungil Choi", 1, 1, "Kookmin University", "32561424", ""], ["Jongwon Kim", 2, 0, "Photo-Electronic Hybrids Research Center", "32161411", ""], ["Sang Eun Lee", 1, 0, "Gangnam Severance Hospital", "32682031", "db-kr-leese"]] },
@@ -1213,6 +1482,9 @@ const KR_CO = {
   "db-us-driskell": { t: 1, c: [["Dong N Heo", 1, 1, "Kyung Hee University", "34421475", ""]] },
   "db-ca-biernaskie": { t: 1, c: [["Min-Young Noh", 1, 1, "College of Medicine", "43039413", ""], ["Wonjae Sung", 1, 1, "College of Medicine", "43039413", ""], ["Bugyeong Son", 1, 1, "Cell Therapy Center", "43039413", ""], ["Seung Hyun Kim", 1, 1, "College of Medicine", "43039413", ""]] },
   "db-fr-gaudenzio": { t: 2, c: [["Hail Kim", 1, 1, "Korea Advanced Institute of Science and Technology", "39178277", ""], ["Dongmin Kang", 1, 1, "Stanford University School of Medicine", "28982129", ""]] },
+  "db-us-rando": { t: 7, c: [["Soochi Kim", 5, 5, "Korea University", "43132040", ""], ["Seung Pil Pack", 1, 1, "Korea University", "41876858", ""], ["Se Ik Kim", 1, 1, "Seoul National University College of Medicine", "33721368", ""], ["Woong-Yang Park", 1, 1, "Samsung Genome Institute", "33721368", ""]] },
+  "db-us-campisi": { t: 5, c: [["Ok Hee Jeon", 2, 2, "Buck Institute for Research on Aging(현 고려대 의대)", "35902645", "db-kr-jeonoh"], ["Tae-Hwan Gil", 1, 1, "Korea University College of Medicine", "35902645", ""], ["Minha Kang", 1, 1, "Korea University College of Medicine", "35902645", ""], ["Hyo Gyeong Lee", 1, 1, "Korea University College of Medicine", "35902645", ""], ["Kyong-Oh Shin", 2, 0, "Chungbuk National University", "33199924", ""], ["Yong-Moon Lee", 2, 0, "Chungbuk National University", "33199924", ""]] },
+  "db-sg-maier": { t: 4, c: [["Hyub Kim", 2, 2, "Far East University", "40113729", ""], ["Jong In Kim", 1, 0, "Korean Society of Health and Welfare", "41174222", ""], ["Eui-Cheol Shin", 1, 0, "KAIST", "24703889", ""]] },
   "db-sg-zhong": { t: 2, c: [["Deok-Chun Yang", 2, 2, "Korean Ginseng Center Most Valuable Product and Ginseng Gene", "29021702", ""]] },
 };
 
@@ -1341,6 +1613,394 @@ function kolBlock(e, compact) {
   </div>`;
 }
 
+/* =========================================================
+   2026-12f: 4대 기준 · COI 등급 · 후보 유형 · 팀 우선순위
+   ========================================================= */
+// ④ 경쟁사 COI: 상 = 독점·핵심 자문(공개 자료로 확인한 것만 수동 지정), 중 = 경쟁 뷰티·더마 기업과 공동연구·연구비, 하 = 조사했으나 이슈 없음
+const COI_GRADE = {
+  'db-us-rahman': { g: '상', co: 'Estée Lauder', why: '에스티로더 Longevity Collective 창립 멤버·장기 파트너(2023~). 에스티로더가 스탠퍼드 장수센터 미용·문화 프로그램을 후원', src: ['https://www.esteelauder.com/skin-longevity/experts', 'https://insider.fitt.co/press-release/estee-lauder-announces-new-skin-longevity-initiative-the-next-frontier-of-beauty/'] },
+  'db-sg-maier': { g: '상', co: "L'Oréal", why: "로레알–NUS 의대 스킨 롱지비티 공동연구소(2026). 연구 결과가 로레알 Longevity Integrative Science로 연결", src: ['https://www.loreal.com/en/singapore/press-releases/commitment/nus/', 'https://www.personalcareinsights.com/news/loreal-skin-longevity-aging.html'] },
+};
+const COMPETITORS = /L'?Or[ée]al|로레알|Est[ée]e Lauder|에스티로더|Shiseido|시세이도|Amore|아모레|Galderma|갈더마|Beiersdorf|Unilever|P&G|Procter|\bKao\b|Kenvue|Pierre Fabre|Kos[ée]\b|설화수/i;
+const COI_SCORE = { '상': 2, '중': 3, '하': 4 };
+const COI_CLS = { '상': 'coi-hi', '중': 'coi-mid', '하': 'coi-low' };
+function coiGrade(e) {
+  if (!e) return null;
+  if (COI_GRADE[e.id]) return COI_GRADE[e.id];
+  const k = kolOf(e), pc = (e.partnerCompanies || []).filter(x => COMPETITORS.test(x)), beauty = k ? k.coi.filter(c => c.cat === 'beauty') : [];
+  const heavy = beauty.filter(c => c.n >= 10);
+  if (heavy.length) return { g: '상', co: heavy.map(c => `${c.name}(COI 공시 ${c.n}편)`).concat(pc).join(', '), why: '논문 이해상충 공시에 경쟁 뷰티·더마 기업이 10편 이상 반복 — 지속 자문·연구비 관계로 판단(독점 여부 확인 필요)' };
+  if (pc.length || beauty.length) return { g: '중', co: [...pc, ...beauty.map(c => `${c.name}(COI 공시 ${c.n}편)`)].join(', '), why: '경쟁 뷰티·더마 기업과 공동연구·연구비 이력 — 독점 여부 확인 필요' };
+  if (KOL[e.id] || KOL_COI[e.id] || e.via === 'KOL') return { g: '하', co: '', why: '공개 프로필·논문 COI 공시에서 경쟁 뷰티 기업 이슈 미발견' };
+  return null;
+}
+function coiBadge(e) { const g = coiGrade(e); return g ? `<span class="badge ${COI_CLS[g.g]}" title="${h(g.why)}${g.co ? ' · ' + h(g.co) : ''}">COI ${g.g}</span>` : ''; }
+// ② c10 스피커·PR 초안: 미디어 근거 등급(없으면 1) + 뷰티 기업 협업·업계지·자문 +1 + 아젠다 키워드 일치(c1≥4) +1, 최대 5
+function c10Draft(e, d) {
+  const k = kolOf(e) || { mediaLv: 0, beauty: [], media: [], roles: [] };
+  const plus1 = k.beauty.length || k.media.some(i => i.k === 'trade') || k.roles.some(i => i.k === 'sab') || (e.partnerCompanies || []).some(x => COMPETITORS.test(x));
+  const plus2 = (d.c1 ?? 0) >= 4;
+  const v = Math.min(5, Math.max(1, k.mediaLv || 0) + (plus1 ? 1 : 0) + (plus2 ? 1 : 0));
+  const ev = [k.media.length ? '미디어: ' + k.media.map(i => i.t).join(' / ') : '미디어 근거 미확인', plus1 ? '뷰티 기업 협업·자문 경험 +1' : '', plus2 ? '아젠다 키워드 일치 +1' : ''].filter(Boolean).join(' · ');
+  return { v, ev };
+}
+function isDeceased(c) { const e = c && (DB_BY_ID.get(c.dbId) || DB_BY_ID.get(c.id)); return e && e.dec ? e.dec : ''; }
+// 후보 유형(보고장표 1: 대중·PR 스피커형 vs 학술·공동연구형)
+function archetype(e, r) {
+  const k = kolOf(e); if (!k) return null;
+  const sc = (r && r.sc) || {};
+  const speaker = k.mediaLv >= 3 || (sc.c9 ?? 0) >= 4 || (sc.c10 ?? 0) >= 4;
+  const acad = k.acadLv >= 3 || (sc.c2 ?? 0) >= 5 || k.tier === 1 || (sc.c8 ?? 0) >= 4;
+  return speaker && acad ? '하이브리드' : speaker ? '대중·PR 스피커형' : acad ? '학술·공동연구형' : null;
+}
+function trackOf(c) {
+  const p = state.pins[c.id]; if (p && p.track) return p.track;
+  const e = DB_BY_ID.get(c.dbId) || c, g = degOf(e); if (!g) return null;
+  if (g.md && !g.phd) return 'MD'; if (g.phd && !g.md) return 'PhD';
+  return CLIN_RX.test(e.affiliation || '') ? 'MD' : 'PhD';
+}
+function pillarScores(r) {
+  return PILLARS.map(p => { const v = p.crit.map(id => r.sc[id]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length * 20 : null; });
+}
+function p4Html(r) { const ps = pillarScores(r); return `<div class="p4">${PILLARS.map((p, i) => `<div title="${h(p.name)}">${p.no} ${h(p.short)}<b>${ps[i] == null ? '–' : Math.round(ps[i])}</b></div>`).join('')}</div>`; }
+function warmIntro(e) {
+  const k = krOf(e); if (!k) return '';
+  const nm = c => c[5] && DB_BY_ID.get(c[5]) ? DB_BY_ID.get(c[5]).name : c[0];
+  const list = k.co.slice().sort((a, b) => (b[5] ? 1 : 0) - (a[5] ? 1 : 0) || b[1] - a[1]).slice(0, 2);
+  return list.map(c => `${nm(c)}(${c[3].replace(/\(.*\)/, '').slice(0, 48)}, 공저 ${c[1]}편)`).join(' · ');
+}
+// 팀 메모: 제안서 6·7번 장표 내용을 공개 자료로 확인해 보완
+const TEAM_NOTES = {
+  'db-us-conboy': { field: '전신 회춘·조직 재생(이종 혈액 교환, 혈장 희석)', why: '젊은 혈액 환경이 늙은 줄기세포를 되살린다는 회춘 연구의 원조(Nature 2005). 최근에는 혈장 희석·ALK5 억제+옥시토신으로 노화 지표를 되돌리는 전신 노화 신호 연구를 이끕니다.', how: '혈장 유래 노화 신호를 피부 섬유아세포·각질형성세포 모델로 옮겨 검증하는 과제를 제안합니다. 당사 스크리닝 플랫폼으로 노화 신호를 억제하는 원료를 찾는 구도입니다. 고려대 전옥희 교수(공저 3편)를 통해 Warm Intro.', contract: 'Gift → SRA', check: '제안서의 "GDF11"은 주로 하버드 Wagers·Rubin 그룹 연구로 알려져 있어 표현 확인 필요' },
+  'db-us-sinclair': { field: '후성유전 리셋·NAD+·서투인', why: '노화의 정보 이론(후성유전 정보 상실, Cell 2023)과 OSK 부분 재프로그래밍(Nature 2020)을 제시했습니다. 『Lifespan』 저자로 대중 영향력이 최상위여서 PhD이지만 스피커형 자산입니다.', how: '피부 후성유전 시계로 원료 효능을 측정하는 공동연구에 론칭 심포지엄 기조연설을 더합니다. 노화 바이오 기업을 다수 창업했으므로 독점 조항과 평판 리스크를 먼저 점검합니다.', contract: 'Gift/SRA + 연사 계약', check: '일부 주장에 대한 학계 비판 — 평판 리스크 검토' },
+  'db-us-campisi': { field: '세포노화·SASP', why: '노화세포가 염증성 물질을 분비한다는 SASP 개념을 정립했습니다(PLoS Biol 2008). 2024년 1월 작고하셨습니다.', how: '직접 협력은 불가능합니다. 계보를 잇는 연구자를 대체 후보로 검토합니다: 고려대 전옥희 교수(Campisi와 Nat Med 2017·Nat Metab 2022 공저)와 DB의 세포노화 연구자.', contract: '—' },
+  'db-us-rando': { field: '줄기세포 노화·조직 재생', why: 'MD·PhD. UCLA Broad 줄기세포연구센터 소장(2021~), 스탠퍼드 Glenn 노화생물학센터 창립 소장 출신입니다. 젊은 전신 환경의 회춘 효과(Nature 2005 교신), 근육 줄기세포 노화(Science 2026).', how: '줄기세포의 정지(quiescence)·자기재생 노화 기전을 모낭·피부 줄기세포로 넓히는 SRA를 제안합니다. 한국 공저자 Soochi Kim(고려대, 공저 5편)을 통한 접근.', contract: 'Gift → SRA' },
+  'db-us-rahman': { field: '피부 장수·미용 피부과·피부색 다양성', why: '스탠퍼드 피부과 임상교수이자 레지던트 레이저·미용 클리닉 디렉터로, 피부 장수를 임상 언어로 설명할 수 있는 MD입니다.', how: '에스티로더 Longevity Collective 창립 멤버이자 장기 파트너입니다. 독점·자문 조건을 확인하기 전에는 SAB·CTA가 어렵습니다. 비독점 강연·웨비나 연사로 한정하거나, 같은 프로필의 대체 MD(아래 국제 위원회 후보)를 우선 검토합니다.', contract: '(조건부) 비독점 강연' },
+  'db-sg-maier': { field: '노화학·정밀 노인의학·생물학적 나이', why: 'NUS 건강장수아카데미를 이끄는 노화의학자(MD·PhD)로, 혈액 생화학 노화 시계 등 생물학적 나이 측정 연구를 합니다.', how: '로레알–NUS 의대 스킨 롱지비티 공동연구소(2026)와 겹쳐 경쟁사 COI가 상입니다. 공개 학술 행사 수준의 교류만 하고, 아시아 피부 노화 코호트 파트너는 다른 기관에서 찾습니다.', contract: '(조건부) 학술 교류' },
+};
+function selNote(c, r) {
+  const e = DB_BY_ID.get(c.dbId) || c, t = TEAM_NOTES[e.id], pin = state.pins[c.id] || {};
+  const tr = trackOf(c), cg = coiGrade(e), arch = archetype(e, r), wi = warmIntro(e);
+  const auto = {
+    field: (molOf(e).slice(0, 2).map(m => m.name).concat(c.keywords.slice(0, 3))).slice(0, 3).join(' · '),
+    why: c.note || '',
+    how: [tr === 'MD' ? 'SAB 자문으로 관계를 공식화한 뒤 CTA로 인체적용 시험을 설계' : '당사 스크리닝 플랫폼·AI로 교수의 Research Gap을 함께 푸는 기초 공동연구(SRA)',
+      arch === '대중·PR 스피커형' || arch === '하이브리드' ? '론칭 심포지엄·웨비나 연사 활용' : '',
+      wi ? `Warm Intro: ${wi}` : ''].filter(Boolean).join('. ') + '.',
+    contract: cg && cg.g === '상' ? '(조건부) 비독점 강연' : tr === 'MD' ? 'SAB → CTA' : 'Gift → SRA',
+  };
+  const o = Object.assign({}, auto, t || {});
+  if (pin.memo) o.how = pin.memo;
+  return o;
+}
+function isPinned(id) { const p = state.pins[id]; return !!(p && p.track); }
+function pinnedList(track) {
+  return Object.entries(state.pins).filter(([, p]) => p && p.track && (!track || p.track === track)).map(([cid, p]) => ({ cid, p, c: state.candidates.find(x => x.id === cid), e: DB_BY_ID.get(cid) }))
+    .sort((a, b) => (a.p.rank ?? 99) - (b.p.rank ?? 99));
+}
+function copyText(text, btn) {
+  const done = () => { if (btn) { const o = btn.textContent; btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = o; }, 1200); } };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+  else fallback();
+  function fallback() { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* 무시 */ } ta.remove(); }
+}
+function fillPrompt(tpl, c) {
+  const e = DB_BY_ID.get(c.dbId) || c;
+  return tpl.replace(/\[교수명\]/g, `${c.name}(${c.affiliation || ''})`) + (c.links.length ? `\n\n참고 자료:\n${c.links.map(u => '- ' + u).join('\n')}` : '') + (e.mol && e.mol.length ? `\n핵심 분자: ${molOf(e).map(m => m.name).join(', ')}` : '');
+}
+function outreachEmail(c) {
+  const e = DB_BY_ID.get(c.dbId) || c, last = c.name.replace(/\(.*\)/, '').trim().split(/\s+/).pop();
+  const k = krOf(e), kw = c.keywords.filter(x => /^[\x20-\x7e]+$/.test(x)).slice(0, 2).join(' and ') || 'skin aging';
+  const co = k ? k.co.slice().sort((a, b) => (b[5] ? 1 : 0) - (a[5] ? 1 : 0) || b[1] - a[1])[0] : null;
+  return `Subject: Exploring a research collaboration on skin longevity
+
+Dear Professor ${last},
+
+I am writing from the R&D center of [Company], a Korean beauty and health company. Our team is building a long-term research program on skin longevity, and your work on ${kw} has shaped how we think about the biology of skin aging.
+${co ? `\nWe also noticed your collaborations with Korean researchers, including Dr. ${co[0]} (${co[3].replace(/\(.*\)/, '').trim()}), and would be glad to build on that bridge.\n` : ''}
+Rather than asking for short-term commercial outcomes, we would like to understand the open questions in your research and explore whether our in-house screening platform and AI-driven analysis could help address them. Flexible formats are possible, from an unrestricted research gift to a sponsored research agreement.
+
+Would you be open to a 30-minute video call in the coming weeks? I would be happy to share a short overview of our platform in advance.
+
+Thank you for your time and consideration.
+
+Best regards,
+[Name]
+[Title], [Company] R&D Center
+[Email]`;
+}
+
+/* ---------- 실행 프로세스 바 ---------- */
+function phaseIdx(s) { return Math.max(0, STATUSES.indexOf(s)); }
+function renderProcessBar() {
+  const counts = STATUSES.map(s => R.results.filter(r => r.status === s).length);
+  const pinIdx = Math.max(0, ...Object.keys(state.pins).filter(isPinned).map(id => R.byId.get(id)).filter(Boolean).map(r => phaseIdx(r.status)));
+  $('#procBar').innerHTML = `<span class="pb-l">실행 프로세스</span>` + STATUSES.map((s, i) => {
+    const ph = PHASES[i - 1];
+    return (i ? '<span class="arr" aria-hidden="true">›</span>' : '') + `<button class="ph ${i === pinIdx ? 'cur' : ''}" data-phase="${h(s)}" title="${ph ? h(`${ph.m[0]}~${ph.m[1]}개월 · ${ph.goal}\n산출물: ${ph.out.join(', ')}`) : '아직 접근 전'}${i === pinIdx ? '\n(팀 우선순위 후보의 현재 최고 단계)' : ''}"><span class="pid">${ph ? ph.id : '—'}</span>${h(ph ? ph.name : '미착수')} <b>${counts[i]}</b></button>`;
+  }).join('');
+}
+
+/* ---------- 홈: 성공방정식 ---------- */
+function renderHome() {
+  const n = state.candidates.length, ov = state.candidates.filter(c => c.type === '해외교수').length;
+  const pins = pinnedList(), started = R.results.filter(r => r.status !== '미착수').length;
+  const hi = R.results.filter(r => { const g = coiGrade(DB_BY_ID.get(r.c.dbId) || r.c); return g && g.g === '상'; }).length;
+  const si = Math.min(3, Math.max(0, state.ui.homeStep || 0)), P = PILLARS[si], pre = state.presets.find(x => x.id === 'p-sl') || activePreset();
+  const wOf = p => p.crit.reduce((a, id) => a + weightOf(pre, id), 0);
+  const names = tr => pinnedList(tr).map(x => x.c ? `<button data-openc="${h(x.cid)}">${x.p.rank}. ${h(x.c.name.replace(/\s*\(.*\)/, ''))}${isDeceased(x.c) ? ' †' : ''}</button>` : '').join('');
+  const scanned = CANDIDATE_DB.filter(e => kolOf(e).any).length, noHi = R.results.filter(r => r.c.type === '해외교수' && !r.gated && (coiGrade(DB_BY_ID.get(r.c.dbId) || r.c) || {}).g !== '상').length;
+  const phaseCount = i => R.results.filter(r => r.status === STATUSES[i + 1]).length;
+  const scale = [1, 6, 12, 18, 24, 30, 36];
+  $('#homeBody').innerHTML = `
+  <div class="hero">
+    <div class="eyebrow">성공방정식 스터디 · SKIN LONGEVITY</div>
+    <h1>PhD 발견 <em>+</em> MD 검증 <em>=</em> 완성형 Skin Longevity 권위</h1>
+    <p>Anti-aging에서 Skin Longevity로. 해외 석학과의 공동연구로 기술 리더십과 R&D 브랜딩을 함께 확보합니다. 후보 발굴 → 4대 기준 검증 → 선정 근거 → 실행(P0~P4)을 이 화면 하나로 이어서 관리합니다.</p>
+    <div class="kpis">
+      <button class="kpi" data-go="cands"><b>${n}</b><small>후보 DB</small></button>
+      <button class="kpi" data-go="matrix"><b>${ov}</b><small>해외 교수</small></button>
+      <button class="kpi" data-go="report"><b>${pins.length}</b><small>팀 우선순위</small></button>
+      <button class="kpi" data-go="matrix"><b>${started}</b><small>실행 중(P0~P4)</small></button>
+      <button class="kpi" data-go="report"><b>${hi}</b><small>경쟁사 COI 상</small></button>
+    </div>
+    <div class="hero-cta"><button data-go="report">선정 근거 리포트 보기</button><button class="ghost" data-go="cands">후보 DB 탐색</button></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">00</span><h2>이 도구 읽는 순서</h2></div>
+    <p class="sec-sub">위 탭 번호와 같습니다. 처음 여는 분은 ①→④ 순서로 보면 됩니다.</p>
+    <div class="flow">
+      <button data-go="agenda"><span class="no">STEP 1 · 탭 01</span><b>평가 기준 정하기</b><small>4대 기준 배점(프리셋 'Skin Longevity 석학 공동연구')과 탈락 조건을 확인합니다.</small></button>
+      <button data-go="cands"><span class="no">STEP 2 · 탭 02</span><b>후보 고르기</b><small>${n}명 DB에서 학위(MD·PhD)·명문 기관·한국 공동연구·COI로 거릅니다.</small></button>
+      <button data-go="matrix"><span class="no">STEP 3 · 탭 03·04</span><b>채점·비교</b><small>AI 초안 점수를 사람이 검증하고, 포지셔닝 맵으로 사분면을 봅니다.</small></button>
+      <button data-go="report"><span class="no">STEP 4 · 탭 05·06</span><b>선정 근거·실행</b><small>드림팀 선정 근거를 출력하고, 후보별로 P0~P4 단계를 기록합니다.</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">01</span><h2>3단계 전략 — 발견 · 검증 · 생태계</h2></div>
+    <p class="sec-sub">기초과학(PhD)이 발견하고, 임상의학(MD/KOL)이 검증하고, 펠로우십·연구소 연계로 생태계를 만듭니다.</p>
+    <div class="grid3">
+      <div class="pcard"><span class="no">STEP 1 · DISCOVERY</span><h3>PhD '발견'</h3><p>노화 기전의 원천을 가진 기초과학자. 상업적 단기 성과 요구는 지양하고 교수의 Research Gap을 함께 풉니다.</p><span class="pill dark">Gift</span><span class="pill dark">SRA</span><span class="pill">기초 기전</span><div class="who">${names('PhD')}</div></div>
+      <div class="pcard"><span class="no">STEP 2 · VALIDATION</span><h3>MD '검증'</h3><p>인체 적용과 메시지 신뢰를 주는 임상의·KOL. 자문단과 인체적용 시험으로 근거를 만듭니다.</p><span class="pill dark">SAB</span><span class="pill dark">CTA</span><span class="pill">임상·KOL</span><div class="who">${names('MD')}<button data-go="report">+ 국제 피부과 의사 위원회(10~15인)</button></div></div>
+      <div class="pcard"><span class="no">STEP 3 · ECOSYSTEM</span><h3>생태계</h3><p>차세대 연구자와 연구소를 묶어 장기 파이프라인을 만듭니다.</p><span class="pill">펠로우십</span><span class="pill">챌린지</span><span class="pill">연구소 연계</span><ul><li>벤치마크: 시세이도 펠로우십, 로레알 챌린지</li><li>교토대 CiRA(iPS 세포) 연계</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">02</span><h2>KOL 4대 평가 기준 · Gemini 검증</h2></div>
+    <p class="sec-sub">① 기본 스펙·영향력 스캔 → ② 스피커·PR 적합성 → ③ 공동연구·학회 연계성 → ④ 경쟁사 리스크(COI) 필터링. 단계를 누르면 체크리스트와 Gemini 프롬프트가 나옵니다.</p>
+    <div class="steps" role="group" aria-label="4대 기준">${PILLARS.map((p, i) => `<button class="step" data-hstep="${i}" aria-pressed="${i === si}"><span class="no">${p.no}</span><b>${h(p.name)}</b><small>${h(p.en)} · 배점 ${wOf(p)}</small></button>`).join('')}</div>
+    <div class="steppanel">
+      <div>
+        <h3 style="margin-top:0">체크 포인트</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px">${P.checks.map(x => `<li>${h(x)}</li>`).join('')}</ul>
+        <h3>연결된 평가항목</h3>
+        <div>${P.crit.map(id => { const cr = state.criteria.find(x => x.id === id); return cr ? `<span class="pill">${h(id)} ${h(cr.name)} · ${weightOf(pre, id)}</span>` : ''; }).join('')}</div>
+        ${si === 3 ? `<h3>COI 등급 → c5 초안</h3><div><span class="badge coi-hi">상</span> 독점·핵심 자문 → 2점(경고, 자동 탈락 아님) <br><span class="badge coi-mid">중</span> 단발성 연구비·과거 공동연구 → 3점<br><span class="badge coi-low">하</span> 조사했으나 이슈 없음 → 4점 · 미조사는 빈칸</div>` : ''}
+        <h3>산출물</h3><div><span class="pill rose">${h(P.out)}</span></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Gemini 프롬프트 <button class="small copybtn" data-copy="hp">복사</button></h3>
+        <div class="prompt" id="hp">${h(P.prompt)}</div>
+        <p class="hint">[교수명] 자리에 후보를 넣은 프롬프트는 <b>05 상세·실행</b> 탭에서 후보별로 자동 완성됩니다.</p>
+      </div>
+    </div>
+    <div class="funnel" aria-label="리서치·검증 프로세스">
+      <div><small>1 자료 수집</small><b>${CANDIDATE_DB.length}</b><small>후보 DB</small></div>
+      <div><small>2 Gemini 구조화</small><b>${scanned}</b><small>영향력·COI 근거 정리</small></div>
+      <div><small>3 COI 필터링</small><b>${noHi}</b><small>해외 교수 중 COI 상 제외</small></div>
+      <div><small>4 숏리스트</small><b>${pins.length}</b><small>팀 우선순위 → 10~15명으로</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">03</span><h2>36개월 실행 로드맵 — Phase 0~4</h2></div>
+    <p class="sec-sub">후보마다 <b>05 상세·실행</b> 탭에서 단계를 기록하면 맨 위 프로세스 바와 아래 인원 수가 바뀝니다.</p>
+    <div class="gantt">
+      ${PHASES.map((ph, i) => `<div class="gl"><b>${ph.id} ${h(ph.name)}</b><small>${ph.m[0]}~${ph.m[1]}개월 · <span class="pill" style="margin:0">${phaseCount(i)}명</span></small></div>
+      <div class="gtrack"><div class="gbar p${i}" style="left:${(ph.m[0] - 1) / 36 * 100}%;width:${(ph.m[1] - ph.m[0] + 1) / 36 * 100}%" title="${h(ph.act.join(' · '))}">${h(ph.en)}</div></div>
+      <div class="gout">산출물: ${ph.out.map(o => `<span class="pill">${h(o)}</span>`).join('')}</div>`).join('')}
+      <div class="gscale">${scale.map(m => `<span style="left:${(m - .5) / 36 * 100}%">${m}M</span>`).join('')}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">04</span><h2>계약·협력 모델</h2></div>
+    <p class="sec-sub">단계가 깊어질수록 계약도 무거워집니다.</p>
+    <div class="grid4">
+      <div class="pcard"><span class="no">P1 · 초기 신뢰</span><h3>Gift</h3><p>조건 없는 연구 기부. IP 부담이 없어 첫 관계 맺기에 적합(존스홉킨스형).</p><span class="pill">PhD·MD 공통</span></div>
+      <div class="pcard"><span class="no">P2 · 자문</span><h3>SAB</h3><p>다학제 과학자문위원회. 고정 자문료 + 스톡옵션, 연 2~4회 회의, NDA·COI 규정 준수.</p><span class="pill">MD/KOL 중심</span></div>
+      <div class="pcard"><span class="no">P3 · 기초</span><h3>SRA</h3><p>후원 연구 계약. IP는 대학 소유, 당사는 라이선스 우선권 확보.</p><span class="pill">PhD 발견</span></div>
+      <div class="pcard"><span class="no">P3 · 인체적용</span><h3>CTA</h3><p>임상시험 계약. IRB 승인, GCP 준수로 인체적용 근거 확보.</p><span class="pill">MD 검증</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">05</span><h2>글로벌 벤치마크</h2></div>
+    <p class="sec-sub">경쟁사는 이미 PhD·MD 자문단과 대학 공동연구소로 Skin Longevity 권위를 쌓고 있습니다.</p>
+    <div class="grid3">
+      <div class="bench"><span class="co">ESTÉE LAUDER</span><h3>Longevity Collective</h3><dl><dt>구성</dt><dd>PhD·MD 자문단(2023~), 스탠퍼드 장수센터 후원</dd><dt>기술</dt><dd>SIRTIVITY-LP</dd><dt>성과</dt><dd>JCAD 논문</dd></dl></div>
+      <div class="bench"><span class="co">AMOREPACIFIC</span><h3>존스홉킨스 NBRI</h3><dl><dt>구성</dt><dd>기업 기프트형 공동연구</dd><dt>주제</dt><dd>진피·면역 노화</dd><dt>성과</dt><dd>SID 발표, 설화수 연계</dd></dl></div>
+      <div class="bench"><span class="co">L'ORÉAL</span><h3>다각화 전문가 네트워크</h3><dl><dt>구성</dt><dd>25인 국제 피부과 의사 위원회</dd><dt>연구</dt><dd>NUS 스킨 롱지비티 공동연구소(2026)</dd><dt>투자</dt><dd>TruDiagnostic·OliX</dd></dl></div>
+    </div>
+    <div class="callout"><b>시사점</b> — 제안서의 MD 후보 두 분(스탠퍼드 Rahman, NUS Maier)은 각각 에스티로더·로레알 프로그램과 이미 묶여 있습니다. ④ COI 필터를 숏리스트 전에 반드시 거쳐야 하는 이유입니다.</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">06</span><h2>보고 흐름 · 향후 일정</h2></div>
+    <p class="sec-sub">보고장표 4장 구성과 이 도구의 화면이 1:1로 대응합니다.</p>
+    <div class="flow">
+      <button data-go="home"><span class="no">장표 1</span><b>추진 배경 · KOL 확보 목표</b><small>후보군 유형: 대중·PR 스피커형 vs 학술·공동연구형 → 이 화면 01</small></button>
+      <button data-go="agenda"><span class="no">장표 2</span><b>4대 평가 · 컨택 기준</b><small>배점·가중치 → 탭 01(프리셋)</small></button>
+      <button data-go="cands"><span class="no">장표 3</span><b>Gemini 리서치 · 검증 프로세스</b><small>자료 수집 → 구조화 → COI 필터 → 숏리스트 → 이 화면 02</small></button>
+      <button data-go="report"><span class="no">장표 4</span><b>향후 일정</b><small>1차 타겟 10~15명 스크리닝 → First Call Letter 발송 → 탭 06</small></button>
+    </div>
+  </div>`;
+}
+
+/* ---------- 선정 근거 리포트 ---------- */
+function renderReport() {
+  const pre = activePreset(), phd = pinnedList('PhD'), md = pinnedList('MD');
+  const extra = state.ui.reportExtra !== false;
+  const rowOf = x => x.c ? R.byId.get(x.cid) : null;
+  const decAlt = () => {
+    const rx = /senescen|SASP|senolytic|세포노화|세포 노화/i;
+    return R.results.filter(r => !isPinned(r.id) && !r.gated && (rx.test([r.c.note, ...r.c.keywords].join(' ')) || molOf(DB_BY_ID.get(r.c.dbId)).some(m => /세포 노화/.test(m.lon || ''))))
+      .sort((a, b) => (b.c.id === 'db-kr-jeonoh') - (a.c.id === 'db-kr-jeonoh') || (b.total ?? 0) - (a.total ?? 0)).slice(0, 4);
+  };
+  const nameBtn = (c, txt) => `<button data-openc="${h(c.id)}">${h(txt || c.name)}</button>`;
+  const phdRows = phd.map(x => {
+    if (!x.c) return `<div class="drow off"><div class="rk-big">${x.p.rank ?? '–'}</div><div class="wide">${h(x.cid)} — 후보 목록에 없습니다. <button class="small" data-readd="${h(x.cid)}">후보로 다시 추가</button></div></div>`;
+    const r = rowOf(x), e = x.e || x.c, n = selNote(x.c, r), dec = isDeceased(x.c), cg = coiGrade(e), arch = archetype(e, r), wi = warmIntro(e);
+    const alts = dec ? decAlt() : [];
+    return `<div class="drow ${dec ? 'off' : ''}">
+      <div class="rk-big">${x.p.rank ?? '–'}</div>
+      <div class="mid"><div class="nm">${nameBtn(x.c)}</div>${degBadge(e)}${dec ? `<span class="badge dec">작고 ${h(dec.slice(0, 7).replace('-', '.'))}</span>` : ''}${coiBadge(e)}${arch ? `<span class="badge arch">${h(arch)}</span>` : ''}
+        <div class="muted" style="font-size:12px;margin-top:4px">${r && r.rank ? `${pre.name.split('(')[0]} ${r.rank}위 · ${fmt(r.total)}점` : r && r.gated ? '순위 제외' : ''}</div></div>
+      <div class="mid" style="font-size:13px">${h(x.c.affiliation)}<div class="muted" style="font-size:12px">${h(x.c.country)}</div></div>
+      <div class="mid" style="font-size:13px">${h(n.field)}${r ? p4Html(r) : ''}</div>
+      <div class="wide">
+        <span class="lbl">선정 사유</span><p>${h(n.why)}</p>
+        <span class="lbl">맞춤형 접근 전략</span><p>${h(n.how)}</p>
+        <span class="lbl">계약 모델 · Warm Intro</span><p>${n.contract !== '—' ? `<span class="pill dark">${h(n.contract)}</span>` : ''}${wi ? `<span class="muted">${h(wi)}</span>` : '<span class="muted">한국 공저자 미확인 — 학회·기관 채널로 접근</span>'}</p>
+        ${n.check ? `<p class="hint" style="color:var(--danger)">확인 필요: ${h(n.check)}</p>` : ''}
+        ${cg && cg.g === '상' ? `<div class="coibox g-hi"><b>경쟁사 COI 상 · ${h(cg.co)}</b> — ${h(cg.why)}</div>` : ''}
+        ${dec ? `<span class="lbl">대체 후보(세포노화 계보)</span><div class="who">${alts.map(a => `<button data-openc="${h(a.id)}">${h(a.c.name)}${a.rank ? ' · ' + fmt(a.total, 0) : ''}</button>`).join('')}</div>` : ''}
+      </div></div>`;
+  }).join('');
+  const mdCard = (x, i) => {
+    if (!x.c) return '';
+    const r = rowOf(x), e = x.e || x.c, n = selNote(x.c, r), cg = coiGrade(e), wi = warmIntro(e), arch = archetype(e, r);
+    return `<div class="mdcard"><div class="top"><span class="rk-big">${x.p.rank ?? i + 1}</span><div><h3>${nameBtn(x.c)}</h3><div class="aff">${h(x.c.affiliation)}</div></div></div>
+      <div>${degBadge(e)}${coiBadge(e)}${arch ? `<span class="badge arch">${h(arch)}</span>` : ''}<span class="pill">${h(n.field)}</span></div>
+      ${r ? p4Html(r) : ''}
+      <span class="lbl">선정 사유</span><p>${h(n.why)}</p>
+      <span class="lbl">협력 방안</span><p>${h(n.how)}</p>
+      <p>${n.contract !== '—' ? `<span class="pill dark">${h(n.contract)}</span>` : ''}${wi ? `<span class="muted" style="font-size:12px">Warm Intro: ${h(wi)}</span>` : ''}</p>
+      ${cg ? `<div class="coibox ${cg.g === '상' ? 'g-hi' : cg.g === '중' ? 'g-mid' : 'g-low'}"><b>④ COI ${cg.g}${cg.co ? ' · ' + h(cg.co) : ''}</b> — ${h(cg.why)}${cg.src ? ` ${cg.src.map((u, j) => `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">출처${j + 1}</a>`).join(' ')}` : ''}</div>` : ''}
+    </div>`;
+  };
+  const committee = R.results.filter(r => !isPinned(r.id) && !r.gated && r.c.type === '해외교수' && trackOf(r.c) === 'MD' && (coiGrade(DB_BY_ID.get(r.c.dbId) || r.c) || {}).g !== '상' && r.total != null)
+    .sort((a, b) => b.total - a.total).slice(0, 10);
+  const sugg = R.results.filter(r => !isPinned(r.id) && !r.gated && r.c.type === '해외교수' && r.total != null).sort((a, b) => b.total - a.total).slice(0, 9);
+  $('#reportBody').innerHTML = `
+  <div class="card">
+    <div class="rep-head">
+      <div><div class="eyebrow">선정 근거 리포트 · ${h(today())}</div><h1>Skin Longevity 해외 석학 드림팀</h1>
+      <div class="muted" style="font-size:13px">평가 프리셋: <b>${h(pre.name)}</b> · 팀 우선순위(안) ${phd.length + md.length}명 · 순위·4대 기준 점수는 현재 채점 기준(AI 초안 포함)</div></div>
+      <div class="toolbar noprint">
+        <label style="display:flex;gap:4px;align-items:center;margin:0"><input type="checkbox" id="repExtra" ${extra ? 'checked' : ''}> 추가 검토 후보 보기</label>
+        <button id="repResetPins" class="small">팀 우선순위 기본값</button>
+        <button id="repPrint" class="primary">인쇄 · PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">STEP 1</span><h2>PhD '발견' 드림팀 — 기초과학</h2></div>
+    <p class="sec-sub">노화 기전의 원천을 가진 석학. 순위는 팀 우선순위(안)이며 <b>05 상세·실행</b> 탭에서 바꿀 수 있습니다.</p>
+    <div class="dream">
+      <div class="drow head"><div>순위</div><div>추천 전문가</div><div>소속</div><div>주요 연구 분야 · 4대 기준</div><div>선정 사유 및 맞춤형 접근 전략</div></div>
+      ${phdRows || '<div class="empty-state">PhD 트랙으로 지정한 후보가 없습니다.</div>'}
+    </div>
+    <div class="keystrat"><span class="k">KEY STRATEGY</span><div>상업적 단기 성과 요구는 지양합니다. 당사 스크리닝 플랫폼과 AI 역량으로 교수의 <b>Research Gap</b>을 함께 해결하는 파트너로 접근합니다.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h"><span class="no">STEP 2</span><h2>MD/KOL '검증' 드림팀 — 임상의학</h2></div>
+    <p class="sec-sub">인체 적용과 메시지 신뢰를 주는 임상의. 카드마다 ④ COI 등급을 함께 봅니다.</p>
+    <div class="mdcards">
+      ${md.map(mdCard).join('')}
+      <div class="mdcard virtual"><div class="top"><span class="rk-big">${md.length + 1}</span><div><h3>국제 피부과 의사 위원회</h3><div class="aff">가상 · 10~15인 다학제 MD 자문단</div></div></div>
+        <span class="lbl">선정 사유</span><p>로레알 25인 위원회처럼 지역·피부 타입별 임상 관점을 한 번에 확보합니다.</p>
+        <span class="lbl">협력 방안</span><p>SAB로 출범(연 2~4회) → 대표 위원과 CTA. 아래는 COI 상을 뺀 MD 트랙 점수 상위 후보입니다.</p>
+        <div class="who">${committee.map(r => `<button data-openc="${h(r.id)}">${h(r.c.name)} · ${fmt(r.total, 0)}</button>`).join('') || '<span class="muted">해당 후보 없음</span>'}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eqbar">PhD 발견 <em>+</em> MD 검증 <em>=</em> 완성형 Skin Longevity 권위<small>기초 기전의 독창성과 임상 근거의 신뢰를 한 프로그램 안에서</small></div>
+
+  ${extra ? `<div class="card noprint">
+    <div class="sec-h"><span class="no">+</span><h2>추가 검토 후보 — 현재 프리셋 점수 상위(해외 교수)</h2></div>
+    <p class="sec-sub">제안서의 예시 교수와 같은 레벨인지 비교해 보세요. 버튼으로 팀 우선순위에 바로 넣을 수 있습니다.</p>
+    <div class="sugg">${sugg.map(r => { const e = DB_BY_ID.get(r.c.dbId) || r.c, tr = trackOf(r.c); return `<div class="sc"><div class="t"><b>${nameBtn(r.c)}</b><span class="tot">${fmt(r.total, 0)}</span></div><small>${h(r.c.affiliation)}</small>${degBadge(e)}${coiBadge(e)}${(a => a ? `<span class="badge arch">${h(a)}</span>` : '')(archetype(e, r))}${p4Html(r)}<div class="toolbar" style="margin-top:8px"><button class="small" data-pinadd="${h(r.id)}" data-track="PhD">PhD 트랙에 추가</button><button class="small" data-pinadd="${h(r.id)}" data-track="MD">MD 트랙에 추가</button>${tr ? `<span class="muted" style="font-size:11px">추천: ${TRACK[tr]}</span>` : ''}</div></div>`; }).join('')}</div>
+  </div>` : ''}`;
+}
+
+/* ---------- 상세: 실행 단계 · 팀 우선순위 · Gemini 키트 ---------- */
+function detailTopHtml(c, r) {
+  const e = DB_BY_ID.get(c.dbId) || c, cur = phaseIdx(r.status), view = state.ui.phaseView != null ? state.ui.phaseView : Math.max(1, cur);
+  const prog = state.progress[c.id] || {};
+  const pct = i => { const ph = PHASES[i - 1]; if (!ph) return 0; const keys = [...ph.act.map((_, j) => `${ph.id}:a${j}`), ...ph.out.map((_, j) => `${ph.id}:o${j}`)]; return keys.filter(k => prog[k]).length / keys.length * 100; };
+  const ph = PHASES[view - 1];
+  const pin = state.pins[c.id] || {}, tr = trackOf(c), cg = coiGrade(e), arch = archetype(e, r), ps = pillarScores(r), n = selNote(c, r), dec = isDeceased(c);
+  return `<div class="card">
+    <div class="sec-h"><span class="no">P</span><h2>실행 프로세스</h2><span class="status on">${h(r.status)}</span></div>
+    <p class="sec-sub">단계를 누르면 그 단계의 주요 활동·산출물 체크리스트가 나옵니다. "이 단계로 기록"은 컨택 이력에 남습니다.</p>
+    <div class="phstep">${STATUSES.map((s, i) => `<button data-phview="${i}" class="${i === cur ? 'cur' : i < cur ? 'done' : ''} ${i === view ? 'view' : ''}" aria-pressed="${i === view}"><span class="pid">${i ? PHASES[i - 1].id : '—'}</span><b>${h(i ? PHASES[i - 1].name : '미착수')}</b>${i ? `<span class="muted" style="font-size:10.5px">${PHASES[i - 1].m[0]}~${PHASES[i - 1].m[1]}M</span><div class="pg"><i style="width:${pct(i)}%"></i></div>` : ''}</button>`).join('')}</div>
+    ${ph ? `<div class="checks">
+      <div><h3>${ph.id} 주요 활동 <span class="muted" style="font-weight:400">— ${h(ph.goal)}</span></h3>${ph.act.map((a, j) => `<label><input type="checkbox" data-prog="${ph.id}:a${j}" ${prog[`${ph.id}:a${j}`] ? 'checked' : ''}> ${h(a)}</label>`).join('')}</div>
+      <div><h3>${ph.id} 핵심 산출물</h3>${ph.out.map((a, j) => `<label><input type="checkbox" data-prog="${ph.id}:o${j}" ${prog[`${ph.id}:o${j}`] ? 'checked' : ''}> ${h(a)}</label>`).join('')}
+        <div class="toolbar" style="margin-top:10px"><button class="small primary" data-phrec="${view}" ${view === cur ? 'disabled' : ''}>이 단계(${ph.id})로 기록</button></div></div>
+    </div>` : '<p class="hint">아직 접근 전입니다. P0부터 시작하세요.</p>'}
+  </div>
+  <div class="card">
+    <div class="sec-h"><span class="no">★</span><h2>선정 근거 · 4대 기준</h2>${tr ? `<span class="badge track">${TRACK[tr]}</span>` : ''}${arch ? `<span class="badge arch">${h(arch)}</span>` : ''}${coiBadge(e)}${dec ? `<span class="badge dec">작고 ${h(dec)}</span>` : ''}</div>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <div class="pbar4">${PILLARS.map((p, i) => `<div class="r ${i === 3 ? 'coi' : ''}"><span>${p.no} ${h(p.name)}</span><span class="tr"><i style="width:${ps[i] ?? 0}%"></i></span><b class="num right">${ps[i] == null ? '–' : Math.round(ps[i])}</b></div>`).join('')}</div>
+        ${cg ? `<div class="coibox ${cg.g === '상' ? 'g-hi' : cg.g === '중' ? 'g-mid' : 'g-low'}"><b>④ COI ${cg.g}${cg.co ? ' · ' + h(cg.co) : ''}</b> — ${h(cg.why)}${cg.src ? ' ' + cg.src.map((u, j) => `<a href="${h(u)}" target="_blank" rel="noopener noreferrer">출처${j + 1}</a>`).join(' ') : ''}</div>` : '<p class="hint">④ COI 미조사 — Gemini ④ 프롬프트로 확인하세요.</p>'}
+        <dl class="kv" style="margin-top:10px"><dt>주요 분야</dt><dd>${h(n.field)}</dd><dt>계약 모델</dt><dd><span class="pill dark">${h(n.contract)}</span></dd><dt>Warm Intro</dt><dd>${h(warmIntro(e)) || '<span class="muted">한국 공저자 미확인</span>'}</dd></dl>
+      </div>
+      <div>
+        <h3 style="margin-top:0">팀 우선순위(안)</h3>
+        <div class="row">
+          <div><label for="pinTrack">트랙</label><select id="pinTrack" data-pinf="track"><option value="">지정 안 함</option><option value="PhD" ${pin.track === 'PhD' ? 'selected' : ''}>STEP 1 PhD 발견</option><option value="MD" ${pin.track === 'MD' ? 'selected' : ''}>STEP 2 MD 검증</option></select></div>
+          <div><label for="pinRank">순위</label><input id="pinRank" data-pinf="rank" type="number" min="1" max="30" style="width:70px" value="${pin.rank ?? ''}"></div>
+        </div>
+        <label for="pinMemo" style="margin-top:8px">맞춤형 접근 전략(리포트에 그대로 출력, 비우면 자동 문안)</label>
+        <textarea id="pinMemo" data-pinf="memo" rows="4" placeholder="${h(n.how)}">${h(pin.memo || '')}</textarea>
+      </div>
+    </div>
+  </div>`;
+}
+function detailKitHtml(c) {
+  const e = DB_BY_ID.get(c.dbId) || c, cg = coiGrade(e);
+  return `<div class="card kit">
+    <div class="sec-h"><span class="no">G</span><h2>Gemini 검증 키트 · 아웃리치 메일</h2></div>
+    <p class="sec-sub">후보 이름·소속·대표 성과 링크를 채운 프롬프트입니다. 복사해 Gemini에 붙여 넣고, 결과로 점수와 근거를 보정하세요.</p>
+    ${PILLARS.map((p, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="no">${p.no}</span>${h(p.name)} <span class="muted" style="font-weight:400">→ ${h(p.out)}</span></summary>
+      <div class="prompt" id="kp${i}">${h(fillPrompt(p.prompt, c))}</div><button class="small copybtn" data-copy="kp${i}">복사</button></details>`).join('')}
+    <details><summary><span class="no">✉</span>1차 영문 아웃리치 메일 초안(First Call Letter)</summary>
+      ${cg && cg.g === '상' ? `<div class="coibox g-hi"><b>발송 전 확인</b> — 경쟁사 COI 상(${h(cg.co)}). 법무·COI 검토 후 발송하세요.</div>` : ''}
+      <div class="prompt" id="kmail">${h(outreachEmail(c))}</div><button class="small copybtn" data-copy="kmail">복사</button>
+      <p class="hint">[Company]·[Name] 자리를 채우세요. 회사명은 이 파일에 넣지 않았습니다.</p></details>
+  </div>`;
+}
+
 
 /* =========================================================
    상태 · 저장
@@ -1354,10 +2014,12 @@ function freshState() {
     candidates: s.candidates,
     criteria: clone(DEFAULT_CRITERIA),
     presets: clone(DEFAULT_PRESETS),
-    activePresetId: 'p-scalp',
+    activePresetId: 'p-sl',
     scores: s.scores,
     contacts: [],
-    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '', deg: '', kr: '' }, selectedId: null, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
+    pins: clone(DEFAULT_PINS),
+    progress: {},
+    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '', deg: '', kr: '' }, selectedId: null, homeStep: 0, phaseView: null, reportExtra: true, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
   };
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1400,7 +2062,11 @@ function normalizeState(d) {
   d.contacts.forEach(c => { if (!c.id) c.id = uid('k'); });
   d.presets.forEach(p => { p.weights = p.weights || {}; p.gates = p.gates || []; p.keywords = p.keywords || []; });
   // 2026-12d: 영향력 축(c8 학계·c9 대중) 추가 — 기존 프리셋에는 가중치 0으로 넣어 순위가 바뀌지 않게
-  ['c8', 'c9'].forEach(id => { if (!d.criteria.some(c => c.id === id)) { d.criteria.push(clone(DEFAULT_CRITERIA.find(c => c.id === id))); d.presets.forEach(p => { if (!(id in p.weights)) p.weights[id] = 0; }); } });
+  // 2026-12f: c10 스피커·PR 추가, 실행 단계(P0~P4)로 상태 이름 변경, 팀 우선순위·체크리스트
+  d.pins = d.pins || clone(DEFAULT_PINS); d.progress = d.progress || {};
+  d.contacts.forEach(k => { if (STATUS_MIGRATE[k.status]) k.status = STATUS_MIGRATE[k.status]; });
+  if (STATUS_MIGRATE[d.ui.filters.status]) d.ui.filters.status = STATUS_MIGRATE[d.ui.filters.status];
+  ['c8', 'c9', 'c10'].forEach(id => { if (!d.criteria.some(c => c.id === id)) { d.criteria.push(clone(DEFAULT_CRITERIA.find(c => c.id === id))); d.presets.forEach(p => { if (!(id in p.weights)) p.weights[id] = 0; }); } });
   // 새로 생긴 기본 프리셋은 기존 사용자에게도 추가(삭제했던 것은 DB 버전이 바뀔 때만 다시 생김)
   if (seenDbVersion !== DB_VERSION) DEFAULT_PRESETS.forEach(dp => { if (!d.presets.some(p => p.id === dp.id)) { const np = clone(dp); d.criteria.forEach(cr => { if (!(cr.id in np.weights)) np.weights[cr.id] = 10; }); d.presets.push(np); } });
   // 이전 버전의 가상 샘플 후보 → 후보 DB로 교체
@@ -1436,6 +2102,7 @@ function normalizeState(d) {
     d.candidates.filter(c => dbCandIds.has(c.id)).forEach(c => {
       d.scores.push(...dbDraftScores(byId.get(c.dbId)).map(x => ({ ...x, candidateId: c.id })).filter(x => crIds.has(x.criterionId)));
     });
+    if (seen < '2026-12f' && d.presets.some(p => p.id === 'p-sl')) d.activePresetId = 'p-sl';
     d.ui.dbVersionSeen = DB_VERSION;
     pendingNotice = (pendingNotice ? pendingNotice + ' ' : '') + `후보 DB가 ${DB_VERSION}판으로 갱신됐습니다: 신규 ${fresh.length}건 추가, 기존 ${updated - fresh.length}건의 요약·AI 초안 점수 갱신(사람 점수는 그대로).`;
   }
@@ -1524,6 +2191,7 @@ function scoreCandidates(weights, idx, gates) {
     });
     const axis = {}; AXES.forEach(a => axis[a] = ax[a].d > 0 ? ax[a].n / ax[a].d * 100 : null);
     const failed = (gates || []).filter(g => sc[g.criterionId] != null && cmp(sc[g.criterionId], g.op, Number(g.value)));
+    const dec = isDeceased(c); if (dec) failed.push({ criterionId: '작고', op: '', value: dec });
     return { id: c.id, c, sc, total: den > 0 ? num / den * 100 : null, axis, missing, gated: failed.length > 0, failedGates: failed };
   });
 }
@@ -1561,7 +2229,7 @@ function recompute() {
 }
 function latestStatus(cid) {
   const cs = state.contacts.filter(c => c.candidateId === cid).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  return cs.length ? cs[0].status : '미컨택';
+  return cs.length ? cs[0].status : '미착수';
 }
 
 /* PCA: 열별 z-score → √가중치 곱 → 공분산 고유분해(Jacobi) */
@@ -1621,8 +2289,8 @@ function computePCA(includeGated) {
 /* =========================================================
    렌더링 공통
    ========================================================= */
-let activeTab = 'agenda';
-function changed(opts = {}) { recompute(); save(); renderSummary(); renderTab(activeTab, opts); }
+let activeTab = 'home';
+function changed(opts = {}) { recompute(); save(); renderSummary(); renderProcessBar(); renderTab(activeTab, opts); }
 function renderSummary() {
   const p = activePreset();
   const sumW = state.criteria.reduce((a, cr) => a + weightOf(p, cr.id), 0);
@@ -1635,9 +2303,12 @@ function switchTab(t) {
   $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
   $$('section.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + t));
   renderTab(t);
+  window.scrollTo({ top: 0 });
 }
 function renderTab(t, opts = {}) {
-  if (t === 'agenda') renderAgenda(opts);
+  if (t === 'home') renderHome();
+  else if (t === 'report') renderReport();
+  else if (t === 'agenda') renderAgenda(opts);
   else if (t === 'cands') renderCands();
   else if (t === 'matrix') renderMatrix();
   else if (t === 'map') renderMap();
@@ -1756,8 +2427,8 @@ function addFromDb(ids) {
   changed();
 }
 function exportDbCsv() {
-  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7', '명문기관', '학계영향력', '대중영향력', '기업역할', '협업기업_COI', 'AI초안_c8', 'AI초안_c9', 'KOL출처', '학위', '한국공동연구'];
-  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '', ...(k => { const kd = kolDraft(e); return [k.tier ? ELITE_LABEL[k.tier] : '', k.acad.map(i => `[${ACAD_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.media.map(i => `[${MEDIA_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.roles.map(i => `[${ROLE_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.coi.map(c => `${c.name}(${COI_CAT[c.cat] || c.cat}, ${c.n}편, PMID ${c.pmid})`).join('; '), kd.c8, kd.c9, k.src.join(' '), (degOf(e) || {}).t || '', (kr => kr ? `한국 소속 공저 ${kr.total}편: ` + kr.co.map(c => `${c[0]}(${c[3]}, ${c[1]}편, PMID ${c[4]})`).join('; ') : krRev(e.id).map(x => `${(DB_BY_ID.get(x.id) || {}).name}(${x.n}편, PMID ${x.pm})`).join('; '))(krOf(e))]; })(kolOf(e))]);
+  const head = ['DB_ID', '추가판', '분야', '이름', '유형', '소속', '국가', '키워드', '대표성과링크', '협업기업', '발굴경로', '근거요약', '핵심분자', '롱지비티분자', '확인필요', 'AI초안_c1', 'AI초안_c2', 'AI초안_c3', 'AI초안_c4', 'AI초안_c7', '명문기관', '학계영향력', '대중영향력', '기업역할', '협업기업_COI', 'AI초안_c8', 'AI초안_c9', 'KOL출처', '학위', '한국공동연구', 'COI등급', 'COI근거', 'AI초안_c10', '작고'];
+  const rows = CANDIDATE_DB.map(e => [e.id, e.since || '2026-11', areasOf(e).map(a => AREAS[a]).join('; '), e.name, e.type, e.affiliation, e.country, e.keywords.join('; '), e.links.join(' '), (e.partnerCompanies || []).join('; '), e.via ? VIA[e.via] : '', e.note, molOf(e).map(m => m.name + (m.pmid ? ` (PMID ${m.pmid})` : '')).join('; '), molOf(e).filter(m => m.lon).map(m => `${m.name}: ${m.lon}`).join('; '), e.check || '', e.d.c1 ?? '', e.d.c2 ?? '', e.d.c3 ?? '', e.d.c4 ?? '', e.d.c7 ?? '', ...(k => { const kd = kolDraft(e); return [k.tier ? ELITE_LABEL[k.tier] : '', k.acad.map(i => `[${ACAD_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.media.map(i => `[${MEDIA_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.roles.map(i => `[${ROLE_KIND[i.k] || i.k}] ${i.t}`).join('; '), k.coi.map(c => `${c.name}(${COI_CAT[c.cat] || c.cat}, ${c.n}편, PMID ${c.pmid})`).join('; '), kd.c8, kd.c9, k.src.join(' '), (degOf(e) || {}).t || '', (kr => kr ? `한국 소속 공저 ${kr.total}편: ` + kr.co.map(c => `${c[0]}(${c[3]}, ${c[1]}편, PMID ${c[4]})`).join('; ') : krRev(e.id).map(x => `${(DB_BY_ID.get(x.id) || {}).name}(${x.n}편, PMID ${x.pm})`).join('; '))(krOf(e)), ...(g => g ? [g.g, g.why + (g.co ? ' — ' + g.co : '')] : ['', ''])(coiGrade(e)), c10Draft(e, e.d).v, e.dec || '']; })(kolOf(e))]);
   download(`후보DB_${DB_VERSION}.csv`, '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dupKey(name, aff) { return String(name || '').trim().toLowerCase() + '|' + String(aff || '').trim().toLowerCase(); }
@@ -2117,7 +2788,7 @@ function renderDetail() {
   const evid = [];
   state.criteria.forEach(cr => { const e = R.idx.get(c.id + '|' + cr.id); if (e) e.rows.forEach(x => { if (x.evidence || x.url) evid.push({ cr, x }); }); });
   const contacts = state.contacts.filter(k => k.candidateId === c.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  $('#detailBody').innerHTML = `
+  $('#detailBody').innerHTML = detailTopHtml(c, r) + `
   <div class="grid2">
     <div>
       <div class="card">
@@ -2156,13 +2827,13 @@ function renderDetail() {
         <div style="position:relative;height:320px"><canvas id="radarCanvas" aria-label="항목 점수 레이더 차트"></canvas></div>
       </div>
       <div class="card">
-        <h2>컨택 이력 <span class="status" style="vertical-align:2px">${h(r.status)}</span></h2>
+        <h2>컨택·실행 이력 <span class="status" style="vertical-align:2px">${h(r.status)}</span></h2>
         <form id="contactForm" autocomplete="off">
           <div class="row">
             <div><label for="ctDate">날짜</label><input id="ctDate" type="date" value="${today()}" required></div>
             <div><label for="ctChannel">채널</label><input id="ctChannel" list="channelList" style="width:120px"></div>
             <div><label for="ctOwner">담당자</label><input id="ctOwner" style="width:110px" value="${h(state.ui.lastOwner || '')}"></div>
-            <div><label for="ctStatus">상태</label><select id="ctStatus">${STATUSES.map(s => `<option ${s === (r.status === '미컨택' ? '컨택' : r.status) ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div><label for="ctStatus">상태</label><select id="ctStatus">${STATUSES.map(s => `<option ${s === STATUSES[Math.min(STATUSES.length - 1, phaseIdx(r.status) + 1)] ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
           </div>
           <div style="margin-top:8px"><label for="ctMemo">메모</label><textarea id="ctMemo" rows="2"></textarea></div>
           <button type="submit" class="primary" style="margin-top:8px">이력 추가</button>
@@ -2174,7 +2845,7 @@ function renderDetail() {
           ${k.memo ? `<div style="white-space:pre-wrap">${h(k.memo)}</div>` : ''}</li>`).join('')}</ul>` : '<div class="muted">컨택 이력이 없습니다.</div>'}
       </div>
     </div>
-  </div>`;
+  </div>` + detailKitHtml(c);
   if (radarChart) { radarChart.destroy(); radarChart = null; }
   if (typeof Chart === 'undefined' || !state.criteria.length) return;
   const avg = state.criteria.map(cr => { const v = R.results.map(x => x.sc[cr.id]).filter(v => v != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
@@ -2201,6 +2872,35 @@ function renderDetail() {
    ========================================================= */
 function bind() {
   $$('nav.tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  // 2026-12f: 홈·리포트·상세 공통 위임 이벤트
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-go],[data-copy],[data-phase],[data-hstep],[data-pinadd],[data-openc],[data-phview],[data-phrec],[data-readd],#repPrint,#repResetPins');
+    if (!t) return;
+    if (t.dataset.go) switchTab(t.dataset.go);
+    else if (t.dataset.copy) { const el = document.getElementById(t.dataset.copy); if (el) copyText(el.textContent, t); }
+    else if (t.dataset.phase) { state.ui.filters.status = t.dataset.phase; state.ui.showGated = true; save(); switchTab('matrix'); }
+    else if (t.dataset.hstep != null) { state.ui.homeStep = Number(t.dataset.hstep); save(); renderHome(); }
+    else if (t.dataset.openc) { if (!R.byId.has(t.dataset.openc)) return; state.ui.selectedId = t.dataset.openc; state.ui.phaseView = null; save(); switchTab('detail'); }
+    else if (t.dataset.pinadd) { const tr = t.dataset.track, mx = Math.max(0, ...Object.values(state.pins).filter(p => p.track === tr).map(p => p.rank || 0)); state.pins[t.dataset.pinadd] = { track: tr, rank: mx + 1 }; changed(); }
+    else if (t.dataset.readd) { const e = DB_BY_ID.get(t.dataset.readd); if (e) addFromDb(new Set([e.id])); switchTab('report'); }
+    else if (t.dataset.phview != null) { state.ui.phaseView = Number(t.dataset.phview); save(); renderDetail(); }
+    else if (t.dataset.phrec != null) { const i = Number(t.dataset.phrec); state.contacts.push({ id: uid('k'), candidateId: state.ui.selectedId, date: today(), channel: '', owner: state.ui.lastOwner || '', status: STATUSES[i], memo: i ? `${PHASES[i - 1].id} ${PHASES[i - 1].name} 단계로 기록` : '' }); changed(); }
+    else if (t.id === 'repPrint') window.print();
+    else if (t.id === 'repResetPins') { if (confirm('팀 우선순위를 제안서 기본값(PhD: Conboy·Sinclair·Campisi·Rando / MD: Rahman·Maier)으로 되돌릴까요? 직접 쓴 접근 전략 메모도 지워집니다.')) { state.pins = clone(DEFAULT_PINS); changed(); } }
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.id === 'repExtra') { state.ui.reportExtra = t.checked; save(); renderReport(); }
+    else if (t.dataset.prog) { const id = state.ui.selectedId; state.progress[id] = state.progress[id] || {}; if (t.checked) state.progress[id][t.dataset.prog] = today(); else delete state.progress[id][t.dataset.prog]; save(); renderDetail(); }
+    else if (t.dataset.pinf) {
+      const id = state.ui.selectedId, p = Object.assign({}, state.pins[id] || {});
+      if (t.dataset.pinf === 'track') { if (!t.value) { delete p.track; delete p.rank; state.pins[id] = p; changed(); return; } p.track = t.value; if (p.rank == null) p.rank = Math.max(0, ...Object.values(state.pins).filter(x => x.track === t.value).map(x => x.rank || 0)) + 1; }
+      else if (t.dataset.pinf === 'rank') { const v = Math.round(Number(t.value)); p.rank = v > 0 ? v : null; if (!p.track) p.track = trackOf(state.candidates.find(c => c.id === id)) || 'PhD'; }
+      else if (t.dataset.pinf === 'memo') { p.memo = t.value.trim(); if (!p.track) { state.pins[id] = p; save(); return; } }
+      state.pins[id] = p; changed();
+    }
+  });
+
 
   // 탭1: 프리셋
   $('#presetSel').addEventListener('change', e => {
@@ -2215,7 +2915,7 @@ function bind() {
     state.presets = state.presets.filter(x => x.id !== p.id); state.activePresetId = state.presets[0].id; changed();
   });
   $('#btnResetPreset').addEventListener('click', () => {
-    if (!confirm('기본 프리셋 5종(스칼프·스킨·GLP-1·더마·해외 KOL)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
+    if (!confirm('기본 프리셋 6종(스칼프·스킨·GLP-1·더마·해외 KOL·Skin Longevity 4대 기준)의 키워드·가중치·필수 조건을 처음 값으로 되돌립니다. 직접 만든 프리셋은 유지됩니다.')) return;
     DEFAULT_PRESETS.forEach(dp => {
       const fresh = clone(dp);
       state.criteria.forEach(cr => { if (!(cr.id in fresh.weights)) fresh.weights[cr.id] = 10; });
@@ -2400,7 +3100,7 @@ function bind() {
   });
 
   // 탭5
-  $('#detailSel').addEventListener('change', e => { state.ui.selectedId = e.target.value; save(); renderDetail(); });
+  $('#detailSel').addEventListener('change', e => { state.ui.selectedId = e.target.value; state.ui.phaseView = null; save(); renderDetail(); });
   $('#detailBody').addEventListener('submit', e => {
     if (e.target.id !== 'contactForm') return;
     e.preventDefault();
@@ -2481,7 +3181,8 @@ function exportTopCsv() {
   bind();
   recompute();
   renderSummary();
-  switchTab('agenda');
+  renderProcessBar();
+  switchTab('home');
   if (typeof Chart === 'undefined') showBanner('차트 라이브러리(Chart.js, CDN)를 불러오지 못했습니다. 인터넷에 연결된 상태에서 열면 지도와 레이더 차트가 표시됩니다. 표·계산 기능은 그대로 동작합니다.');
 })();
 </script>
