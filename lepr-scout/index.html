@@ -233,6 +233,40 @@
   .inci{font-size:10.5px;color:var(--mut);font-style:italic;margin-top:5px;letter-spacing:.2px;line-height:1.3}
   .cand.warn{box-shadow:inset 0 0 0 1px rgba(251,113,133,.22)}
   .cand.warn:hover{box-shadow:inset 0 0 0 1px rgba(251,113,133,.4),var(--shadow)}
+
+  /* crosstalk banner */
+  .crosstalk{margin-top:16px;border-top:1px dashed var(--line2);padding-top:15px}
+  .ctl{font-size:12px;font-weight:700;color:var(--violet);margin-bottom:8px;letter-spacing:.2px}
+  .ctl span{color:var(--mut2);font-weight:500;font-size:10.5px}
+  .ctbody p{font-size:12px;color:#c4d0e0;line-height:1.6;margin-bottom:7px}
+  .ctwarn{background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.22);border-radius:9px;padding:9px 12px;font-size:11.5px!important}
+  .ctrefs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .axisref{font-size:10.5px;color:var(--mut);text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 9px;transition:.15s}
+  .axisref:hover{border-color:var(--teal-d);color:var(--teal)}
+
+  /* card autophagy line */
+  .autoline{display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .autoeff{font-size:10.5px;font-weight:700;white-space:nowrap}
+  .autoeff.big{border:1px solid;border-radius:999px;padding:3px 10px;font-size:11px}
+  .autotypes{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+  .atchip{font-size:9px;font-weight:700;border:1px solid;border-radius:999px;padding:1px 6px;white-space:nowrap}
+  .atchip.big{font-size:10.5px;padding:3px 10px}
+  .refn{font-size:10px;color:var(--mut2);font-weight:700;white-space:nowrap}
+
+  /* drawer autophagy section */
+  .autosec{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18);border-radius:12px;padding:15px 16px}
+  .autosec h5{color:var(--violet)}
+  .autohdr{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .autoscore{font-size:11px;color:var(--mut);margin-left:auto;white-space:nowrap}
+  .autoscore b{color:var(--txt);font-size:14px;font-variant-numeric:tabular-nums}
+  .reflist{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
+  .reflab{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700;margin-bottom:9px}
+  .refitem{display:flex;gap:10px;text-decoration:none;padding:8px 9px;border-radius:9px;transition:.15s;margin-bottom:5px;border:1px solid transparent}
+  .refitem:hover{background:var(--panel2);border-color:var(--line2)}
+  .rnum{flex:0 0 auto;width:19px;height:19px;border-radius:5px;background:rgba(167,139,250,.16);color:var(--violet);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .rtext{display:flex;flex-direction:column;gap:2px}
+  .rt{font-size:12px;color:#c8d4e4;line-height:1.45}
+  .rc{font-size:10.5px;color:var(--teal);font-weight:600}
 </style>
 </head>
 <body>
@@ -265,6 +299,15 @@
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="node"><span class="step">5</span><div class="nt">pSTAT3 전사</div><div class="nd">이량체·핵 이동 → SOCS3·POMC 전사. <b style="color:var(--teal)">주 판독 지표</b></div></div>
     </div>
+
+    <div class="crosstalk">
+      <div class="ctl">⇄ STAT3 ↔ 오토파지 크로스토크 <span>(문헌 근거 기반 평가 축)</span></div>
+      <div class="ctbody">
+        <p><b style="color:var(--violet)">핵 STAT3</b>는 BNIP3·BECN1 등 오토파지 유전자를 <b>전사 조절</b>하고, <b style="color:var(--rose)">세포질 STAT3</b>는 PKR을 억제해 오토파지를 <b>억제</b>합니다 — STAT3는 양방향 조절자입니다. 렙틴은 시상하부 AgRP 뉴런의 <b style="color:var(--amber)">리포파지</b>로 섭식·에너지 균형과 직접 연결됩니다.</p>
+        <p class="ctwarn">⚠ 유의: EGCG·바이칼린·호노키올은 <b style="color:var(--green)">오토파지는 유도</b>하나 <b style="color:var(--rose)">STAT3는 억제</b> — 두 목표가 상충하는 사례로, 각 물질 상세에서 방향을 교차 확인하세요.</p>
+        <div class="ctrefs" id="axisRefs"></div>
+      </div>
+    </div>
   </div>
 
   <!-- layout -->
@@ -285,6 +328,11 @@
       <div class="card">
         <h4>작용 방향 필터</h4>
         <div class="chips" id="dirFilter"></div>
+      </div>
+
+      <div class="card">
+        <h4>선택적 오토파지 필터</h4>
+        <div class="chips" id="autoFilter"></div>
       </div>
 
       <div class="card">
@@ -315,6 +363,7 @@
             <option value="select">선택성</option>
             <option value="dev">개발성</option>
             <option value="novel">신규성/IP</option>
+            <option value="autophagy">오토파지 근거</option>
           </select>
         </div>
       </div>
@@ -323,8 +372,8 @@
   </div>
 
   <footer>
-    LEPR–STAT Agonist Scout · 타깃 기반 작용제 스크리닝 프레임워크<br/>
-    점수는 공개 문헌 근거와 기전 추론에 기반한 <b style="color:var(--mut)">우선순위화 추정치</b>이며, 실험적 검증(SPR/BLI 결합, pSTAT3 리포터, pS6K/전기생리)이 선행되어야 합니다.
+    LEPR–STAT Agonist Scout · 타깃 기반 작용제 스크리닝 프레임워크 · 오토파지 축 문헌 연동<br/>
+    LEPR/STAT3 점수는 기전 추론 기반 <b style="color:var(--mut)">우선순위화 추정치</b>입니다. <b style="color:var(--violet)">오토파지 축은 실제 PubMed/PMC 문헌에 링크</b>되어 있으나, 상당수가 전임상(세포·동물) 근거이며 방향이 맥락 의존적입니다. 의사결정 전 SPR/BLI 결합·pSTAT3 리포터·오토파지 플럭스(LC3-II, p62, mt-Keima) 검증이 선행되어야 합니다.
   </footer>
 </div>
 
@@ -369,6 +418,23 @@ const DIRS = {
 };
 // 라이브러리 구분
 const LIBS = { all:'전체', drug:'신약 모달리티', cosmetic:'화장품 전성분' };
+
+// 선택적 오토파지 유형
+const AUTOTYPES = {
+  macro:{label:'거대자가포식', en:'macroautophagy', color:'#2dd4bf'},
+  mito :{label:'미토파지',     en:'mitophagy',      color:'#a78bfa'},
+  lipo :{label:'리포파지',     en:'lipophagy',      color:'#f5b942'},
+  aggre:{label:'응집체 자가포식', en:'aggrephagy',   color:'#fb7185'},
+  er   :{label:'ER-파지',      en:'ER-phagy',       color:'#60a5fa'},
+  ups  :{label:'UPS/프로테아좀', en:'proteasome',    color:'#94a3b8'},
+};
+// 오토파지 작용 방향
+const AUTOEFF = {
+  ind :{label:'오토파지 유도', short:'유도', color:'#4ade80', ic:'▲'},
+  inh :{label:'오토파지 억제', short:'억제', color:'#fb7185', ic:'▼'},
+  dual:{label:'맥락 의존',     short:'맥락', color:'#f5b942', ic:'◆'},
+  ind2:{label:'간접/추론',     short:'간접', color:'#60a5fa', ic:'●'},
+};
 
 const CANDS = [
   {
@@ -734,11 +800,189 @@ const COSMETIC = [
 ];
 COSMETIC.forEach(c=>CANDS.push(c));
 
+/* ===================== 오토파지 / 선택적 오토파지 문헌 근거 ======================
+   refs: 실제 검증된 문헌만 수록 (PubMed PMID / PMC). u = 원문 링크.
+   eff: ind(유도)·inh(억제)·dual(맥락)·ind2(간접/추론)
+   types: 선택적 오토파지 유형 키 (AUTOTYPES)
+   score: 오토파지 근거 강도 (문헌 수·직접성·모델 적합성 기반 0~100)
+=============================================================================== */
+const PM = n=>`https://pubmed.ncbi.nlm.nih.gov/${n}/`;
+const PMC = n=>`https://pmc.ncbi.nlm.nih.gov/articles/${n}/`;
+
+// 공통(축) 레퍼런스 — 경로 배너용
+const AXIS_REFS = [
+  {t:'핵 STAT3는 BNIP3·BECN1 등 오토파지 유전자를 전사 조절, 세포질 STAT3는 PKR 억제로 오토파지를 억제 (양방향 조절)', c:'You L et al., The role of STAT3 in autophagy, Autophagy 2015', u:PM(25951043)},
+  {t:'공복 시 시상하부 AgRP 뉴런의 오토파지(리포파지)가 신경 내 지질을 동원해 섭식·에너지 균형을 조절', c:'Kaushik S et al., Cell Metabolism 2011', u:PM(21803288)},
+];
+
+const AUTO = {
+  /* ---- 신약 모달리티: LEPR–STAT3 축 경유 (대부분 간접/추론) ---- */
+  leptin:{eff:'dual', score:70, types:['macro','lipo'],
+    pw:'LEPRb–JAK2–STAT3 / AMPK · mTOR (조직·세포 특이적)',
+    sum:'렙틴은 오토파지의 양방향·세포특이적 조절자. 지방세포에서는 장수명 단백 분해(오토파지/리소좀)를 2배 이상 촉진(수용체 길항제로 완전 차단)하나, ER 스트레스 맥락이나 타 조직에서는 억제로도 보고됨. 시상하부에서는 AgRP 뉴런 리포파지와 연결.',
+    refs:[
+      {t:'렙틴이 지방세포에서 오토파지/리소좀 기반 장수명 단백 분해를 촉진 (수용체 길항제로 차단)', c:'J Cell Physiol 2019', u:PM(30676227)},
+      {t:'렙틴이 조직 특이적으로 AMPK를 경유해 오토파지를 조절 (간·시상하부 vs 근육)', c:'Front Physiol 2018', u:PMC('PMC5963154')},
+    ]},
+  metreleptin:{eff:'dual', score:62, types:['macro','lipo'],
+    pw:'LEPRb–JAK2–STAT3 (렙틴 동등)',
+    sum:'렙틴 유사체로서 오토파지 조절 프로파일은 네이티브 렙틴에 준함(세포특이적·양방향). 직접 오토파지 데이터는 렙틴 문헌에서 추론.',
+    refs:[
+      {t:'렙틴의 지방세포 오토파지 촉진 (유사체에 준용)', c:'J Cell Physiol 2019', u:PM(30676227)},
+    ]},
+  ob3:{eff:'ind2', score:40, types:['macro'],
+    pw:'LEPR 부분작용 → STAT3/AMPK (추론)',
+    sum:'렙틴 작용 펩타이드로서 LEPR–STAT3·AMPK 축을 경유한 오토파지 조절이 추론되나, 펩타이드 자체의 직접 오토파지 데이터는 부족. 축 수준 근거로 평가.',
+    refs:[]},
+  lmp:{eff:'ind2', score:38, types:['macro'],
+    pw:'LEPR 결합 설계 → STAT3 축 (추론)',
+    sum:'설계 펩타이드로 직접 오토파지 데이터 없음. 활성 복합체 형성 시 LEPR–STAT3–오토파지 축 관여가 추론됨.',
+    refs:[]},
+  vhh:{eff:'ind2', score:46, types:['macro','mito'],
+    pw:'LEPR 강제 이량체화 → JAK2–STAT3 → 오토파지 축 (추론)',
+    sum:'이중파라토프 작용제는 활성 STAT3 신호를 정밀 유도 → 하류 오토파지(미토파지 포함) 조절이 기전적으로 기대됨. 직접 데이터는 전임상 검증 필요.',
+    refs:[]},
+  minibinder:{eff:'ind2', score:40, types:['macro'],
+    pw:'de novo LEPR 작용 → STAT3 축 (추론)',
+    sum:'설계 미니바인더로 직접 오토파지 데이터 없음. 결합·작용 검증 후 STAT3–오토파지 축 평가 필요.',
+    refs:[]},
+  macrocycle:{eff:'ind2', score:34, types:['macro'],
+    pw:'LEPR 핫스팟 결합 (추론)',
+    sum:'작용 방향 자체가 미정이라 오토파지 영향도 미확정. 결합·작용 검증이 선행.',
+    refs:[]},
+  smallmol:{eff:'ind2', score:34, types:['macro'],
+    pw:'알로스테릭 PAM 가설 (추론)',
+    sum:'가설적 히트로 오토파지 데이터 없음. PAM 활성 확인 후 하류 축 평가.',
+    refs:[]},
+  celastrol:{eff:'ind', score:66, types:['mito'],
+    pw:'Nur77/p62 매개 미토파지 · ER 스트레스 완화',
+    sum:'셀라스트롤은 Nur77/p62 매개 미토파지를 촉진해 대사 염증을 개선한다고 보고. 동시에 PERK/ER 스트레스 완화로 렙틴 감수성을 회복(렙틴 결핍·수용체 결핍 모델에서는 무효 → 렙틴 의존).',
+    refs:[
+      {t:'셀라스트롤이 과렙틴혈증 비만 마우스에서 렙틴 감수성을 회복시켜 체중 감소 (ob/ob·db/db에서는 무효 → 렙틴 의존)', c:'Liu J et al., Cell 2015', u:PM(26000480)},
+    ]},
+  withaferin:{eff:'dual', score:58, types:['macro'],
+    pw:'NF-κB/mTOR 억제 ↔ 오토파지 플럭스 차단 (맥락 의존)',
+    sum:'위타페린 A는 맥락에 따라 상반: NF-κB/mTOR 억제로 LC3 기반 오토파지를 유도한다는 보고와, 리소좀 단백분해·플럭스를 차단한다는 보고가 공존. 전립선 모델에서는 GABARAPL1 매개 세포보호성 오토파지로 보고.',
+    refs:[
+      {t:'위타페린 A 유도 오토파지는 GABARAPL1 매개의 세포보호성 (암세포)', c:'Hahm ER & Singh SV, 2020', u:PM(32743846)},
+    ]},
+
+  /* ---- 화장품 전성분 ---- */
+  ginseng:{eff:'ind', score:68, types:['mito'],
+    pw:'PINK1–Parkin 미토파지 (맥락 의존)',
+    sum:'진세노사이드 Rg1은 알츠하이머 모델에서 PINK1–Parkin 미토파지를 회복(LC3-II↑, p62↓, PINK1/Parkin↑). 단, 뇌허혈 모델에서는 미토파고솜–리소좀 융합 차단으로 억제한다는 상반 보고도 있어 맥락 의존성 유의.',
+    refs:[
+      {t:'Rg1이 PINK1–Parkin 경로로 미토파지를 회복해 AD 모델 기억력 개선', c:'J Ginseng Res 2023', u:'https://doaj.org/article/3b08fe5918f2466bb9101fef0e738bb9'},
+      {t:'(상반) Rg1이 미토파고솜–리소좀 융합을 차단해 미토파지를 저해 (뇌허혈)', c:'Cell Proliferation 2026', u:PMC('PMC12774623')},
+    ]},
+  centella:{eff:'ind', score:64, types:['macro'],
+    pw:'산화스트레스 하 오토파지 활성화 (LC3-II↑)',
+    sum:'마데카소사이드가 H₂O₂ 산화스트레스를 받은 사람 멜라노사이트에서 오토파지를 활성화(LC3-II/LC3-I↑, AO 염색)해 미토콘드리아 손상을 경감 — 피부세포 직접 근거.',
+    refs:[
+      {t:'마데카소사이드가 사람 멜라노사이트에서 산화스트레스 유발 오토파지를 활성화 (LC3-II↑)', c:'Oncotarget 2017', u:PMC('PMC5584231')},
+    ]},
+  fucoxanthin:{eff:'ind', score:70, types:['macro','mito'],
+    pw:'AMPK → mTOR 억제 → ULK1 (오토파지 플럭스↑)',
+    sum:'푸코잔틴이 산화스트레스 간세포에서 AMPK를 활성화해 LC3-II·beclin-1↑, mTOR 인산화↓로 보호성 오토파지를 유도. AD 모델에서는 AMPK/mTOR 의존 오토파지 플럭스↑ 및 페롭토시스 억제.',
+    refs:[
+      {t:'푸코잔틴이 AMPK 경로로 오토파지를 유도해 간세포를 산화손상에서 보호 (compound C로 차단)', c:'Jang EJ et al., BMC Complement Altern Med 2018', u:PMC('PMC5859639')},
+    ]},
+  ghkcu:{eff:'ind2', score:42, types:['ups'],
+    pw:'UPS(프로테아좀) 유전자 발현 조절 (오토파지는 간접)',
+    sum:'GHK-Cu는 Connectivity Map 분석에서 유비퀴틴–프로테아좀계(UPS) 유전자 다수를 상향(41개 상향/1개 하향)해 "세포 청소"를 촉진한다고 보고. 오토파지 자체의 직접 근거는 제한적이며 UPS/재생 경로 중심.',
+    refs:[
+      {t:'GHK가 UPS 유전자 다수를 상향 조절해 세포 청소·재생 경로를 활성화 (전사체 분석)', c:'Pickart & Margolina, Int J Mol Sci 2018', u:PM(29986520)},
+    ]},
+  ashwa:{eff:'dual', score:52, types:['macro'],
+    pw:'위타페린 A — NF-κB/mTOR ↔ 플럭스 차단 (맥락 의존)',
+    sum:'아슈와간다의 주요 위타노라이드 위타페린 A의 오토파지 작용은 맥락 의존(유도/플럭스 차단 공존). 화장품 추출물 수준에서는 표준화·방향 검증 필요.',
+    refs:[
+      {t:'위타페린 A 유도 오토파지는 GABARAPL1 매개 세포보호성', c:'Hahm ER & Singh SV, 2020', u:PM(32743846)},
+    ]},
+  berberine:{eff:'ind', score:72, types:['mito'],
+    pw:'AMPK → PINK1 매개 미토파지',
+    sum:'베르베린이 AMPK 활성화를 통해 여러 사람 세포에서 미토파지를 유도(compound C로 소실, PINK1-KO 섬유아세포 미토콘드리아 기능 회복). 심근세포에서도 AMPK 매개 미토파지·플럭스 회복.',
+    refs:[
+      {t:'베르베린이 AMPK 의존적으로 미토파지를 유도하고 미토콘드리아 기능 개선 (PINK1-KO MEF)', c:'Int J Mol Sci 2024', u:PM(38203389)},
+      {t:'베르베린이 AMPK 활성화로 심근세포 미토파지·오토파지 플럭스 회복', c:'2018', u:PMC('PMC6178920')},
+    ]},
+  resveratrol:{eff:'ind', score:82, types:['macro','mito'],
+    pw:'AMPK · SIRT1 → mTOR 억제 → ULK1 / 미토파지',
+    sum:'레스베라트롤은 대표적 오토파지 유도 폴리페놀. AMPK–SIRT1 축과 mTOR–ULK1 억제로 오토파지를 촉진하며, SIRT1/PI3K-AKT-mTOR 경유 미토파지도 보고. (단 SIRT1 비의존 보고도 있어 농도·모델 의존.)',
+    refs:[
+      {t:'레스베라트롤이 AMPK–SIRT1 축으로 오토파지를 유도 (신경세포, 낙다운으로 LC3-II↓)', c:'2013', u:PMC('PMC3699815')},
+      {t:'레스베라트롤이 mTOR를 ATP-경쟁적으로 억제해 ULK1 경유 오토파지 유도', c:'2016', u:PMC('PMC4763238')},
+      {t:'레스베라트롤이 SIRT1·PI3K/AKT/mTOR 경유로 미토파지 촉진 (골다공증 랫)', c:'Sci Rep 2019', u:PMC('PMC6895060')},
+    ]},
+  caffeine:{eff:'ind', score:84, types:['macro','lipo'],
+    pw:'PI3K/Akt/mTOR/p70S6K 억제 (p62↓) · 간 리포파지',
+    sum:'카페인은 잘 확립된 오토파지 유도제. PI3K/Akt/mTOR/p70S6K 억제로 오토파지를 증강(p62↓, SH-SY5Y·HeLa). 간에서는 오토파지-리소좀 경로(리포파지)로 지질 대사를 촉진.',
+    refs:[
+      {t:'카페인이 PI3K/Akt/mTOR/p70S6K 억제로 오토파지를 증강 (p62 감소)', c:'Autophagy 2011', u:PM(21081844)},
+      {t:'카페인이 간에서 오토파지-리소좀 경로(리포파지)로 지질 대사를 촉진', c:'Hepatology 2014', u:PM(23929677)},
+    ]},
+  genistein:{eff:'ind', score:54, types:['macro'],
+    pw:'Akt/mTOR 탈인산화 → 오토파지 (맥락·농도 의존)',
+    sum:'제니스테인은 10 µM 이상에서 난소암 세포 오토파지를 유도하고, 병용 시 Akt/mTOR 탈인산화를 통한 오토파지 증강이 보고됨. 티로신키나제·Akt 조절이 혼재하여 방향은 농도·맥락 의존.',
+    refs:[
+      {t:'제니스테인이 (I3C 병용) mTOR 탈인산화를 통해 오토파지를 유도 (대장암)', c:'2009', u:PMC('PMC2784428')},
+    ]},
+  astragalus:{eff:'ind', score:60, types:['macro','mito'],
+    pw:'AMPK/mTOR · Akt/mTOR 오토파지 · Parkin 미토파지',
+    sum:'아스트라갈로사이드 IV가 당뇨 간손상에서 AMPK/mTOR 매개 오토파지를 촉진하고, 지방간 세포에서는 Akt/mTOR 억제로 오토파지를 증강. 혈관 노화 모델에서는 Parkin 매개 미토파지로 세포노화 완화.',
+    refs:[
+      {t:'아스트라갈로사이드 IV가 Akt/mTOR 억제로 오토파지를 촉진해 세포 지질 축적 개선', c:'2024', u:PMC('PMC11030007')},
+      {t:'아스트라갈로사이드 IV의 오토파지 조절 기전 리뷰 (AMPK/mTOR 등)', c:'리뷰 2022', u:PMC('PMC9561601')},
+    ]},
+  ursolic:{eff:'ind', score:56, types:['macro','mito'],
+    pw:'AMPK/PGC-1α (미토콘드리아 생합성) · 오토파지',
+    sum:'우르솔산이 근육세포에서 미토콘드리아 ROS→AMPK/PGC-1α 축을 활성화해 미토콘드리아 질 관리·생합성을 촉진. 암세포에서는 AMPK 매개 오토파지도 보고. 피부/두피 직접 데이터는 추가 검증 필요.',
+    refs:[
+      {t:'우르솔산이 AMPK/PGC-1α 경로를 활성화해 미토콘드리아 기능·지구력 향상 (C2C12·마우스)', c:'Food Funct 2017', u:'https://pubs.rsc.org/en/content/articlehtml/2017/fo/c7fo00127d'},
+    ]},
+  niacinamide:{eff:'ind', score:76, types:['mito','macro'],
+    pw:'NAD⁺ → SIRT1 · ULK1/DCT-1 매개 미토파지',
+    sum:'나이아신아마이드(NAD⁺ 전구체)는 NAD⁺/SIRT1 및 ULK1 경로로 미토파지를 촉진. NAD⁺ 보충이 미토파지를 회복해 노화를 지연(베르너 증후군 모델)하고, 노화 사람 진피 섬유아세포의 미토파지를 회복(mt-Keima↑) — 피부 노화 관련 직접 근거.',
+    refs:[
+      {t:'NAD⁺ 보충이 DCT-1/ULK-1 의존 미토파지를 회복해 가속노화를 완화 (베르너 모델)', c:'Fang EF et al., Nat Commun 2019', u:PM(31754102)},
+      {t:'나이아신아마이드가 NAD⁺/SIRT1을 통해 오토파지 플럭스를 조절', c:'J Biol Chem 2012', u:PMC('PMC3365962')},
+    ]},
+  adenosine:{eff:'ind2', score:44, types:['macro'],
+    pw:'AMPK → mTOR 억제 → ULK1 (맥락·수용체 의존)',
+    sum:'아데노신(및 유사체)이 일부 모델에서 AMPK–mTOR–ULK1 축으로 오토파지를 유도하나, 췌장 β세포에서는 AMPK/mTOR 비의존·A1 수용체 경유로 보고되는 등 맥락·농도·수용체 의존. 화장품 주름 기능성과는 별개 경로.',
+    refs:[
+      {t:'아데노신이 AMPK/mTOR/ULK1 축으로 오토파지를 조절 (HepG2)', c:'2019', u:PMC('PMC6313051')},
+    ]},
+  egcg:{eff:'ind', score:80, types:['macro','lipo'],
+    pw:'AMPK(CaMKKβ) → 오토파지 · 간 리포파지  ⚠ STAT3는 억제',
+    sum:'EGCG는 강력한 오토파지 유도제 — AMPK 경유로 간세포 오토파지·지질 제거(리포파지)를 촉진하고 ER 스트레스 하 mTOR-AMPK 균형을 조절. ⚠ 단, 다수 맥락에서 JAK2/STAT3를 억제 → "오토파지 유도"와 "STAT3 활성화" 목표가 상충하는 대표 사례.',
+    refs:[
+      {t:'EGCG가 간 오토파지를 자극해 지질을 제거 (AMPK 인산화↑, siAMPK로 소실)', c:'PLoS ONE 2014', u:PMC('PMC3906112')},
+      {t:'EGCG가 ER 스트레스 하 mTOR-AMPK 균형을 조절해 오토파지 의존 생존을 촉진', c:'2018', u:PMC('PMC5831959')},
+    ]},
+  baicalin:{eff:'ind', score:66, types:['macro','mito'],
+    pw:'AMPK → mTOR 억제 (피부 섬유아세포) · Parkin/TBK1 미토파지  ⚠ STAT3는 억제',
+    sum:'바이칼린/바이칼레인이 UVB 노출 사람 피부 섬유아세포에서 AMPK 활성화→mTOR 억제로 오토파지를 유도(광노화 보호). 바이칼레인은 Parkin/TBK1 전위로 미토파지 유발. ⚠ 단 JAK/STAT를 억제하므로 STAT3 활성화 목표와는 역방향.',
+    refs:[
+      {t:'바이칼린이 UVB 피부 섬유아세포에서 AMPK→mTOR 억제로 오토파지를 유도 (compound C로 역전)', c:'2020', u:PM(32099326)},
+      {t:'바이칼레인이 Parkin·TBK1 미토콘드리아 전위로 미토파지를 유발', c:'2022', u:PM(35406696)},
+    ]},
+  honokiol:{eff:'ind', score:72, types:['lipo','mito'],
+    pw:'SIRT3–AMPK 매개 리포파지 · 미토파지  ⚠ STAT3는 억제',
+    sum:'호노키올이 SIRT3–AMPK 축으로 간세포 지질방울 리포파지를 촉진(SIRT3 낙다운으로 차단)하고, AD·추간판 모델에서 SIRT3 의존 미토파지를 유발. ⚠ 단 STAT3 억제 경향 → STAT3 활성화 목표와는 상충.',
+    refs:[
+      {t:'호노키올이 SIRT3–AMPK 매개 리포파지를 활성화해 간세포 지질독성 완화', c:'Chin Med 2021', u:PMC('PMC8579168')},
+      {t:'호노키올이 SIRT3 매개 미토파지를 활성화해 AD 해마 신경손상 완화', c:'CNS Neurosci Ther 2024', u:PMC('PMC11298204')},
+    ]},
+};
+CANDS.forEach(c=>{ c.auto = AUTO[c.id] || {eff:'ind2', score:30, types:['macro'], pw:'데이터 미확보', sum:'오토파지 관련 직접 문헌 근거 미확보.', refs:[]}; });
+
 /* ===================== state ===================== */
 let W = {...DEFAULT_W};
 let activeMods = new Set();
 let activeConf = new Set();
 let activeDir = new Set();
+let activeAuto = new Set();   // 선택적 오토파지 유형 필터
 let activeLib = 'all';
 let query = '';
 let sortKey = 'composite';
@@ -801,6 +1045,15 @@ function renderFilters(){
   document.getElementById('dirFilter').querySelectorAll('.chip').forEach(ch=>{
     ch.onclick=()=>{ toggle(activeDir, ch.dataset.d); ch.classList.toggle('on'); render(); };
   });
+  // 선택적 오토파지 필터
+  document.getElementById('autoFilter').innerHTML = Object.entries(AUTOTYPES).map(([k,v])=>
+    `<span class="chip" data-a="${k}"><span style="color:${v.color}">●</span> ${v.label}</span>`).join('');
+  document.getElementById('autoFilter').querySelectorAll('.chip').forEach(ch=>{
+    ch.onclick=()=>{ toggle(activeAuto, ch.dataset.a); ch.classList.toggle('on'); render(); };
+  });
+  // 축 레퍼런스 (크로스토크 배너)
+  document.getElementById('axisRefs').innerHTML = AXIS_REFS.map(r=>
+    `<a class="axisref" href="${r.u}" target="_blank" rel="noopener">📄 ${r.c} ↗</a>`).join('');
   // 라이브러리 토글
   const lt=document.getElementById('libToggle');
   lt.innerHTML = Object.entries(LIBS).map(([k,v])=>
@@ -852,6 +1105,7 @@ function visible(){
     if(activeMods.size && !activeMods.has(c.mod)) return false;
     if(activeConf.size && !activeConf.has(c.conf)) return false;
     if(activeDir.size && !activeDir.has(c.dir)) return false;
+    if(activeAuto.size && !c.auto.types.some(t=>activeAuto.has(t))) return false;
     if(query){
       const hay=(c.name+' '+c.mod+' '+c.mech+' '+c.target+' '+c.readout).toLowerCase();
       if(!hay.includes(query)) return false;
@@ -859,7 +1113,11 @@ function visible(){
     return true;
   });
   list.forEach(c=>c._comp=composite(c));
-  list.sort((a,b)=> sortKey==='composite' ? b._comp-a._comp : b.s[sortKey]-a.s[sortKey]);
+  list.sort((a,b)=>{
+    if(sortKey==='composite') return b._comp-a._comp;
+    if(sortKey==='autophagy') return b.auto.score-a.auto.score;
+    return b.s[sortKey]-a.s[sortKey];
+  });
   return list;
 }
 function miniBars(c){
@@ -893,6 +1151,11 @@ function render(){
       <div class="cbody">
         <div class="radar">${radar(c)}</div>
         <div class="barset">${miniBars(c)}</div>
+      </div>
+      <div class="autoline">
+        <span class="autoeff" style="color:${AUTOEFF[c.auto.eff].color}">${AUTOEFF[c.auto.eff].ic} ${AUTOEFF[c.auto.eff].label}</span>
+        <span class="autotypes">${c.auto.types.map(t=>`<span class="atchip" style="color:${AUTOTYPES[t].color};border-color:${AUTOTYPES[t].color}44">${AUTOTYPES[t].label}</span>`).join('')}</span>
+        ${c.auto.refs.length?`<span class="refn">📄 ${c.auto.refs.length}</span>`:''}
       </div>
       <div class="cfoot">
         <span>${c.readout}</span>
@@ -959,6 +1222,26 @@ function openDrawer(id){
       <ul class="evlist">
         ${c.ev.map(([t,txt])=>`<li><span class="ic ${t}">${t==='pos'?'✓':t==='neg'?'!':'·'}</span><span>${txt}</span></li>`).join('')}
       </ul>
+    </div>
+    <div class="sec autosec">
+      <h5>🧬 오토파지 / 선택적 오토파지 — 문헌 근거</h5>
+      <div class="autohdr">
+        <span class="autoeff big" style="color:${AUTOEFF[c.auto.eff].color};border-color:${AUTOEFF[c.auto.eff].color}55;background:${AUTOEFF[c.auto.eff].color}14">${AUTOEFF[c.auto.eff].ic} ${AUTOEFF[c.auto.eff].label}</span>
+        ${c.auto.types.map(t=>`<span class="atchip big" style="color:${AUTOTYPES[t].color};border-color:${AUTOTYPES[t].color}55;background:${AUTOTYPES[t].color}14">${AUTOTYPES[t].label} · ${AUTOTYPES[t].en}</span>`).join('')}
+        <span class="autoscore">근거강도 <b>${c.auto.score}</b>/100</span>
+      </div>
+      <div class="kv" style="margin:10px 0 12px">
+        <div class="k" style="flex:1"><b>주요 경로</b><span>${c.auto.pw}</span></div>
+      </div>
+      <p>${c.auto.sum}</p>
+      ${c.auto.refs.length?`
+      <div class="reflist">
+        <div class="reflab">인용 문헌 (${c.auto.refs.length})</div>
+        ${c.auto.refs.map((r,n)=>`<a class="refitem" href="${r.u}" target="_blank" rel="noopener">
+          <span class="rnum">${n+1}</span>
+          <span class="rtext"><span class="rt">${r.t}</span><span class="rc">${r.c} ↗</span></span>
+        </a>`).join('')}
+      </div>`:`<div class="reflist"><div class="reflab" style="color:var(--mut2)">직접 문헌 근거 미확보 — LEPR–STAT3–오토파지 축 수준에서 추론. 상단 축 레퍼런스 및 전임상 검증 참조.</div></div>`}
     </div>
     <div class="sec">
       <h5>개발성 노트</h5>
