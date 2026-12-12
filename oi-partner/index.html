@@ -2182,7 +2182,7 @@ function renderProcessBar() {
 /* ---------- 홈: 성공방정식 ---------- */
 /* =========================================================
    임원 브리핑(초기 화면) — 큰 그림·추천 라인업·투자/리턴·리스크·의사결정
-   금액은 견적 전 가정치(억 원). 화면에서 고치면 state.ui.xbBud에 저장됩니다.
+   투자 금액은 견적 후 확정 — 화면에는 항목만 표시합니다.
    ========================================================= */
 const XB = {
   moves: [
@@ -2211,35 +2211,31 @@ const XB = {
     { id: 'db-us-dfisher', role: '임상 · 광노화·색소', why: '색소 생물학 세계적 권위자, MGH 피부과장. 세브란스 이주희 교수와 공동연구 이력', get: '광노화·톤 개선 원료의 기전·임상' }
   ],
   bud: [
-    { k: 'h1a', hz: 'H1', name: '국내 연결 창구 교수 자문(3명)', v: 0.3 },
-    { k: 'h1b', hz: 'H1', name: '해외 석학 연구 기부(Gift) 2건', v: 3.0 },
-    { k: 'h1c', hz: 'H1', name: '과학자문단(SAB) 자문료 3명', v: 0.9 },
-    { k: 'h1d', hz: 'H1', name: '서울 Skin Longevity 심포지엄 1회', v: 1.5 },
-    { k: 'h2a', hz: 'H2', name: '기전 공동연구(SRA) 2건 · 연간', v: 8.0 },
-    { k: 'h2b', hz: 'H2', name: '인체적용 시험(CTA) 1건', v: 5.0 },
-    { k: 'h2c', hz: 'H2', name: '피부 노화 시계 측정 도입', v: 2.0 },
-    { k: 'h3a', hz: 'H3', name: '펠로우십(연 2명)', v: 2.0 },
-    { k: 'h3b', hz: 'H3', name: '공동 연구 거점 운영(연)', v: 10.0 }
+    { k: 'h1a', hz: 'H1', name: '국내 연결 창구 교수 자문(3명)' },
+    { k: 'h1b', hz: 'H1', name: '해외 석학 연구 기부(Gift) 2건' },
+    { k: 'h1c', hz: 'H1', name: '과학자문단(SAB) 자문료 3명' },
+    { k: 'h1d', hz: 'H1', name: '서울 Skin Longevity 심포지엄 1회' },
+    { k: 'h2a', hz: 'H2', name: '기전 공동연구(SRA) 2건 · 연간' },
+    { k: 'h2b', hz: 'H2', name: '인체적용 시험(CTA) 1건' },
+    { k: 'h2c', hz: 'H2', name: '피부 노화 시계 측정 도입' },
+    { k: 'h3a', hz: 'H3', name: '펠로우십(연 2명)' },
+    { k: 'h3b', hz: 'H3', name: '공동 연구 거점 운영(연)' }
   ],
   ret: [['논문·학회', '피어리뷰 논문 3편+, SID·AAD 발표 2회'], ['원료·클레임', '기전 근거 원료 1~2개, 측정 기반 효능 클레임'], ['제품', 'Skin Longevity 히어로 제품 1개'], ['권위', '석학 자문단 5~7인, 국제 심포지엄 정례화']],
   risks: [
     ['경쟁사 종속', '핵심 석학이 경쟁사와 독점 관계일 수 있음', '논문 이해상충 공시·보도로 사전 등급화(상·중·하). “상” 등급은 비독점 강연으로만 한정'],
     ['평판', '대중 스타 석학의 과장 주장 논란', '학술형 석학 중심으로 구성, 제품 클레임은 인체적용 결과로만'],
     ['IP 귀속', '공동연구 결과물의 권리', 'SRA는 대학 소유 + 당사 라이선스 우선권, 측정 데이터는 공동 활용으로 계약'],
-    ['성과 지연', '기초 연구는 결과까지 오래 걸림', '단계별 Go/No-go. 이번엔 H1(12개월) 예산만 승인'],
+    ['성과 지연', '기초 연구는 결과까지 오래 걸림', '단계별 Go/No-go. 이번엔 H1(12개월) 항목만 승인'],
     ['접근 실패', '해외 석학이 응답하지 않을 수 있음', '국내 핵심 연구자·연결 창구 교수 경유로 소개받기. 대체 후보 DB 160명 이상 확보']
   ]
 };
-function xbBud() { const o = state.ui.xbBud || {}; return XB.bud.map(b => ({ ...b, v: Number.isFinite(o[b.k]) ? o[b.k] : b.v })); }
-function xbSum(hz) { return xbBud().filter(b => !hz || b.hz === hz).reduce((a, b) => a + b.v, 0); }
-const xbFmt = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+const xbBud = () => XB.bud;
 function execBrief() {
   const ov = CANDIDATE_DB.filter(e => e.type === '해외교수').length, deep = Object.keys(PROFILES).length;
   const team = XB.team.map(t => ({ ...t, e: DB_BY_ID.get(t.id) })).filter(t => t.e);
   const warm = team.filter(t => KEY_BY_DB.has(t.id) || GATE_BY_DB.has(t.id)).length;
   const pathOf = id => { const k = (KEY_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])}, 핵심 4인)`), g = (GATE_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])})`); const all = [...k, ...g]; return all.length ? '연결 경로: ' + all.join(' · ') : '연결 경로: 국내 창구 없음 — 학회·직접 컨택'; };
-  const H = { H1: xbSum('H1'), H2: xbSum('H2'), H3: xbSum('H3') }, tot = H.H1 + H.H2 + H.H3, mx = Math.max(H.H1, H.H2, H.H3) || 1;
-  const bud = xbBud();
   return `
   <div class="xb-hero">
     <div class="xb-eyebrow">EXECUTIVE BRIEF · SKIN LONGEVITY 석학 파트너십</div>
@@ -2247,7 +2243,7 @@ function execBrief() {
     <p class="xb-lede">에스티로더·로레알·아모레퍼시픽·시세이도는 이미 해외 석학·대학과 피부 노화 연구를 묶고 있습니다. 당사는 국내 교수 연결 창구를 통해 검증된 해외 석학과 손잡고, <b>기전 발견 → 측정·검증 → 제품 → 브랜드 권위</b>를 3단계로 쌓습니다.</p>
     <div class="xb-ask">
       <div><b>${team.length}명</b><small>1차 접촉 석학 — 이 중 ${warm}명은 국내 교수 연결 경로 확보</small></div>
-      <div><b>${xbFmt(H.H1)}억 원</b><small>오늘 승인 요청: 1단계(12개월) 예산 · 가정치</small></div>
+      <div><b>${deep}명</b><small>심층 검증한 석학 — 논문·이해상충 공시까지 대조</small></div>
       <div><b>36개월</b><small>3단계 로드맵 · 단계마다 Go/No-go로 투자 통제</small></div>
     </div>
     <nav class="xb-nav" aria-label="브리핑 목차"><a href="#xb-why">왜 지금</a><a href="#xb-big">큰 그림</a><a href="#xb-road">로드맵</a><a href="#xb-team">추천 석학</a><a href="#xb-money">투자·리턴</a><a href="#xb-risk">리스크</a><a href="#xb-ask">의사결정</a></nav>
@@ -2276,7 +2272,7 @@ function execBrief() {
   <div class="card xb-sec" id="xb-road">
     <div class="xb-q">03 · 로드맵</div>
     <div class="sec-h"><h2>3단계로 나눠, 단계마다 확인하고 다음 투자를 결정합니다</h2></div>
-    <div class="xb-hz">${XB.horizons.map(z => `<div class="xb-h"><span class="when">${h(z.k)} · ${h(z.when)}</span><h3>${h(z.t)}</h3><dl><dt>활동</dt><dd>${h(z.act)}</dd><dt>산출물</dt><dd>${h(z.out)}</dd><dt>예산</dt><dd><b>${xbFmt(H[z.k])}억 원</b> (가정)</dd></dl><div class="gate"><b>Go/No-go</b> · ${h(z.gate)}</div></div>`).join('')}</div>
+    <div class="xb-hz">${XB.horizons.map(z => `<div class="xb-h"><span class="when">${h(z.k)} · ${h(z.when)}</span><h3>${h(z.t)}</h3><dl><dt>활동</dt><dd>${h(z.act)}</dd><dt>산출물</dt><dd>${h(z.out)}</dd><dt>투자 항목</dt><dd>${h(xbBud().filter(b => b.hz === z.k).map(b => b.name).join(' · '))}</dd></dl><div class="gate"><b>Go/No-go</b> · ${h(z.gate)}</div></div>`).join('')}</div>
   </div>
 
   <div class="card xb-sec" id="xb-team">
@@ -2289,16 +2285,12 @@ function execBrief() {
 
   <div class="card xb-sec" id="xb-money">
     <div class="xb-q">05 · 투자와 리턴</div>
-    <div class="sec-h"><h2>3년 ${xbFmt(tot)}억 원, 이번 승인은 1단계 ${xbFmt(H.H1)}억 원</h2></div>
-    <p class="sec-sub">아래 금액은 견적 전 업계 통상 범위로 넣은 <b>가정치</b>입니다. 칸을 고치면 합계와 위 숫자가 바로 바뀌고, 이 브라우저에 저장됩니다.</p>
+    <div class="sec-h"><h2>단계별로 무엇에 투자하고, 무엇을 얻는가</h2></div>
+    <p class="sec-sub">이번 승인은 1단계 항목에 한정합니다.</p>
     <div class="xb-money">
-      <div class="table-wrap"><table class="xb-bud"><thead><tr><th>단계</th><th>항목</th><th class="num">억 원</th></tr></thead><tbody>
-        ${['H1', 'H2', 'H3'].map(z => bud.filter(b => b.hz === z).map(b => `<tr><td class="hz">${z}</td><td>${h(b.name)}</td><td class="num"><input type="number" min="0" step="0.1" inputmode="decimal" data-xbud="${b.k}" value="${b.v}" aria-label="${h(b.name)} 금액(억 원)"></td></tr>`).join('') + `<tr class="sub"><td>${z}</td><td>소계</td><td class="num">${xbFmt(H[z])}</td></tr>`).join('')}
-        <tr class="sub"><td></td><td>3년 합계</td><td class="num">${xbFmt(tot)}</td></tr>
-      </tbody></table></div>
+      <div class="xb-hz" style="grid-template-columns:minmax(0,1fr)">${['H1', 'H2', 'H3'].map(z => `<div class="xb-h"><span class="when">${z} · ${h(XB.horizons.find(x => x.k === z).when)}</span><h3>${h(XB.horizons.find(x => x.k === z).t)}</h3><ul style="margin:0;padding-left:18px;font-size:13px">${xbBud().filter(b => b.hz === z).map(b => `<li>${h(b.name)}</li>`).join('')}</ul></div>`).join('')}</div>
       <div>
-        <div class="xb-bars">${['H1', 'H2', 'H3'].map(z => `<div class="xb-bar ${z.toLowerCase()}"><div class="t"><span>${z} ${h(XB.horizons.find(x => x.k === z).t)}</span><b>${xbFmt(H[z])}억</b></div><div class="tr"><div class="f" style="width:${(H[z] / mx * 100).toFixed(1)}%"></div></div></div>`).join('')}</div>
-        <h3 style="margin:18px 0 6px;font-size:14px">36개월 목표 성과(안)</h3>
+        <h3 style="margin:0 0 6px;font-size:14px">36개월 목표 성과(안)</h3>
         <div class="xb-ret">${XB.ret.map(r => `<div><b>${h(r[0])}</b>${h(r[1])}</div>`).join('')}</div>
         <p class="xb-note">재무 리턴(매출)은 히어로 제품 계획이 정해진 뒤 별도 산정합니다.</p>
       </div>
@@ -2315,10 +2307,10 @@ function execBrief() {
     <div class="xb-eyebrow">07 · 오늘 결정해 주실 것</div>
     <h2>1단계(12개월) 착수 승인</h2>
     <ol>
-      <li><b>예산 ${xbFmt(H.H1)}억 원</b> — 국내 창구 교수 자문, 연구 기부 2건, 자문단, 서울 심포지엄</li>
+      <li><b>1단계 투자 항목</b> — 국내 창구 교수 자문, 연구 기부 2건, 자문단, 서울 심포지엄</li>
       <li><b>1차 접촉 ${team.length}인</b> — 국내 연결 경로가 있는 석학부터 순서대로</li>
       <li><b>전담 TF</b> — R&D·브랜드 담당 각 1명, 법무(계약·COI) 지원</li>
-      <li><b>12개월 뒤 재보고</b> — 공동연구 합의 2건 이상이면 2단계(${xbFmt(H.H2)}억 원) 상정</li>
+      <li><b>12개월 뒤 재보고</b> — 공동연구 합의 2건 이상이면 2단계 상정</li>
     </ol>
     <div class="hero-cta"><button data-go="report">선정 근거 리포트</button><button class="ghost" data-go="profile">교수 프로필 20인</button><button class="ghost" data-go="cands">후보 DB ${CANDIDATE_DB.length}명</button></div>
   </div>`;
@@ -4487,7 +4479,6 @@ function bind() {
   document.addEventListener('click', ev => { const a = ev.target.closest('.xb-nav a'); if (!a) return; ev.preventDefault(); const el = document.querySelector(a.getAttribute('href')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   document.addEventListener('change', ev => {
     const t = ev.target;
-    if (t.dataset.xbud) { const v = Number(t.value); state.ui.xbBud = Object.assign({}, state.ui.xbBud || {}); if (Number.isFinite(v) && v >= 0) state.ui.xbBud[t.dataset.xbud] = v; else delete state.ui.xbBud[t.dataset.xbud]; save(); renderHome(); return; }
     if (t.id === 'repExtra') { state.ui.reportExtra = t.checked; save(); renderReport(); }
     else if (t.dataset.prog) { const id = state.ui.selectedId; state.progress[id] = state.progress[id] || {}; if (t.checked) state.progress[id][t.dataset.prog] = today(); else delete state.progress[id][t.dataset.prog]; save(); renderDetail(); }
     else if (t.dataset.pinf) {
