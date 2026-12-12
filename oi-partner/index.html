@@ -460,6 +460,11 @@ ul.plain{margin:2px 0;padding-left:16px;font-size:12px}
 .key4-kr{padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:6px}
 .key4-col ul{list-style:none;margin:0;padding:0}.key4-col li{padding:6px 0;border-bottom:1px dashed var(--border)}.key4-col li:last-child{border-bottom:0}
 .key4-col li.indb{background:var(--rose-bg);margin:2px -6px;padding:6px;border-radius:8px;border-bottom:0}.key4-col li.cur{outline:2px solid var(--accent)}
+.badge.gate{background:#fff7e6!important;color:#8a5300!important;border:1px solid #f3d19c!important;font-weight:700}
+.gate-use{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)}.gate-use.g{background:#fff7e6;border-color:#f3d19c;color:#8a5300}
+.pz-t.gate{background:#fff7e6;color:#8a5300}
+.pz-key.gate{background:#fff7e6;color:#5c3800;margin-top:8px}
+.pr-table td{vertical-align:top}
 .key4-note{font-size:11px;color:var(--warn-ink);background:var(--warn-bg);border-radius:6px;padding:2px 6px;margin-top:3px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline}
 .key4-hl{margin-top:10px;background:var(--rose-bg);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.6}
@@ -1521,7 +1526,7 @@ const CANDIDATE_DB = [
   { id: 'db-us-leungth', since: '2026-12d', via: 'KOL', mol: ['TRPA1@32859683', '카르노신산(로즈마리)@41129748', 'G-CSF@39306847'], name: 'Thomas H. Leung', type: '해외교수', affiliation: 'University of Pennsylvania 피부과', country: '미국', areas: ['skin', 'derma'],
     keywords: ['scarless regeneration', 'TRPA1 nociceptor', 'rosemary extract', 'skin repair'], links: ['https://pubmed.ncbi.nlm.nih.gov/32859683/', 'https://pubmed.ncbi.nlm.nih.gov/41129748/'],
     note: 'TRPA1 통각수용체 활성화로 성체 피부 재생(Sci Immunol 2020), 로즈마리 추출물의 카르노신산이 TRPA1로 피부 회복 촉진(JCI Insight 2025) — 화장품 소재로 바로 연결', d: { c1: 4, c2: 4, c3: 3, c7: 4 } },
-  { id: 'db-us-conboy', since: '2026-12d', via: 'KOL', mol: ['혈장 희석(전신 노화 인자)@33191466#세포 간 신호 변화', 'ALK5 억제+옥시토신@40536399#세포 간 신호 변화'], name: 'Irina M. Conboy', type: '해외교수', affiliation: 'UC Berkeley 생명공학과 / QB3', country: '미국', areas: ['skin'],
+  { id: 'db-us-conboy', since: '2026-12d', via: 'KOL', mol: ['혈장 희석(전신 노화 인자)@33191466#세포 간 신호 변화', 'ALK5 억제+옥시토신@40536399#세포 간 신호 변화'], name: 'Irina M. Conboy', type: '해외교수', affiliation: 'Generation Lab CSO (前 UC Berkeley 생명공학과, 2025년 말 퇴직)', country: '미국', areas: ['skin'],
     keywords: ['heterochronic parabiosis', 'plasma dilution', 'systemic rejuvenation'], links: ['https://pubmed.ncbi.nlm.nih.gov/15716955/', 'https://pubmed.ncbi.nlm.nih.gov/33191466/'],
     note: '젊은 혈액 환경이 늙은 줄기세포를 회춘(Nature 2005 공동 제1저자), 혈장 희석만으로 노화 지표 개선(2020~) — 전신 노화 신호 연구', d: { c1: 3, c2: 5, c3: 3, c7: 1 } },
   { id: 'db-us-kupper', since: '2026-12d', via: 'KOL', mol: ['조직상주 기억 T세포(TRM) 지질대사@28219080'], name: 'Thomas S. Kupper', type: '해외교수', affiliation: "Brigham and Women's Hospital / Harvard Medical School 피부과", country: '미국', areas: ['derma'],
@@ -1895,7 +1900,7 @@ function kolMatch(e, f) {
 }
 function kolBadges(e) {
   const k = kolOf(e); if (!k) return scalpBadge(e);
-  const b = [keyBadge(e), scalpBadge(e), degBadge(e)];
+  const b = [keyBadge(e), gateBadge(e), scalpBadge(e), degBadge(e)];
   if (k.tier) b.push(`<span class="badge elite t${k.tier}" title="${k.tier === 1 ? '아이비리그·스탠퍼드·UC버클리·UCLA(하버드 계열 병원 포함)' : '최상위 연구기관'}">${ELITE_LABEL[k.tier]}</span>`);
   if (k.has('eic')) b.push('<span class="badge kol" title="저널·교과서 편집장">편집장</span>');
   else if (k.has('ed')) b.push('<span class="badge kol" title="저널 부·섹션 에디터">에디터</span>');
@@ -1925,6 +1930,7 @@ function kolBlock(e, compact) {
    ========================================================= */
 // ④ 경쟁사 COI: 상 = 독점·핵심 자문(공개 자료로 확인한 것만 수동 지정), 중 = 경쟁 뷰티·더마 기업과 공동연구·연구비, 하 = 조사했으나 이슈 없음
 const COI_GRADE = {
+  'db-kr-chokh': { g: '중', co: '아모레퍼시픽', why: 'PNAS 2020 PDK1 피부 역노화 연구가 아모레퍼시픽 기술연구원과 산학 공동연구', src: ['https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=5631'] },
   'db-us-rahman': { g: '상', co: 'Estée Lauder', why: '에스티로더 Longevity Collective 창립 멤버·장기 파트너(2023~). 에스티로더가 스탠퍼드 장수센터 미용·문화 프로그램을 후원', src: ['https://www.esteelauder.com/skin-longevity/experts', 'https://insider.fitt.co/press-release/estee-lauder-announces-new-skin-longevity-initiative-the-next-frontier-of-beauty/'] },
   'db-sg-maier': { g: '상', co: "L'Oréal", why: "로레알–NUS 의대 스킨 롱지비티 공동연구소(2026). 연구 결과가 로레알 Longevity Integrative Science로 연결", src: ['https://www.loreal.com/en/singapore/press-releases/commitment/nus/', 'https://www.personalcareinsights.com/news/loreal-skin-longevity-aging.html'] },
 };
@@ -1978,7 +1984,7 @@ function warmIntro(e) {
 }
 // 팀 메모: 제안서 6·7번 장표 내용을 공개 자료로 확인해 보완
 const TEAM_NOTES = {
-  'db-us-conboy': { field: '전신 회춘·조직 재생(이종 혈액 교환, 혈장 희석)', why: '젊은 혈액 환경이 늙은 줄기세포를 되살린다는 회춘 연구의 원조(Nature 2005). 최근에는 혈장 희석·ALK5 억제+옥시토신으로 노화 지표를 되돌리는 전신 노화 신호 연구를 이끕니다.', how: '혈장 유래 노화 신호를 피부 섬유아세포·각질형성세포 모델로 옮겨 검증하는 과제를 제안합니다. 당사 스크리닝 플랫폼으로 노화 신호를 억제하는 원료를 찾는 구도입니다. 고려대 전옥희 교수(공저 3편)를 통해 Warm Intro.', contract: 'Gift → SRA', check: '제안서의 "GDF11"은 주로 하버드 Wagers·Rubin 그룹 연구로 알려져 있어 표현 확인 필요' },
+  'db-us-conboy': { field: '전신 회춘·조직 재생(이종 혈액 교환, 혈장 희석)', why: '젊은 혈액 환경이 늙은 줄기세포를 되살린다는 회춘 연구의 원조(Nature 2005). 최근에는 혈장 희석·ALK5 억제+옥시토신으로 노화 지표를 되돌리는 전신 노화 신호 연구를 이끕니다.', how: '혈장 유래 노화 신호를 피부 섬유아세포·각질형성세포 모델로 옮겨 검증하는 과제를 제안합니다. 당사 스크리닝 플랫폼으로 노화 신호를 억제하는 원료를 찾는 구도입니다. 고려대 전옥희 교수(공저 3편, GBF 2025 같은 포럼 연사)를 통해 Warm Intro. 2025년 말 대학을 떠나 Generation Lab CSO로 전업했으므로 대학 기부·SRA는 Michael Conboy 연구실(UC Berkeley)로, 자문은 Generation Lab과 기업 간 계약으로 나눠 설계합니다.', contract: '자문(기업 간) + Berkeley 연구실 SRA', check: '제안서의 "GDF11"은 주로 하버드 Wagers·Rubin 그룹 연구로 알려져 있어 표현 확인 필요' },
   'db-us-sinclair': { field: '후성유전 리셋·NAD+·서투인', why: '노화의 정보 이론(후성유전 정보 상실, Cell 2023)과 OSK 부분 재프로그래밍(Nature 2020)을 제시했습니다. 『Lifespan』 저자로 대중 영향력이 최상위여서 PhD이지만 스피커형 자산입니다.', how: '피부 후성유전 시계로 원료 효능을 측정하는 공동연구에 론칭 심포지엄 기조연설을 더합니다. 노화 바이오 기업을 다수 창업했으므로 독점 조항과 평판 리스크를 먼저 점검합니다.', contract: 'Gift/SRA + 연사 계약', check: '일부 주장에 대한 학계 비판 — 평판 리스크 검토' },
   'db-us-campisi': { field: '세포노화·SASP', why: '노화세포가 염증성 물질을 분비한다는 SASP 개념을 정립했습니다(PLoS Biol 2008). 2024년 1월 작고하셨습니다.', how: '직접 협력은 불가능합니다. 계보를 잇는 연구자를 대체 후보로 검토합니다: 고려대 전옥희 교수(Campisi와 Nat Med 2017·Nat Metab 2022 공저)와 DB의 세포노화 연구자.', contract: '—' },
   'db-us-rando': { field: '줄기세포 노화·조직 재생', why: 'MD·PhD. UCLA Broad 줄기세포연구센터 소장(2021~), 스탠퍼드 Glenn 노화생물학센터 창립 소장 출신입니다. 젊은 전신 환경의 회춘 효과(Nature 2005 교신), 근육 줄기세포 노화(Science 2026).', how: '줄기세포의 정지(quiescence)·자기재생 노화 기전을 모낭·피부 줄기세포로 넓히는 SRA를 제안합니다. 한국 공저자 Soochi Kim(고려대, 공저 5편)을 통한 접근.', contract: 'Gift → SRA' },
@@ -2611,6 +2617,90 @@ function renderSummary() {
    PROFILES = 심층 조사를 마친 교수. 나머지는 DB 정보로 자동 구성
    ========================================================= */
 const PROFILES = {
+  'db-us-conboy': {
+    asof: '2026-12-12', title: 'Irina M. Conboy, PhD',
+    oneLine: '“젊은 피가 회춘시킨다”가 아니라 “늙은 혈액 인자를 희석하면 회춘한다”는 혈장 희석 가설을 이끄는 연구자입니다. 2005년 이종 개체 결합(Nature 1저자)으로 전신 회춘 연구를 열었고, 지금은 혈장 희석 인체 연구와 노화 측정(메틸화 “노이즈”)으로 확장했습니다. 2025년 말 UC Berkeley 교수직을 퇴직하고 공동 창업한 Generation Lab의 최고과학책임자(CSO)로 전업했습니다.',
+    metrics: [['PubMed 논문', '74', 'Conboy IM · 2002–2026'], ['교신(마지막) 저자', '50', '연구실 주도 논문'], ['대표 CNS', '3', 'Science 2003 · Nature 2005 · Nature 2008'], ['주 게재지', 'Aging 11', 'GeroScience 6 · Aging Cell 5'], ['국내 공저자', '전옥희 외', '고려대·연세대 · 3편']],
+    perYear: [[2002,1],[2003,1],[2004,1],[2005,3],[2006,1],[2007,3],[2008,3],[2009,2],[2010,2],[2011,3],[2012,3],[2013,6],[2014,2],[2015,4],[2016,2],[2017,1],[2018,3],[2019,2],[2020,4],[2021,6],[2022,5],[2023,2],[2024,2],[2025,10],[2026,2]],
+    journals: [['Aging',11],['GeroScience',6],['Aging Cell',5],['Nature Communications',5],['Nature',3],['Nat Biomed Eng',2]],
+    eras: [
+      { y: '2002–2008', t: '근육 줄기세포 노화', d: '늙은 근육 줄기세포가 재생하지 못하는 이유가 Notch 신호 감소와 TGF-β/pSmad3 증가의 불균형이라는 것을 보였습니다. Stanford Rando 연구실에서 시작한 연구입니다.', p: [['12361602', 'Dev Cell 2002 — Notch와 위성세포 활성화(1저자)'], ['14645852', 'Science 2003 — Notch로 노화 근육 재생 회복(1저자)'], ['18552838', 'Nature 2008 — pSmad3·Notch 불균형(교신)']] },
+      { y: '2005', t: '이종 개체 결합(parabiosis)', d: '늙은 쥐와 젊은 쥐의 혈관을 연결하면 늙은 쥐의 근육·간 줄기세포가 젊어진다는 결과로 “전신 회춘” 연구 분야를 열었습니다.', p: [['15716955', 'Nature 2005 — 젊은 전신 환경이 노화 전구세포를 회춘(1저자, Rando 교신)']] },
+      { y: '2014–2016', t: '혈중 회춘 인자·혈액 교환', d: '옥시토신이 나이에 따라 줄어드는 근육 유지 호르몬임을 보였고(Nat Commun 2014), 혈액 1회 교환만으로 늙은 혈액이 젊은 조직을 빠르게 억제한다는 결과를 냈습니다.', p: [['24915299', 'Nat Commun 2014 — 옥시토신과 근육 재생'], ['27874859', 'Nat Commun 2016 — 단회 이종 혈액 교환']] },
+      { y: '2020–현재', t: '혈장 희석·노화 측정', d: '늙은 쥐 혈장 절반을 식염수-알부민으로 바꾸자 근육·간·뇌가 회춘했습니다(Aging 2020). 이를 인체 혈장교환술로 옮긴 소규모 임상(GeroScience 2022)과, 메틸화 시계의 한계와 “노이즈” 지표를 제시하는 연구로 이어졌습니다. 전옥희 교수와 노화 표현형 전파 연구도 진행 중입니다.', p: [['32474458', 'Aging 2020 — 혈장 희석으로 3배엽 조직 회춘'], ['35999337', 'GeroScience 2022 — 늙은 혈장 희석이 인체 생물학적 나이 감소'], ['35902645', 'Nat Metab 2022 — 단회 혈액 교환으로 젊은 쥐 노화 유도(전옥희 1저자)'], ['37702598', 'Aging 2023 — 메틸화 시계 실패 사례와 노이즈 지표'], ['40536399', 'J Cell Physiol 2025 — ALK5 억제+옥시토신']] }
+    ],
+    kr: [
+      { n: '전옥희 (Ok Hee Jeon)', now: '고려대 의대 의생명과학과', rel: 'Buck 연구소 시절부터 공동연구. 현재 진행형(2025 Metabolism 전옥희 교신, Conboy 공저)', papers: [['40189139', 'Metabolism 2025'], ['35902645', 'Nat Metab 2022 (1저자)'], ['33191466', 'GeroScience 2021']], n2: '3편', path: '가장 강한 웜 인트로 경로', strong: 3 },
+      { n: '길태환 외 고려대 연구진', now: '고려대 의대 (전옥희 연구실)', rel: 'Nat Metab 2022·Metabolism 2025 공저', papers: [['35902645', 'Nat Metab 2022']], n2: '2편', path: '전옥희 교수 경유', strong: 1 },
+      { n: '신전수 (Jeon-Soo Shin)', now: '연세대 의대 미생물학교실', rel: 'HMGB1 노화 전파 연구 공저', papers: [['40189139', 'Metabolism 2025']], n2: '1편', path: '약함', strong: 1 }
+    ],
+    krNote: 'PubMed 소속 기준. 연구실 소속 한국계 연구자(Daehwan Kim — UC Berkeley, 7편)는 해외 소속이라 제외했습니다.',
+    talks: [['2021', 'EARD 2021(유럽 노화연구 학회) — 이종 혈장 발표', 'https://lifespan.io/news/irina-conboy-on-heterochronic-plasma-at-eard2021'], ['상시', 'UC Berkeley 공대 대중 강연·보도(“Young again”)', 'https://engineering.berkeley.edu/news/2020/11/young-again/']],
+    media: [['영상', 'Modern Healthspan — Translating Blood Plasma Dilution To Humans (유튜브 원본 링크 확인 필요)', ''], ['인터뷰', 'Lifespan.io — Making Old Blood Young Again', 'https://lifespan.io/apheresis-with-profs-irina-michael-conboy/'], ['팟캐스트', 'The Economist Babbage 출연(확인 필요)', '']],
+    roles: [['현직', 'Generation Lab 최고과학책임자(CSO, 2025~) — 공동 창업(2023)'], ['前', 'UC Berkeley 생명공학과 교수(2004–2025, 2025년 말 퇴직) · QB3 — 남편 Michael Conboy는 Berkeley 연구실을 계속 운영'], ['창업', 'Generation Lab 공동 창업(Alina Su·Michael Suswal) — 가정용 생물학적 나이 검사 SystemAge'], ['계보', 'Stanford Rando 연구실 출신 · Michael Conboy와 공동 연구실 운영']],
+    grants: [['Open Philanthropy', '재단', '혈장 희석 조직별 변화 추적 도구(마우스)', '3년 · 304만 달러'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['Generation Lab', '2024 공개', '가정용 혈액 노화 검사(19개 장기계)', '프리시드(2024-01) → 시드 1,100만 달러(2025-10, Accel 주도), 누적 1,500만 달러']],
+    fundKpi: '$3.0M', fundSub: 'Open Philanthropy 3년', fundSum: 'Generation Lab 누적 1,500만$(시드 1,100만$, Accel)',
+    fundingNote: '공개된 대형 연구비는 Open Philanthropy 304만 달러(3년)입니다. 혈장 희석은 FDA 승인 시술(치료적 혈장교환)을 쓰기 때문에 임상 비용이 낮은 편이고, 창업한 Generation Lab이 노화 측정 사업을 맡고 있습니다.',
+    risks: [['소속 변동', '2025년 말 대학 퇴직 → 기업 CSO. 대학 산학과제(SRA) 상대가 아니라 기업 간 계약 상대가 됨'], ['제품 논란', 'Generation Lab의 ‘혈액 회춘’ 약물 조합 주장과 인플루언서 모집이 MIT Technology Review에서 비판적으로 보도됨(2026-08)'], ['연구 적합성', '근육·간·뇌·심장 중심 — 피부 직접 연구는 드묾'], ['이해상충', 'Generation Lab이 소비자용 노화 검사를 판매 — 당사 소비자 접점과 겹칠 수 있음'], ['근거 수준', '혈장 희석 인체 근거는 소규모 초기 연구(GeroScience 2022)'], ['메시지', '“젊은 피” 대중 서사와 본인 주장(희석)이 달라 커뮤니케이션 주의']],
+    fit: ['노화 혈청/희석 혈청을 피부 섬유아세포·각질형성세포에 처리하는 “전신 노화 신호” 모델로 원료를 스크리닝할 수 있습니다.', '메틸화 노이즈 지표(Aging 2023)로 피부 시료의 생물학적 나이를 측정하는 협력이 가능합니다.', 'ALK5(TGF-β) 억제+옥시토신 조합은 피부 섬유화·재생과 기전이 맞닿아 있어 원료 기전 자문 주제가 됩니다.', '접근은 고려대 전옥희 교수 경유가 가장 확실합니다. 공동연구(Metabolism 2025)에 더해 뉴스1 GBF 2025(서울)에서 같은 포럼 연사·패널로 공개 석상에 함께 섰습니다.'],
+    src: [['뉴스1 — GBF 2025 콘보이 기조연설 전문', 'https://www.news1.kr/bio/welfare-medical/5981571'], ['QB3 Berkeley — Conboy 前 소속·Generation Lab CSO', 'https://qb3.berkeley.edu/news/organ-on-a-chip-technology-replicates-decades-of-human-aging-in-just-four-days/'], ['MIT Technology Review — Generation Lab(2026-08)', 'https://www.technologyreview.com/2026/08/27/1143037/startup-claims-its-found-a-drug-to-make-your-blood-young/'], ['Conboy Lab', 'https://conboylab.berkeley.edu/publication'], ['Berkeley Engineering — Young again(2020)', 'https://engineering.berkeley.edu/news/2020/11/young-again/'], ['Open Philanthropy 연구비', 'https://www.openphilanthropy.org/grants/university-of-california-berkeley-aging-research-irina-conboy-2023'], ['Fortune — Generation Lab 시드(2025-10)', 'https://fortune.com/2025/10/23/generation-lab-raises-11-million-becoming-accels-first-longevity-bet/'], ['Lifespan.io — EARD2021', 'https://lifespan.io/news/irina-conboy-on-heterochronic-plasma-at-eard2021'], ['PubMed (Conboy IM)', 'https://pubmed.ncbi.nlm.nih.gov/?term=Conboy+IM%5BAuthor%5D']]
+  },
+  'db-us-horvath': {
+    asof: '2026-12-12', title: 'Steve Horvath, PhD, ScD',
+    oneLine: 'DNA 메틸화로 생물학적 나이를 재는 “후성유전 시계”를 만든 연구자입니다. 2013년 범조직 시계(Horvath clock) 이후 PhenoAge·GrimAge, 피부 세포용 Skin & Blood 시계, 포유류 공통 시계까지 노화 측정의 표준을 만들었습니다.',
+    metrics: [['PubMed 논문', '~520', 'Horvath S + UCLA·Altos'], ['노화·메틸화', '313', '그중 시계·노화 관련'], ['Nature Aging', '19', '노화 분야 최다 게재'], ['대표 시계', '5종+', 'Horvath · Skin&Blood · PhenoAge · GrimAge · 범포유류'], ['국내 공저자', '간접', '양재현(Nature 2020) 경유']],
+    perYear: [[2006,1],[2007,0],[2008,0],[2009,2],[2010,0],[2011,2],[2012,0],[2013,1],[2014,3],[2015,12],[2016,10],[2017,15],[2018,13],[2019,17],[2020,22],[2021,33],[2022,39],[2023,38],[2024,43],[2025,33],[2026,29]],
+    journals: [['Aging',33],['GeroScience',26],['Nature Aging',19],['Aging Cell',18],['Nature Communications',17],['Clinical Epigenetics',15],['Genome Biology',10]],
+    eras: [
+      { y: '2006–2012', t: '유전체 네트워크 분석', d: '유전자 발현 상관 네트워크 분석법 WGCNA를 만들어 생물정보학 표준 도구로 자리 잡았습니다.', p: [['19114008', 'BMC Bioinformatics 2008 — WGCNA']] },
+      { y: '2013', t: 'Horvath 시계', d: '353개 CpG의 메틸화로 거의 모든 조직의 나이를 예측하는 범조직 시계를 단독 저자로 발표했습니다. 이후 노화 연구의 기본 측정 도구가 됐습니다.', p: [['24138928', 'Genome Biol 2013 — DNA methylation age of human tissues and cell types(단독)']] },
+      { y: '2018–2019', t: '2세대 시계·피부 시계·회춘 임상', d: '사망·질병 위험을 반영한 PhenoAge·GrimAge와, 피부 섬유아세포·각질형성세포에 맞춘 Skin & Blood 시계를 냈습니다. 흉선 재생 임상(TRIIM)에서 후성유전 나이 역전을 보고했습니다.', p: [['30048243', 'Aging 2018 — Skin & Blood 시계(1저자)'], ['29676998', 'Aging 2018 — PhenoAge(교신)'], ['30669119', 'Aging 2019 — GrimAge(교신)'], ['31496122', 'Aging Cell 2019 — 인체 후성유전 나이 역전(TRIIM)']] },
+      { y: '2020–현재', t: '포유류 시계·재프로그래밍·표준화', d: '포유류 메틸화 컨소시엄으로 종을 넘는 공통 시계와 최대 수명 예측(Nat Aging 2023, Science 2023, Nat Commun 2024)을 만들었습니다. Altos Labs에서 재프로그래밍 효과를 시계로 측정했고, 2026년에는 시계를 임상시험 지표로 쓰기 위한 기준을 제안했습니다.', p: [['37563227', 'Nat Aging 2023 — 포유류 공통 메틸화 나이'], ['37561875', 'Science 2023 — 포유류 형질의 메틸화 네트워크'], ['39900648', 'Nat Aging 2025 — 비타민D·오메가3·운동과 시계(DO-HEALTH)'], ['42629467', 'Nat Med 2026 — Putting epigenetic aging clocks on trial(1저자)']] }
+    ],
+    kr: [
+      { n: '양재현 (Jae-Hyun Yang)', now: 'KAIST 뇌인지과학과', rel: 'Sinclair 연구실 Nature 2020 OSK 논문에서 Horvath가 시계 분석으로 공저', papers: [['33268865', 'Nature 2020 (공저)']], n2: '1편', path: '약함 — Sinclair 네트워크 경유', strong: 1 }
+    ],
+    krNote: 'Horvath 논문(노화·메틸화 313편)에서 한국 소속 공저자는 확인되지 않았습니다. 대규모 컨소시엄 논문이 많아 직접 인맥은 약합니다.',
+    talks: [['2025', '성균관대 삼성융합의과학원 제1회 국제심포지엄(온라인) 클로징 키노트 — Rewinding the Epigenetic Clock', 'https://www.joongangenews.com/news/articleView.html?idxno=467086'], ['2026', 'PMWC 2026 Silicon Valley — Luminary Award 수상', 'https://pmwcintl.com/speaker/steve-horvath-22_altos-labs_2026sv'], ['2026', 'Aging Research & Drug Discovery 계열 Aging Pharma 2026 연사', ''], ['상시', 'Global Longevity Summit 연사', ''], ['의회', '미 하원 과학위원회 서면 증언', '']],
+    media: [['팟캐스트', 'FoundMyFitness #62 — PhenoAge·GrimAge (Rhonda Patrick)', 'https://www.foundmyfitness.com/episodes/steve-horvath'], ['팟캐스트', 'FoundMyFitness 2026 — 멀티비타민·채소·오메가3와 생물학적 노화', 'https://foundmyfitness.com/episodes/steve-horvath-2'], ['팟캐스트', 'Eric Topol Ground Truths — Our Epigenetic Age Clocks', 'https://erictopol.substack.com/p/steve-horvath-our-epigenetic-age'], ['인터뷰', 'Aging 저널 Longevity & Aging Series S1E3', ''], ['인터뷰', 'Lifespan.io — Aging and the Epigenetic Clocks', 'https://lifespan.io/news/steve-horvath-interview/']],
+    roles: [['현직', 'UCLA 의대 교수 복귀 · UCLA Health 노화생물학 연구 디렉터(4년 반의 업계 경력 후 7월 1일 복귀 발표)'], ['前', 'Altos Labs Cambridge 연구소 PI(2022~)'], ['재단', 'Clock Foundation 공동 창립·과학자문위원장(UCLA 분사 비영리 — 시계 검사)'], ['수상', 'PMWC Luminary Award(2026), Allen Distinguished Investigator']],
+    grants: [['Open Philanthropy', '재단', 'UCLA 후성유전 시계 연구', '금액 미확인(재단 페이지)'], ['Allen Distinguished Investigator', 'Paul G. Allen 재단', '—', '선정'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['Altos Labs', '2022', '세포 회춘(재프로그래밍)', '약 30억 달러로 출범한 회사의 PI로 재직 — 본인 창업 아님'], ['Clock Foundation', '—', '비영리 시계 검사·연구', 'UCLA 분사 501(c)(3)']],
+    fundKpi: '비영리', fundSub: 'Clock Foundation 검사', fundSum: '2022~2026 Altos Labs(약 30억$ 출범) 재직 → 2026 UCLA 복귀',
+    fundingNote: '본인 명의 창업 투자는 확인되지 않았습니다. 시계 검사·라이선스는 비영리 Clock Foundation이 맡고 있어, 당사는 공동연구보다 “검사 위탁(fee-for-service)” 형태로 낮은 부담에 시작할 수 있습니다.',
+    risks: [['소속 변동', '2026년 UCLA 복귀 발표 — 새 연구실 체계·직위 확정 시점 확인'], ['이해상충', 'Altos Labs 재직 이력 — 기밀·비경쟁 조항 잔존 여부 확인'], ['측정 논쟁', '시계마다 결과가 달라 표준이 없음(본인도 2026 Nat Med에서 지적) — 마케팅 문구에 “나이 n살 감소” 단정 금지'], ['인맥', '국내 직접 공저자 없음 — Sinclair·양재현 경유']],
+    fit: ['Skin & Blood 시계(2018)는 피부 섬유아세포·각질형성세포에 맞춘 시계라, 원료 효능을 “피부 생물학적 나이”로 측정하는 가장 직접적인 도구입니다.', 'Clock Foundation 검사 위탁으로 소규모 파일럿을 먼저 하고, 결과가 나오면 공동 논문으로 키우는 단계형 협력이 가능합니다.', 'UCLA에 Rando(Broad 줄기세포센터 소장)도 있어 “UCLA 노화 패키지(측정+기전)”로 기관 협력을 제안할 수 있습니다.', '측정 표준화 담론의 권위자라, 당사 노화 측정 클레임의 과학 자문(과장 방지)으로도 가치가 큽니다.'],
+    src: [['UCLA Health — 복귀 발표', 'https://www.uclahealth.org/news/article/leader-study-longevity-returning-ucla-health'], ['Wikipedia — Steve Horvath', 'https://en.wikipedia.org/wiki/Steve_Horvath'], ['PMWC 2026 연사(Luminary Award)', 'https://pmwcintl.com/speaker/steve-horvath-22_altos-labs_2026sv'], ['Open Philanthropy — UCLA 시계 연구', 'https://www.openphilanthropy.org/focus/scientific-research/ucla-epigenetic-clock-research'], ['PubMed (Horvath S, UCLA)', 'https://pubmed.ncbi.nlm.nih.gov/?term=Horvath+S%5BAuthor%5D+AND+UCLA%5BAffiliation%5D']]
+  },
+  'db-us-rando': {
+    asof: '2026-12-12', title: 'Thomas A. Rando, MD, PhD',
+    oneLine: '줄기세포 노화 연구의 원로입니다. 2005년 Conboy와 이종 개체 결합 회춘을 발표했고, 줄기세포의 “정지 상태(quiescence)” 조절과 운동·대사·후성유전이 줄기세포를 회춘시키는 기전을 30년 가까이 밝혀 왔습니다. 2021년부터 UCLA Broad 줄기세포센터를 이끕니다.',
+    metrics: [['PubMed 논문', '246', 'Rando TA · 1981–2026'], ['교신(마지막) 저자', '112', '연구실 주도 논문'], ['CNS 논문', '28', 'Cell 11 · Nature 10 · Science 7'], ['Cell Stem Cell', '14', '최다 게재지'], ['국내 공저자', '김수치 17편', '고려대(세종)']],
+    perYear: [[2000,2],[2001,4],[2002,9],[2003,6],[2004,3],[2005,7],[2006,6],[2007,7],[2008,7],[2009,5],[2010,4],[2011,4],[2012,10],[2013,16],[2014,11],[2015,7],[2016,3],[2017,12],[2018,13],[2019,7],[2020,9],[2021,9],[2022,13],[2023,13],[2024,8],[2025,9],[2026,11]],
+    journals: [['Cell Stem Cell',14],['Cell',11],['Nature',10],['PNAS',10],['Science',7],['Nature Communications',7],['Aging Cell',6]],
+    eras: [
+      { y: '1990s~', t: '근이영양증(신경근육 질환)', d: '신경과 전문의로서 근이영양증과 근육 재생을 연구하며 근육 줄기세포 분야에 들어왔습니다. 2000년 이전 논문 29편.', p: [['29987034', 'PNAS 2018 — mdx 근이영양증 비침습 모니터링(후속 연구)']] },
+      { y: '2005–2008', t: '전신 회춘·줄기세포 노화 신호', d: '이종 개체 결합으로 젊은 혈액 환경이 노화 줄기세포를 회춘시킨다는 것을 보였고(Conboy 1저자), 노화에 따라 Wnt 신호가 늘어 줄기세포가 섬유화 쪽으로 분화한다는 기전을 밝혔습니다.', p: [['15716955', 'Nature 2005 — 이종 개체 결합 회춘(교신)'], ['17690295', 'Science 2007 — 노화 Wnt 증가와 섬유화(교신)']] },
+      { y: '2012–2016', t: '줄기세포 정지 상태(quiescence)', d: '줄기세포가 쉬는 상태를 유지하는 microRNA와, 손상에 미리 대비하는 “G-Alert” 상태를 발견했습니다.', p: [['22358842', 'Nature 2012 — miR-489와 정지 상태'], ['24870234', 'Nature 2014 — mTORC1과 G-Alert'], ['27894125', 'Nature 2016 — PDGFRα 폴리아데닐화와 섬유화']] },
+      { y: '2020–현재', t: '운동·대사·후성유전 회춘', d: '운동이 늙은 줄기세포를 회춘시키는 기전(Nat Metab 2020, Cell Stem Cell 2023), 금식·케톤(Cell Metab 2022), SAM 고갈과 이질염색질 상실(Nat Metab 2024), 노화세포 제거제 발굴 Death-seq(Cell Metab 2023), 줄기세포 노화의 “생존 편향”(Science 2026)을 발표했습니다.', p: [['32601609', 'Nat Metab 2020 — 운동이 노화 줄기세포 회춘'], ['37699398', 'Cell Metab 2023 — Death-seq·세놀리틱'], ['38243132', 'Nat Metab 2024 — SAM 고갈과 줄기세포 노화'], ['41610257', 'Science 2026 — 세포 생존 편향과 줄기세포 노화']] }
+    ],
+    kr: [
+      { n: '김수치 (Soochi Kim)', now: '고려대(세종) 생명정보공학과', rel: 'Stanford Rando 연구실 출신. Science 2026·Nat Metab 2024·Cell Stem Cell 2023 공저, Cell Res 2026 리뷰 1저자(Rando 교신)', papers: [['41876858', 'Cell Res 2026 (1저자)'], ['41610257', 'Science 2026'], ['38243132', 'Nat Metab 2024'], ['37080206', 'Cell Stem Cell 2023']], n2: '17편', path: '가장 강한 웜 인트로 경로 — 2026년 귀국', strong: 3 },
+      { n: '박웅양 (Woong-Yang Park)', now: '삼성유전체연구소', rel: '김수치 주도 계산 모델링 논문(Mol Carcinog 2021) 공저', papers: [['33721368', 'Mol Carcinog 2021']], n2: '1편', path: '약함', strong: 1 }
+    ],
+    krNote: 'PubMed 소속 기준. 김수치 교수의 Rando 공저 17편 중 대부분은 Stanford 소속 시절 논문입니다.',
+    talks: [['2025', 'ARDD 2025 — Epigenetic reprogramming: Local and distant rejuvenating effects', 'https://www.youtube.com/watch?v=yXC4qCI2c0Y'], ['강연', 'HKUST IAS Distinguished Lecture — 줄기세포 노화·회춘의 후성유전 기전', ''], ['2023', 'UCSF Aird Professorship 강연', '']],
+    media: [['유튜브', 'ARDD 2025 발표 영상', 'https://www.youtube.com/watch?v=yXC4qCI2c0Y'], ['인터뷰', 'AFAR Ask the Expert — 젊은 피·바이오마커·노화', ''], ['인터뷰', 'UCLA Broad 센터 Q&A — 운동이 노화 줄기세포를 회춘시키는 방법', ''], ['팟캐스트', 'UCSF — Is your blood the key to staying young?', '']],
+    roles: [['현직', 'UCLA Eli and Edythe Broad 재생의학·줄기세포연구센터 소장(2021-10~)'], ['前', 'Stanford 의대 신경과 교수 · Glenn 노화생물학센터 창립 소장'], ['창업', 'Fountain Therapeutics 창업자·이사회 의장(노화 질환 치료제)'], ['수상', 'NIH Director’s Pioneer Award · NIH Transformative Research Award · NOMIS Distinguished Scientist(2022)']],
+    grants: [['NIH Pioneer Award', 'NIH 원장실', '고위험·고수익 연구', '수상(연도 미확인)'], ['NIH Transformative Research', 'NIH', '—', '수상(연도 미확인)'], ['NOMIS Award', 'NOMIS 재단', '줄기세포 정지 상태의 분자 조절', '2022 선정'], ['NIH 현행 과제', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['Fountain Therapeutics', '—', '세포 나이 역전 기반 노화 질환 치료제', '시리즈A 누적 2,600만 달러(A-2 1,500만$ 2021-11 — Khosla·Nan Fung 기존, Eli Lilly·Alexandria·R42 신규). 이후 라운드 미확인']],
+    fundKpi: '$26M', fundSub: 'Fountain 시리즈A 누적(2021)', fundSum: 'NIH Pioneer·Transformative, NOMIS(2022)',
+    fundingNote: 'NIH 최상위 개인 연구상(Pioneer, Transformative)을 모두 받은 연구자로 정부 연구비 기반이 탄탄합니다. 센터장으로 기관 단위 협력(센터 후원·펠로우십)을 결정할 수 있는 위치입니다.',
+    risks: [['연구 적합성', '근육 줄기세포 중심 — 피부 직접 연구 없음'], ['이해상충', 'Fountain Therapeutics(Eli Lilly 투자) 과학 창업자 — 독점 조항 확인'], ['시간 제약', '대형 센터장 — 개인 공동연구보다 기관 협력 형태가 현실적'], ['계보 중복', 'Conboy와 같은 2005 연구 계보 — 두 사람 동시 접촉 시 메시지 조율']],
+    fit: ['줄기세포 “정지 상태·G-Alert” 개념을 피부 줄기세포 보존 원료의 기전 자문 주제로 삼을 수 있습니다.', '운동 모방·대사(케톤, SAM) 회춘 기전은 이너뷰티·먹는 화장품과 연결됩니다.', '고려대 김수치 교수(Rando 연구실 출신, 2026 귀국)를 통한 접근과 국내 공동 과제가 현실적인 첫 단계입니다.', 'UCLA에서 Horvath(측정)와 묶어 “UCLA 노화 패키지” 기관 협력을 제안할 수 있습니다.'],
+    src: [['UCLA 총장 — Broad 센터 소장 임명(2021-07 발표, 10-01 부임)', 'https://chancellor.ucla.edu/messages/appointment-of-thomas-rando-as-director-of-the-eli-and-edythe-broad-center-of-regenerative-medicine-and-stem-cell-research-at-ucla'], ['BioSpace — Fountain 시리즈A-2(2021-11)', 'https://www.biospace.com/fountain-therapeutics-announces-15-million-series-a-2-financing'], ['Longevity.Technology — Fountain $15m', 'https://longevity.technology/news/fountains-15m-to-restore-youthful-resilience-to-cells/'], ['Wikipedia — Thomas A. Rando', 'https://en.wikipedia.org/wiki/Thomas_A._Rando'], ['PubMed (Rando TA)', 'https://pubmed.ncbi.nlm.nih.gov/?term=Rando+TA%5BAuthor%5D']]
+  },
   'db-us-sinclair': {
     asof: '2026-12-12',
     title: 'David A. Sinclair, AO, PhD',
@@ -2751,15 +2841,127 @@ const KEY_KR = [
     ] }
 ];
 const KEY_BY_DB = (() => { const m = new Map(); KEY_KR.forEach(p => p.o.forEach(o => { if (o.db) { if (!m.has(o.db)) m.set(o.db, []); m.get(o.db).push({ p, o }); } })); return m; })();
+/* 해외 석학 연결 창구·자문 국내 교수 (후보 DB가 아님 — 컨택 경로·조언용, PubMed 공저 기준 2026-12-12)
+   use: '게이트' = 해외 교수에게 직접 소개 가능한 관계, '자문' = 국내 노화 연구 지형·해외 네트워크 조언
+   o[]: KEY_KR과 같은 형식(db = 후보 DB id, n = 공저 수, lv = 3 핵심·2 실질·1 약함) */
+const GATE_KR = [
+  { k: 'leejw', use: '게이트', name: '이준원', en: 'Junwon Lee', aff: '연세대 의대 안과 · 강남세브란스', bg: '2024년 3월부터 Harvard Sinclair 연구실 방문교수(HMS Glenn Center 소속 병기). 망막·시신경 노화, Sinclair와 Prog Retin Eye Res 2026 리뷰(1저자)', papers: null,
+    o: [
+      { nm: 'David A. Sinclair', aff: 'Harvard Medical School 유전학과', db: 'db-us-sinclair', n: 1, lv: 3, rel: '현재 Sinclair 연구실에 재직 중인 방문교수 — 가장 직접적인 소개 경로', pm: ['41577329'] }
+    ] },
+  { k: 'kimsc', use: '게이트', name: '김수치', en: 'Soochi Kim', aff: '고려대(세종) 생명정보공학과', bg: 'Stanford Rando 연구실 출신(2026 귀국). 근육 줄기세포 노화·단일세포 분석. Science 2026·Nat Metab 2024·Cell Stem Cell 2023 공저, Cell Res 2026 리뷰 1저자', papers: null,
+    o: [
+      { nm: 'Thomas A. Rando', aff: 'UCLA Broad 줄기세포연구센터 소장', db: 'db-us-rando', n: 16, lv: 3, rel: '박사후 지도교수. 2026년까지 공동 논문 지속', pm: ['41876858', '41610257', '38243132'] },
+      { nm: 'Anne Brunet', aff: 'Stanford 유전학과', db: 'db-us-brunet', n: 1, lv: 1, rel: '운동과 줄기세포 염증 환경 Cell Stem Cell 2023 공저', pm: ['37080206'] }
+    ] },
+  { k: 'leesj', use: '자문', name: '이승재', en: 'Seung-Jae V. Lee', aff: 'KAIST 생명과학과', bg: '예쁜꼬마선충 장수 유전학(인슐린/IGF-1·DAF-16). Mol Cell 2026, PNAS 2025, Genes Dev 다수. 국내 노화 기초연구 대표 연구자', papers: null,
+    o: [
+      { nm: 'Coleen T. Murphy', aff: 'Princeton 분자생물학과 · Lewis-Sigler 연구소', n: 3, lv: 2, rel: 'Nat Commun 2015·2017, J Cell Biol 2021 공저', pm: ['33666644', '28276441', '26586186'], note: '장수 유전학·생식 노화 권위자 — 후보 DB 미등재' }
+    ] },
+  { k: 'namhg', use: '자문', name: '남홍길', en: 'Hong Gil Nam', aff: 'DGIST 뉴바이올로지학과 · IBS 식물노화수명연구단', bg: '식물·선충 노화와 수명 조절. Science 2009, Nature 2008. 노화 연구 원로로 해외 학계 네트워크가 넓음', papers: null,
+    o: [
+      { nm: 'Richard N. Zare', aff: 'Stanford 화학과', n: 6, lv: 2, rel: '미세 액적 화학 공동연구 PNAS 2017·2018·2019', pm: ['29255025', '29078402', '31451646'], note: '분석화학 석학 — 노화 분야 아님, 후보 DB 미등재' },
+      { nm: 'Coleen T. Murphy', aff: 'Princeton 분자생물학과', n: 2, lv: 1, rel: '이승재 교수와 함께 Nat Commun 2015·2017 공저', pm: ['28276441', '26586186'] }
+    ] },
+  { k: 'parksc', use: '자문', name: '박상철', en: 'Sang Chul Park', aff: '전남대 노화과학연구소 · 서울대 명예교수', bg: '국내 노화·장수 연구 1세대(백세인 연구). 노화 섬유아세포 회복 Aging Cell 2011·2017. 국내 노화 학계 전반에 대한 자문', papers: null,
+    o: [
+      { nm: 'Manuel Serrano', aff: '논문 소속 IRB Barcelona', n: 1, lv: 1, rel: '장 점막 TLR5와 수명 Nat Commun 2024 공저', pm: ['38167804'], note: '세포노화·재프로그래밍 권위자 — 후보 DB 미등재' },
+      { nm: 'Federico Pietrocola', aff: 'Karolinska Institutet', n: 2, lv: 1, rel: 'Nat Commun 2024 공저(그 외 자가포식 가이드라인 대규모 공저)', pm: ['38167804'] }
+    ] },
+  { k: 'kwonks', use: '자문', name: '권기선', en: 'Ki-Sun Kwon', aff: '한국생명공학연구원 노화융합연구단 · ㈜아벤티 대표', bg: '근육 노화·근감소증 microRNA 연구(Genes Dev 2015, Nat Commun 2020). 2020년 아벤티 창업(시리즈A 43억 원) — 연구자 창업 관점 자문', papers: null,
+    o: [
+      { nm: 'Yousin Suh (서유신)', aff: 'Columbia University (前 Albert Einstein College of Medicine)', n: 4, lv: 2, rel: '근육 노화 miRNA 프로파일링 공동연구(2017·2019·2020). 2026년 7월 차병원 생식노화 국제 콘퍼런스(판교)에 박상철 교수와 함께 참석 보도', pm: ['28329037', '30215687', '32495509'], note: '노화 유전체학·생식 노화 연구자 — 후보 DB 미등재' }
+    ] },
+  { k: 'woncw', use: '자문', name: '원장원', en: 'Chang Won Won', aff: '경희대 의대 가정의학과 · 노인노쇠근감소증연구센터', bg: '노쇠·근감소증 임상 코호트. 아시아 근감소증 진단기준(AWGS 2019) 공동 저자 — 아시아 노년의학 네트워크 창구', papers: null,
+    o: [
+      { nm: 'Liang-Kung Chen', aff: 'Taipei Veterans General Hospital', n: 10, lv: 3, rel: 'AWGS 공동 저자. AWGS 2019, Nat Aging 2025', pm: ['32033882', '41188603'], note: '후보 DB 미등재' },
+      { nm: 'Hidenori Arai', aff: '일본 국립장수의료연구센터(NCGG)', n: 10, lv: 3, rel: 'AWGS 공동 저자', pm: ['32033882', '41188603'], note: '후보 DB 미등재' },
+      { nm: 'Jean Woo', aff: 'The Chinese University of Hong Kong', n: 7, lv: 2, rel: 'AWGS 공동 저자', pm: ['32033882', '41188603'], note: '후보 DB 미등재' }
+    ] }
+];
+const GATE_BY_DB = (() => { const m = new Map(); GATE_KR.forEach(p => p.o.forEach(o => { if (o.db) { if (!m.has(o.db)) m.set(o.db, []); m.get(o.db).push({ p, o }); } })); return m; })();
+function gateBadge(e) {
+  const l = e && GATE_BY_DB.get(e.id); if (!l) return '';
+  return `<span class="badge gate" title="국내 연결 창구: ${h(l.map(x => `${x.p.name}(${x.p.aff}) ${x.o.n}편`).join(', '))}">🔑 ${h(l.map(x => x.p.name).join('·'))} 경유</span>`;
+}
+/* 국내 공개 접점·인터뷰 (2026-12-12 웹 조사). kind: 국내행사 | 사진 | 국내언론 | 해외인터뷰 | 팟캐스트 | 영상
+   kr = 같은 자리·같은 기사에 나온 국내 교수(있을 때), v = '확인' 또는 '확인 필요'(날짜·동석 여부 등 일부 미확인) */
+const PR_KR = {
+  'db-us-conboy': {
+    note: '2025년 11월 뉴스1 글로벌바이오포럼(서울)에서 기조연설과 패널토론에 나섰고, 같은 포럼에 고려대 전옥희 교수가 연사·패널로 함께했습니다. 국내 교수와 공개 석상에 함께 선 기록이 확인되는 유일한 석학입니다. 2025년 말 UC Berkeley를 퇴직하고 Generation Lab CSO로 전업했습니다.',
+    items: [
+      { d: '2025-11-19', kind: '국내행사', kr: '전옥희(고려대 의대)', t: '뉴스1 글로벌바이오포럼(GBF) 2025 기조연설 — “노화는 직선이 아니다…‘노이즈’로 읽어야”(서울 롯데호텔). 같은 포럼에서 전옥희 교수가 “세포노화에서 전신회복으로” 강연', u: 'https://www.news1.kr/bio/welfare-medical/5981571', v: '확인' },
+      { d: '2025-11-19', kind: '사진', kr: '전옥희(고려대 의대)', t: 'GBF 2025 패널토론 “안티에이징과 노화역전, K-바이오의 미래” 보도사진 — 콘보이 발언 사진과 전옥희 교수 등 패널 사진이 연속 게재(한 무대 동석 여부는 사진 원문 확인 필요)', u: 'https://www.news1.kr/photos/7609136', v: '확인 필요' },
+      { d: '2025-11-19', kind: '사진', kr: '전옥희(고려대 의대)', t: '같은 패널토론 사진 — 왼쪽부터 전옥희 교수·최학배 하플사이언스 대표·한희철 K-헬스미래추진단 PM·권민수 브레인이뮤넥스 대표·이승희 강스템바이오텍 소장(뉴스1, 무단 재배포 금지)', u: 'https://www.news1.kr/photos/7609135', v: '확인' },
+      { d: '2025-11-19', kind: '국내언론', kr: '', t: '뉴스1 — “노화, 조절 가능하며 늦출 수 있어…새 치료법 기대”[GBF2025]', u: 'https://www.news1.kr/bio/welfare-medical/5981551', v: '확인' },
+      { d: '2025-05', kind: '국내언론', kr: '', t: '뉴스1 기획 [노화역전의 꿈] — 콘보이 “노화는 혈액 속 단백질이 늘고 변동성(노이즈)도 커지는 현상”(뉴스1에 직접 답변, 게재일 추정)', u: 'https://www.news1.kr/bio/welfare-medical/5777508', v: '확인 필요' },
+      { d: '2026-08', kind: '해외인터뷰', kr: '', t: 'MIT Technology Review — Generation Lab의 ‘혈액 회춘’ 약물 조합 주장과 인플루언서 모집 보도(비판적 시각 포함)', u: 'https://www.technologyreview.com/2026/08/27/1143037/startup-claims-its-found-a-drug-to-make-your-blood-young/', v: '확인' },
+      { d: '2024-10-05', kind: '해외인터뷰', kr: '', t: 'SF Standard — 혈장교환 장수 시술 유행에 대해 “반복 시술은 신장·간 손상 위험” 경고', u: 'https://sfstandard.com/2024/10/05/plasma-exchange-longevity-treatment/', v: '확인' },
+      { d: '2017-02', kind: '해외인터뷰', kr: '', t: 'Fight Aging! — Irina·Michael Conboy 인터뷰: “젊은 피”가 아니라 늙은 혈액 신호 희석이 핵심', u: 'https://www.fightaging.org/archives/2017/02/an-interview-with-irina-and-michael-conboy-on-blood-factors-in-aging/', v: '확인' }
+    ] },
+  'db-us-sinclair': {
+    note: '국내 교수와 함께한 공개 행사·사진은 찾지 못했습니다. 국내 접점은 한국경제 화상 인터뷰(2024)와 국내 출신 연구자(이준원 방문교수, 양재현 前 박사후연구원)의 공식 프로필 수준입니다. 주의: 쿠키뉴스에 나온 “ILC UK 소장 데이비드 싱클레어”는 영국 정책 전문가로 동명이인입니다.',
+    items: [
+      { d: '2024-03-17', kind: '국내언론', kr: '', t: '한국경제 화상 인터뷰 — “노화는 치료 가능한 질병…80대도 40대 활력 갖게 될 것”', u: 'https://www.hankyung.com/article/2024031758871', v: '확인' },
+      { d: '2024-03-18', kind: '국내언론', kr: '', t: 'KED Global(한국경제 영문) — Reversing age possible in a decade', u: 'https://www.kedglobal.com/bio_pharma/newsView/ked202403180019', v: '확인' },
+      { d: '2024-03~', kind: '공식 프로필', kr: '이준원(연세대 안과)', t: 'Sinclair 연구실 홈페이지 방문교수 명단에 이준원 교수 등재(2024년 3월 합류)', u: 'https://sinclair.hms.harvard.edu/node/1702', v: '확인' },
+      { d: '2026-06', kind: '국내언론', kr: '', t: '한경 머니 — “세포를 되돌리는 사람들…AI 시대 롱제비티 주역” 특집에서 핵심 인물로 소개(인터뷰 아님)', u: 'https://magazine.hankyung.com/money/article/202606171663c', v: '확인' },
+      { d: '2026-12-01', kind: '국내언론', kr: '', t: '주간경향 팩트체크 — 팟캐스트 “장수 탈출 속도” 발언 검증(인터뷰 아님, 평판 리스크 참고)', u: 'https://weekly.khan.co.kr/article/202612012251001/', v: '확인' }
+    ] },
+  'db-us-horvath': {
+    note: '2025년 12월 성균관대 삼성융합의과학원(SAIHST) 제1회 국제심포지엄에 온라인 클로징 키노트로 참여했습니다(오프닝은 Vadim Gladyshev). 국내 교수와 함께한 사진·대면 행사는 찾지 못했습니다. 국내 언론 직접 인터뷰도 확인되지 않았습니다.',
+    items: [
+      { d: '2025-12-04', kind: '국내행사', kr: '성균관대 삼성융합의과학원(주관 교수 미확인)', t: 'SAIHST 제1회 국제심포지엄 “Aging, Healthy Longevity, and the Future of Intelligent Medicine”(온라인) 클로징 키노트 — Rewinding the Epigenetic Clock', u: 'https://www.joongangenews.com/news/articleView.html?idxno=467086', v: '확인' },
+      { d: '2026', kind: '팟캐스트', kr: '', t: 'FoundMyFitness — 멀티비타민·채소·오메가3와 생물학적 노화', u: 'https://foundmyfitness.com/episodes/steve-horvath-2', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Lifespan.io — Aging and the Epigenetic Clocks', u: 'https://lifespan.io/news/steve-horvath-interview/', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Nautilus — The Universal Clock of Aging', u: 'https://nautil.us/the-universal-clock-of-aging-259337', v: '확인' },
+      { d: '2016-08', kind: '해외인터뷰', kr: '', t: 'NIH Record — 생물학적 시계가 노화 연구에 주는 의미(NIH 강연 보도)', u: 'https://nihrecord.nih.gov/2016/08/12/biological-clock-can-help-researchers-understand-aging-process', v: '확인' }
+    ] },
+  'db-us-rando': {
+    note: '한국 방문·국내 행사·국내 언론 인터뷰는 찾지 못했습니다. 2026년 Science 논문(김수치 교수 공저)이 국내에 기사로 소개된 정도입니다. 주의: “란도 김(김난도) 교수”는 동명이인입니다.',
+    items: [
+      { d: '2026-01', kind: '국내언론', kr: '김수치(고려대 세종, 논문 공저)', t: '뉴스토마토 — “늙으면 왜 근육 회복이 더딜까?” Rando 연구팀 Science 2026(NDRG1·생존 편향) 소개', u: 'https://newstomato.com/ReadNews.aspx?no=1292546', v: '확인' },
+      { d: '2026-01', kind: '해외인터뷰', kr: '', t: 'UCLA Health 보도자료 — Muscle stem cells build resilience but lose regenerative power with age(Rando 코멘트)', u: 'https://www.uclahealth.org/news/release/muscle-stem-cells-build-resilience-lose-regenerative-power', v: '확인' },
+      { d: '2025', kind: '영상', kr: '', t: 'ARDD 2025 발표 — Epigenetic reprogramming: Local and distant rejuvenating effects(유튜브)', u: 'https://www.youtube.com/watch?v=yXC4qCI2c0Y', v: '확인' },
+      { d: '2025', kind: '국외행사', kr: '', t: 'Cell Symposia: Gene and cell-based therapies(2025) 조직위원·연사', u: 'https://cell-symposia.com/stem-cells-2025/bio-rando.html', v: '확인' }
+    ] },
+  'db-us-rahman': {
+    note: '국내 행사·국내 교수와의 공개 활동은 찾지 못했습니다. Stanford 팟캐스트에서 한국 방문 경험과 한국 승인 PDRN 주사제를 언급한 정도입니다. 에스티로더 Longevity Collective 공식 전문가로 대외 활동이 많습니다(경쟁사 COI 상).',
+    items: [
+      { d: '—', kind: '팟캐스트', kr: '', t: 'Stanford Medicine Health Compass — Skin longevity(피부 노쇠 점수, 한국 승인 PDRN 주사제·첫 한국 방문 언급)', u: 'https://med.stanford.edu/health-compass-podcast/skin-longevity.html', v: '확인' },
+      { d: '—', kind: '팟캐스트', kr: '', t: 'Stanford Engineering “The Future of Everything” — The future of skin longevity', u: 'https://engineering.stanford.edu/news/future-skin-longevity', v: '확인' },
+      { d: '2026', kind: '국외행사', kr: '', t: '미국피부과학회(AAD) 2026 연례학회 연사', u: 'https://meetings.aad.org/IA2026/Speakers/Details/28627', v: '확인' }
+    ] },
+  'db-sg-maier': {
+    note: '한국 방문·국내 언론 인터뷰는 찾지 못했습니다. 국내 공저는 극동대 김협 교수(2편) 등 약한 연결뿐입니다. TIME 장수 리더 12인에 선정됐고, 대외 인터뷰가 많습니다(로레알 공동연구소로 경쟁사 COI 상).',
+    items: [
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Lifespan.io — Andrea Maier on Longevity Medicine for All', u: 'https://lifespan.io/andrea-maier-on-longevity-medicine-for-all/', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Boulevard — Chi Longevity 클리닉 인터뷰', u: 'https://boulevard.co/post/interview-prof-andrea-maier-chi-longevity/', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'TIME Initiative — A Leading Hope in Healthy Longevity Medicine', u: 'https://www.timeinitiative.org/blog/untangling-aging-maier', v: '확인' }
+    ] }
+};
+function prSection(e) {
+  const P = PR_KR[e.id]; if (!P) return null;
+  const withKr = P.items.filter(i => i.kr), dom = P.items.filter(i => /국내/.test(i.kind) || i.kind === '사진');
+  const order = ['국내행사', '사진', '공식 프로필', '국내언론', '해외인터뷰', '팟캐스트', '영상', '국외행사'];
+  const rows = [...P.items].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || String(b.d).localeCompare(String(a.d)));
+  return { k: 'pr', n: '국내 접점·인터뷰', kpi: withKr.length ? `국내 교수 ${new Set(withKr.map(i => i.kr)).size}명` : dom.length ? `국내 ${dom.length}건` : `인터뷰 ${P.items.length}건`, sub: `국내 ${dom.length} · 전체 ${P.items.length}건`, sum: P.note.split('. ')[0] + '.', full: `
+    <div class="pz-key ${withKr.length ? '' : 'gate'}" style="margin:0 0 12px">${h(P.note)}</div>
+    <div class="table-wrap"><table class="prof-tbl pr-table"><colgroup><col style="width:13%"><col style="width:12%"><col><col style="width:20%"></colgroup>
+    <thead><tr><th>시점</th><th>유형</th><th>내용</th><th>함께한 국내 교수</th></tr></thead><tbody>
+    ${rows.map(i => `<tr><td>${h(i.d)}</td><td><span class="prof-tag ${i.kind === '사진' || i.kind === '국내행사' ? 'yt' : ''}">${h(i.kind)}</span></td><td>${extA(i.u, i.t)}${i.v !== '확인' ? ' <span class="badge">확인 필요</span>' : ''}</td><td>${h(i.kr || '–')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint" style="margin-top:8px">보도사진은 언론사 저작물입니다. 내부 검토용 링크로만 쓰고, 대외 자료에 쓰려면 해당 언론사의 이용 허락이 필요합니다.</p>` };
+}
 function keyBadge(e) {
   const l = e && KEY_BY_DB.get(e.id); if (!l) return '';
   return `<span class="badge key4" title="국내 핵심 4인 공저: ${h(l.map(x => `${x.p.name} ${x.o.n}편`).join(', '))}">★ ${h(l.map(x => x.p.name).join('·'))} 연결</span>`;
 }
-function key4Card(cur) {
-  return `<div class="card key4-card"><div class="eyebrow">KEY KOREAN NETWORK</div><h3 style="margin:2px 0 4px">국내 핵심 4인과 연결된 해외 교수</h3>
-  <p class="hint" style="margin:0 0 10px">PubMed 공저 기준(국내 연구자 이름+소속으로 검색, 해외 소속 공저자만 집계). <b>★ 표시</b>는 후보 DB에 있는 교수이며 누르면 해당 프로필로 이동합니다. 후보 DB·점수 매트릭스·상세 화면에도 같은 배지가 붙습니다.</p>
-  <div class="key4-grid">${KEY_KR.map(p => `<div class="key4-col">
-    <div class="key4-kr"><b>${h(p.name)}</b> <span class="muted">${h(p.en)}</span><div class="muted" style="font-size:12px">${h(p.aff)}</div><div style="font-size:12px;margin-top:3px">${h(p.bg)}</div></div>
+function key4Card(cur, arr = KEY_KR) {
+  const gate = arr === GATE_KR;
+  return `<div class="card key4-card">${gate ? `<p class="hint" style="margin:0 0 10px">후보 DB가 아니라 <b>해외 석학에게 닿는 경로</b>입니다. <b>게이트</b>는 해외 교수에게 직접 소개를 부탁할 수 있는 관계(현재 그 연구실 소속·제자), <b>자문</b>은 국내 노화 연구 지형과 해외 네트워크에 대해 조언을 구할 원로·중견 연구자입니다. PubMed 공저 기준.</p>` : `<div class="eyebrow">KEY KOREAN NETWORK</div><h3 style="margin:2px 0 4px">국내 핵심 4인과 연결된 해외 교수</h3>
+  <p class="hint" style="margin:0 0 10px">PubMed 공저 기준(국내 연구자 이름+소속으로 검색, 해외 소속 공저자만 집계). <b>★ 표시</b>는 후보 DB에 있는 교수이며 누르면 해당 프로필로 이동합니다. 후보 DB·점수 매트릭스·상세 화면에도 같은 배지가 붙습니다.</p>`}
+  <div class="key4-grid">${arr.map(p => `<div class="key4-col">
+    <div class="key4-kr">${p.db ? `<button class="linkbtn" data-prof-go="${h(p.db)}"><b>${h(p.name)}</b></button>` : `<b>${h(p.name)}</b>`} <span class="muted">${h(p.en)}</span>${p.use ? ` <span class="gate-use ${p.use === '게이트' ? 'g' : ''}">${h(p.use)}</span>` : ''}<div class="muted" style="font-size:12px">${h(p.aff)}</div><div style="font-size:12px;margin-top:3px">${h(p.bg)}</div></div>
     <ul>${p.o.map(o => `<li class="${o.db ? 'indb' : ''} ${o.db && o.db === cur ? 'cur' : ''}">
       <div>${o.db ? `<button class="linkbtn" data-prof-go="${h(o.db)}">★ ${h(o.nm)}</button>` : `<b>${h(o.nm)}</b>`} <span class="prof-str">${'●'.repeat(o.lv)}${'○'.repeat(3 - o.lv)}</span> <span class="muted">${o.n}편</span></div>
       <div class="muted" style="font-size:11.5px">${h(o.aff)}</div>
@@ -2785,7 +2987,7 @@ function profSections(e) {
   if (P) {
     const max = Math.max(...P.perYear.map(x => x[1])), jmax = Math.max(...P.journals.map(x => x[1]));
     const yt = P.media.filter(m => m[0] === '유튜브').length;
-    return [
+    return [prSection(e)].filter(Boolean).reduce((S, x) => (S.splice(2, 0, x), S), [
       { k: 'res', n: '연구 업적', kpi: P.metrics[0][1] + '편', sub: 'PubMed 논문', sum: P.eras.map(r => r.t).join(' → '), full: `
         <div class="prof-metrics">${P.metrics.map(m => `<div><b>${h(m[1])}</b><span>${h(m[0])}</span><small>${h(m[2])}</small></div>`).join('')}</div>
         <div class="grid2" style="margin-top:14px"><div><div class="prof-lbl">연도별 PubMed 논문 수</div>
@@ -2809,7 +3011,7 @@ function profSections(e) {
       { k: 'risk', n: '리스크', kpi: P.risks.length + '건', sub: '확인 필요 항목', sum: P.risks.map(r => r[0]).join(' · '), warn: true, full: `<dl class="kv">${P.risks.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>` },
       { k: 'fit', n: '당사 협력 시사점', kpi: P.fit.length + '개', sub: '실행 제안', sum: P.fit[0], full: `<ol class="prof-fit">${P.fit.map(x => `<li>${h(x)}</li>`).join('')}</ol>` },
       { k: 'src', n: '출처', kpi: P.src.length + '건', sub: '공개 자료', sum: '조사 기준일 ' + P.asof, full: `<ul class="prof-src">${P.src.map(s => `<li>${extA(s[1], s[0])}</li>`).join('')}</ul>` }
-    ];
+    ]);
   }
   const k = kolOf(e), g = coiGrade(e), tn = TEAM_NOTES[e.id], kr = krOf(e);
   const li = (items, kinds) => items.map(i => `<li><span class="prof-tag">${h(kinds[i.k] || i.k)}</span>${h(i.t)}</li>`).join('');
@@ -2824,6 +3026,7 @@ function profSections(e) {
     { k: 'media', n: '학회·미디어·기업', kpi: nInf + '건', sub: '공개 근거', sum: k && nInf ? [...k.acad, ...k.media, ...k.roles].slice(0, 2).map(i => i.t).join(' · ') : '공개 근거 미확인', full: k && nInf ? `<ul class="prof-list">${li(k.acad, ACAD_KIND)}${li(k.media, MEDIA_KIND)}${li(k.roles, ROLE_KIND)}</ul>` : '<span class="muted">공개 근거 미확인</span>' },
     { k: 'risk', n: '이해상충·리스크', kpi: g ? 'COI ' + g.g : '–', sub: g && g.co ? g.co : '경쟁사 종속', sum: e.check || (g ? g.why : ''), warn: !!(e.check || (g && g.g === '상')), full: `<dl class="kv"><dt>COI 등급</dt><dd>${g ? h(g.g + (g.co ? ' · ' + g.co : '') + (g.why ? ' — ' + g.why : '')) : '–'}</dd>${e.check ? `<dt>확인 필요</dt><dd>${h(e.check)}</dd>` : ''}</dl>` }
   ];
+  const pr = prSection(e); if (pr) S.splice(2, 0, pr);
   if (tn) S.push({ k: 'fit', n: '팀 메모·접근 전략', kpi: tn.contract ? '계약안' : '메모', sub: tn.contract || '', sum: tn.how, full: `<dl class="kv"><dt>분야</dt><dd>${h(tn.field)}</dd><dt>이유</dt><dd>${h(tn.why)}</dd><dt>방법</dt><dd>${h(tn.how)}</dd><dt>계약</dt><dd>${h(tn.contract)}</dd>${tn.check ? `<dt>확인</dt><dd>${h(tn.check)}</dd>` : ''}</dl>` });
   ['강연·유튜브', '연구비·운용 자금'].forEach(n => S.push({ k: 'todo-' + n, n, kpi: '–', sub: '심층 조사 전', sum: '아직 조사하지 않았습니다', todo: true, full: '<div class="empty-state muted">이 교수는 아직 심층 조사를 하지 않았습니다. 요청하시면 싱클레어 교수와 같은 수준으로 조사해 채웁니다.</div>' }));
   return S;
@@ -2857,7 +3060,7 @@ function renderProfile(dir) {
 }
 function pzGallery(list) {
   const u = pz(), f = u.pg.f, q = u.pg.q.trim().toLowerCase();
-  const F = { all: ['전체', () => true], deep: ['★ 심층 조사', e => !!PROFILES[e.id]], key: ['◆ 핵심 4인 연결', e => KEY_BY_DB.has(e.id)], ov: ['해외', e => e.type === '해외교수'], kr: ['국내', e => e.type === '국내교수'] };
+  const F = { all: ['전체', () => true], deep: ['★ 심층 조사', e => !!PROFILES[e.id]], key: ['◆ 핵심 4인 연결', e => KEY_BY_DB.has(e.id)], gate: ['🔑 연결 창구 있음', e => GATE_BY_DB.has(e.id)], ov: ['해외', e => e.type === '해외교수'], kr: ['국내', e => e.type === '국내교수'] };
   const shown = list.filter(e => F[f][1](e) && (!q || [e.name, e.affiliation, ...(e.keywords || [])].join(' ').toLowerCase().includes(q)))
     .map(e => ({ e, r: candOfDb(e.id) })).sort((a, b) => (PROFILES[b.e.id] ? 1 : 0) - (PROFILES[a.e.id] ? 1 : 0) || (a.r && a.r.rank || 1e9) - (b.r && b.r.rank || 1e9));
   return pzCrumb(null, null) + `
@@ -2865,10 +3068,11 @@ function pzGallery(list) {
     <input id="pgQ" type="search" placeholder="이름·소속·키워드 검색" value="${h(u.pg.q)}" aria-label="교수 검색"></div>
   <div class="pz-chips" role="group" aria-label="필터">${Object.entries(F).map(([k, [n, fn]]) => `<button data-pg-f="${k}" aria-pressed="${k === f}">${n} <span>${list.filter(fn).length}</span></button>`).join('')}</div>
   <details class="card pz-net"><summary><b>국내 핵심 4인 네트워크</b> <span class="muted">전옥희·양재현·류동렬·이주희와 공저한 해외 교수</span></summary>${key4Card(null).replace(/^<div class="card key4-card">/, '<div>')}</details>
+  <details class="card pz-net"><summary><b>🔑 해외 석학 연결 창구·자문 국내 교수</b> <span class="muted">${h(GATE_KR.map(p => p.name).join('·'))} — 소개·조언 경로</span></summary>${key4Card(null, GATE_KR).replace(/^<div class="card key4-card">/, '<div>')}</details>
   <div class="pz-grid">${shown.map(({ e, r }) => `<button class="pz-card ${scalpLowOn() && scalpFocus(e) ? 'dim' : ''}" data-prof-go="${h(e.id)}">
     <div class="pz-card-top">${avatar(e)}<div class="pz-rank">${r && r.rank ? `<b>${r.rank}</b><small>위</small>` : '<small>순위 –</small>'}</div></div>
     <div class="pz-name">${h(e.name)}</div><div class="pz-aff">${h(e.affiliation)}</div>
-    <div class="pz-tags">${PROFILES[e.id] ? '<span class="pz-t deep">★ 심층</span>' : ''}${KEY_BY_DB.has(e.id) ? `<span class="pz-t key">◆ ${h(KEY_BY_DB.get(e.id).map(x => x.p.name).join('·'))}</span>` : ''}${scalpLowOn() && scalpFocus(e) ? '<span class="pz-t">두피·탈모</span>' : ''}</div>
+    <div class="pz-tags">${PROFILES[e.id] ? '<span class="pz-t deep">★ 심층</span>' : ''}${KEY_BY_DB.has(e.id) ? `<span class="pz-t key">◆ ${h(KEY_BY_DB.get(e.id).map(x => x.p.name).join('·'))}</span>` : ''}${GATE_BY_DB.has(e.id) ? `<span class="pz-t gate">🔑 ${h(GATE_BY_DB.get(e.id).map(x => x.p.name).join('·'))}</span>` : ''}${scalpLowOn() && scalpFocus(e) ? '<span class="pz-t">두피·탈모</span>' : ''}</div>
     ${p4Mini(r)}</button>`).join('') || '<div class="muted">조건에 맞는 교수가 없습니다.</div>'}</div>`;
 }
 function pzIdentity(e, r, compact) {
@@ -2884,11 +3088,12 @@ function pzIdentity(e, r, compact) {
 }
 function pzDossier(e, S, list) {
   const r = candOfDb(e.id), i = list.findIndex(x => x.id === e.id);
-  const kl = KEY_BY_DB.get(e.id);
+  const kl = KEY_BY_DB.get(e.id), gl = GATE_BY_DB.get(e.id);
   return pzCrumb(e, null) + `
   <div class="pz-nav"><button data-prof-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="이전 교수">← 이전</button><span class="muted">${i + 1} / ${list.length}</span><button data-prof-step="1" ${i >= list.length - 1 ? 'disabled' : ''} aria-label="다음 교수">다음 →</button></div>
   <div class="card pz-hero">${pzIdentity(e, r)}
     ${kl ? `<div class="pz-key"><b>◆ 국내 핵심 연구자 연결</b>${kl.map(({ p, o }) => `<div><b>${h(p.name)}</b> <span class="muted">${h(p.aff)}</span> — 공저 ${o.n}편 · ${h(o.rel)}</div>`).join('')}</div>` : ''}
+    ${gl ? `<div class="pz-key gate"><b>🔑 국내 연결 창구</b>${gl.map(({ p, o }) => `<div><b>${h(p.name)}</b> <span class="muted">${h(p.aff)} · ${h(p.use)}</span> — ${h(o.rel)}</div>`).join('')}</div>` : ''}
     ${PROFILES[e.id] ? '' : '<div class="pz-todo">심층 조사 전 — DB 정보로 구성한 화면입니다. 강연·유튜브·연구비는 아직 비어 있습니다.</div>'}
   </div>
   <div class="pz-tiles">${S.map((s, j) => `<button class="pz-tile ${s.todo ? 'todo' : ''} ${s.warn ? 'warn' : ''}" data-pz-sec="${h(s.k)}">
