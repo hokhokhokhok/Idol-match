@@ -1,0 +1,474 @@
+{
+ "date": "2026-08-25",
+ "generated_at": "2026-12-12T23:50:46+09:00",
+ "window": {
+  "start": "2026-08-23",
+  "end": "2026-08-25"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 11,
+  "per_source": {
+   "pubmed": 10,
+   "ctgov": 1
+  },
+  "passed_filter": 10,
+  "no_axis": 1,
+  "excluded": 0,
+  "duplicate_of_past": 5,
+  "final": 5,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42639588",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Aesthetic, muscle, and dermatologic effects of medical weight management: patient-reported outcomes shape a holistic preventive procedural approach.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42639588/",
+   "doi": "10.1097/jw9.0000000000000283",
+   "pmid": "42639588",
+   "journal": "International journal of women's dermatology",
+   "published": "2026 Oct",
+   "authors": [
+    "Santiago Mangual Kathyana P",
+    "Midura Isabella",
+    "Patin Eryn",
+    "Rao Saroja",
+    "Igel Leon I",
+    "Kourosh Arianne S"
+   ],
+   "author_count": 8,
+   "last_author": "Kourosh Arianne S",
+   "affiliation": "Department of Dermatology, Yale School of Medicine, New Haven, Connecticut.",
+   "last_affiliation": "Department of Dermatology, Massachusetts General Hospital, Boston, Massachusetts.",
+   "institutions": [
+    "Massachusetts General Hospital",
+    "Yale School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B",
+    "E"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42639574",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Multi-Omics Reveals That Hydroxypinacolone Retinoate Alleviates UV-Induced Skin Aging via the p38/MMP9/Collagen Axis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42639574/",
+   "doi": "10.2147/ccid.s620755",
+   "pmid": "42639574",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Wu Haotian",
+    "Zheng Shuiying",
+    "Wen Huihong",
+    "Zou Xiaofang",
+    "Zhang Lanyue",
+    "Li Gang"
+   ],
+   "author_count": 7,
+   "last_author": "Li Gang",
+   "affiliation": "Departments of Dermatology, Guangzhou Red Cross Hospital of Jinan University, Guangzhou, Guangdong Province, People's Republic of China.",
+   "last_affiliation": "Department of Burn and Plastic Surgery, Guangzhou Red Cross Hospital of Jinan University, Guangzhou, Guangdong Province, People's Republic of China.",
+   "institutions": [
+    "Guangzhou Red Cross Hospital of Jinan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "ENERGY",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 19,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP9",
+     "TIMP1",
+     "autophagy",
+     "collagen I",
+     "collagen synthesis",
+     "elastin"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42639533",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Coordinated Regulation of Signaling Pathways by Stem Cell-Derived Extracellular Vesicles: A Promising Strategy Against Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42639533/",
+   "doi": "10.2147/ccid.s619562",
+   "pmid": "42639533",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Wang Ying",
+    "Liang Yutong",
+    "Sun Shuo"
+   ],
+   "author_count": 3,
+   "last_author": "Sun Shuo",
+   "affiliation": "Department of Dermatology, Plastic Surgery Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100144, People's Republic of China.",
+   "last_affiliation": "Department of Dermatology, Plastic Surgery Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, 100144, People's Republic of China.",
+   "institutions": [
+    "Plastic Surgery Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 16,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "collagen synthesis",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42640108",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Decoding the multidimensional landscape of skin aging: molecular pathways and next-generation diagnostics & therapeutics.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42640108/",
+   "doi": "10.1080/21688370.2026.2721715",
+   "pmid": "42640108",
+   "journal": "Tissue barriers",
+   "published": "2026 Aug 25",
+   "authors": [
+    "Sharma Megha",
+    "Chawla Sonam"
+   ],
+   "author_count": 2,
+   "last_author": "Chawla Sonam",
+   "affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
+   "last_affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
+   "institutions": [
+    "Jaypee Institute of Information Technology (Main Campus)"
+   ],
+   "country": "India",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 11,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "mTOR",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42641691",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Methodological concerns regarding \"Alopecia after GLP-1 agonist therapy: A TriNetX database active comparator retrospective cohort study\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42641691/",
+   "doi": "10.1016/j.jaad.2026.06.154",
+   "pmid": "42641691",
+   "journal": "Journal of the American Academy of Dermatology",
+   "published": "2026 Dec",
+   "authors": [
+    "Jean Shio-Shin",
+    "Lai Chih-Cheng"
+   ],
+   "author_count": 2,
+   "last_author": "Lai Chih-Cheng",
+   "affiliation": "Departments of Internal Medicine and Critical Care Medicine, Far Eastern Memorial Hospital, New Taipei City, Taiwan.",
+   "last_affiliation": "Department of Intensive Care Medicine, Chi Mei Medical Center, Tainan, Taiwan. Electronic address: dtmed141@gmail.com.",
+   "institutions": [
+    "Chi Mei Medical Center",
+    "Far Eastern Memorial Hospital"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "E",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

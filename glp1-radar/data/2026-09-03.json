@@ -1,0 +1,551 @@
+{
+ "date": "2026-09-03",
+ "generated_at": "2026-12-12T23:51:34+09:00",
+ "window": {
+  "start": "2026-09-01",
+  "end": "2026-09-03"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 6,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 15,
+  "per_source": {
+   "pubmed": 11,
+   "ctgov": 4
+  },
+  "passed_filter": 10,
+  "no_axis": 4,
+  "excluded": 1,
+  "duplicate_of_past": 4,
+  "final": 6,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42686475",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Trends in preoperative weight loss modalities among patients receiving body contouring surgery.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42686475/",
+   "doi": "10.1016/j.soard.2026.08.008",
+   "pmid": "42686475",
+   "journal": "Surgery for obesity and related diseases : official journal of the American Society for Bariatric Surgery",
+   "published": "2026 Aug 09",
+   "authors": [
+    "Liang Joey",
+    "Anderson Justin L",
+    "Cathey Jackson M",
+    "Zhang Justin",
+    "Yi Victoria N",
+    "Patel Ash"
+   ],
+   "author_count": 6,
+   "last_author": "Patel Ash",
+   "affiliation": "Duke University School of Medicine, Durham, North Carolina.",
+   "last_affiliation": "Division of Plastic, Maxillofacial, and Oral Surgery, Department of Surgery, Duke University Medical Center, Durham, North Carolina. Electronic address: ash.patel@duke.edu.",
+   "institutions": [
+    "Duke University Medical Center",
+    "Duke University School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 71,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 6
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42688304",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "[Role and Potential Mechanisms of Peroxisome Proliferator-Activated Receptor α in Ultraviolet B Radiation-Induced Skin Damage].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42688304/",
+   "doi": "10.12182/20260760403",
+   "pmid": "42688304",
+   "journal": "Sichuan da xue xue bao. Yi xue ban = Journal of Sichuan University. Medical science edition",
+   "published": "2026 Jul 20",
+   "authors": [
+    "Jiang Fengdi",
+    "Liu Yifan",
+    "Wang Mingyu",
+    "Xie Xiaotao",
+    "Maheliya Adili",
+    "Zhang Shuyu"
+   ],
+   "author_count": 9,
+   "last_author": "Zhang Shuyu",
+   "affiliation": "（ 610041）Laboratory of Radiation Medicine, West China School of Basic Medical Sciences & Forensic Medicine, Sichuan University, Chengdu 610041, China.",
+   "last_affiliation": "（ 610041）Laboratory of Radiation Medicine, West China School of Basic Medical Sciences & Forensic Medicine, Sichuan University, Chengdu 610041, China.",
+   "institutions": [
+    "Sichuan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p16",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42689125",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Molecular mechanisms of traditional Chinese medicine in skin aging: a narrative review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42689125/",
+   "doi": "10.3389/fphar.2026.1792159",
+   "pmid": "42689125",
+   "journal": "Frontiers in pharmacology",
+   "published": "2026",
+   "authors": [
+    "Yin Sisi",
+    "Zheng Huilan",
+    "Yang Qingjing",
+    "Chen Xingyu",
+    "Yang Qianqian",
+    "Wu Jingping"
+   ],
+   "author_count": 8,
+   "last_author": "Wu Jingping",
+   "affiliation": "Department of Medical Cosmetology, Hospital of Chengdu University of Traditional Chinese Medicine, Chengdu University of Traditional Chinese Medicine, Chengdu, Sichuan, China.",
+   "last_affiliation": "Department of Medical Cosmetology, Hospital of Chengdu University of Traditional Chinese Medicine, Chengdu University of Traditional Chinese Medicine, Chengdu, Sichuan, China.",
+   "institutions": [
+    "Hospital of Chengdu University of Traditional Chinese Medicine"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "MMP",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 16,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "NAD+",
+     "SA-β-gal",
+     "mTOR",
+     "matrix metalloproteinase*",
+     "p16",
+     "p21",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42692277",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Glucagon-like peptide-1 receptor agonist-associated injection site and dermatologic reactions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692277/",
+   "doi": "10.1016/j.clindermatol.2026.08.012",
+   "pmid": "42692277",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Elgindi Dareen",
+    "Petronic-Rosic Vesna"
+   ],
+   "author_count": 2,
+   "last_author": "Petronic-Rosic Vesna",
+   "affiliation": "The Ohio State University Wexner Medical Center, Department of Hospital Medicine, Columbus, Ohio, USA. Electronic address: dareenelgindi@gmail.com.",
+   "last_affiliation": "Cook County John H. Stroger Hospital Department of Dermatology, Chicago, Illinois, USA.",
+   "institutions": [
+    "Cook County John H. Stroger Hospital Department of Dermatology",
+    "The Ohio State University Wexner Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "exenatide",
+    "dulaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide, liraglutide, exenatide, dulaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42691159",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "(Un)intended consequences of mass-prescribing GLP-1s.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42691159/",
+   "doi": "10.1126/science.ael8715",
+   "pmid": "42691159",
+   "journal": "Science (New York, N.Y.)",
+   "published": "2026 Sep 03",
+   "authors": [
+    "Hagenaars Luc L",
+    "Schmidt Laura A"
+   ],
+   "author_count": 2,
+   "last_author": "Schmidt Laura A",
+   "affiliation": "Luc L. Hagenaars is an assistant professor in the Department of Public and Occupational Health, Amsterdam UMC Location, University of Amsterdam, Amsterdam, Netherlands.",
+   "last_affiliation": "Laura A. Schmidt is a professor at the Philip R. Lee Institute for Health Policy Studies, School of Medicine, University of California San Francisco, San Francisco, CA, USA.",
+   "institutions": [
+    "Laura A. Schmidt is a professor at the Philip R. Lee Institute for Health Policy",
+    "University of Amsterdam"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42692190",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A causal effect of increased GLP1R expression on male-pattern hair loss is suggested by 2-sample Mendelian randomization.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692190/",
+   "doi": "10.1016/j.jid.2026.07.024",
+   "pmid": "42692190",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Sep 03",
+   "authors": [
+    "Ramessur Ravi",
+    "Spindler Archie",
+    "Maas Derek",
+    "Casagrande Mary",
+    "Gould Poppy A",
+    "Petukhova Lynn"
+   ],
+   "author_count": 9,
+   "last_author": "Petukhova Lynn",
+   "affiliation": "Center for Clinical Sciences in Dermatology, Department of Dermatology, Perelman School of Medicine, University of Pennsylvania, Philadelphia, Pennsylvania, USA; St John's Institute of Dermatology, Sc",
+   "last_affiliation": "The Ronald O. Perelman Department of Dermatology, New York University Grossman School of Medicine, New York, New York, USA; Department of Population Health, New York University Grossman School of Medi",
+   "institutions": [
+    "New York University Grossman School of Medicine",
+    "University of Pennsylvania"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "E",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

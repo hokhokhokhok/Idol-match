@@ -1,0 +1,293 @@
+{
+ "date": "2026-08-14",
+ "generated_at": "2026-12-12T23:49:46+09:00",
+ "window": {
+  "start": "2026-08-12",
+  "end": "2026-08-14"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 19,
+  "per_source": {
+   "pubmed": 11,
+   "ctgov": 8
+  },
+  "passed_filter": 10,
+  "no_axis": 7,
+  "excluded": 2,
+  "duplicate_of_past": 7,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42600141",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The changing spectrum of cutaneous leishmaniasis and HIV coinfection in Bolivian Amazonia: a case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42600141/",
+   "doi": "10.1093/trstmh/trag096",
+   "pmid": "42600141",
+   "journal": "Transactions of the Royal Society of Tropical Medicine and Hygiene",
+   "published": "2026 Sep 02",
+   "authors": [
+    "Gotor-Rivera Alfonso",
+    "Aparicio-Loayza Mayber Lenin",
+    "Naumionek Rodrigo Federico Matilla",
+    "Peralto José Luis Rodríguez",
+    "Melendres-Moscoso María René",
+    "López-Ochoa Yolanda"
+   ],
+   "author_count": 6,
+   "last_author": "López-Ochoa Yolanda",
+   "affiliation": "Department of Dermatology, University Hospital \"12 de Octubre\", Madrid 28041, Spain.",
+   "last_affiliation": "Vector Borne Diseases of the Health Network 07, Riberalta, Bolivia.",
+   "institutions": [
+    "Vector Borne Diseases of the Health Network 07",
+    "University Hospital \"12 de Octubre\""
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42598502",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Inflammation-mediated facial nodules to compounded tirzepatide.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42598502/",
+   "doi": "10.1016/j.jdcr.2026.06.026",
+   "pmid": "42598502",
+   "journal": "JAAD case reports",
+   "published": "2026 Sep",
+   "authors": [
+    "Moore Luke C",
+    "Hurley Kara",
+    "Moore Angela Yen"
+   ],
+   "author_count": 3,
+   "last_author": "Moore Angela Yen",
+   "affiliation": "Arlington Center for Dermatology, Arlington, Texas.",
+   "last_affiliation": "Arlington Center for Dermatology, Arlington, Texas.",
+   "institutions": [
+    "Arlington Center for Dermatology"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42598504",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Insufficient exclusion of infectious and biofilm-related complications in reported tirzepatide-associated filler nodules.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42598504/",
+   "doi": "10.1016/j.jdcr.2026.06.027",
+   "pmid": "42598504",
+   "journal": "JAAD case reports",
+   "published": "2026 Sep",
+   "authors": [
+    "Pitak-Arnnop Poramate"
+   ],
+   "author_count": 1,
+   "last_author": "Pitak-Arnnop Poramate",
+   "affiliation": "Department of Oral, Craniomaxillofacial Plastic, Head and Neck Surgery, Sana Hospital Offenbach, Academic Teaching Hospital of Goethe University of Frankfurt, Offenbach am Main, Germany.",
+   "last_affiliation": "Department of Oral, Craniomaxillofacial Plastic, Head and Neck Surgery, Sana Hospital Offenbach, Academic Teaching Hospital of Goethe University of Frankfurt, Offenbach am Main, Germany.",
+   "institutions": [
+    "Sana Hospital Offenbach"
+   ],
+   "country": "Germany",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

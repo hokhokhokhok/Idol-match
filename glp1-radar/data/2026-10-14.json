@@ -1,0 +1,493 @@
+{
+ "date": "2026-10-14",
+ "generated_at": "2026-12-12T23:52:13+09:00",
+ "window": {
+  "start": "2026-10-12",
+  "end": "2026-10-14"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 28,
+  "per_source": {
+   "pubmed": 20,
+   "ctgov": 8
+  },
+  "passed_filter": 18,
+  "no_axis": 8,
+  "excluded": 2,
+  "duplicate_of_past": 13,
+  "final": 5,
+  "ai_summarized": 5
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42874170",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1 receptor agonist use and postoperative complications after body contouring surgery following massive weight loss.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42874170/",
+   "doi": "10.1016/j.bjps.2026.09.040",
+   "pmid": "42874170",
+   "journal": "Journal of plastic, reconstructive & aesthetic surgery : JPRAS",
+   "published": "2026 Dec",
+   "authors": [
+    "Djebbara-Bozo Nulvin",
+    "Yilmaz Mevlüt",
+    "Saritas Sinem",
+    "Birk-Sørensen Lene",
+    "Krag Andreas E"
+   ],
+   "author_count": 5,
+   "last_author": "Krag Andreas E",
+   "affiliation": "Department of Plastic and Breast Surgery, Aalborg University Hospital, Denmark. Electronic address: n.bozo@rn.dk.",
+   "last_affiliation": "Department of Plastic and Breast Surgery, Aalborg University Hospital, Denmark; Department of Clinical Medicine, Aarhus University, Denmark.",
+   "institutions": [
+    "Aalborg University Hospital"
+   ],
+   "country": "Denmark",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 89,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 12,
+    "bonus": 16,
+    "rule_total": 88,
+    "ai_relevance": 90
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "대량 감량 후 바디 컨투어링: GLP-1RA군 감염·상처 벌어짐 위험 증가",
+   "abstract_ko": "덴마크 올보르 대학병원에서 대량 감량 후 바디 컨투어링을 받은 성인 282명을 감량 방식(생활습관, 비만대사수술, GLP-1RA)으로 나눠 분석한 후향 코호트다. 생활습관 감량 대비 GLP-1RA 노출군은 수술 후 감염(OR 3.72)과 전신마취 재수술이 필요한 상처 벌어짐(OR 16.71) 위험이 독립적으로 높았다. 비만대사수술 감량군은 어떤 합병증과도 관련이 없었다.",
+   "conditions": {
+    "model": "대량 감량 후 바디 컨투어링 성인 282명",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": [
+     "수술 후 합병증 기록"
+    ]
+   },
+   "key_findings": [
+    "GLP-1RA군 감염 OR 3.72, 중증 상처 벌어짐 OR 16.71 (생활습관 대비)",
+    "비만대사수술군은 합병증 증가 없음"
+   ],
+   "implication": "감량 방식에 따라 피부 회복력이 다르다는 직접 비교 근거 — GLP-1 감량 피부의 회복 기능 저하 가설 지지",
+   "comparison": {
+    "intervention": "GLP-1RA 감량",
+    "comparator": "생활습관 감량·비만대사수술",
+    "skin_outcome": "수술 후 감염·상처 벌어짐",
+    "direction": "glp1_worse"
+   },
+   "actives": [],
+   "next_experiment": "ex vivo 피부 상처 모델에서 liraglutide 전처리 유무와 영양 제한 배지 조합으로 재상피화·콜라겐 침착 비교",
+   "ai_relevance": 90,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42872378",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Glucagon-Like Peptide-1 Receptor Agonist-Associated Facial Changes: A Comprehensive Review of Pathophysiology, Clinical Manifestations, Risk Factors, Prevention, and Management.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42872378/",
+   "doi": "10.1093/asj/sjag230",
+   "pmid": "42872378",
+   "journal": "Aesthetic surgery journal",
+   "published": "2026 Oct 14",
+   "authors": [
+    "Yoo Kwang-Ho"
+   ],
+   "author_count": 1,
+   "last_author": "Yoo Kwang-Ho",
+   "affiliation": "Department of Dermatology, Chung-Ang University Gwangmyeong Hospital, Gyeonggi-do, Korea.",
+   "last_affiliation": "Department of Dermatology, Chung-Ang University Gwangmyeong Hospital, Gyeonggi-do, Korea.",
+   "institutions": [
+    "Chung-Ang University Gwangmyeong Hospital"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "review",
+   "axis": "B",
+   "score": 81,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 11,
+    "bonus": 16,
+    "rule_total": 72,
+    "ai_relevance": 95
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 얼굴 변화 종합 종설: 10 kg당 중안면 볼륨 약 7% 감소",
+   "abstract_ko": "GLP-1RA 감량 중 얼굴 패임, 처짐, 주름 심화를 다룬 문헌 46편을 종합했다. 20명 연속 영상에서 중안면 볼륨이 중앙값 9% 줄었고 얕은 구획(11%)이 깊은 구획(7%)보다 많이 줄었다. 회귀 분석상 10 kg 감량당 중안면 볼륨이 약 7% 감소했다. 1,226명 설문에서는 감량률이 클수록 볼륨 소실·처짐 보고가 많았다. 저자들은 현재 근거가 약물 특이 효과보다 '감량에 따른 수축이 기존 해부·노화에 겹친 것'을 지지한다고 결론지었고, 감량 속도의 독립 효과는 불확실하다고 밝혔다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "10 kg당 중안면 볼륨 −7%",
+    "donor": "명시 없음",
+    "readouts": [
+     "연속 3D 영상",
+     "FACE-Q",
+     "설문"
+    ]
+   },
+   "key_findings": [
+    "10 kg 감량당 중안면 볼륨 약 7% 감소, 얕은 구획 11% vs 깊은 구획 7%",
+    "약물 특이 효과보다 감량량 효과 지지, 감량 속도의 독립 효과는 미확인"
+   ],
+   "implication": "핵심 질문의 현재 결론 — '감량량'은 설명되지만 '감량 속도·약물 고유 효과'는 공백, 우리 실험이 채울 지점",
+   "comparison": {
+    "intervention": "GLP-1RA 감량",
+    "comparator": "다른 원인의 상당한 감량 (문헌 종합)",
+    "skin_outcome": "얼굴 볼륨·처짐",
+    "direction": "similar"
+   },
+   "actives": [],
+   "next_experiment": "같은 총 영양 제한량을 짧게/길게 나눠 NHDF에 적용(속도 모사)하고 COL1A1·MMP1·p21 비교",
+   "ai_relevance": 95,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42872147",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Impact of Glucagon-Like Peptide-1 Receptor Agonist-Induced Nutritional Deficiencies on Skin Health: A Narrative Review With a Proposed Framework for the Aesthetic Practitioner.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42872147/",
+   "doi": "10.1093/asjof/ojag169",
+   "pmid": "42872147",
+   "journal": "Aesthetic surgery journal. Open forum",
+   "published": "2026",
+   "authors": [
+    "Karlin Justin",
+    "Li Zhaoping",
+    "Parsa Kami"
+   ],
+   "author_count": 3,
+   "last_author": "Parsa Kami",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 77,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 7,
+    "evidence": 11,
+    "novelty": 10,
+    "bonus": 10,
+    "rule_total": 68,
+    "ai_relevance": 90
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 유발 영양 결핍이 피부 건강에 미치는 영향",
+   "abstract_ko": "세마글루타이드·티르제파타이드 사용 중 열량 제한으로 콜라겐 합성과 상처 회복에 필요한 미량영양소 섭취가 줄 수 있다. 12개월 시점 비타민 D 결핍 13.6%, 1년 안에 약 22.4%가 한 가지 이상 결핍을 보였다. 비타민 D·철·B12·엽산·아연·구리·단백질 결핍이 빠른 지방 구획 소실과 콜라겐 리모델링에 겹쳐 작용할 수 있다. 피부세포에 대한 GLP-1RA 직접 효과는 아직 전임상 단계라 신중히 해석해야 한다고 강조하며, 위험도별 영양 관리 틀을 제안한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "1년 내 약 22.4%가 1개 이상 영양 결핍, 비타민 D 결핍 13.6%",
+    "아연·구리·비타민 C 계열 등 콜라겐 보조인자 결핍 가능성"
+   ],
+   "implication": "GLP-1 감량 피부 = 영양 결핍 + 지방 소실 복합 — 영양 제한 세포 모델과 보조인자 보충 소재 설계에 직접 활용",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "vitamin D",
+    "iron",
+    "vitamin B12",
+    "folate",
+    "zinc",
+    "copper",
+    "protein"
+   ],
+   "next_experiment": "NHDF 저혈청 조건에서 아연·구리·비타민 C 제한/보충별 COL1A1·LOX 발현과 콜라겐 분비량 측정",
+   "ai_relevance": 90,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42873315",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "GLP-1 receptor agonists and hair loss: adverse effect, epiphenomenon, or therapeutic paradox?",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42873315/",
+   "doi": "10.1007/s00592-026-02812-3",
+   "pmid": "42873315",
+   "journal": "Acta diabetologica",
+   "published": "2026 Oct 14",
+   "authors": [
+    "Leite Júnior Ademir Carvalho",
+    "Ribeiro Junior Howard Lopes"
+   ],
+   "author_count": 2,
+   "last_author": "Ribeiro Junior Howard Lopes",
+   "affiliation": "Htri Clinic, São Paulo, Brazil.",
+   "last_affiliation": "Post-Graduate Program in Pathology, Post-Graduate Program in Translational Medicine, Center for Research and Drug Development (NPDM), Cancer Cytogenomics Laboratory, Federal University of Ceará, Forta",
+   "institutions": [
+    "Federal University of Ceará",
+    "Htri Clinic"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "retatrutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "E",
+   "score": 62,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 9,
+    "bonus": 10,
+    "rule_total": 45,
+    "ai_relevance": 88
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA와 탈모: 부작용인가, 부수현상인가, 치료 역설인가",
+   "abstract_ko": "세마글루타이드·티르제파타이드·레타트루타이드 관련 탈모를 종합했다. 유병률은 통제 임상 3~7%에서 실사용 코호트 70% 이상까지 차이가 크다. 주된 표현형은 휴지기 탈모이며, 약물 독성보다 감량 크기와 속도가 주 원인으로 보인다. 티르제파타이드가 기존 GLP-1RA보다 연관성이 강하다. 반대로 안드로겐성 탈모와 흉터성 탈모가 좋아진 사례도 있다. 여성과 10% 이상 감량이 위험 요인이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "탈모는 감량 크기·속도가 주 원인 (휴지기 탈모)",
+    "티르제파타이드 연관성 더 강함, 여성·10% 이상 감량이 위험 요인"
+   ],
+   "implication": "감량 속도가 탈모를 좌우 — 두피 소재는 '급감량 시기' 보호 포지셔닝이 타당",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "모유두세포에 급격 vs 점진 영양 제한을 적용하고 휴지기 이행 마커(TGF-β2, DKK1) 비교",
+   "ai_relevance": 88,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42871909",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Lower-extremity Deep Vein Thrombosis after Plastic Surgery: Clinical Characteristics and Outcomes in a Retrospective Case Series.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42871909/",
+   "doi": "10.1097/gox.0000000000008131",
+   "pmid": "42871909",
+   "journal": "Plastic and reconstructive surgery. Global open",
+   "published": "2026 Oct",
+   "authors": [
+    "Chen Yuan",
+    "Ouyang Ronghao",
+    "Zhang Hang",
+    "Yao Jiaqi",
+    "Li Yingzi",
+    "Hu Jintian"
+   ],
+   "author_count": 7,
+   "last_author": "Hu Jintian",
+   "affiliation": "From the Department of Anesthesia ICU, Plastic Surgery Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College, Beijing, China.",
+   "last_affiliation": "Department of Cosmetic Injection Center, Plastic Surgery Hospital, Chinese Academy of Medical Sciences and Peking Union Medical College. Beijing, China.",
+   "institutions": [
+    "Plastic Surgery Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 38,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 61,
+    "ai_relevance": 3
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "성형수술 후 하지 심부정맥혈전증 증례",
+   "abstract_ko": "단일 기관 성형수술 39,055건 중 초음파로 확인된 하지 심부정맥혈전증 5건을 기술했다. 대량 감량 후 바디 컨투어링 사례가 포함됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "DVT 5건 기술"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 3,
+   "basis": "abstract_only"
+  }
+ ]
+}

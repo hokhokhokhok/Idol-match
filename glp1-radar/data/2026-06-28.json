@@ -1,0 +1,233 @@
+{
+ "date": "2026-06-28",
+ "generated_at": "2026-12-12T23:45:35+09:00",
+ "window": {
+  "start": "2026-06-26",
+  "end": "2026-06-28"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 16,
+  "per_source": {
+   "pubmed": 13,
+   "ctgov": 3
+  },
+  "passed_filter": 12,
+  "no_axis": 3,
+  "excluded": 1,
+  "duplicate_of_past": 10,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42365366",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Chlorogenic acid attenuates skin senescence and UVR-induced photoaging via the modulation of mitochondrial function.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42365366/",
+   "doi": "10.1186/s12967-026-08538-8",
+   "pmid": "42365366",
+   "journal": "Journal of translational medicine",
+   "published": "2026 Jun 27",
+   "authors": [
+    "Li Rui",
+    "Hu Chujuan",
+    "Zhou Ping",
+    "Si Ge",
+    "Cui Jinjin",
+    "Jiang Jiandong"
+   ],
+   "author_count": 11,
+   "last_author": "Jiang Jiandong",
+   "affiliation": "State Key Laboratory of Bioactive Substance and Function of Natural Medicines, Institute of Medicinal Biotechnology, Chinese Academy of Medical Sciences, Peking Union Medical College, Beijing, 100050,",
+   "last_affiliation": "State Key Laboratory of Bioactive Substance and Function of Natural Medicines, Institute of Medicinal Biotechnology, Chinese Academy of Medical Sciences, Peking Union Medical College, Beijing, 100050,",
+   "institutions": [
+    "Institute of Medicinal Biotechnology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "SASP",
+     "collagen I",
+     "collagen type I",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42364353",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Secondary alopecia due to semaglutide.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42364353/",
+   "doi": "10.1016/j.medcli.2026.107507",
+   "pmid": "42364353",
+   "journal": "Medicina clinica",
+   "published": "2026 Sep",
+   "authors": [
+    "Obando Pacheco Javier",
+    "Monserrat-García María Teresa",
+    "García-García Emilio"
+   ],
+   "author_count": 3,
+   "last_author": "García-García Emilio",
+   "affiliation": "Unidad de Pediatría, Hospital Universitario Virgen del Rocío, Sevilla, España. Electronic address: obanpac@gmail.com.",
+   "last_affiliation": "Unidad de Pediatría, Hospital Universitario Virgen del Rocío, Sevilla, España; Área de Pediatría, Facultad de Medicina, Universidad de Sevilla, Sevilla, España.",
+   "institutions": [
+    "Hospital Universitario Virgen del Rocío"
+   ],
+   "country": "",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "E",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

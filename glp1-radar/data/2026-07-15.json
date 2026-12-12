@@ -1,0 +1,711 @@
+{
+ "date": "2026-07-15",
+ "generated_at": "2026-12-12T23:47:07+09:00",
+ "window": {
+  "start": "2026-07-13",
+  "end": "2026-07-15"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 8,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 26,
+  "per_source": {
+   "pubmed": 15,
+   "ctgov": 11
+  },
+  "passed_filter": 12,
+  "no_axis": 11,
+  "excluded": 3,
+  "duplicate_of_past": 4,
+  "final": 8,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42449549",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Ultrasound-guided versus palpation-guided radial artery cannulation in patients with obesity: A randomized controlled trial.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42449549/",
+   "doi": "10.1177/11297298261465954",
+   "pmid": "42449549",
+   "journal": "The journal of vascular access",
+   "published": "2026 Jul 14",
+   "authors": [
+    "Zhou Xuelong",
+    "Liu Jia",
+    "Zhu Jingming",
+    "Jiang Xiuhong",
+    "Zou Qi"
+   ],
+   "author_count": 5,
+   "last_author": "Zou Qi",
+   "affiliation": "Department of Anesthesia, Women's Hospital, Zhejiang University School of Medicine, Hangzhou, China.",
+   "last_affiliation": "Department of Anesthesiology and Perioperative Medicine, The First Affiliated Hospital with Nanjing Medical University, Nanjing, Jiangsu, China.",
+   "institutions": [
+    "The First Affiliated Hospital with Nanjing Medical University",
+    "Women's Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42451165",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Chlorella Hot Water Extract Restores Collagen Production in Senescent Fibroblasts Through Reversal of miR-193a-5p-Mediated Translational Repression of COL1A1.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42451165/",
+   "doi": "10.3390/nu18132163",
+   "pmid": "42451165",
+   "journal": "Nutrients",
+   "published": "2026 Jul 03",
+   "authors": [
+    "Kageyama Sou",
+    "Sato Yusei",
+    "Escareal Zenaida Aurea Krizza B",
+    "Amano Miharu",
+    "Maejima Yuka",
+    "Namba Takushi"
+   ],
+   "author_count": 7,
+   "last_author": "Namba Takushi",
+   "affiliation": "Department of Marine Resource Science, Faculty of Agriculture and Marine Science, Kochi University, Oko-cho Kohashu Nankoku-shi, Kochi 783-8502, Japan.",
+   "last_affiliation": "Department of Marine Resource Science, Faculty of Agriculture and Marine Science, Kochi University, Oko-cho Kohashu Nankoku-shi, Kochi 783-8502, Japan.",
+   "institutions": [
+    "Kochi University"
+   ],
+   "country": "Japan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "collagen type I",
+     "senescen*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42451748",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Enzymatic Fructosylation of EGCG Significantly Enhances Its Stability for Skin Barrier Repair and Anti-Aging Activities.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42451748/",
+   "doi": "10.3390/molecules31132381",
+   "pmid": "42451748",
+   "journal": "Molecules (Basel, Switzerland)",
+   "published": "2026 Jul 06",
+   "authors": [
+    "Zhang Xiaojun",
+    "Yang Bohan",
+    "Gong Qingna",
+    "Zhu Nianqing",
+    "Huang Yuan-Cheng",
+    "Wang Jing"
+   ],
+   "author_count": 9,
+   "last_author": "Wang Jing",
+   "affiliation": "Key Laboratory of Synthetic and Biological Colloids, Ministry of Education, School of Chemical & Material Engineering, Jiangnan University, Wuxi 214122, China.",
+   "last_affiliation": "Key Laboratory of Synthetic and Biological Colloids, Ministry of Education, School of Chemical & Material Engineering, Jiangnan University, Wuxi 214122, China.",
+   "institutions": [
+    "Jiangnan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "matrix metalloproteinase*",
+     "senescen*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42448833",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Experimental and Clinical Evaluation of Optimized Composite Collagen-Crosslinked Hyaluronic Acid Filler for Infraorbital Rejuvenation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42448833/",
+   "doi": "10.1007/s00266-026-06157-8",
+   "pmid": "42448833",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Sep",
+   "authors": [
+    "Feng Haigang",
+    "Xie Shasha",
+    "Deng Wanjun",
+    "Zhou Lihua",
+    "Zuo Jun"
+   ],
+   "author_count": 5,
+   "last_author": "Zuo Jun",
+   "affiliation": "Department of Thyroid and Breast Surgery, The Second Affiliated Hospital, Hengyang Medical School, University of South China, Hengyang, 421001, China.",
+   "last_affiliation": "Department of Plastic and Aesthetic Surgery, The Affiliated Nanhua Hospital, Hengyang Medical School, University of South China, Hengyang, 421001, China. zjzjwfwf123@163.com.",
+   "institutions": [
+    "The Affiliated Nanhua Hospital",
+    "The Second Affiliated Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "COL",
+    "HA",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "rct",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 14,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "collagen synthesis",
+     "hyaluronic acid",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42451721",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Tremella fuciformis Extract Evokes Similar Effect as Hyaluronic Acid on Wound Healing but Through Different Mechanisms in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42451721/",
+   "doi": "10.3390/molecules31132354",
+   "pmid": "42451721",
+   "journal": "Molecules (Basel, Switzerland)",
+   "published": "2026 Jul 03",
+   "authors": [
+    "Wolosik Katarzyna",
+    "Gasiewska Gabriela",
+    "Wrzesniok Dorota",
+    "Palka Jerzy",
+    "Surazynski Arkadiusz"
+   ],
+   "author_count": 5,
+   "last_author": "Surazynski Arkadiusz",
+   "affiliation": "Independent Cosmetology Laboratory, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
+   "last_affiliation": "Department of Medicinal Chemistry, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
+   "institutions": [
+    "Medical University of Bialystok"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "HA"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 6,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "hyaluronic acid",
+     "mTOR"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42454220",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "GLP-1 Receptor Agonists in Hidradenitis Suppurativa: Time to Treat the Whole Patient.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42454220/",
+   "doi": "10.1159/000552598",
+   "pmid": "42454220",
+   "journal": "Skin appendage disorders",
+   "published": "2026 May 16",
+   "authors": [
+    "Viquez Burboa Gerardo Uriel",
+    "Flores Guillén Miguel Ángel Rafael"
+   ],
+   "author_count": 2,
+   "last_author": "Flores Guillén Miguel Ángel Rafael",
+   "affiliation": "Departamento de Medicina Interna/Dermatología, Hospital General Regional No. 2 \"Guillermo Fajardo Ortiz,\" IMSS, Profesor de Dermatología, UNAM e IPN, Mexico City, Mexico.",
+   "last_affiliation": "Departamento de Salud Digital, Facultad de Medicina, Universidad Nacional Autónoma de México (UNAM, Mexico City, Mexico.",
+   "institutions": [
+    "Universidad Nacional Autónoma de México (UNAM",
+    "Hospital General Regional No. 2 \"Guillermo Fajardo Ortiz"
+   ],
+   "country": "Mexico",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42453814",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Thromboprophylaxis in Intermediate and Major Plastic Surgery Procedures: A Narrative Review and Proposal of the TROMBO-PLAST Integrated Decision-Making Model.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42453814/",
+   "doi": "10.7759/cureus.110817",
+   "pmid": "42453814",
+   "journal": "Cureus",
+   "published": "2026 Jun",
+   "authors": [
+    "Sousa Oliveira Luiz Augusto",
+    "Helena Mendes Ligia",
+    "Cabette Filho Nélio Nunes",
+    "da Costa Sacksida Valladão Victor"
+   ],
+   "author_count": 4,
+   "last_author": "da Costa Sacksida Valladão Victor",
+   "affiliation": "General Surgery, Fundação Hospitalar Santa Terezinha (FHSTE), Erechim, BRA.",
+   "last_affiliation": "Plastic Surgery, Hospital Niterói D'Or, Serviço de Pós-Graduação em Cirurgia Plástica Prof. Ronaldo Pontes, Niterói, BRA.",
+   "institutions": [
+    "Hospital Niterói D'Or",
+    "Fundação Hospitalar Santa Terezinha (FHSTE)"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42453843",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Cellulite as a Possible Biomarker of Metabolic Dysfunction: Redefining Body Remodeling in the Glucagon-Like Peptide-1 Era Through the Cellulite Removal Medical Protocol-G21 Concept.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42453843/",
+   "doi": "10.7759/cureus.110805",
+   "pmid": "42453843",
+   "journal": "Cureus",
+   "published": "2026 Jun",
+   "authors": [
+    "Adamidis Nikos",
+    "Adamidi Sofia",
+    "Georgakopoulou Vasiliki E",
+    "Papadopoulou Nektaria",
+    "Adamidis Sotirios"
+   ],
+   "author_count": 5,
+   "last_author": "Adamidis Sotirios",
+   "affiliation": "First Department of Internal Medicine, Sismanogleio Hospital, Athens, GRC.",
+   "last_affiliation": "First Department of Internal Medicine, Athens Medical Group, Athens, GRC.",
+   "institutions": [
+    "Athens Medical Group",
+    "Sismanogleio Hospital"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

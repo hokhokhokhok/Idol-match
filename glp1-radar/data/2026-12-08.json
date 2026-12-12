@@ -1,0 +1,307 @@
+{
+ "date": "2026-12-08",
+ "generated_at": "2026-12-12T23:57:37+09:00",
+ "window": {
+  "start": "2026-12-06",
+  "end": "2026-12-08"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 20,
+  "per_source": {
+   "pubmed": 9,
+   "ctgov": 11
+  },
+  "passed_filter": 9,
+  "no_axis": 11,
+  "excluded": 0,
+  "duplicate_of_past": 6,
+  "final": 3,
+  "ai_summarized": 3
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43150963",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Cutaneous Mycobacterium fortuitum infection associated with semaglutide self-injection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43150963/",
+   "doi": "10.1016/j.jdcr.2026.10.031",
+   "pmid": "43150963",
+   "journal": "JAAD case reports",
+   "published": "2027 Jan",
+   "authors": [
+    "Wang Bo",
+    "Pretorius Prieuer"
+   ],
+   "author_count": 2,
+   "last_author": "Pretorius Prieuer",
+   "affiliation": "Avera Medical Group Dermatology Aberdeen, Aberdeen, South Dakota.",
+   "last_affiliation": "Idaho College of Osteopathic Medicine, Meridian, Idaho.",
+   "institutions": [
+    "Idaho College of Osteopathic Medicine",
+    "Avera Medical Group Dermatology Aberdeen"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 10,
+    "rule_total": 73,
+    "ai_relevance": 12
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "세마글루타이드 자가주사 관련 피부 비결핵 마이코박테리아 감염",
+   "abstract_ko": "초록 없음. 제목상 세마글루타이드 자가주사 부위에 생긴 Mycobacterium fortuitum 피부 감염 증례다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "자가주사 부위 비결핵 마이코박테리아 감염"
+   ],
+   "implication": "관련 낮음 (주사 감염)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43149720",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Reconstructive Plastic Surgery After Massive Weight Loss and Its Impact on Long-term Weight Stability.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43149720/",
+   "doi": "10.1007/s00266-026-06468-w",
+   "pmid": "43149720",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Dec 07",
+   "authors": [
+    "Bruno Agostino",
+    "D'Antimi Alessio"
+   ],
+   "author_count": 2,
+   "last_author": "D'Antimi Alessio",
+   "affiliation": "Sant'Eugenio Hospital, Rome, Italy. dott.agostinobruno@gmail.com.",
+   "last_affiliation": "University of Rome Tor Vergata, Rome, Italy. alessio.dantimi.md@gmail.com.",
+   "institutions": [
+    "University of Rome Tor Vergata",
+    "Sant'Eugenio Hospital"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 65,
+    "ai_relevance": 22
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "대량 감량 후 재건 성형이 장기 체중 유지에 미치는 영향",
+   "abstract_ko": "체중이 안정된 비만대사수술 후 환자 248명을 재건 성형군과 비시술 대조군으로 짝지어 5년 추적했다. 재건 성형군은 체중 재증가가 적었고(9.8% vs 23.6%), 최대 감량의 90% 이상을 유지한 비율이 높았다(65.3% vs 30.4%).",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "5년",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "5년 체중 재증가 9.8% vs 23.6%",
+    "90% 이상 유지 65.3% vs 30.4%"
+   ],
+   "implication": "피부 처짐 해결이 감량 유지에 도움 — 소재 소구('처짐 관리 → 유지') 근거로 활용 가능",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43152913",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Fifteen-Year Outcomes of Roux-en-Y Gastric Bypass in Adolescents: A Retrospective Cohort Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43152913/",
+   "doi": "10.1007/s11695-026-09082-6",
+   "pmid": "43152913",
+   "journal": "Obesity surgery",
+   "published": "2026 Dec 08",
+   "authors": [
+    "Ismaeil Aiman",
+    "Pype Willem",
+    "Van Cauwenberge Sebastiaan",
+    "Dillemans Bruno"
+   ],
+   "author_count": 4,
+   "last_author": "Dillemans Bruno",
+   "affiliation": "Department of Bariatric & Post-Bariatric Surgery, AZ Sint-Jan Brugge-Oostende AV, Ruddershove 10, 8000 Brugge, Belgium, AZ Sint-Jan, Bruges, Belgium. dr.aymanmandour@yahoo.com.",
+   "last_affiliation": "Department of Bariatric & Post-Bariatric Surgery, AZ Sint-Jan Brugge-Oostende AV, Ruddershove 10, 8000 Brugge, Belgium, AZ Sint-Jan, Bruges, Belgium.",
+   "institutions": [
+    "AZ Sint-Jan Brugge-Oostende AV"
+   ],
+   "country": "Belgium",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 39,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 5
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "청소년 위우회술 15년 결과",
+   "abstract_ko": "청소년기에 위우회술을 받은 42명의 15년 결과로, 평균 체중 감소와 동반질환 관해, 장기 합병증을 보고했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "15년 장기 체중·동반질환 결과"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 5,
+   "basis": "abstract_only"
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "date": "2026-11-17",
+ "generated_at": "2026-12-12T23:55:43+09:00",
+ "window": {
+  "start": "2026-11-15",
+  "end": "2026-11-17"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 8,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 28,
+  "per_source": {
+   "pubmed": 20,
+   "ctgov": 8
+  },
+  "passed_filter": 15,
+  "no_axis": 10,
+  "excluded": 3,
+  "duplicate_of_past": 7,
+  "final": 8,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43044506",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Engineered bioenergetic-active filler attenuates skin aging via remodeling mitochondrial homeostasis and the extracellular matrix.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044506/",
+   "doi": "10.1016/j.biomaterials.2026.124777",
+   "pmid": "43044506",
+   "journal": "Biomaterials",
+   "published": "2027 Apr",
+   "authors": [
+    "Chang Dongbiao",
+    "Han Lulu",
+    "Cao Lili",
+    "Peng Xi",
+    "Wang Yi",
+    "Weng Jie"
+   ],
+   "author_count": 12,
+   "last_author": "Weng Jie",
+   "affiliation": "Institute of Biomedical Engineering, College of Medicine, Southwest Jiaotong University, Chengdu, Sichuan, 610031, PR China; Key Laboratory of Advanced Technologies of Materials Ministry of Education,",
+   "last_affiliation": "Institute of Biomedical Engineering, College of Medicine, Southwest Jiaotong University, Chengdu, Sichuan, 610031, PR China; Key Laboratory of Advanced Technologies of Materials Ministry of Education,",
+   "institutions": [
+    "Institute of Biomedical Engineering"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "HA",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "hyaluronic acid",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43044664",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Photobiomodulation and Polydeoxyribonucleotide (PDRN) on Dermal Fibroblast Proliferation and Extracellular Matrix Expression: A Short Communication.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044664/",
+   "doi": "10.1002/jbio.70406",
+   "pmid": "43044664",
+   "journal": "Journal of biophotonics",
+   "published": "2026 Nov",
+   "authors": [
+    "Puccia Erika Vassoler Guerrero",
+    "Bueno Roberta Silva Cruz",
+    "Carvalho Giovanna Lopes",
+    "Nascimento Rebeca Barros",
+    "Cecatto Rebeca Boltes",
+    "Rodrigues Maria Fernanda Setúbal Destro"
+   ],
+   "author_count": 9,
+   "last_author": "Rodrigues Maria Fernanda Setúbal Destro",
+   "affiliation": "Medicine-Biophotonics PostGraduate Program, Universidade Nove de Julho/UNINOVE, São Paulo, Brazil.",
+   "last_affiliation": "Medicine-Biophotonics PostGraduate Program, Universidade Nove de Julho/UNINOVE, São Paulo, Brazil.",
+   "institutions": [
+    "Universidade Nove de Julho/UNINOVE"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL3A1",
+     "ELN"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43044690",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Protective effects of Quercus aquifolioides Rehder & E.H. Wilson on UVB-induced photoaging in vitro and in vivo.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044690/",
+   "doi": "10.1016/j.fitote.2026.107570",
+   "pmid": "43044690",
+   "journal": "Fitoterapia",
+   "published": "2026 Nov 17",
+   "authors": [
+    "Ye Rui-Han",
+    "Zhou Zhong-Shun",
+    "Jiang Ling",
+    "Tian Cai-Bo",
+    "Luo Xiong",
+    "Luo Xiao-Dong"
+   ],
+   "author_count": 7,
+   "last_author": "Luo Xiao-Dong",
+   "affiliation": "Yunnan Characteristic Plant Extraction Laboratory, Key Laboratory of Medicinal Chemistry for Natural Resource, Ministry of Education and Yunnan Province, School of Pharmacy, School of Chemical Science",
+   "last_affiliation": "Yunnan Characteristic Plant Extraction Laboratory, Key Laboratory of Medicinal Chemistry for Natural Resource, Ministry of Education and Yunnan Province, School of Pharmacy, School of Chemical Science",
+   "institutions": [
+    "Yunnan Characteristic Plant Extraction Laboratory"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43044695",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Inflammation at the crossroads of UV radiation and pollution: The molecular synergy behind accelerated skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044695/",
+   "doi": "10.1016/j.toxlet.2026.113234",
+   "pmid": "43044695",
+   "journal": "Toxicology letters",
+   "published": "2026 Dec",
+   "authors": [
+    "Nasrallah Ali",
+    "El Mir Joudi",
+    "Fayyad-Kazan Mohammad",
+    "Rachidi Walid"
+   ],
+   "author_count": 4,
+   "last_author": "Rachidi Walid",
+   "affiliation": "Univ. Bordeaux, Inserm, BRIC, UMR 1312, Bordeaux F-33076, France; Université Paris-Saclay, Université d'Evry, Inserm, IStem, UMR861, Corbeil-Essonnes, 91100, France. Electronic address: ali.nasrallah@",
+   "last_affiliation": "Univ. Grenoble Alpes, CEA, Inserm, IRIG, UA13 BGE, Biomics, Grenoble, France. Electronic address: walid.rachidi@univ-grenoble-alpes.fr.",
+   "institutions": [
+    "Univ. Grenoble Alpes",
+    "Université Paris-Saclay"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 12,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "autophagy",
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43045400",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Biology of Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43045400/",
+   "doi": "10.1016/j.fsc.2026.09.006",
+   "pmid": "43045400",
+   "journal": "Facial plastic surgery clinics of North America",
+   "published": "2027 Feb",
+   "authors": [
+    "Nasrollahi Tasha S",
+    "Shive Melissa L",
+    "Wong Brian J"
+   ],
+   "author_count": 3,
+   "last_author": "Wong Brian J",
+   "affiliation": "Department of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA.",
+   "last_affiliation": "Facial Plastic and Reconstructive Surgery, Departments of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA. Electronic address: bjwong@hs.uci.edu.",
+   "institutions": [
+    "University of California"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 9,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43044829",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A HERV transcriptional signature of cellular aging persists after iPSC reprogramming.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044829/",
+   "doi": "10.1016/j.virs.2026.11.009",
+   "pmid": "43044829",
+   "journal": "Virologica Sinica",
+   "published": "2026 Nov 18",
+   "authors": [
+    "Xu Chen-Ze",
+    "Cui Jie"
+   ],
+   "author_count": 2,
+   "last_author": "Cui Jie",
+   "affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
+   "last_affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
+   "institutions": [
+    "National Medical Center for Infectious Diseases"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "D",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43045410",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "A Novel Multi-Modality Approach to Skin Rejuvenation: Integrating Systemic Optimization, Nitric Oxide Priming, Placental Exosomes, Dermoelectroporation, and Injectable Biologic Scaffolds.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43045410/",
+   "doi": "10.1016/j.fsc.2026.09.005",
+   "pmid": "43045410",
+   "journal": "Facial plastic surgery clinics of North America",
+   "published": "2027 Feb",
+   "authors": [
+    "Chernoff Greg"
+   ],
+   "author_count": 1,
+   "last_author": "Chernoff Greg",
+   "affiliation": "Chernoff Plastic Surgery, 9002 N Meridian Street Suite 205, Indianapolis, IN 46260, USA; Department of Surgery, Ascension St Vincent Hospital, Indianapolis, IN, USA. Electronic address: greg@drchernof",
+   "last_affiliation": "Chernoff Plastic Surgery, 9002 N Meridian Street Suite 205, Indianapolis, IN 46260, USA; Department of Surgery, Ascension St Vincent Hospital, Indianapolis, IN, USA. Electronic address: greg@drchernof",
+   "institutions": [
+    "Ascension St Vincent Hospital"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "F",
+   "score": 31,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 32,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "전신 최적화·산화질소·태반 엑소좀·전기천공·생물학적 스캐폴드 병용 피부 재생",
+   "abstract_ko": "전신 최적화, 산화질소 피부 프라이밍, 전기천공으로 강화한 엑소좀 도포, 동종 지방과 희석 CaHA 주사를 결합한 피부 재생 접근을 소개한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "엑소좀·산화질소·CaHA 병용 재생 프로토콜"
+   ],
+   "implication": "재생 소재(엑소좀) 시술 트렌드 — GLP-1 직접 근거는 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "placental exosomes",
+    "nitric oxide",
+    "hyperdilute CaHA",
+    "allograft fat"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43042353",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Advancing Our Understanding of Hidradenitis Suppurativa: A Comprehensive Guide for Clinicians Designed to Improve Therapeutic Outcomes for Patients-Part 3.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43042353/",
+   "doi": "",
+   "pmid": "43042353",
+   "journal": "The Journal of clinical and aesthetic dermatology",
+   "published": "2026 Oct",
+   "authors": [
+    "Del Rosso James Q",
+    "Lam Lauren",
+    "Dasilva Diego Ruiz",
+    "Burshtein Joshua",
+    "Bunick Christopher G",
+    "Shi Vivian"
+   ],
+   "author_count": 16,
+   "last_author": "Shi Vivian",
+   "affiliation": "Dr. Del Rosso is with JDR Dermatology Research, Las Vegas, Nevada.",
+   "last_affiliation": "Dr. Shi is with the Department of Dermatology, University of Washington, Seattle, Washington.",
+   "institutions": [
+    "University of Washington",
+    "Dr. Del Rosso is with JDR Dermatology Research"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 27,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 42,
+    "ai_relevance": 4
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "화농성 한선염 임상 가이드 3부",
+   "abstract_ko": "화농성 한선염에서 생물학적 제제가 비가역적 섬유화·흉터를 막는 역할을 정리한 연재 3부다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "HS 생물학적 제제 정리"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 4,
+   "basis": "abstract_only"
+  }
+ ]
+}

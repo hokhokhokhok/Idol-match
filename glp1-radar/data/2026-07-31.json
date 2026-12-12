@@ -1,0 +1,298 @@
+{
+ "date": "2026-07-31",
+ "generated_at": "2026-12-12T23:48:32+09:00",
+ "window": {
+  "start": "2026-07-29",
+  "end": "2026-07-31"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 2,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 15,
+  "per_source": {
+   "pubmed": 5,
+   "ctgov": 10
+  },
+  "passed_filter": 5,
+  "no_axis": 8,
+  "excluded": 2,
+  "duplicate_of_past": 2,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42532547",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Concurrent initiation of tirzepatide and biologics improves patient-reported outcomes in obese psoriatic arthritis: a propensity score-matched study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42532547/",
+   "doi": "10.1136/rmdopen-2026-006830",
+   "pmid": "42532547",
+   "journal": "RMD open",
+   "published": "2026 Jul 30",
+   "authors": [
+    "Venerito Vincenzo",
+    "Lopalco Giuseppe",
+    "Colaprico Cristiana",
+    "Catamerò Daniele",
+    "Cacciapaglia Fabio",
+    "Iannone Florenzo"
+   ],
+   "author_count": 6,
+   "last_author": "Iannone Florenzo",
+   "affiliation": "Rheumatology Unit, Department of Precision and Regenerative Medicine and Ionian Area (DiMePRe-J), University of Bari Aldo Moro, Bari, Italy vincenzo.venerito@gmail.com.",
+   "last_affiliation": "Rheumatology Unit, Department of Precision and Regenerative Medicine and Ionian Area (DiMePRe-J), University of Bari Aldo Moro, Bari, Italy.",
+   "institutions": [
+    "University of Bari Aldo Moro"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "nct:NCT07006636:2026-07-31",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Effect of Watermelon on Cardiometabolic Health",
+   "url": "https://clinicaltrials.gov/study/NCT07006636",
+   "nct": "NCT07006636",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · NA",
+   "published": "2026-07-31",
+   "authors": [
+    "Zhaoping Li, MD, PhD"
+   ],
+   "last_author": "Zhaoping Li, MD, PhD",
+   "affiliation": "University of California, Los Angeles",
+   "institutions": [
+    "University of California, Los Angeles",
+    "University of California, Los Angeles",
+    "National Watermelon Promotion Board"
+   ],
+   "sponsor": "University of California, Los Angeles",
+   "sponsor_class": "OTHER",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "nct:NCT07673900:2026-07-31",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Semaglutide Delivered Epi-Intradermally by Microarray Patch (VX-201) Versus Subcutaneous Administration in Healthy Overweight and Obese Participants",
+   "url": "https://clinicaltrials.gov/study/NCT07673900",
+   "nct": "NCT07673900",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · PHASE1",
+   "published": "2026-07-31",
+   "authors": [
+    "Bridgette Blazek, MD"
+   ],
+   "last_author": "Bridgette Blazek, MD",
+   "affiliation": "Celerion",
+   "institutions": [
+    "Celerion",
+    "Terrestrial Bio, Inc.",
+    "Celerion"
+   ],
+   "sponsor": "Terrestrial Bio, Inc.",
+   "sponsor_class": "INDUSTRY",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

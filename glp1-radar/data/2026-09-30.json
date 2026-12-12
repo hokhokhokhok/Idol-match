@@ -1,0 +1,234 @@
+{
+ "date": "2026-09-30",
+ "generated_at": "2026-12-12T23:51:00+09:00",
+ "window": {
+  "start": "2026-09-28",
+  "end": "2026-09-30"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 1,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 17,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 10
+  },
+  "passed_filter": 5,
+  "no_axis": 9,
+  "excluded": 3,
+  "duplicate_of_past": 3,
+  "final": 2,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42813201",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Novel cutaneous adverse effects of the increasingly prevalent glucagon-like peptide 1 agonists.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42813201/",
+   "doi": "10.1093/skinhd/vzag090",
+   "pmid": "42813201",
+   "journal": "Skin health and disease",
+   "published": "2026 Oct",
+   "authors": [
+    "Carson Luke",
+    "Eisner Mark",
+    "Launay Caroline",
+    "Leech Suzy",
+    "Weatherhead Sophie"
+   ],
+   "author_count": 5,
+   "last_author": "Weatherhead Sophie",
+   "affiliation": "Translational and Clinical Research Institute, Newcastle University, Newcastle-upon-Tyne, UK.",
+   "last_affiliation": "Department of Dermatology, Royal Victoria Infirmary, Newcastle upon Tyne, UK.",
+   "institutions": [
+    "Royal Victoria Infirmary",
+    "Translational and Clinical Research Institute"
+   ],
+   "country": "UK",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 58,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 10,
+    "rule_total": 76,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "GLP-1RA 관련 새로운 피부 이상반응: 피부 사르코이드증·일광두드러기",
+   "abstract_ko": "세마글루타이드 시작 4주 후 몸통·사지에 압통성 피하결절이 생겨 비건락성 육아종성 피부염(약물 유발 피부 사르코이드증)으로 진단된 사례와, 리라글루타이드 시작 5일 후 20년간 관해였던 일광두드러기가 재발한 사례를 보고했다. 두 사례 모두 Naranjo 점수상 약물 관련 가능성이 높았다. GLP-1RA 관련 피부 사르코이드증과 일광두드러기의 첫 보고다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "세마글루타이드 → 피부 사르코이드증, 중단 후 소실",
+    "리라글루타이드 → 일광두드러기 재발"
+   ],
+   "implication": "피부 안전성 신호 — 직접 피부 작용(면역) 가능성 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "nct:NCT03596450:2026-09-30",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Long Term Comparative Effectiveness of Once Weekly Semaglutide Versus Standard of Care in a Real World Adult US Population With Type 2 Diabetes - a Randomized Pragmatic Trial",
+   "url": "https://clinicaltrials.gov/study/NCT03596450",
+   "nct": "NCT03596450",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · COMPLETED · PHASE4",
+   "published": "2026-09-30",
+   "authors": [
+    "Clinical Reporting Anchor and Disclosure (1452)"
+   ],
+   "last_author": "Clinical Reporting Anchor and Disclosure (1452)",
+   "affiliation": "Novo Nordisk A/S",
+   "institutions": [
+    "Novo Nordisk A/S",
+    "Novo Nordisk A/S"
+   ],
+   "sponsor": "Novo Nordisk A/S",
+   "sponsor_class": "INDUSTRY",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 34,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 55,
+    "ai_relevance": 3
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "2형 당뇨에서 세마글루타이드 vs 표준치료 실사용 비교 임상",
+   "abstract_ko": "미국 2형 당뇨 성인 1,278명을 세마글루타이드 주사군과 표준 혈당강하제군으로 무작위 배정해 약 2년간 실사용 효과를 비교한 실용 임상이다(완료).",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "약 2년",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "실사용 비교 임상 (완료)"
+   ],
+   "implication": "피부 엔드포인트 없음 — 관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 3,
+   "basis": "abstract_only"
+  }
+ ]
+}

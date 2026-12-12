@@ -172,6 +172,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rank-name { font-weight: 600; flex: 0 0 34%; min-width: 0; }
 .rank-bar { flex: 1; height: 10px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
 .rank-bar span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.rank-bar-off { background: none; }
 .rank-n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; min-width: 36px; text-align: right; }
 .rank-refs { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 .rank-refs a { margin-right: 8px; }

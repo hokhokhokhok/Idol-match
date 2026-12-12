@@ -1,0 +1,392 @@
+{
+ "date": "2026-08-28",
+ "generated_at": "2026-12-12T23:51:02+09:00",
+ "window": {
+  "start": "2026-08-26",
+  "end": "2026-08-28"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 28,
+  "per_source": {
+   "pubmed": 24,
+   "ctgov": 4
+  },
+  "passed_filter": 24,
+  "no_axis": 3,
+  "excluded": 1,
+  "duplicate_of_past": 20,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42663556",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Glucagon-like peptide-1 receptor agonist treatment is associated with lower frequency of diabetic peripheral neuropathy and neuropathic pain in type 2 diabetes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42663556/",
+   "doi": "10.1097/j.pain.0000000000004104",
+   "pmid": "42663556",
+   "journal": "Pain",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Falco Pietro",
+    "Di Flaviani Alessandra",
+    "Galosi Eleonora",
+    "Angotti Stefania",
+    "De Stefano Gianfranco",
+    "Truini Andrea"
+   ],
+   "author_count": 15,
+   "last_author": "Truini Andrea",
+   "affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
+   "last_affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
+   "institutions": [
+    "Sapienza University"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42664583",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Human dermal fibroblast-derived exosomes attenuate UVB-induced photoaging phenotypes by reducing oxidative DNA damage and modulating PGC-1α/Nrf2 signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42664583/",
+   "doi": "10.1016/j.tice.2026.103894",
+   "pmid": "42664583",
+   "journal": "Tissue & cell",
+   "published": "2027 Feb",
+   "authors": [
+    "Qiu He",
+    "Ji Qiang",
+    "Chen Ciqiong",
+    "Huang Jin",
+    "Wu Dongmei"
+   ],
+   "author_count": 5,
+   "last_author": "Wu Dongmei",
+   "affiliation": "Department of Cosmetic and Plastic Surgery, West China School of Public Health and West China Fourth Hospital, Sichuan University, Chengdu, Sichuan, China.",
+   "last_affiliation": "Department of Cosmetic and Plastic Surgery, West China Second University Hospital, Sichuan University, Chengdu, Sichuan, China. Electronic address: dr.wudongmei@foxmail.com.",
+   "institutions": [
+    "West China Second University Hospital",
+    "West China School of Public Health and West China Fourth Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "matrix metalloproteinase*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42662208",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Topical Menaquinone‑7 (Vitamin K2, MK-7) as a Mitochondrial Bioenergetic Activator for Skin Anti-Aging: Mechanistic Evidence in Skin Cells and a Randomized Split-Face/Neck Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42662208/",
+   "doi": "10.1021/acsomega.6c03314",
+   "pmid": "42662208",
+   "journal": "ACS omega",
+   "published": "2026 Aug 25",
+   "authors": [
+    "Huang He",
+    "Wei Ruijing",
+    "Xu Chunxiao",
+    "Liu Chen",
+    "Zhao Shilan",
+    "Wang Meijing"
+   ],
+   "author_count": 7,
+   "last_author": "Wang Meijing",
+   "affiliation": "Nanjing Ascend Biotech Co., Ltd., Room 1805, Zhaoyin Building, No. 199, Lushan Road, Jianye District, Nanjing, Jiangsu 210019, China.",
+   "last_affiliation": "Proya Cosmetics Co., Ltd., PROYA Building, No. 588, Xixi Road, Liuxia Street, Xihu District, Hangzhou 310023, Zhejiang, China.",
+   "institutions": [
+    "Ltd"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "NAD+",
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42661567",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Are Pediatric GLP-1 Receptor Agonist Cutaneous Adverse Events Being Overlooked? Emerging Age-Specific Patterns and Their Implications for Dermatologists.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42661567/",
+   "doi": "10.1111/pde.70340",
+   "pmid": "42661567",
+   "journal": "Pediatric dermatology",
+   "published": "2026",
+   "authors": [
+    "Cote Margaret F",
+    "Oza Vikash S",
+    "Orlow Seth J"
+   ],
+   "author_count": 3,
+   "last_author": "Orlow Seth J",
+   "affiliation": "Ronald O. Perelman Department of Dermatology, NYU Grossman School of Medicine, New York, New York, USA.",
+   "last_affiliation": "Ronald O. Perelman Department of Dermatology, NYU Grossman School of Medicine, New York, New York, USA.",
+   "institutions": [
+    "NYU Grossman School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "E"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

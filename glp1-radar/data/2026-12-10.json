@@ -1,0 +1,243 @@
+{
+ "date": "2026-12-10",
+ "generated_at": "2026-12-12T23:57:47+09:00",
+ "window": {
+  "start": "2026-12-08",
+  "end": "2026-12-10"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 42,
+  "per_source": {
+   "pubmed": 8,
+   "ctgov": 34
+  },
+  "passed_filter": 8,
+  "no_axis": 33,
+  "excluded": 1,
+  "duplicate_of_past": 6,
+  "final": 2,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43163353",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Glucagon-Like Peptide-1 Signaling in Skin-Resident Stem Cells: Mechanistic Roles in Cutaneous Regeneration and Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43163353/",
+   "doi": "10.1155/drp/3334631",
+   "pmid": "43163353",
+   "journal": "Dermatology research and practice",
+   "published": "2026",
+   "authors": [
+    "Alanazi Shada",
+    "Almulla Sarah Anwar",
+    "Alajlan Alhanoof",
+    "Alkharisi Maha",
+    "Almazrou Rana K",
+    "Alkhayal Fares"
+   ],
+   "author_count": 7,
+   "last_author": "Alkhayal Fares",
+   "affiliation": "College of Medicine King Faisal University Al-Ahsa Saudi Arabia kfu.edu.sa.",
+   "last_affiliation": "Department of Dermatology and Dermatological Surgery Prince Sultan Military Medical City (PSMMC) Riyadh Saudi Arabia psmmc.med.sa.",
+   "institutions": [
+    "College of Medicine King Faisal University Al-Ahsa Saudi Arabia kfu.edu.sa"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A",
+    "B",
+    "E"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 80,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 12,
+    "bonus": 14,
+    "rule_total": 71,
+    "ai_relevance": 93
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "피부 상주 줄기세포의 GLP-1 신호: 피부 재생과 노화",
+   "abstract_ko": "GLP-1/GLP-1R 신호가 지방유래줄기세포(ADSC), 진피 섬유아세포 전구세포, 모낭줄기세포·모유두세포, 멜라닌줄기세포의 네 가지 줄기·전구세포와 어떻게 연결되는지 정리했다. 각질형성세포·섬유아세포·혈관·면역세포에서 GLP-1R 발현이나 반응 신호가 보고됐고, cAMP/PKA, PI3K/Akt, MAPK/ERK 경로가 세포 보호·이동·항염에 기여할 수 있다. 반면 GLP-1RA 감량은 전신·면역-지방 기전으로 피하·진피 지방을 재구성하며, 이것이 피부 ADSC의 수와 기능을 줄이는지는 아직 모른다. 급속 감량과 영양 부족이 '직접 효과는 이롭고 감량 효과는 해로운' 역설적 결과를 설명할 수 있다고 본다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "GLP-1R",
+     "cAMP/PKA",
+     "PI3K/Akt"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 세포 GLP-1R 신호(cAMP/PKA·PI3K/Akt)는 보호·재생 쪽",
+    "감량에 따른 dWAT·ADSC 변화는 해로울 수 있음 — '역설' 모델"
+   ],
+   "implication": "우리 핵심 질문의 이론 틀 — 직접 효과(이로움)와 감량 효과(해로움)를 세포 수준에서 분리하는 실험 설계가 바로 공백",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "ADSC·NHDF·모유두세포 각각에 liraglutide 단독, 영양 제한 단독, 병용의 2×2 설계로 cAMP·COL1A1·증식 측정",
+   "ai_relevance": 93,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43162806",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effects of royal jelly delivery systems on molecular targets associated with cellular senescence and skin longevity.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43162806/",
+   "doi": "10.3389/fragi.2026.1951542",
+   "pmid": "43162806",
+   "journal": "Frontiers in aging",
+   "published": "2026",
+   "authors": [
+    "Panagiotidou Eleni",
+    "Boulaka Athina",
+    "Athanasopoulou Sophia",
+    "Gkika Maria",
+    "Kapetanou Marianna",
+    "Gardikis Konstantinos"
+   ],
+   "author_count": 10,
+   "last_author": "Gardikis Konstantinos",
+   "affiliation": "Research and Development Department, APIVITA SA, Markopoulo Mesogaias, Greece.",
+   "last_affiliation": "Research and Development Department, APIVITA SA, Markopoulo Mesogaias, Greece.",
+   "institutions": [
+    "APIVITA SA"
+   ],
+   "country": "Greece",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "collagen I",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

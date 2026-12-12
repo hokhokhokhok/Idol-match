@@ -1,0 +1,235 @@
+{
+ "date": "2026-07-16",
+ "generated_at": "2026-12-12T23:47:12+09:00",
+ "window": {
+  "start": "2026-07-14",
+  "end": "2026-07-16"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 26,
+  "per_source": {
+   "pubmed": 17,
+   "ctgov": 9
+  },
+  "passed_filter": 14,
+  "no_axis": 9,
+  "excluded": 3,
+  "duplicate_of_past": 12,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42459655",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Single-cell atlas of photoaged skin reveals JAK-STAT blockade as a strategy to reverse dermal remodeling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42459655/",
+   "doi": "10.3389/fimmu.2026.1748123",
+   "pmid": "42459655",
+   "journal": "Frontiers in immunology",
+   "published": "2026",
+   "authors": [
+    "Zhang Mingwang",
+    "Liu Yuanyuan",
+    "Yang Cheng",
+    "Wang Chenhui",
+    "Zou Yurui",
+    "Yang Rongya"
+   ],
+   "author_count": 8,
+   "last_author": "Yang Rongya",
+   "affiliation": "Department of Dermatology, Southwest Hospital, Army Medical University, Chongqing, China.",
+   "last_affiliation": "Department of Dermatology, Seventh Medical Center of Chinese People's Liberation Army (PLA) General Hospital, Beijing, China.",
+   "institutions": [
+    "Seventh Medical Center of Chinese People's Liberation Army (PLA) General Hospita",
+    "Southwest Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "CDKN1A",
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42458574",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "V-ATPase-targeted siRNA library screening reveals ATP6V1A negatively regulates UVB-induced keratinocyte senescence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42458574/",
+   "doi": "10.1186/s13062-026-00891-4",
+   "pmid": "42458574",
+   "journal": "Biology direct",
+   "published": "2026 Jul 15",
+   "authors": [
+    "Lian Peiqi",
+    "Deng Xuyi",
+    "Wen Qingqiu",
+    "Deng Yinyun",
+    "Liu Fenghao",
+    "Wang Yinghui"
+   ],
+   "author_count": 9,
+   "last_author": "Wang Yinghui",
+   "affiliation": "Department of Radiation Medicine, Guangdong Provincial Key Laboratory of Tropical Disease Research, School of Public Health, Southern Medical University, Guangzhou, 510515, China.",
+   "last_affiliation": "Department of Radiation Medicine, Guangdong Provincial Key Laboratory of Tropical Disease Research, School of Public Health, Southern Medical University, Guangzhou, 510515, China. yinghui0618@163.com.",
+   "institutions": [
+    "Southern Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "autophagy",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "date": "2026-08-15",
+ "generated_at": "2026-12-12T23:49:51+09:00",
+ "window": {
+  "start": "2026-08-13",
+  "end": "2026-08-15"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 16,
+  "per_source": {
+   "pubmed": 13,
+   "ctgov": 3
+  },
+  "passed_filter": 11,
+  "no_axis": 3,
+  "excluded": 2,
+  "duplicate_of_past": 8,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42602601",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Polyphosphate-crosslinked hydrogels: structural design and bioactivity for tissue engineering scaffolds.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42602601/",
+   "doi": "10.1039/d6ra03941c",
+   "pmid": "42602601",
+   "journal": "RSC advances",
+   "published": "2026 Sep 16",
+   "authors": [
+    "Cao Xiaoyu",
+    "Liang Qiongwen"
+   ],
+   "author_count": 2,
+   "last_author": "Liang Qiongwen",
+   "affiliation": "College of Materials Science and Engineering, Yangtze Normal University Fuling District Chongqing 408100 China.",
+   "last_affiliation": "The First Affiliated Hospital of Xi'an Jiaotong University Xi'an Shaanxi 710061 China XiaoyuCao22@163.com.",
+   "institutions": [
+    "The First Affiliated Hospital of Xi'an Jiaotong University Xi'an Shaanxi 710061 ",
+    "Yangtze Normal University Fuling District Chongqing 408100 China"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "collagen synthesis",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42602736",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Adipogenesis and Stem Cell Activation in Facial Fat After Repeated Low-energy Continuous Monopolar Radiofrequency: Ultrasound, 3D Imaging, and Histological Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42602736/",
+   "doi": "10.1097/gox.0000000000007972",
+   "pmid": "42602736",
+   "journal": "Plastic and reconstructive surgery. Global open",
+   "published": "2026 Aug",
+   "authors": [
+    "Kim Jong Seo"
+   ],
+   "author_count": 1,
+   "last_author": "Kim Jong Seo",
+   "affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
+   "last_affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
+   "institutions": [
+    "From the Kim-Jongseo Plastic Surgery Clinic"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "B",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "adipogenesis",
+     "adipogenic"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42603099",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The microbiome in human skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42603099/",
+   "doi": "10.1002/1873-3468.70435",
+   "pmid": "42603099",
+   "journal": "FEBS letters",
+   "published": "2026 Aug 15",
+   "authors": [
+    "Huerta Arana Manuel",
+    "Wiegand Cornelia",
+    "Omrani Omid",
+    "Fabri Mario"
+   ],
+   "author_count": 4,
+   "last_author": "Fabri Mario",
+   "affiliation": "Department of Dermatology, Jena University Hospital, Jena, Germany.",
+   "last_affiliation": "Department of Dermatology, Jena University Hospital, Jena, Germany.",
+   "institutions": [
+    "Jena University Hospital"
+   ],
+   "country": "Germany",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

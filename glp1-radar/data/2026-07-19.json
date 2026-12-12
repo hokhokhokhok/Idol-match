@@ -1,0 +1,143 @@
+{
+ "date": "2026-07-19",
+ "generated_at": "2026-12-12T23:47:29+09:00",
+ "window": {
+  "start": "2026-07-17",
+  "end": "2026-07-19"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 8,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 2
+  },
+  "passed_filter": 5,
+  "no_axis": 2,
+  "excluded": 1,
+  "duplicate_of_past": 4,
+  "final": 1,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42471895",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Severe Mpox and Uncontrolled HIV Co-Infection in Lagos, Nigeria - A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42471895/",
+   "doi": "",
+   "pmid": "42471895",
+   "journal": "Nigerian medical journal : journal of the Nigeria Medical Association",
+   "published": "2025",
+   "authors": [
+    "Cole-Adeife Olufolakemi",
+    "Bowale Abimbola",
+    "Dawodu Olusola",
+    "Ogunniyan Tope",
+    "Salifu Wesley",
+    "Abdus-Salam Ismail"
+   ],
+   "author_count": 7,
+   "last_author": "Abdus-Salam Ismail",
+   "affiliation": "Lagos State University Teaching Hospital, Ikeja, Lagos, Nigeria.",
+   "last_affiliation": "Lagos State Ministry of Health, Lagos, Nigeria.",
+   "institutions": [
+    "Lagos State Ministry of Health",
+    "Lagos State University Teaching Hospital"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

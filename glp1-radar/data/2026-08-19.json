@@ -1,0 +1,225 @@
+{
+ "date": "2026-08-19",
+ "generated_at": "2026-12-12T23:50:12+09:00",
+ "window": {
+  "start": "2026-08-17",
+  "end": "2026-08-19"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 17,
+  "per_source": {
+   "pubmed": 3,
+   "ctgov": 14
+  },
+  "passed_filter": 3,
+  "no_axis": 14,
+  "excluded": 0,
+  "duplicate_of_past": 1,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42615893",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The Impact of GLP-1 Receptor Agonists on Outcomes in Nondiabetic Patients Undergoing Posterior Cervical Spine Surgery: A Retrospective Analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42615893/",
+   "doi": "10.1097/bsd.0000000000002064",
+   "pmid": "42615893",
+   "journal": "Clinical spine surgery",
+   "published": "2026 May 01",
+   "authors": [
+    "Rivera Nicole M",
+    "Bradley Taylor",
+    "Cottrill Ethan",
+    "Ray Emanuel",
+    "Zachem Tanner",
+    "Erickson Melissa M"
+   ],
+   "author_count": 8,
+   "last_author": "Erickson Melissa M",
+   "affiliation": "Duke University School of Medicine.",
+   "last_affiliation": "Department of Orthopaedic Surgery, Duke University School of Medicine.",
+   "institutions": [
+    "Duke University School of Medicine"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 71,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 6
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42615532",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Optimized Reverse Transfection Protocol for Telomerase mRNA Delivery to Early-Senescent Human Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42615532/",
+   "doi": "10.3791/71538",
+   "pmid": "42615532",
+   "journal": "Journal of visualized experiments : JoVE",
+   "published": "2026 Aug 18",
+   "authors": [
+    "Jash Sukanta",
+    "Sedivy John"
+   ],
+   "author_count": 2,
+   "last_author": "Sedivy John",
+   "affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University; sukanta_jash@brown.edu.",
+   "last_affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University.",
+   "institutions": [
+    "Brown University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p16",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

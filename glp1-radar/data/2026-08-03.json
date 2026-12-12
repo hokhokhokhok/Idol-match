@@ -1,0 +1,302 @@
+{
+ "date": "2026-08-03",
+ "generated_at": "2026-12-12T23:48:47+09:00",
+ "window": {
+  "start": "2026-08-01",
+  "end": "2026-08-03"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 9,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 3
+  },
+  "passed_filter": 6,
+  "no_axis": 3,
+  "excluded": 0,
+  "duplicate_of_past": 3,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42543309",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "[Mechanism research of imperatorin in combination with long-wave ultraviolet in inducing cellular senescence through regulating GADD45A/Cyclin B1/CDK1 axis].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42543309/",
+   "doi": "10.19540/j.cnki.cjcmm.20260204.801",
+   "pmid": "42543309",
+   "journal": "Zhongguo Zhong yao za zhi = Zhongguo zhongyao zazhi = China journal of Chinese materia medica",
+   "published": "2026 Jun",
+   "authors": [
+    "Deng Hua",
+    "Zhou Zhi-Hui",
+    "Lyu Yi",
+    "Zhou Xin-Yi",
+    "Wen Jia-Yu",
+    "Gao Ji-Hai"
+   ],
+   "author_count": 9,
+   "last_author": "Gao Ji-Hai",
+   "affiliation": "School of Pharmacy,Chengdu University of Traditional Chinese Medicine Chengdu 611137,China Chinese Medicine Germplasm Resources Innovation and Effective Uses Key Laboratory of Sichuan Province,Chengdu",
+   "last_affiliation": "School of Pharmacy,Chengdu University of Traditional Chinese Medicine Chengdu 611137,China Chinese Medicine Germplasm Resources Innovation and Effective Uses Key Laboratory of Sichuan Province,Chengdu",
+   "institutions": [
+    "Chengdu University of Traditional Chinese Medicine Chengdu 611137"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-8",
+     "MMP-3",
+     "SA-β-gal",
+     "SASP",
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42543715",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Role of dWAT-Immune Crosstalk in Hair Follicle Microenvironment in Hair Regeneration.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42543715/",
+   "doi": "10.1111/1346-8138.70393",
+   "pmid": "42543715",
+   "journal": "The Journal of dermatology",
+   "published": "2026 Sep",
+   "authors": [
+    "Ye Rongtian",
+    "Song Xiuzu"
+   ],
+   "author_count": 2,
+   "last_author": "Song Xiuzu",
+   "affiliation": "Department of Dermatology, Hangzhou Third Hospital Affiliated to Zhejiang Chinese Medical University, Hangzhou, Zhejiang, China.",
+   "last_affiliation": "Department of Dermatology, Hangzhou Third People's Hospital, Hangzhou, Zhejiang, China.",
+   "institutions": [
+    "Hangzhou Third People's Hospital",
+    "Hangzhou Third Hospital Affiliated to Zhejiang Chinese Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42544311",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Adverse Events Associated with Incretin-Based Therapies: A Narrative Review on Mechanisms, Clinical Management, and Risk Mitigation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42544311/",
+   "doi": "10.2147/dddt.s622972",
+   "pmid": "42544311",
+   "journal": "Drug design, development and therapy",
+   "published": "2026",
+   "authors": [
+    "Tobaiqy Mansour",
+    "Alqutub Sulafa Tarek"
+   ],
+   "author_count": 2,
+   "last_author": "Alqutub Sulafa Tarek",
+   "affiliation": "Department of Basic Medical Sciences, College of Medicine, University of Jeddah, Jeddah, Saudi Arabia.",
+   "last_affiliation": "Department of Family and Community medicine, College of Medicine, University of Jeddah, Jeddah, Saudi Arabia.",
+   "institutions": [
+    "University of Jeddah"
+   ],
+   "country": "Saudi Arabia",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "E",
+   "score": 31,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

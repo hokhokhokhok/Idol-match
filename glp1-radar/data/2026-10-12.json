@@ -1,0 +1,231 @@
+{
+ "date": "2026-10-12",
+ "generated_at": "2026-12-12T23:52:02+09:00",
+ "window": {
+  "start": "2026-10-10",
+  "end": "2026-10-12"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 7,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 0
+  },
+  "passed_filter": 5,
+  "no_axis": 0,
+  "excluded": 2,
+  "duplicate_of_past": 3,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42862834",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Activation of SIRT6 Using a Hydrolyzed Yeast Protein Extract to Enhance Skin Longevity by Targeting Multiple Hallmarks of Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42862834/",
+   "doi": "10.1159/spp/aetag015",
+   "pmid": "42862834",
+   "journal": "Skin pharmacology and physiology",
+   "published": "2026 Oct 12",
+   "authors": [
+    "Dong Kelly",
+    "Rella Antonella",
+    "Goyarts Earl C",
+    "Trivero Jacqueline",
+    "Pernodet Nadine",
+    "Kala Rishabh"
+   ],
+   "author_count": 6,
+   "last_author": "Kala Rishabh",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "organoid"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 오가노이드·재구성피부",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42861896",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effect of Dermal Fibroblast-Conditioned Media on Human Dermal Fibroblasts Treated With Electromagnetic Transduction Therapy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42861896/",
+   "doi": "10.1111/srt.70394",
+   "pmid": "42861896",
+   "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+   "published": "2026 Oct",
+   "authors": [
+    "Ko Jeongah",
+    "Suh Sang Bum",
+    "Oh Yeong Ju",
+    "Suh Ji Youn",
+    "Cho Sung Bin"
+   ],
+   "author_count": 5,
+   "last_author": "Cho Sung Bin",
+   "affiliation": "Ko Jung A Clinic, Seoul, South Korea.",
+   "last_affiliation": "Yonsei Seran Dermatology and Laser Clinic, Seoul, South Korea.",
+   "institutions": [
+    "Yonsei Seran Dermatology and Laser Clinic",
+    "Ko Jung A Clinic"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

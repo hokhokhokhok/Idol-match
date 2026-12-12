@@ -1,0 +1,608 @@
+{
+ "date": "2026-09-04",
+ "generated_at": "2026-12-12T23:51:40+09:00",
+ "window": {
+  "start": "2026-09-02",
+  "end": "2026-09-04"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 7,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 20,
+  "per_source": {
+   "pubmed": 15,
+   "ctgov": 5
+  },
+  "passed_filter": 14,
+  "no_axis": 5,
+  "excluded": 1,
+  "duplicate_of_past": 7,
+  "final": 7,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42695811",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Comments on \"Abdominoplasty Outcomes After GLP-1 Agonist-Induced Versus Postbariatric Massive Weight Loss: A Retrospective Comparative Case Series\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42695811/",
+   "doi": "10.1097/prs.0000000000013427",
+   "pmid": "42695811",
+   "journal": "Plastic and reconstructive surgery",
+   "published": "2026 Sep 03",
+   "authors": [
+    "D'Anna Gaetano",
+    "Caimi Edoardo",
+    "Vaccari Stefano",
+    "Cavallero Federico Mattia",
+    "Di Giuli Riccardo",
+    "Camilloni Chiara"
+   ],
+   "author_count": 6,
+   "last_author": "Camilloni Chiara",
+   "affiliation": "School of Plastic, Reconstructive and Aesthetic Surgery, University of Milan, Via Festa del Perdono 7 20122, Milan, Italy.",
+   "last_affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Fondazione Policlinico Campus Bio-Medico di Roma, Via Alvaro del Portillo 200, 00128 Rome, Italy.",
+   "institutions": [
+    "Fondazione Policlinico Campus Bio-Medico di Roma",
+    "University of Milan"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 71,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 6
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42696340",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Clinical Evidence of Skin Improvements With a Biologically Active Multimodal Topical Skin Treatment.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42696340/",
+   "doi": "10.36849/jdd.10086",
+   "pmid": "42696340",
+   "journal": "Journal of drugs in dermatology : JDD",
+   "published": "2026 Sep 01",
+   "authors": [
+    "Obagi Zein E",
+    "Balian Raffi J",
+    "Ramsey Susan V",
+    "Woodin Frederick W",
+    "Nguyen Grace H"
+   ],
+   "author_count": 5,
+   "last_author": "Nguyen Grace H",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 70,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42694337",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Suspected Biphasic Anaphylaxis Following the First Known Dose of Tirzepatide: A Case Report and Brief Review of Reported Hypersensitivity Reactions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42694337/",
+   "doi": "10.7759/cureus.113910",
+   "pmid": "42694337",
+   "journal": "Cureus",
+   "published": "2026 Aug",
+   "authors": [
+    "Al-Rashid Abdulmuhsun H",
+    "Ali Fatima"
+   ],
+   "author_count": 2,
+   "last_author": "Ali Fatima",
+   "affiliation": "General Practice, Mubarak Al-Kabeer Hospital, Jabriya, KWT.",
+   "last_affiliation": "Immunology, Faculty of Medicine, Kuwait University, Jabriya, KWT.",
+   "institutions": [
+    "Kuwait University",
+    "Mubarak Al-Kabeer Hospital"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42695059",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The Gil Classification: A Novel Anatomical and Surgical Staging System for Reverse Abdominoplasty.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42695059/",
+   "doi": "10.7759/cureus.115724",
+   "pmid": "42695059",
+   "journal": "Cureus",
+   "published": "2026 Sep",
+   "authors": [
+    "Gil Perez Luis Atilio",
+    "Qaraqra Ahmed"
+   ],
+   "author_count": 2,
+   "last_author": "Qaraqra Ahmed",
+   "affiliation": "Plastic and Reconstructive Surgery, Hospital Real San Jose de Valle Real, Guadalajara, MEX.",
+   "last_affiliation": "Plastic and Reconstructive Surgery, Hospital Real San Jose de Valle Real, Guadalajara, MEX.",
+   "institutions": [
+    "Hospital Real San Jose de Valle Real"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42696329",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1 Receptor Agonist Paradox in Hair Biology: A Biphasic dWAT-Follicle Signaling Hypothesis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42696329/",
+   "doi": "10.36849/jdd.9868",
+   "pmid": "42696329",
+   "journal": "Journal of drugs in dermatology : JDD",
+   "published": "2026 Sep 01",
+   "authors": [
+    "Kahn Michelle A",
+    "Avram Marc R"
+   ],
+   "author_count": 2,
+   "last_author": "Avram Marc R",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "B",
+    "E"
+   ],
+   "title_axes": [
+    "B",
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "B",
+   "score": 60,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42697300",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Polysaccharides from Sargassum fusiforme attenuate UV-induced skin photoaging via epidermal repair and dermal matrix reconstruction.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42697300/",
+   "doi": "10.1016/j.ijbiomac.2026.154356",
+   "pmid": "42697300",
+   "journal": "International journal of biological macromolecules",
+   "published": "2026 Nov",
+   "authors": [
+    "Chen Yifan",
+    "Deng Lijuan",
+    "You Lijun",
+    "Sun-Waterhouse Dongxiao"
+   ],
+   "author_count": 4,
+   "last_author": "Sun-Waterhouse Dongxiao",
+   "affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China.",
+   "last_affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China; School of Chemical Sciences, the University of Auckland, Auckland, New Zealand. Elect",
+   "institutions": [
+    "South China University of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42697334",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Posttranslational oxidation of SOD1 and skin aging: Evidence, gaps, and future directions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42697334/",
+   "doi": "10.1016/j.arr.2026.103351",
+   "pmid": "42697334",
+   "journal": "Ageing research reviews",
+   "published": "2026 Nov",
+   "authors": [
+    "Li Chiyang",
+    "Qi Xiangdong",
+    "Kong Jiming",
+    "Guan Teng"
+   ],
+   "author_count": 4,
+   "last_author": "Guan Teng",
+   "affiliation": "Department of Plastic and Aesthetic Surgery, Zhujiang Hospital of Southern Medical University, No.253. Gongye Middle Avenue, Haizhu District, Guangzhou, Guangdong, 510280, China; Department of Human A",
+   "last_affiliation": "Department of Human Anatomy and Cell Science, University of Manitoba, 745 Bannatyne Avenue, Winnipeg, MB, Canada. Electronic address: Teng.Guan@umanitoba.ca.",
+   "institutions": [
+    "University of Manitoba",
+    "Zhujiang Hospital of Southern Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

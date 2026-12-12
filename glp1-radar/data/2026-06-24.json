@@ -1,0 +1,395 @@
+{
+ "date": "2026-06-24",
+ "generated_at": "2026-12-12T23:45:09+09:00",
+ "window": {
+  "start": "2026-06-22",
+  "end": "2026-06-24"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 15,
+  "per_source": {
+   "pubmed": 10,
+   "ctgov": 5
+  },
+  "passed_filter": 10,
+  "no_axis": 5,
+  "excluded": 0,
+  "duplicate_of_past": 6,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42339620",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Twf1 regulates adipocyte proliferation and differentiation through Yap nucleus accumulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42339620/",
+   "doi": "10.1080/21623945.2026.2694149",
+   "pmid": "42339620",
+   "journal": "Adipocyte",
+   "published": "2026 Dec",
+   "authors": [
+    "Kai Chen",
+    "Xu Haiyan",
+    "Lv Suzhen",
+    "Huang Xin"
+   ],
+   "author_count": 4,
+   "last_author": "Huang Xin",
+   "affiliation": "Department of Endocrinology and Metabolism, The Fifth Affiliated Hospital of Wenzhou Medical University, Lishui Municipal Central Hospital, Lishui, China.",
+   "last_affiliation": "Department of Endocrinology and Metabolism, The Fifth Affiliated Hospital of Wenzhou Medical University, Lishui Municipal Central Hospital, Lishui, China.",
+   "institutions": [
+    "The Fifth Affiliated Hospital of Wenzhou Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "B",
+   "score": 74,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "adipogenesis"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42339692",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Photoprotective effects of Caulerpa lentillifera extract against UV-induced cellular damage via Nrf2 activation and MMP inhibition.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42339692/",
+   "doi": "10.1080/10715762.2026.2694113",
+   "pmid": "42339692",
+   "journal": "Free radical research",
+   "published": "2026 May",
+   "authors": [
+    "Kraokaew Pichnaree",
+    "Manohong Preeyanuch",
+    "Niamnont Nakorn",
+    "Tamtin Montakan",
+    "Suriyonplengsaeng Chinnawut",
+    "Meemon Krai"
+   ],
+   "author_count": 7,
+   "last_author": "Meemon Krai",
+   "affiliation": "Department of Anatomy, Faculty of Science, Mahidol University, Ratchathewi, Bangkok, Thailand.",
+   "last_affiliation": "Department of Anatomy, Faculty of Science, Mahidol University, Ratchathewi, Bangkok, Thailand.",
+   "institutions": [
+    "Mahidol University"
+   ],
+   "country": "Thailand",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP1",
+     "MMP3",
+     "matrix metalloproteinase*",
+     "procollagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42338185",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Substrate Stiffness and Viscoelasticity Influence Fibroblast Senescence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42338185/",
+   "doi": "10.1002/jbm.a.70111",
+   "pmid": "42338185",
+   "journal": "Journal of biomedical materials research. Part A",
+   "published": "2026 Jul",
+   "authors": [
+    "Skelton Mackenzie L",
+    "Bhat Tanvi",
+    "Yu Ethan",
+    "Ofori Afia",
+    "Caliari Steven R"
+   ],
+   "author_count": 5,
+   "last_author": "Caliari Steven R",
+   "affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
+   "last_affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
+   "institutions": [
+    "University of Virginia"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42336773",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Photoaging of Facial Scrub Microbeads Causes Neurobehavioral Impairment in Zebrafish Larvae through Mitochondrial Dysfunction and Neurotransmission Disruption.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42336773/",
+   "doi": "10.1021/acs.est.6c05394",
+   "pmid": "42336773",
+   "journal": "Environmental science & technology",
+   "published": "2026 Jul 07",
+   "authors": [
+    "Ding Ping",
+    "Zhang Jiayi",
+    "Li Xin",
+    "Li Xintong",
+    "Ni Yuyang",
+    "Yu Yunjiang"
+   ],
+   "author_count": 12,
+   "last_author": "Yu Yunjiang",
+   "affiliation": "Key Laboratory of Environmental Pollution Health Risk Assessment, South China Institute of Environmental Sciences, Ministry of Ecology and Environment, Guangzhou 510655, China.",
+   "last_affiliation": "Key Laboratory of Environmental Pollution Health Risk Assessment, South China Institute of Environmental Sciences, Ministry of Ecology and Environment, Guangzhou 510655, China.",
+   "institutions": [
+    "South China Institute of Environmental Sciences"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 58,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 3,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "NAD+"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

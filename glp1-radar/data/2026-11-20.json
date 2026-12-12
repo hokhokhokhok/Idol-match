@@ -1,0 +1,383 @@
+{
+ "date": "2026-11-20",
+ "generated_at": "2026-12-12T23:56:00+09:00",
+ "window": {
+  "start": "2026-11-18",
+  "end": "2026-11-20"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 1,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 42,
+  "per_source": {
+   "pubmed": 21,
+   "ctgov": 21
+  },
+  "passed_filter": 21,
+  "no_axis": 19,
+  "excluded": 2,
+  "duplicate_of_past": 17,
+  "final": 4,
+  "ai_summarized": 3
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43061698",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Fat, Architecture, and Cervical Evaluation (FACE) Framework to Assess Glucagon-Like Peptide 1 Receptor Agonist-Associated Face and Neck Changes and Guide Treatment Selection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43061698/",
+   "doi": "10.1093/asjof/ojag213",
+   "pmid": "43061698",
+   "journal": "Aesthetic surgery journal. Open forum",
+   "published": "2026",
+   "authors": [
+    "Datta Shaishav",
+    "Ramly Elie P"
+   ],
+   "author_count": 2,
+   "last_author": "Ramly Elie P",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 68,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 10,
+    "bonus": 0,
+    "rule_total": 55,
+    "ai_relevance": 88
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 얼굴·목 변화 평가 틀(FACE)",
+   "abstract_ko": "'오젬픽 페이스·넥'을 정의하려고 문헌을 검토한 결과, GLP-1RA 관련 얼굴·목 변화는 얕은 지방의 빠른 수축, 상대적 구조 노출, 진피 손상, 제지방 소실 가능성이 특징인 별개 표현형으로 보인다고 제시했다. 지방, 구조, 목의 세 영역을 등급화하는 FACE 평가 틀로 환자 유형을 분류하고 치료를 선택하자고 제안한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "얕은 지방의 빠른 수축 + 진피 손상 + 제지방 소실이 특징인 별개 표현형",
+    "지방·구조·목 3영역 등급 평가 틀(FACE)"
+   ],
+   "implication": "'진피 손상(dermal compromise)'을 표현형에 포함 — 진피 섬유아세포 소재 효능을 이 틀의 '진피' 등급으로 연결 가능",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "얕은 지방 수축 모사(지방세포 크기 감소 공배양)에서 NHDF의 COL1A1·ELN 변화 측정",
+   "ai_relevance": 88,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43061812",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Exploring Eugenia brasiliensis Leaves as a Natural Source for Anti-Aging, Skin Protection, and Phytocosmetic Applications.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43061812/",
+   "doi": "10.1002/cbdv.71928",
+   "pmid": "43061812",
+   "journal": "Chemistry & biodiversity",
+   "published": "2026 Nov",
+   "authors": [
+    "Oppermann Raquel",
+    "Siebert Diogo Alexandre",
+    "Pitz Mayra Alice Corrêa",
+    "Vaz Carlos Rafael",
+    "Germano Amanda Tavares",
+    "Alberton Michele Debiasi"
+   ],
+   "author_count": 15,
+   "last_author": "Alberton Michele Debiasi",
+   "affiliation": "Postgraduation Program in Biodiversity, Fundação Universidade Regional De Blumenau, Blumenau, Santa Catarina, Brazil.",
+   "last_affiliation": "Postgraduation Program in Biodiversity, Fundação Universidade Regional De Blumenau, Blumenau, Santa Catarina, Brazil.",
+   "institutions": [
+    "Fundação Universidade Regional De Blumenau"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ELASTIC"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "LOX"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "nct:NCT07842393:2026-11-20",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "A Study of IBI3042 in Healthy Adult Participants",
+   "url": "https://clinicaltrials.gov/study/NCT07842393",
+   "nct": "NCT07842393",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · PHASE1",
+   "published": "2026-11-20",
+   "authors": [],
+   "last_author": "",
+   "affiliation": "Fortvita Biologics (USA)Inc.",
+   "institutions": [
+    "Fortvita Biologics (USA)Inc."
+   ],
+   "sponsor": "Fortvita Biologics (USA)Inc.",
+   "sponsor_class": "INDUSTRY",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 39,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 59,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "IBI3042 건강인 단회 투여 1상",
+   "abstract_ko": "경구 IBI3042의 안전성·약동학을 건강한 성인 32명에서 평가하는 무작위 이중맹검 용량 증량 1상이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "신규 경구 약물 1상"
+   ],
+   "implication": "신약 파이프라인 동향 — 피부 엔드포인트 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43062432",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Rapid oral desensitization to semaglutide following anaphylaxis with positive intradermal testing.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43062432/",
+   "doi": "10.15586/aei.v54i6.1735",
+   "pmid": "43062432",
+   "journal": "Allergologia et immunopathologia",
+   "published": "2026",
+   "authors": [
+    "Acuña-Ortega Natalhie",
+    "Gonzalez-Diaz Sandra Nora",
+    "Villalobos-Ordaz Marcela Idalhi",
+    "Chávez-Ruiz Ana Karen",
+    "Macouzet-Sanchez Carlos",
+    "De Lira-Quezada Cindy Elizabeth"
+   ],
+   "author_count": 6,
+   "last_author": "De Lira-Quezada Cindy Elizabeth",
+   "affiliation": "Regional Center of Allergy and Clinical Immunology, University Hospital \"Dr. José Eleuterio González\", Faculty of Medicine, Autonomous University of Nuevo León, Monterrey, Mexico.",
+   "last_affiliation": "Regional Center of Allergy and Clinical Immunology, University Hospital \"Dr. José Eleuterio González\", Faculty of Medicine, Autonomous University of Nuevo León, Monterrey, Mexico; ce.dlira@gmail.com.",
+   "institutions": [
+    "University Hospital \"Dr. José Eleuterio González\""
+   ],
+   "country": "Mexico",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 39,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 5
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "아나필락시스 후 경구 세마글루타이드 급속 탈감작",
+   "abstract_ko": "경구 세마글루타이드 복용 후 아나필락시스가 생긴 60세 여성에서 피내검사 양성을 확인하고 13단계 급속 경구 탈감작으로 치료를 유지했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "13단계 탈감작으로 치료 유지"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 5,
+   "basis": "abstract_only"
+  }
+ ]
+}

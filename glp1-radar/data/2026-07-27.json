@@ -1,0 +1,240 @@
+{
+ "date": "2026-07-27",
+ "generated_at": "2026-12-12T23:48:12+09:00",
+ "window": {
+  "start": "2026-07-25",
+  "end": "2026-07-27"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 10,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 3
+  },
+  "passed_filter": 6,
+  "no_axis": 3,
+  "excluded": 1,
+  "duplicate_of_past": 4,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42507085",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Centriolar Protein POC5 Regulates Human Adipogenesis and Cellular Senescence: Insights From a Novel Metabolic Ciliopathy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42507085/",
+   "doi": "10.1096/fj.202601789r",
+   "pmid": "42507085",
+   "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+   "published": "2026 Jul 31",
+   "authors": [
+    "Pistorio Valeria",
+    "Vatier Camille",
+    "Capel Émilie",
+    "Beaupère Carine",
+    "Auclair Martine",
+    "Jéru Isabelle"
+   ],
+   "author_count": 11,
+   "last_author": "Jéru Isabelle",
+   "affiliation": "Centre de Recherche Saint-Antoine (CRSA), Inserm, Sorbonne Université, Paris, France.",
+   "last_affiliation": "Centre de Recherche Saint-Antoine (CRSA), Inserm, Sorbonne Université, Paris, France.",
+   "institutions": [
+    "Sorbonne Université"
+   ],
+   "country": "France",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ADIPO",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "C/EBPα",
+     "PPARγ",
+     "SA-β-gal",
+     "adipogenesis",
+     "adipogenic",
+     "p16",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42505292",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "From ECM Aging to Mechanobiological Restoration: Injectable Fillers and Dermal Fibroblast Mechanotransduction-A Narrative Review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42505292/",
+   "doi": "10.3390/gels12070609",
+   "pmid": "42505292",
+   "journal": "Gels (Basel, Switzerland)",
+   "published": "2026 Jul 08",
+   "authors": [
+    "Marchetti Francesco",
+    "Habib Mahmoud M Fahmy",
+    "Basso Matteo"
+   ],
+   "author_count": 3,
+   "last_author": "Basso Matteo",
+   "affiliation": "Casa Di Cura Villa Mafalda, 00199 Rome, Italy.",
+   "last_affiliation": "Mediface International School of Aesthetic Medicine, 00185 Rome, Italy.",
+   "institutions": [
+    "Mediface International School of Aesthetic Medicine",
+    "Casa Di Cura Villa Mafalda"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "HA",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 19,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "collagen synthesis",
+     "hyaluronic acid",
+     "matrix metalloproteinase*",
+     "senescen*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

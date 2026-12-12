@@ -1,0 +1,403 @@
+{
+ "date": "2026-10-22",
+ "generated_at": "2026-12-12T23:52:54+09:00",
+ "window": {
+  "start": "2026-10-20",
+  "end": "2026-10-22"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 14,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 7
+  },
+  "passed_filter": 7,
+  "no_axis": 7,
+  "excluded": 0,
+  "duplicate_of_past": 3,
+  "final": 4,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42902956",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Development of a Hyaluronic Acid-Retinol Conjugate for Enhanced Photostability and Transdermal Delivery.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42902956/",
+   "doi": "10.1021/acs.bioconjchem.6c00425",
+   "pmid": "42902956",
+   "journal": "Bioconjugate chemistry",
+   "published": "2026 Oct 21",
+   "authors": [
+    "Park Chaeheon",
+    "Lee Seungchan",
+    "Jung Seung Oh",
+    "Lee Yujin",
+    "Chang Il-Sun",
+    "Kim Hyemin"
+   ],
+   "author_count": 7,
+   "last_author": "Kim Hyemin",
+   "affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
+   "last_affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
+   "institutions": [
+    "Konkuk University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "HA",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "hyaluronic acid",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42903992",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Single-cell RNA sequencing profiles age-related transcriptional landscapes in human hair follicle cells.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42903992/",
+   "doi": "10.1016/j.hlife.2025.10.003",
+   "pmid": "42903992",
+   "journal": "hLife",
+   "published": "2025 Dec",
+   "authors": [
+    "Zhao Qian",
+    "Ma Rui",
+    "Huang Kun",
+    "Wang Juan",
+    "Zhang Donglin",
+    "Lai Yongxian"
+   ],
+   "author_count": 19,
+   "last_author": "Lai Yongxian",
+   "affiliation": "BGI Cell, Shenzhen, Guangdong, China.",
+   "last_affiliation": "Department of Dermatologic Surgery, Shanghai Skin Disease Hospital, Tongji University School of Medicine, Shanghai, China.",
+   "institutions": [
+    "Shanghai Skin Disease Hospital",
+    "BGI Cell"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42906796",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Poly(vinyl alcohol) dissolving microneedles for transdermal semaglutide delivery and anti-obesity therapy in rats.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42906796/",
+   "doi": "10.1016/j.ijpharm.2026.127576",
+   "pmid": "42906796",
+   "journal": "International journal of pharmaceutics",
+   "published": "2027 Jan 05",
+   "authors": [
+    "Cheng Xueqing",
+    "Wang Fei",
+    "Liu Hongwei",
+    "Li Feifei",
+    "Li Tongle",
+    "Liu Chaoyong"
+   ],
+   "author_count": 6,
+   "last_author": "Liu Chaoyong",
+   "affiliation": "State Key Laboratory of Organic-Inorganic Composites, Beijing University of Chemical Technology, Beijing, 100029, China; Beijing Advanced Innovation Center for Soft Matter Science and Engineering, Bei",
+   "last_affiliation": "State Key Laboratory of Organic-Inorganic Composites, Beijing University of Chemical Technology, Beijing, 100029, China; College of Life Science and Technology, Beijing University of Chemical Technolo",
+   "institutions": [
+    "Beijing University of Chemical Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "A",
+   "score": 55,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 71,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "세마글루타이드 PVA 용해성 마이크로니들 (쥐 비만 모델)",
+   "abstract_ko": "세마글루타이드를 담은 PVA 용해성 마이크로니들 패치(패치당 29 μg, 실제 전달 약 63%)를 만들었다. 패치는 쥐 피부를 뚫고 5분 안에 일부 녹았으며, 피부 장벽은 4~6시간 안에 거의 회복됐다. 고지방식 비만 쥐에 7일간 하루 한 번 붙였더니 섭취량·체중·지방세포 크기·간 지방이 줄고 내당능이 좋아졌다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide 29 μg/패치, 1일 1회",
+    "duration": "7일",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "전달 효율 약 63%, 피부 장벽 4~6시간 내 회복",
+    "7일간 체중·지방세포 크기 감소"
+   ],
+   "implication": "경피 GLP-1 전달 기술 경쟁 동향 — 피부 장벽 회복 데이터는 참고 가치",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42906643",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Outcomes after posterior cervical spine surgery: a matched cohort analysis and comparison of GLP-1 receptor agonist use and bariatric surgery in patients with type 2 diabetes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42906643/",
+   "doi": "10.1016/j.spinee.2026.10.020",
+   "pmid": "42906643",
+   "journal": "The spine journal : official journal of the North American Spine Society",
+   "published": "2026 Oct 21",
+   "authors": [
+    "Rivera Nicole",
+    "Bradley Taylor",
+    "Crowell Kerri-Anne",
+    "Goodwin C Rory",
+    "Erickson Melissa"
+   ],
+   "author_count": 5,
+   "last_author": "Erickson Melissa",
+   "affiliation": "Duke School of Medicine, Duke University School of Medicine, Durham, NC, USA. Electronic address: nicole.m.rivera@duke.edu.",
+   "last_affiliation": "Department of Orthopaedic Surgery, Duke University School of Medicine, Durham, NC, USA.",
+   "institutions": [
+    "Duke University School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 43,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 12
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "경추 수술: GLP-1RA vs 비만대사수술 vs 대조군",
+   "abstract_ko": "PearlDiver 자료로 메트포르민을 쓰는 2형 당뇨 환자의 후방 경추 수술 결과를 GLP-1RA 사용자, 비사용 대조군, 비만대사수술 경험자로 나눠 비교했다. 수술 부위 감염, 영양 결핍 등을 90일과 2년 시점에 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "수술 부위 감염·영양 결핍 비교"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  }
+ ]
+}

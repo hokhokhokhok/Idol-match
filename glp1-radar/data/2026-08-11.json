@@ -1,0 +1,310 @@
+{
+ "date": "2026-08-11",
+ "generated_at": "2026-12-12T23:49:30+09:00",
+ "window": {
+  "start": "2026-08-09",
+  "end": "2026-08-11"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 14,
+   "ctgov": 4
+  },
+  "passed_filter": 13,
+  "no_axis": 3,
+  "excluded": 2,
+  "duplicate_of_past": 10,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42579223",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Skin Impacts and Tradeoffs of GLP-1 Therapy: Improved Patient-Reported Outcomes of Inflammatory Skin Disease in the Era of \"Ozempic Face\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42579223/",
+   "doi": "10.1007/s13555-026-01882-z",
+   "pmid": "42579223",
+   "journal": "Dermatology and therapy",
+   "published": "2026 Sep",
+   "authors": [
+    "Rao Saroja",
+    "Midura Isabella",
+    "Mangual Kathyana P Santiago",
+    "Igel Leon I",
+    "Saunders Katherine H",
+    "Kourosh Arianne Shadi"
+   ],
+   "author_count": 8,
+   "last_author": "Kourosh Arianne Shadi",
+   "affiliation": "Department of Dermatology, Beth Israel Deaconess Medical Center, 330 Brookline Avenue, Shapiro 2nd Floor, Boston, MA, 02115, USA. saroja.rao@wfusm.edu.",
+   "last_affiliation": "Department of Dermatology, Beth Israel Deaconess Medical Center, 330 Brookline Avenue, Shapiro 2nd Floor, Boston, MA, 02115, USA.",
+   "institutions": [
+    "Beth Israel Deaconess Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B",
+    "E",
+    "F"
+   ],
+   "title_axes": [
+    "A",
+    "B"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 75,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42579245",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Real Robotic 3-arm, 3-port versus laparoscopic Roux-en-Y gastric bypass: a prospective single-center comparative study of operative time, costs and short-term outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42579245/",
+   "doi": "10.1007/s11701-026-03789-5",
+   "pmid": "42579245",
+   "journal": "Journal of robotic surgery",
+   "published": "2026 Aug 11",
+   "authors": [
+    "Mayne Timothy",
+    "Hartman Audrey",
+    "Vandeplas Gaetan",
+    "Dessily Michael",
+    "Channawi Ali",
+    "Simonelli Vincenzo"
+   ],
+   "author_count": 6,
+   "last_author": "Simonelli Vincenzo",
+   "affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium. mayne.timothy@outlook.com.",
+   "last_affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium.",
+   "institutions": [
+    "CHU Tivoli"
+   ],
+   "country": "Belgium",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42578070",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Roles of microRNA in aging and dietary restriction-induced longevity.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42578070/",
+   "doi": "10.3389/fgene.2026.1832187",
+   "pmid": "42578070",
+   "journal": "Frontiers in genetics",
+   "published": "2026",
+   "authors": [
+    "Fan Jialin",
+    "Zhang Guimei",
+    "Sun Shuo",
+    "Zhang Xiaowen",
+    "Li Yaping",
+    "Xu Yunpeng"
+   ],
+   "author_count": 11,
+   "last_author": "Xu Yunpeng",
+   "affiliation": "School of Arts and Sciences, Chemistry and Chemical Biology Cancer Institute of New Jersey (CINJ), Director's Office Cancer Institute of New Jersey (CINJ), Rutgers University, New Brunswick, NJ, Unite",
+   "last_affiliation": "Department of Molecular Biology and Biochemistry, Rutgers University, Piscataway, NJ, United States.",
+   "institutions": [
+    "Rutgers University",
+    "Chemistry and Chemical Biology Cancer Institute of New Jersey (CINJ)"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 3,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "autophagy",
+     "mTOR"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

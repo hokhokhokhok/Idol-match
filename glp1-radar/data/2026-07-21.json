@@ -1,0 +1,294 @@
+{
+ "date": "2026-07-21",
+ "generated_at": "2026-12-12T23:47:39+09:00",
+ "window": {
+  "start": "2026-07-19",
+  "end": "2026-07-21"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 12,
+  "per_source": {
+   "pubmed": 5,
+   "ctgov": 7
+  },
+  "passed_filter": 5,
+  "no_axis": 7,
+  "excluded": 0,
+  "duplicate_of_past": 2,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42478690",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Anti-inflammatory efficacy of diosgenin in an oxazolone-induced model of ulcerative colitis in mice via suppression of Th2 pathways and pSTAT3 expression: A prospective study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42478690/",
+   "doi": "10.1177/00368504261470488",
+   "pmid": "42478690",
+   "journal": "Science progress",
+   "published": "2026",
+   "authors": [
+    "Narayan Ashwini",
+    "Babu Shubha Priya",
+    "Baker Syed",
+    "Sathyanarayana Niranjan Raj",
+    "Ahmed Faiyaz",
+    "Shivananju Nanjunda Swamy"
+   ],
+   "author_count": 6,
+   "last_author": "Shivananju Nanjunda Swamy",
+   "affiliation": "Department of Biotechnology, Sri Jayachandra College in Engineering, JSS Science and Technology University, JSS Technical Institutions Campus, Mysore, Karnataka, India.",
+   "last_affiliation": "Department of Biotechnology, Sri Jayachandra College in Engineering, JSS Science and Technology University, JSS Technical Institutions Campus, Mysore, Karnataka, India.",
+   "institutions": [
+    "JSS Science and Technology University"
+   ],
+   "country": "India",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42476072",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "An in silico analysis of costunolide with specifically identified receptor proteins related to diabetes mellitus.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42476072/",
+   "doi": "10.1016/j.compbiolchem.2026.109256",
+   "pmid": "42476072",
+   "journal": "Computational biology and chemistry",
+   "published": "2026 Oct",
+   "authors": [
+    "Verma Yogita",
+    "Diwan Shubha"
+   ],
+   "author_count": 2,
+   "last_author": "Diwan Shubha",
+   "affiliation": "Department of Microbiology and Biotechnology, St. Thomas College, Ruabandha, Bhilai, Chhattisgarh 490006, India. Electronic address: yogita2verma@gmail.com.",
+   "last_affiliation": "Department of Microbiology and Biotechnology, St. Thomas College, Ruabandha, Bhilai, Chhattisgarh 490006, India. Electronic address: sdiwan@stthomascollegebhilai.in.",
+   "institutions": [
+    "St. Thomas College"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42477152",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Mapping the Impact of Glucagon-Like Peptide-1 Receptor Agonists on Aesthetic and Reconstructive Plastic Surgery: A Bibliometric Analysis of the 50 Most Cited Studies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42477152/",
+   "doi": "10.1007/s00266-026-06155-w",
+   "pmid": "42477152",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Sep",
+   "authors": [
+    "Caimi Edoardo",
+    "Ghetti Emanuele Mark",
+    "Giovagnoli Federico",
+    "Vaccari Stefano",
+    "Ceglia Gianmaria",
+    "Vinci Valeriano"
+   ],
+   "author_count": 11,
+   "last_author": "Vinci Valeriano",
+   "affiliation": "Plastic Reconstructive and Aesthetic Surgery School, University of Milan, Via Festa del Perdono 7, Milan, Italy. edoardo.caimi@unimi.it.",
+   "last_affiliation": "IRCCS Humanitas Research Hospital, Via Manzoni 56, 20089, Rozzano, Milan, Italy.",
+   "institutions": [
+    "IRCCS Humanitas Research Hospital",
+    "University of Milan"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

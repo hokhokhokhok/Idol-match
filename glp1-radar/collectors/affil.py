@@ -4,12 +4,12 @@ from __future__ import annotations
 import re
 
 _INST_WORDS = re.compile(
-    r"universit|hospital|institut|college|school of medicine|medical center|medical centre|clinic|"
+    r"univers|hospital|hôpital|ospedale|klinikum|institut|college|school of medicine|medical center|medical centre|clinic|"
     r"laborator|research center|research centre|academy|foundation|\binc\b|\bltd\b|\bllc\b|gmbh|"
     r"co\.,|corporation|l'or[ée]al|galderma|amorepacific|unilever|beiersdorf|shiseido|nestl|대학|병원",
     re.I,
 )
-_PREFER = re.compile(r"universit|hospital|institut|medical cent|대학|병원|\binc\b|\bltd\b|l'or[ée]al|galderma|amorepacific|shiseido|beiersdorf", re.I)
+_PREFER = re.compile(r"univers|hospital|hôpital|hospital|ospedale|klinikum|policlinico|institut|medical cent|대학|병원|\binc\b|\bltd\b|l'or[ée]al|galderma|amorepacific|shiseido|beiersdorf", re.I)
 _EMAIL = re.compile(r"\S+@\S+")
 
 _COUNTRY_ALIASES = {
@@ -47,7 +47,7 @@ def institution(aff: str) -> str:
     if any_:
         return any_[0][:80]
     # 기관 단어가 없으면 부서·단위가 아닌 첫 구간 (예: "Plastic Surgery Unit, Villa dei Fiori, ...")
-    rest = [s for s in segs if not re.search(r"department|division|unit\b|section|faculty|program|\bdept|service|\d{4,}", s, re.I)]
+    rest = [s for s in segs if not re.search(r"department|departamento|département|dipartimento|abteilung|division|unit\b|section|faculty|program|\bdept|service|servicio|\d{4,}", s, re.I)]
     return rest[0][:80] if rest else ""
 
 

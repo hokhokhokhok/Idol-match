@@ -1,0 +1,222 @@
+{
+ "date": "2026-07-04",
+ "generated_at": "2026-12-12T23:46:09+09:00",
+ "window": {
+  "start": "2026-07-02",
+  "end": "2026-07-04"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 14,
+  "per_source": {
+   "pubmed": 12,
+   "ctgov": 2
+  },
+  "passed_filter": 11,
+  "no_axis": 2,
+  "excluded": 1,
+  "duplicate_of_past": 9,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42400092",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Alpinia zerumbet-Derived Extracellular Vesicles Protect Against UVB-Induced Photoaging by Enhancing Mitochondrial Bioenergetics and Skin Barrier Function.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42400092/",
+   "doi": "10.1002/biof.70134",
+   "pmid": "42400092",
+   "journal": "BioFactors (Oxford, England)",
+   "published": "2026",
+   "authors": [
+    "Xu Mo-Rong",
+    "Wang Hui-Chun",
+    "Lee Meng-Shiou",
+    "Wang Sheng-Yang"
+   ],
+   "author_count": 4,
+   "last_author": "Wang Sheng-Yang",
+   "affiliation": "Department of Forestry, National Chung-Hsing University, Taichung, Taiwan.",
+   "last_affiliation": "Department of Forestry, National Chung-Hsing University, Taichung, Taiwan.",
+   "institutions": [
+    "National Chung-Hsing University"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "AMPK",
+     "SIRT1",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42398782",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Sexual function is missing from the adverse-effect map of GLP-1 receptor agonists in dermatology.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42398782/",
+   "doi": "10.1016/j.jaad.2026.04.2020",
+   "pmid": "42398782",
+   "journal": "Journal of the American Academy of Dermatology",
+   "published": "2026 Nov",
+   "authors": [
+    "Grimolizzi Franco"
+   ],
+   "author_count": 1,
+   "last_author": "Grimolizzi Franco",
+   "affiliation": "Division of Molecular Nutrition, Department of Nutrition, Institute of Basic Medical Sciences, University of Oslo, Oslo, Norway. Electronic address: franco.grimolizzi@outlook.it.",
+   "last_affiliation": "Division of Molecular Nutrition, Department of Nutrition, Institute of Basic Medical Sciences, University of Oslo, Oslo, Norway. Electronic address: franco.grimolizzi@outlook.it.",
+   "institutions": [
+    "Institute of Basic Medical Sciences"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "date": "2026-06-19",
+ "generated_at": "2026-12-12T23:44:43+09:00",
+ "window": {
+  "start": "2026-06-17",
+  "end": "2026-06-19"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 10,
+  "per_source": {
+   "pubmed": 8,
+   "ctgov": 2
+  },
+  "passed_filter": 8,
+  "no_axis": 2,
+  "excluded": 0,
+  "duplicate_of_past": 4,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42319880",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Enhancing the Culture of Mouse Primary Fibroblasts to Study Age-Dependent Effects in Skin Tissue Engineering in vitro.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42319880/",
+   "doi": "10.1159/000553121",
+   "pmid": "42319880",
+   "journal": "Cells, tissues, organs",
+   "published": "2026 Jun 19",
+   "authors": [
+    "Casado Mayo Laura",
+    "Wingell Micah",
+    "Moise Chanelle A",
+    "Kearney Cathal J"
+   ],
+   "author_count": 4,
+   "last_author": "Kearney Cathal J",
+   "affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA.",
+   "last_affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA, ckearney@umass.edu.",
+   "institutions": [
+    "University of Massachusetts Amherst"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42314933",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Fibroblast-specific deletion of Yap/Taz impairs mouse postnatal dermal development by diminishing collagenous matrix.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42314933/",
+   "doi": "10.1016/j.jid.2026.05.034",
+   "pmid": "42314933",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Nov",
+   "authors": [
+    "Ermilov Alexandre N",
+    "Kim Ava J",
+    "Hansen Kirk C",
+    "McCabe Maxwell",
+    "Kim Jun Young",
+    "Quan Taihao"
+   ],
+   "author_count": 12,
+   "last_author": "Quan Taihao",
+   "affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA.",
+   "last_affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA. Electronic address: thquan@umich.edu.",
+   "institutions": [
+    "University of Michigan Medical School"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL1A2",
+     "collagen synthesis",
+     "collagen type I"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42316209",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "HIF-1α attenuates ferroptosis-associated dermal fibroblast senescence via modulation of NF-κB-DPP4 signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42316209/",
+   "doi": "10.1186/s12967-026-08445-y",
+   "pmid": "42316209",
+   "journal": "Journal of translational medicine",
+   "published": "2026 Jun 18",
+   "authors": [
+    "Ng Shang-Chuan",
+    "Kao Shih-Wen",
+    "Chen Chih-Jung",
+    "Lin Shinn-Zong",
+    "Hsieh Dennis Jine-Yuan",
+    "Kuo Wei-Wen"
+   ],
+   "author_count": 9,
+   "last_author": "Kuo Wei-Wen",
+   "affiliation": "Department of Biological Science and Technology, College of Life Sciences, China Medical University, Taichung, Taiwan, ROC.",
+   "last_affiliation": "Department of Biological Science and Technology, College of Life Sciences, China Medical University, Taichung, Taiwan, ROC. wwkuo@mail.cmu.edu.tw.",
+   "institutions": [
+    "China Medical University"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42315527",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Uncovering senescent fibroblast heterogeneity connects DNA damage response to idiopathic pulmonary fibrosis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42315527/",
+   "doi": "10.1038/s41514-026-00388-4",
+   "pmid": "42315527",
+   "journal": "npj aging",
+   "published": "2026 Jun 18",
+   "authors": [
+    "Hughes Jun-Wei B",
+    "Pujari Akshay",
+    "Sandholm Anja",
+    "Croll Duncan",
+    "Baskin Monk Lea",
+    "Campisi Judith"
+   ],
+   "author_count": 26,
+   "last_author": "Campisi Judith",
+   "affiliation": "Buck Institute for Research on Aging, Novato, CA, USA. bhughes@buckinstitute.org.",
+   "last_affiliation": "Buck Institute for Research on Aging, Novato, CA, USA.",
+   "institutions": [
+    "Buck Institute for Research on Aging"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

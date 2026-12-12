@@ -1,0 +1,224 @@
+{
+ "date": "2026-10-25",
+ "generated_at": "2026-12-12T23:53:10+09:00",
+ "window": {
+  "start": "2026-10-23",
+  "end": "2026-10-25"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 8,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 4
+  },
+  "passed_filter": 3,
+  "no_axis": 4,
+  "excluded": 1,
+  "duplicate_of_past": 1,
+  "final": 2,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42922894",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1 receptor agonists and lymphedema: from weight loss to potential direct modulation of lymphatic function.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42922894/",
+   "doi": "10.3389/fendo.2026.1980239",
+   "pmid": "42922894",
+   "journal": "Frontiers in endocrinology",
+   "published": "2026",
+   "authors": [
+    "Merzel Šabović Eva Klara",
+    "Janić Miodrag",
+    "Planinšek Ručigaj Tanja"
+   ],
+   "author_count": 3,
+   "last_author": "Planinšek Ručigaj Tanja",
+   "affiliation": "Clinic of Dermatovenereology, University Medical Centre Ljubljana, Gradiškova, Ljubljana, Slovenia.",
+   "last_affiliation": "Clinic of Dermatovenereology, University Medical Centre Ljubljana, Gradiškova, Ljubljana, Slovenia.",
+   "institutions": [
+    "University Medical Centre Ljubljana"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 4,
+    "rule_total": 57,
+    "ai_relevance": 45
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA와 림프부종: 감량 효과와 직접 림프관 작용",
+   "abstract_ko": "GLP-1RA가 림프부종에 작용하는 두 경로를 제시했다. 하나는 감량으로 림프계 부담과 지방 유래 염증이 주는 것, 다른 하나는 림프관 내피세포의 GLP-1 수용체를 통한 직접 작용이다. 세마글루타이드는 분리한 집합 림프관의 펌핑 능력을 높였다. 저자들은 체중 매칭 비교군으로 두 효과를 분리해야 한다고 강조한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "림프관 내피세포에 GLP-1R 존재, 세마글루타이드가 펌핑 능력 증가",
+    "체중 매칭 비교군으로 감량 효과와 직접 효과 분리 필요"
+   ],
+   "implication": "'감량 효과 vs 직접 효과' 분리 설계의 좋은 본보기 — 피부 연구 설계에 그대로 적용 가능",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42921768",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Safety of Outpatient Drainless Extended Abdominoplasty: An Analysis of 164 Consecutive Cases.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42921768/",
+   "doi": "10.1093/asj/sjag175",
+   "pmid": "42921768",
+   "journal": "Aesthetic surgery journal",
+   "published": "2026 Oct 24",
+   "authors": [
+    "Daniel Pereira Diego",
+    "Milkovich John",
+    "Austin Ryan",
+    "Lista Frank",
+    "Ahmad Jamil"
+   ],
+   "author_count": 5,
+   "last_author": "Ahmad Jamil",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "외래 무배액 확장 복부성형술 164례",
+   "abstract_ko": "확장 복부성형술 164례를 외래에서 배액관 없이 시행했다. 43%가 비만대사수술 후 감량 환자였고 합병증은 15.9%였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "합병증 15.9%"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  }
+ ]
+}

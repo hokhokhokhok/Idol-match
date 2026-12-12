@@ -1,0 +1,992 @@
+{
+ "date": "2026-10-27",
+ "generated_at": "2026-12-12T23:53:21+09:00",
+ "window": {
+  "start": "2026-10-25",
+  "end": "2026-10-27"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 11,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 31,
+  "per_source": {
+   "pubmed": 22,
+   "ctgov": 9
+  },
+  "passed_filter": 18,
+  "no_axis": 10,
+  "excluded": 3,
+  "duplicate_of_past": 7,
+  "final": 11,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42939579",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Novel Combination of Galega officinalis Extract, Hippophae rhamnoides Fruit Oil and Resveratrol Attenuates Bleomycin-Induced Senescence Markers in Human Dermal Fibroblasts and Ex Vivo Hair Follicles.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42939579/",
+   "doi": "10.3390/cimb48101041",
+   "pmid": "42939579",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Oct 08",
+   "authors": [
+    "Lobo Aldezabal Ana",
+    "Cáceres Estévez Irene",
+    "Escobar Gómez Rodulfo Marta",
+    "Fernández-Martos Sandra",
+    "Calvo-Sánchez María",
+    "Espada Regalado Jesús"
+   ],
+   "author_count": 11,
+   "last_author": "Espada Regalado Jesús",
+   "affiliation": "Instituto de Investigaciones Biosanitarias, Universidad Francisco de Vitoria, 28223 Madrid, Spain.",
+   "last_affiliation": "Instituto de Investigaciones Biosanitarias, Universidad Francisco de Vitoria, 28223 Madrid, Spain.",
+   "institutions": [
+    "Instituto de Investigaciones Biosanitarias"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42942769",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Ethosomal Nanocarriers for Trans-Resveratrol Delivery: Formulation, Physicochemical Characterization, Stability, and In Vitro Release Performance.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42942769/",
+   "doi": "10.3390/pharmaceutics18101237",
+   "pmid": "42942769",
+   "journal": "Pharmaceutics",
+   "published": "2026 Sep 29",
+   "authors": [
+    "Uzuner Yasemin Yağan",
+    "Sevinç Hakan"
+   ],
+   "author_count": 2,
+   "last_author": "Sevinç Hakan",
+   "affiliation": "Department of Pharmaceutical Technology, Faculty of Pharmacy, Acibadem Mehmet Ali Aydinlar University, 34752 Istanbul, Türkiye.",
+   "last_affiliation": "Department of Pharmaceutical Technology, Faculty of Pharmacy, Yeditepe University, 34752 Istanbul, Türkiye.",
+   "institutions": [
+    "Yeditepe University",
+    "Acibadem Mehmet Ali Aydinlar University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42937004",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrated chemical profiling, transcriptomics and functional validation elucidate the multifunctional benefits of a triple-ferment filtrate complex for skin aging intervention.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42937004/",
+   "doi": "10.1111/ics.70151",
+   "pmid": "42937004",
+   "journal": "International journal of cosmetic science",
+   "published": "2026 Oct 27",
+   "authors": [
+    "Gao Ping",
+    "Xiao Xue",
+    "Zhang Hong",
+    "Tu Fengjuan",
+    "Gu Xuelan"
+   ],
+   "author_count": 5,
+   "last_author": "Gu Xuelan",
+   "affiliation": "Unilever R&D Shanghai, Shanghai, China.",
+   "last_affiliation": "Unilever R&D Shanghai, Shanghai, China.",
+   "institutions": [
+    "Unilever R&D Shanghai"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-9",
+     "p16",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42941250",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "L-Malate Protects Skin Against Ultraviolet-Induced Ferro-Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42941250/",
+   "doi": "10.3390/metabo16100775",
+   "pmid": "42941250",
+   "journal": "Metabolites",
+   "published": "2026 Oct 13",
+   "authors": [
+    "Xu Huanhuan",
+    "Song Chuhui",
+    "Mao Zhangqi",
+    "Zhang Wenze",
+    "Luo Hengyu",
+    "Fang Xuexian"
+   ],
+   "author_count": 11,
+   "last_author": "Fang Xuexian",
+   "affiliation": "Department of Nutrition and Toxicology, School of Public Health and Nursing, Hangzhou Normal University, Hangzhou 311121, China.",
+   "last_affiliation": "Department of Nutrition and Toxicology, School of Public Health and Nursing, Hangzhou Normal University, Hangzhou 311121, China.",
+   "institutions": [
+    "Hangzhou Normal University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42942088",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Liposome-Mediated Transdermal Delivery of Neferine for Enhanced Protection Against Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42942088/",
+   "doi": "10.3390/ijms27209321",
+   "pmid": "42942088",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Oct 20",
+   "authors": [
+    "Kou Yi-Yin",
+    "Tang Wen-Jun",
+    "Hu Xin-Feng",
+    "Li Zhuo-Ran",
+    "Xue Yu-Fan",
+    "Bai Zhuan-Li"
+   ],
+   "author_count": 12,
+   "last_author": "Bai Zhuan-Li",
+   "affiliation": "Department of Plastic and Aesthetic Maxillofacial Surgery, The First Affiliated Hospital of Xi'an Jiaotong University, 277 West Yanta Road, Xi'an 710061, China.",
+   "last_affiliation": "Department of Plastic and Aesthetic Maxillofacial Surgery, The First Affiliated Hospital of Xi'an Jiaotong University, 277 West Yanta Road, Xi'an 710061, China.",
+   "institutions": [
+    "The First Affiliated Hospital of Xi'an Jiaotong University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42943190",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Multi-Target Anti-Aging and Wound-Healing Potential of Libyan Thymus vulgaris and Thymus capitatus Essential Oils: Integrated GC-MS, Network Pharmacology, Molecular Docking, and In Vitro Evaluation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42943190/",
+   "doi": "10.3390/plants15203238",
+   "pmid": "42943190",
+   "journal": "Plants (Basel, Switzerland)",
+   "published": "2026 Oct 21",
+   "authors": [
+    "Suliman Sara Nasser",
+    "Al-Masawri Anwagy",
+    "Hassan Madiha A",
+    "Abouzeid Sara"
+   ],
+   "author_count": 4,
+   "last_author": "Abouzeid Sara",
+   "affiliation": "Department of Pharmacognosy, Faculty of Pharmacy, Mansoura University, Mansoura 35516, Egypt.",
+   "last_affiliation": "Department of Pharmacognosy, Faculty of Pharmacy, Mansoura University, Mansoura 35516, Egypt.",
+   "institutions": [
+    "Mansoura University"
+   ],
+   "country": "Egypt",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "HA",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 19,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "HAS2",
+     "LOX",
+     "MMP1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42942117",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Paeonol Attenuates UVB-Induced Premature Senescence in Human Dermal Fibroblasts to Promote Skin Longevity.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42942117/",
+   "doi": "10.3390/ijms27209352",
+   "pmid": "42942117",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Oct 21",
+   "authors": [
+    "Lee Kyuri",
+    "Han Jeung Hi",
+    "Zhao Hairu",
+    "Kim Young Eun",
+    "Choi Yang Gyu",
+    "Hwang Jae Sung"
+   ],
+   "author_count": 13,
+   "last_author": "Hwang Jae Sung",
+   "affiliation": "Department of Genetics & Biotechnology, Graduate School of biotechnology, College of Life Sciences, Kyung Hee University, Yongin 17104, Republic of Korea.",
+   "last_affiliation": "Department of Genetics & Biotechnology, Graduate School of biotechnology, College of Life Sciences, Kyung Hee University, Yongin 17104, Republic of Korea.",
+   "institutions": [
+    "Kyung Hee University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "IL-8",
+     "MMP-1",
+     "SA-β-gal",
+     "SASP",
+     "matrix metalloproteinase*",
+     "p16",
+     "p21",
+     "procollagen",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42939509",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Phycodris Fimbriata Extract Attenuates UVA-Induced Photoaging in Dermal Fibroblasts by Modulating Antioxidant Enzymes and ERK1/2 Pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42939509/",
+   "doi": "10.3390/cimb48100971",
+   "pmid": "42939509",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Sep 22",
+   "authors": [
+    "Shim Joonghyun"
+   ],
+   "author_count": 1,
+   "last_author": "Shim Joonghyun",
+   "affiliation": "Department of Biohealth-Convergence, Seoul Women's University, Nowon-Gu, Seoul 01797, Republic of Korea.",
+   "last_affiliation": "Department of Biohealth-Convergence, Seoul Women's University, Nowon-Gu, Seoul 01797, Republic of Korea.",
+   "institutions": [
+    "Seoul Women's University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL3A1",
+     "MMP1",
+     "senescen*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42935340",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "[Signaling molecules and skin aging: Targeted prevention approaches in molecular cosmetology.].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42935340/",
+   "doi": "10.34922/ae.2026.39.4.014",
+   "pmid": "42935340",
+   "journal": "Advances in gerontology = Uspekhi gerontologii",
+   "published": "2026",
+   "authors": [
+    "Khabarov V N",
+    "Zhukova I K",
+    "Kravtsova I V",
+    "Drobintseva A O",
+    "Belova Y I",
+    "Podvalnaia D K"
+   ],
+   "author_count": 7,
+   "last_author": "Podvalnaia D K",
+   "affiliation": "Scientific Research Center of Hyaluronic Acid, 38/16 Komsomolskiy ave., Moscow 119146, Russian Federation.",
+   "last_affiliation": "Saint-Petersburg State Pediatric Medical University, 2 Litovskaya str., St. Petersburg 194100, Russian Federation, e-mail: anna.drobintseva@gmail.com.",
+   "institutions": [
+    "Saint-Petersburg State Pediatric Medical University",
+    "Scientific Research Center of Hyaluronic Acid"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "HA",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-8",
+     "MMP-3",
+     "TIMP1",
+     "hyaluronic acid",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42941529",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Semaglutide in Patients with Obesity and Psoriasis: Insights from an 18-Month Real-World Experience.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42941529/",
+   "doi": "10.3390/jcm15208015",
+   "pmid": "42941529",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Oct 16",
+   "authors": [
+    "Proietti Ilaria",
+    "Potenza Concetta"
+   ],
+   "author_count": 2,
+   "last_author": "Potenza Concetta",
+   "affiliation": "UOC DERMATOLOGIA 'Daniele Innocenzi'-ASL LATINA Sapienza Università di Roma-Polo Pontino, Corso della Repubblica, 79, 04100 Latina, Italy.",
+   "last_affiliation": "UOC DERMATOLOGIA 'Daniele Innocenzi'-ASL LATINA Sapienza Università di Roma-Polo Pontino, Corso della Repubblica, 79, 04100 Latina, Italy.",
+   "institutions": [
+    "UOC DERMATOLOGIA 'Daniele Innocenzi'-ASL LATINA Sapienza Università di Roma-Polo"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 25
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "비만 동반 건선에서 세마글루타이드 18개월 실사용",
+   "abstract_ko": "비만 동반 경증~중등도 건선 환자 33명에게 세마글루타이드를 18개월 썼더니 PASI가 9.31에서 5.05로, BMI가 32.5에서 28.4로 줄었고 CRP·ESR도 감소했다. 피부 이상반응이나 중단은 없었다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide (최종 1.0 mg 다수)",
+    "duration": "18개월",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "PASI 9.31 → 5.05",
+    "CRP 5.47 → 2.69 mg/L"
+   ],
+   "implication": "염증성 피부질환 — 구조 노화와는 간접적",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42935744",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Perceived Health Benefits of Ketogenic Diets in Lebanon Are Tempered by Challenges With Sustainability and Restrictive Eating.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42935744/",
+   "doi": "10.1002/fsn3.72474",
+   "pmid": "42935744",
+   "journal": "Food science & nutrition",
+   "published": "2026 Oct",
+   "authors": [
+    "Rizk R",
+    "Fakih H",
+    "El Helou R",
+    "Alaaedeen L",
+    "Kayal M L",
+    "Jabbour J"
+   ],
+   "author_count": 6,
+   "last_author": "Jabbour J",
+   "affiliation": "Department of Nutrition and Food Science, School of Arts and Sciences Lebanese American University Byblos Lebanon.",
+   "last_affiliation": "Department of Nutrition and Food Science, School of Arts and Sciences Lebanese American University Byblos Lebanon.",
+   "institutions": [
+    "School of Arts and Sciences Lebanese American University Byblos Lebanon"
+   ],
+   "country": "Lebanon",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 15
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "레바논 케톤식이 실태: 체감 효과와 지속성 문제",
+   "abstract_ko": "케톤식이를 하는 레바논 성인 202명 온라인 설문에서 BMI가 평균 30에서 25.6으로 줄었다. 체형(85%)·신체 건강(62%)·피부 건강(55%) 개선을 체감했지만 69%가 중단했고 85%가 체중 사이클링을 겪었다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 건강 개선 체감 55%",
+    "중단 69%, 체중 사이클링 85%"
+   ],
+   "implication": "급격 식이 감량자의 피부 체감 데이터 — 근거 약함",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  }
+ ]
+}

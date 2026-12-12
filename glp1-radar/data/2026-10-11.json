@@ -1,0 +1,325 @@
+{
+ "date": "2026-10-11",
+ "generated_at": "2026-12-12T23:51:57+09:00",
+ "window": {
+  "start": "2026-10-09",
+  "end": "2026-10-11"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 8,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 1
+  },
+  "passed_filter": 6,
+  "no_axis": 1,
+  "excluded": 1,
+  "duplicate_of_past": 3,
+  "final": 3,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42858788",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Ozempic face and facial aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42858788/",
+   "doi": "10.1016/j.clindermatol.2026.10.004",
+   "pmid": "42858788",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Fathizadeh Sam",
+    "Hwang Angelina S",
+    "Hoss Elika"
+   ],
+   "author_count": 3,
+   "last_author": "Hoss Elika",
+   "affiliation": "College of Medicine, University of Illinois at Chicago, Chicago, Illinois, USA. Electronic address: samf2@uic.edu.",
+   "last_affiliation": "Department of Dermatology, Mayo Clinic, Scottsdale, Arizona, USA.",
+   "institutions": [
+    "Mayo Clinic",
+    "University of Illinois at Chicago"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A",
+    "B"
+   ],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 70,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 7,
+    "bonus": 10,
+    "rule_total": 62,
+    "ai_relevance": 82
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "'Ozempic face'와 얼굴 노화 종설",
+   "abstract_ko": "GLP-1RA 사용자에서 볼륨 소실·피부 처짐·구조 지지 상실로 나타나는 '오젬픽 페이스'의 해부·조직학적 기반을 정리했다. 진피 백색지방(dWAT), 골격 리모델링, 근감소의 역할에 주목한다. 감량 과정 전체에서 개입 시점과 순서를 제시하고, 조직 보존을 우선하는 접근을 강조한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "dWAT·골격·근육 변화가 얼굴 노화 표현형을 만든다",
+    "감량 단계별 개입 시점 제시"
+   ],
+   "implication": "dWAT를 핵심 표적 조직으로 지목 — 지방세포 보존·재생 소재 기획 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "재구성 피부에 dWAT 지방세포 층을 추가한 모델에서 영양 제한 시 지방세포 크기와 콜라겐 밀도 동시 측정",
+   "ai_relevance": 82,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42860232",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Camellioside A engages SIRT3 to promote FOXO3-PINK1/parkin dependent mitophagy and attenuate UVB-induced skin photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42860232/",
+   "doi": "10.1016/j.phrs.2026.109672",
+   "pmid": "42860232",
+   "journal": "Pharmacological research",
+   "published": "2026 Nov",
+   "authors": [
+    "Gao Hongqi",
+    "Feng Sijia",
+    "Wang Junqi",
+    "Sun Jiawen",
+    "Lv Yingshan",
+    "Lv Qi"
+   ],
+   "author_count": 11,
+   "last_author": "Lv Qi",
+   "affiliation": "Anti-Cellular Senescence Joint Research Laboratory of Forest Cabin & Shanghai Jiao Tong University, Shanghai, 201612, China; Shanghai Forest Cabin Cosmetics Group Co., Ltd, Shanghai, 201612, China.",
+   "last_affiliation": "Jiangsu Key Laboratory for Functional Substance of Chinese Medicine, School of Pharmacy, Nanjing University of Chinese Medicine, Nanjing, 210023, China. Electronic address: qilv@njucm.edu.cn.",
+   "institutions": [
+    "Nanjing University of Chinese Medicine",
+    "Anti-Cellular Senescence Joint Research Laboratory of Forest Cabin & Shanghai Ji"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42856761",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1 Receptor Agonists Are Associated With Lower Early Revision Risk Compared to Bariatric Surgery Following Total Hip Arthroplasty: A Retrospective Cohort Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42856761/",
+   "doi": "10.1177/15563316261492267",
+   "pmid": "42856761",
+   "journal": "HSS journal : the musculoskeletal journal of Hospital for Special Surgery",
+   "published": "2026 Oct 07",
+   "authors": [
+    "Brahmbhatt Smit",
+    "Mathew Amal",
+    "Shoap Seth",
+    "Kumar Arun"
+   ],
+   "author_count": 4,
+   "last_author": "Kumar Arun",
+   "affiliation": "Penn State College of Medicine, Hershey, PA, USA.",
+   "last_affiliation": "Department of Orthopaedics & Rehabilitation, Penn State Milton S Hershey Medical Center, PA, USA.",
+   "institutions": [
+    "Penn State Milton S Hershey Medical Center",
+    "Penn State College of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "exenatide",
+    "dulaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 15
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "고관절 치환술 전 GLP-1RA vs 비만대사수술: 조기 재수술 위험",
+   "abstract_ko": "TriNetX 자료로 고관절 치환술 18개월 전 GLP-1RA를 쓴 환자(6,877명)와 비만대사수술을 받은 환자(3,960명)를 성향점수로 짝지어 비교했다. 상처 합병증·감염·재수술 등을 90일과 1년 시점에 평가했고, GLP-1RA군의 조기 재수술 위험이 더 낮았다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA군 조기 재수술 위험 낮음",
+    "상처 합병증을 결과에 포함"
+   ],
+   "implication": "정형외과 결과 — 피부 관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  }
+ ]
+}

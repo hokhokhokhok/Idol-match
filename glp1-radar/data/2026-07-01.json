@@ -1,0 +1,158 @@
+{
+ "date": "2026-07-01",
+ "generated_at": "2026-12-12T23:45:50+09:00",
+ "window": {
+  "start": "2026-06-29",
+  "end": "2026-07-01"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 7,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 3
+  },
+  "passed_filter": 3,
+  "no_axis": 4,
+  "excluded": 0,
+  "duplicate_of_past": 2,
+  "final": 1,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42378968",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Evaluation of the anti-ageing potential of manganese ion in human dermal fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42378968/",
+   "doi": "10.1016/j.jtemb.2026.127922",
+   "pmid": "42378968",
+   "journal": "Journal of trace elements in medicine and biology : organ of the Society for Minerals and Trace Elements (GMS)",
+   "published": "2026 Aug",
+   "authors": [
+    "Aranda Delfina",
+    "Videla Carlos Manuel Fajardo",
+    "de Beláustegui Eyke",
+    "Shayo Carina",
+    "Vellón Luciano",
+    "Durand Luis Alberto Haro"
+   ],
+   "author_count": 6,
+   "last_author": "Durand Luis Alberto Haro",
+   "affiliation": "Laboratory of Pathology and Molecular Pharmacology, Institute of Biology and Experimental Medicine (IBYME-CONICET), Vuelta de Obligado 2490, Buenos Aires C1428, Argentina.",
+   "last_affiliation": "Laboratory of Pathology and Molecular Pharmacology, Institute of Biology and Experimental Medicine (IBYME-CONICET), Vuelta de Obligado 2490, Buenos Aires C1428, Argentina. Electronic address: harodura",
+   "institutions": [
+    "Institute of Biology and Experimental Medicine (IBYME-CONICET)"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 19,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP1",
+     "SA-β-gal",
+     "SASP",
+     "collagen type I",
+     "mTOR",
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "date": "2026-06-17",
+ "generated_at": "2026-12-12T23:44:33+09:00",
+ "window": {
+  "start": "2026-06-15",
+  "end": "2026-06-17"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 16,
+   "ctgov": 2
+  },
+  "passed_filter": 14,
+  "no_axis": 2,
+  "excluded": 2,
+  "duplicate_of_past": 12,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42305902",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Improvement in chronic lymphedema in a gynecologic cancer survivor after starting GLP-1 receptor agonist therapy: A case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42305902/",
+   "doi": "10.1016/j.gore.2026.102132",
+   "pmid": "42305902",
+   "journal": "Gynecologic oncology reports",
+   "published": "2026 Jun",
+   "authors": [
+    "Fromson Andrea",
+    "David Christelle",
+    "Andrews Cody C",
+    "Hanif Subha"
+   ],
+   "author_count": 4,
+   "last_author": "Hanif Subha",
+   "affiliation": "Mary Free Bed Rehabilitation Hospital, 235 Wealthy St SE, Grand Rapids, MI 49503, United States.",
+   "last_affiliation": "Mayo Clinic, 200 First St. SW, Rochester, MN 55905, United States of America.",
+   "institutions": [
+    "Mayo Clinic",
+    "Mary Free Bed Rehabilitation Hospital"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42302941",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Targeted discovery of anti-skin aging peptides from Camelus bactrianus placenta: Multi-activity screening, network pharmacology, and in vitro validation focusing on MMP-1 inhibition.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42302941/",
+   "doi": "10.1016/j.jep.2026.122064",
+   "pmid": "42302941",
+   "journal": "Journal of ethnopharmacology",
+   "published": "2026 Nov 15",
+   "authors": [
+    "Tian Linkun",
+    "Ma Qingshan",
+    "Wu Yue",
+    "Wang Dandan",
+    "Wang Yi",
+    "Zhang Quanlong"
+   ],
+   "author_count": 17,
+   "last_author": "Zhang Quanlong",
+   "affiliation": "School of Pharmaceutical Sciences, Zhejiang Chinese Medical University, Hangzhou, 311402, China.",
+   "last_affiliation": "School of Pharmaceutical Sciences, Zhejiang Chinese Medical University, Hangzhou, 311402, China; Zhejiang Key Laboratory of Chinese Medicine Modernization, Zhejiang Chinese Medical University, Hangzho",
+   "institutions": [
+    "Zhejiang Chinese Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "HA",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 19,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "MMP-1",
+     "SA-β-gal",
+     "collagen type I",
+     "hyaluronic acid",
+     "matrix metalloproteinase*",
+     "senescen*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "date": "2026-06-22",
+ "generated_at": "2026-12-12T23:44:59+09:00",
+ "window": {
+  "start": "2026-06-20",
+  "end": "2026-06-22"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 8,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 2
+  },
+  "passed_filter": 6,
+  "no_axis": 2,
+  "excluded": 0,
+  "duplicate_of_past": 1,
+  "final": 5,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42326458",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Anterior Cutaneous Nerve Entrapment Syndrome From Glucagon-Like Peptide-1 Receptor Agonist Injection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42326458/",
+   "doi": "10.14309/crj.0000000000002168",
+   "pmid": "42326458",
+   "journal": "ACG case reports journal",
+   "published": "2026 Jun",
+   "authors": [
+    "Singh Neha",
+    "Chaparro Elisa",
+    "Shapiro Jordan Michael",
+    "Husu Emanuel Narcis"
+   ],
+   "author_count": 4,
+   "last_author": "Husu Emanuel Narcis",
+   "affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
+   "last_affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
+   "institutions": [
+    "Baylor College of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 75,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42328491",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Aesthetic Use of Poly-L-Lactic Acid and Hyaluronic Acid Fillers in Medication-Driven Weight Loss Due to GLP-1 Receptor Agonists: Real-World Case Series from Latin America.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42328491/",
+   "doi": "10.2147/ccid.s620566",
+   "pmid": "42328491",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Avelar Luiz E T",
+    "Sarlos Priscilla",
+    "Guarnieri Christine",
+    "Alvarez Pedro P",
+    "Rojas Gustavo A",
+    "Miot Hélio A"
+   ],
+   "author_count": 11,
+   "last_author": "Miot Hélio A",
+   "affiliation": "Private practice, Belo Horizonte, MG, Brazil.",
+   "last_affiliation": "Departamento de Dermatologia, FMB-Unesp, Botucatu, SP, Brazil.",
+   "institutions": [
+    "FMB-Unesp",
+    "Private practice"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "HA"
+   ],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 68,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 3,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "hyaluronic acid"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42330432",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Augmentation, Mastopexy, and Augmentation-Mastopexy: Navigating Surgical Decision-Making and Optimizing Outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42330432/",
+   "doi": "10.1097/sap.0000000000004792",
+   "pmid": "42330432",
+   "journal": "Annals of plastic surgery",
+   "published": "2026 Sep 01",
+   "authors": [
+    "Johnson Jordan",
+    "Berry Kendyl",
+    "Dave Vidhi",
+    "Giannas Emmanuel",
+    "Gergoudis Franklin R",
+    "Abou Ghanem Odette"
+   ],
+   "author_count": 7,
+   "last_author": "Abou Ghanem Odette",
+   "affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
+   "last_affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
+   "institutions": [
+    "Vanderbilt University Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42327723",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Hidradenitis suppurativa and psoriasis: shared immunological links with metabolic-associated steatotic liver disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42327723/",
+   "doi": "10.3389/fimmu.2026.1831174",
+   "pmid": "42327723",
+   "journal": "Frontiers in immunology",
+   "published": "2026",
+   "authors": [
+    "Chng Wei Qiang",
+    "Liew Jake J",
+    "Liew Choon Fong",
+    "Muthiah Mark",
+    "Zheng Ming-Hua",
+    "Oon Hazel H"
+   ],
+   "author_count": 6,
+   "last_author": "Oon Hazel H",
+   "affiliation": "Department of Dermatology, National Skin Centre, Singapore, Singapore.",
+   "last_affiliation": "Department of Dermatology, National Skin Centre, Singapore, Singapore.",
+   "institutions": [
+    "National Skin Centre"
+   ],
+   "country": "Singapore",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42331301",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Contribution of lipids and epilipids to the hallmarks of skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42331301/",
+   "doi": "10.1016/j.freeradbiomed.2026.06.024",
+   "pmid": "42331301",
+   "journal": "Free radical biology & medicine",
+   "published": "2026 Oct",
+   "authors": [
+    "Gruber Florian",
+    "Bauer Christina",
+    "Kremslehner Christopher"
+   ],
+   "author_count": 3,
+   "last_author": "Kremslehner Christopher",
+   "affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria. Electronic a",
+   "last_affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria.",
+   "institutions": [
+    "Medical University of Vienna"
+   ],
+   "country": "Austria",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

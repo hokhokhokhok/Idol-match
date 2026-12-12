@@ -1,0 +1,991 @@
+{
+ "date": "2026-10-13",
+ "generated_at": "2026-12-12T23:52:08+09:00",
+ "window": {
+  "start": "2026-10-11",
+  "end": "2026-10-13"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 11,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 24,
+  "per_source": {
+   "pubmed": 18,
+   "ctgov": 6
+  },
+  "passed_filter": 16,
+  "no_axis": 6,
+  "excluded": 2,
+  "duplicate_of_past": 5,
+  "final": 11,
+  "ai_summarized": 7
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42864543",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Beyond Weight Loss: Facial Remodeling Associated with GLP-1 Receptor Agonists-A Systematic Review and Therapeutic Framework.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42864543/",
+   "doi": "10.1007/s00266-026-06331-y",
+   "pmid": "42864543",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Oct 12",
+   "authors": [
+    "Maglitto Fabio",
+    "Salzano Giovanni",
+    "Trotta Serena",
+    "Manzo Eutilia",
+    "Vaira Luigi",
+    "Dell'Aversana Orabona Giovanni"
+   ],
+   "author_count": 7,
+   "last_author": "Dell'Aversana Orabona Giovanni",
+   "affiliation": "Department of Maxillofacial Surgery, Department of Neurosciences, Reproductive and Odontostomatological Sciences, University of Naples Federico II, Via Sergio Pansini 5, 80131, Naples, Italy.",
+   "last_affiliation": "Department of Maxillofacial Surgery, Department of Neurosciences, Reproductive and Odontostomatological Sciences, University of Naples Federico II, Via Sergio Pansini 5, 80131, Naples, Italy.",
+   "institutions": [
+    "University of Naples Federico II"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 67,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 8,
+    "bonus": 10,
+    "rule_total": 59,
+    "ai_relevance": 80
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 얼굴 리모델링 치료: 체계적 문헌고찰",
+   "abstract_ko": "GLP-1RA 감량 중 얼굴 볼륨 소실·처짐에 대한 치료 효과를 PRISMA에 따라 체계적으로 고찰했다. 대조군 없는 관찰 연구 4편(98명)만 포함됐고, 바이오스티뮬레이터·필러, 내조직 양극성 고주파, 국소 제형이 시험됐다. 모두 군내 개선을 보고했지만 대상·감량 경과·결과 지표가 이질적이어서 근거 수준이 낮다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "치료 연구는 비대조 관찰 연구 4편, 98명뿐",
+    "바이오스티뮬레이터·필러·고주파·국소 제형 모두 군내 개선"
+   ],
+   "implication": "GLP-1 얼굴 변화 치료 근거가 매우 빈약 — 대조군 있는 국소 소재 임상이 들어갈 자리",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "biostimulators",
+    "dermal fillers",
+    "bipolar radiofrequency",
+    "topical formulation"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 80,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42863768",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Cutaneous effects and aesthetic management of glucagon-like peptide-1 receptor agonists: A narrative review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42863768/",
+   "doi": "10.1016/j.clindermatol.2026.09.041",
+   "pmid": "42863768",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Hu Benjamin D",
+    "Chau Courtney A",
+    "Ghalili Sabrina",
+    "Navrazhina Kristina",
+    "Guttman-Yassky Emma",
+    "He Helen"
+   ],
+   "author_count": 6,
+   "last_author": "He Helen",
+   "affiliation": "Department of Dermatology, Icahn School of Medicine at Mount Sinai, New York, New York, USA.",
+   "last_affiliation": "Department of Dermatology, Icahn School of Medicine at Mount Sinai, New York, New York, USA. Electronic address: helen.he@mountsinai.org.",
+   "institutions": [
+    "Icahn School of Medicine at Mount Sinai"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B",
+    "E"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "exenatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 6,
+    "bonus": 10,
+    "rule_total": 57,
+    "ai_relevance": 78
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA의 피부 효과와 미용 관리: 서술 종설",
+   "abstract_ko": "GLP-1RA의 피부 효과를 얼굴 볼륨 소실과 피부 노화 가속, 모발 밀도, 상처 치유, 튼살과 체부 피부 처짐, 피부 이상반응, 염증성 피부질환 치료 효과의 여섯 영역으로 나눠 정리했다. 영역별로 바이오스티뮬레이터 필러, 에너지 기반 장비, 영양 최적화, 약물 치료 등 관리 전략을 제시한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 효과 6개 영역 정리 (튼살·체부 처짐 포함)",
+    "영역별 관리 전략 제시"
+   ],
+   "implication": "튼살·체부 처짐까지 포함한 소재 기획 지도로 활용 가능",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "biostimulatory fillers",
+    "energy-based devices"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 78,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42866752",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Diagnostic potential of microRNA signatures in differentiating GLP-1-associated accelerated skin senescence from intrinsic aging in facelift candidates.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42866752/",
+   "doi": "10.1097/ms9.0000000000005380",
+   "pmid": "42866752",
+   "journal": "Annals of medicine and surgery (2012)",
+   "published": "2026 Oct",
+   "authors": [
+    "Uzma Fnu",
+    "Zeeshan Fnu",
+    "Saqlain Ali"
+   ],
+   "author_count": 3,
+   "last_author": "Saqlain Ali",
+   "affiliation": "Department of Medicine, Shaheed Muhtarma Benazir Bhutto Medical College Lyari, Karachi, Pakistan.",
+   "last_affiliation": "Department of Medicine, S. Tentishev Asian Medical Institute, Kant, Kyrgyzstan.",
+   "institutions": [
+    "S. Tentishev Asian Medical Institute",
+    "Shaheed Muhtarma Benazir Bhutto Medical College Lyari"
+   ],
+   "country": "Pakistan",
+   "axes_matched": [
+    "A",
+    "D"
+   ],
+   "title_axes": [
+    "A",
+    "D"
+   ],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 4,
+    "evidence": 5,
+    "novelty": 11,
+    "bonus": 10,
+    "rule_total": 60,
+    "ai_relevance": 72
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "miRNA로 GLP-1 관련 피부 노화 가속과 내인성 노화 구별",
+   "abstract_ko": "초록 없음. 제목상 안면거상 대상자에서 GLP-1 관련 '가속된 피부 노화(senescence)'와 내인성 노화를 마이크로RNA 신호로 구별할 수 있는지 다룬 논평이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1 관련 피부 노화를 분자 지표로 구별하려는 시도"
+   ],
+   "implication": "'GLP-1 감량 피부 노화'를 바이오마커로 정의하려는 움직임 — 원문 확인 후 마커 패널 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "당 제한 NHDF vs liraglutide 처리 NHDF에서 노화 관련 miRNA(miR-34a, miR-21 등) 비교",
+   "ai_relevance": 72,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42864634",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Foxn1 regulates epidermal structure, redox balance, and age related changes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42864634/",
+   "doi": "10.1186/s12915-026-02737-x",
+   "pmid": "42864634",
+   "journal": "BMC biology",
+   "published": "2026 Sep 16",
+   "authors": [
+    "Machcinska-Zielinska Sylwia",
+    "Kopcewicz Marta",
+    "Wisniewska Joanna",
+    "Valdivieso Karla",
+    "Ogrodnik Mikolaj",
+    "Gawronska-Kozak Barbara"
+   ],
+   "author_count": 7,
+   "last_author": "Gawronska-Kozak Barbara",
+   "affiliation": "InLife Institute of Animal Reproduction and Food Research, Polish Academy of Sciences, Trylińskiego 18, Olsztyn, 10-683, Poland. s.machcinska@pan.olsztyn.pl.",
+   "last_affiliation": "InLife Institute of Animal Reproduction and Food Research, Polish Academy of Sciences, Trylińskiego 18, Olsztyn, 10-683, Poland.",
+   "institutions": [
+    "InLife Institute of Animal Reproduction and Food Research"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "collagen I",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42865293",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Plant-Derived Senolytic Ingredient, Camellia sinensis Root Extract, Ameliorates Skin Aging-Associated Phenotypes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42865293/",
+   "doi": "10.1111/exd.70366",
+   "pmid": "42865293",
+   "journal": "Experimental dermatology",
+   "published": "2026 Oct",
+   "authors": [
+    "Park Sunyoung",
+    "Cho Siyoung",
+    "Min Daejin",
+    "Choi Hyunjung",
+    "Hwang Kyeonghwan",
+    "Kim Hyoung-June"
+   ],
+   "author_count": 8,
+   "last_author": "Kim Hyoung-June",
+   "affiliation": "Research and Innovation Center, Amorepacific, Yongin, Republic of Korea.",
+   "last_affiliation": "Research and Innovation Center, Amorepacific, Yongin, Republic of Korea.",
+   "institutions": [
+    "Amorepacific"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42866687",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Topical application of urolithin A activates mitophagy and enhances mitochondrial function to promote skin longevity.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42866687/",
+   "doi": "10.1016/j.isci.2026.117646",
+   "pmid": "42866687",
+   "journal": "iScience",
+   "published": "2026 Oct 16",
+   "authors": [
+    "D'Amico Davide",
+    "Faitg Julie",
+    "Amaral Frédéric",
+    "Ballihaut Carine",
+    "Fouassier Andréane M",
+    "Singh Anurag"
+   ],
+   "author_count": 19,
+   "last_author": "Singh Anurag",
+   "affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
+   "last_affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
+   "institutions": [
+    "Amazentis SA (Timeline)"
+   ],
+   "country": "Switzerland",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "ex_vivo",
+    "human"
+   ],
+   "marker_groups": [
+    "ELASTIC",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "ex vivo 피부조직, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "elastin",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42866038",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Single‑Cell in silico Perturbation Uncovers a Ferroptosis Regulatory Network for Cigarette Smoke‑Induced Skin Aging and Identifies Dapivirine as a Candidate Agent.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42866038/",
+   "doi": "10.2147/ccid.s640350",
+   "pmid": "42866038",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Tan Xiujuan",
+    "Tao Lin",
+    "Liang Binqi",
+    "Liu Hongtao",
+    "Zhou Fengkun"
+   ],
+   "author_count": 5,
+   "last_author": "Zhou Fengkun",
+   "affiliation": "Anesthesiology Department,The Affiliated Hospital of Guangdong Medical University, Zhanjiang, People's Republic of China.",
+   "last_affiliation": "Neurology Department, Liuzhou Workers' Hospital, Liuzhou, People's Republic of China.",
+   "institutions": [
+    "Liuzhou Workers' Hospital",
+    "The Affiliated Hospital of Guangdong Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "D",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42867352",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The Effect of Exanatide on Recovery of the Facial Nerve Crush Injury in the Rat.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42867352/",
+   "doi": "10.65717/iao.2026.252134",
+   "pmid": "42867352",
+   "journal": "The journal of international advanced otology",
+   "published": "2026 Oct 09",
+   "authors": [
+    "Yılmaz Begüm",
+    "Şahin Yılmaz Ayşe Aslı",
+    "İla Kadri",
+    "Sürmeli Reyhan",
+    "Karabulut Murat Hakan",
+    "Sürmeli Mehmet"
+   ],
+   "author_count": 6,
+   "last_author": "Sürmeli Mehmet",
+   "affiliation": "Department of Otolaryngology, University of Health Sciences, Istanbul Kartal Dr Lutfi Kirdar City Hospital, Istanbul, Türkiye.",
+   "last_affiliation": "Department of Otolaryngology, Acibadem Atasehir Hospital, Istanbul, Türkiye.",
+   "institutions": [
+    "Acibadem Atasehir Hospital",
+    "University of Health Sciences"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "exenatide"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "A",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 4,
+    "rule_total": 68,
+    "ai_relevance": 18
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "엑세나타이드가 쥐 안면신경 압궤 손상 회복에 미치는 영향",
+   "abstract_ko": "쥐 28마리를 네 군으로 나눠 안면신경 압궤 손상 후 엑세나타이드(2.5 또는 10 μg/일)를 14일간 피하 투여했다. 엑세나타이드군에서 눈깜박임·수염 움직임 점수, 근전도 진폭이 좋았고 수초 두께가 늘었다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "exenatide 2.5·10 μg/rat/일",
+    "duration": "14일",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "신경 기능·전기생리 회복 개선",
+    "수초 두께 증가, 용량 의존 효과"
+   ],
+   "implication": "GLP-1RA의 체중 무관 조직 재생 효과 사례(신경) — 피부와는 간접적",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 18,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42869738",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Obesity, Weight Loss, and Facial Plastic Surgery.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42869738/",
+   "doi": "10.1016/j.otc.2026.06.004",
+   "pmid": "42869738",
+   "journal": "Otolaryngologic clinics of North America",
+   "published": "2027 Feb",
+   "authors": [
+    "Brown Morgan",
+    "Puccia Ryan",
+    "Newsome Hillary"
+   ],
+   "author_count": 3,
+   "last_author": "Newsome Hillary",
+   "affiliation": "Division of Otolaryngology, Department of Surgery, UConn Health, Farmington, CT, USA.",
+   "last_affiliation": "Division of Otolaryngology, Department of Surgery, UConn Health, Farmington, CT, USA. Electronic address: newsome@uchc.edu.",
+   "institutions": [
+    "UConn Health"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 47,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 50
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "비만·감량과 안면 성형",
+   "abstract_ko": "비만은 국소 조직의 염증, 미세순환 장애, ECM 변화를 일으켜 상처 치유를 늦춘다. 지방이 늘면 주로 얕은 지방층이 두꺼워지고 깊은 지방 패드 변화는 일정하지 않다. 주사형 비만약 확산이 안면 성형에 새로운 과제를 던진다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "비만 시 얕은 얼굴 지방층 두께 증가",
+    "ECM 변화로 상처 치유 지연"
+   ],
+   "implication": "얼굴 지방 구획별 변화 — 얕은 층 소실이 먼저라는 다른 연구와 연결",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 50,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42863769",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The metabolic-dermatologic axis: Glucagon-like peptide-1/glucose-dependent insulinotropic polypeptide agonists as emerging immunometabolic therapies for obesity-associated skin disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42863769/",
+   "doi": "10.1016/j.clindermatol.2026.09.040",
+   "pmid": "42863769",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Biondi Fabio",
+    "Veneziano Giulia",
+    "Guida Stefania",
+    "Rongioletti Franco"
+   ],
+   "author_count": 4,
+   "last_author": "Rongioletti Franco",
+   "affiliation": "School of Medicine, Vita-Salute San Raffaele University, Milan, Italy; Dermatology Clinic, IRCCS San Raffaele Hospital, Milan, Italy.",
+   "last_affiliation": "School of Medicine, Vita-Salute San Raffaele University, Milan, Italy; Dermatology Clinic, IRCCS San Raffaele Hospital, Milan, Italy.",
+   "institutions": [
+    "Vita-Salute San Raffaele University"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 10,
+    "rule_total": 55,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "대사-피부 축: 비만 관련 피부질환 치료제로서 GLP-1/GIP 작용제",
+   "abstract_ko": "비만은 인슐린 저항성, 지방조직 기능 이상, 만성 저등급 염증, 조직 회복 장애를 통해 건선·HS·흑색가시세포증·상처 치유 지연 등에 영향을 준다. 지방조직·전신 대사·면역·피부 염증이 서로 영향을 주는 '대사-피부 축' 개념을 제시한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "대사-피부 축 개념 제시"
+   ],
+   "implication": "배경 개념 — 염증성 질환 중심",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42865881",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Continuous glucose monitoring after discontinuation of incretin-based obesity pharmacotherapy: indirect evidence and a research framework for metabolic stability and weight maintenance.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42865881/",
+   "doi": "10.3389/fendo.2026.1892632",
+   "pmid": "42865881",
+   "journal": "Frontiers in endocrinology",
+   "published": "2026",
+   "authors": [
+    "Koceva Andrijana",
+    "Janez Andrej",
+    "Jensterle Mojca"
+   ],
+   "author_count": 3,
+   "last_author": "Jensterle Mojca",
+   "affiliation": "Department of Endocrinology and Diabetology, University Medical Center Maribor, Maribor, Slovenia.",
+   "last_affiliation": "Department of Endocrinology, Diabetes and Metabolic Diseases, University Medical Center Ljubljana, Ljubljana, Slovenia.",
+   "institutions": [
+    "University Medical Center Ljubljana",
+    "University Medical Center Maribor"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 30,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "인크레틴 비만약 중단 후 연속혈당측정 연구 틀",
+   "abstract_ko": "인크레틴 약물 중단 후 흔한 체중 재증가·대사 악화를 연속혈당측정(CGM)으로 조기 감지할 수 있는지 간접 근거를 검토하고, 3단계 모니터링 연구 틀을 제안했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "약물 중단 후 체중 재증가 흔함",
+    "CGM 연구 틀 제안"
+   ],
+   "implication": "관련 낮음 (체중 재증가 맥락만 참고)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  }
+ ]
+}

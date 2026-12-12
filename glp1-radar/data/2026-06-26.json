@@ -1,0 +1,794 @@
+{
+ "date": "2026-06-26",
+ "generated_at": "2026-12-12T23:45:21+09:00",
+ "window": {
+  "start": "2026-06-24",
+  "end": "2026-06-26"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 9,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 24,
+  "per_source": {
+   "pubmed": 18,
+   "ctgov": 6
+  },
+  "passed_filter": 17,
+  "no_axis": 6,
+  "excluded": 1,
+  "duplicate_of_past": 8,
+  "final": 9,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42356128",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Safety and Metabolic Outcomes of Three-Port Laparoscopic Sleeve Gastrectomy Without Liver Retractor: A 2000-Patient Retrospective Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42356128/",
+   "doi": "10.3390/medicina62061118",
+   "pmid": "42356128",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "published": "2026 Jun 08",
+   "authors": [
+    "Öner Muzaffer Önder",
+    "Aslan Fırat",
+    "Binici Serhat",
+    "Beger Burhan",
+    "Beger Orhan"
+   ],
+   "author_count": 5,
+   "last_author": "Beger Orhan",
+   "affiliation": "General Surgery Department, Faculty of Medicine, Nişantaşı University, 34398 Istanbul, Türkiye.",
+   "last_affiliation": "Department of Anatomy, Faculty of Medicine, Gaziantep University, 27410 Gaziantep, Türkiye.",
+   "institutions": [
+    "Gaziantep University",
+    "Nişantaşı University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42358477",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The open book abdominoplasty: a vertical scar technique for abdominal wall reconstruction in massive weight loss patients.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42358477/",
+   "doi": "10.1016/j.jpra.2026.05.044",
+   "pmid": "42358477",
+   "journal": "JPRAS open",
+   "published": "2026 Jul",
+   "authors": [
+    "Dona Eddy"
+   ],
+   "author_count": 1,
+   "last_author": "Dona Eddy",
+   "affiliation": "Bella Plastic Surgery, Sydney, Australia.",
+   "last_affiliation": "Bella Plastic Surgery, Sydney, Australia.",
+   "institutions": [
+    "Bella Plastic Surgery"
+   ],
+   "country": "Australia",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42352906",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Blood-Based Epigenetic Aging Signatures in D3GHR Carriers: An Exploratory Pilot Study of Metabolic Adaptation and Aging-Related Pathways.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42352906/",
+   "doi": "10.3390/ijms27125181",
+   "pmid": "42352906",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 08",
+   "authors": [
+    "Berger Ori",
+    "Insler Maayan",
+    "Falah Ghadeer",
+    "Ben David Gil",
+    "Sharvit Lital",
+    "Atzmon Gil"
+   ],
+   "author_count": 8,
+   "last_author": "Atzmon Gil",
+   "affiliation": "Plastic Surgery Department, Barzilai University Medical Center, Ashkelon 7830604, Israel.",
+   "last_affiliation": "Department of Human Biology, Faculty of Natural Sciences, Medical School, University of Haifa, Haifa 3498838, Israel.",
+   "institutions": [
+    "University of Haifa",
+    "Barzilai University Medical Center"
+   ],
+   "country": "Israel",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 15,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42353215",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Gestodene Accelerates Cutaneous Wound Healing via PAR1-Selective Positive Allosteric Modulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42353215/",
+   "doi": "10.3390/ijms27125502",
+   "pmid": "42353215",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 18",
+   "authors": [
+    "Jeon Hyejin",
+    "Heo Yunkyung",
+    "Lee Yechan",
+    "Park So-Hyeon",
+    "Kang Mincheol",
+    "Namkung Wan"
+   ],
+   "author_count": 6,
+   "last_author": "Namkung Wan",
+   "affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
+   "last_affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
+   "institutions": [
+    "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP-1",
+     "matrix metalloproteinase*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42353332",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "High-Level Secretory Expression of Recombinant Type XVII Human-like Collagen in Komagataella phaffii.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42353332/",
+   "doi": "10.3390/ijms27125613",
+   "pmid": "42353332",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 22",
+   "authors": [
+    "Jia Yixuan",
+    "Yue Junhao",
+    "Wu Wanting",
+    "Zhao Weirui",
+    "Hu Sheng",
+    "Lyu Changjiang"
+   ],
+   "author_count": 8,
+   "last_author": "Lyu Changjiang",
+   "affiliation": "School of Biological and Chemical Engineering, Zhejiang University of Science and Technology, Hangzhou 310023, China.",
+   "last_affiliation": "School of Biological and Chemical Engineering, Zhejiang University of Science and Technology, Hangzhou 310023, China.",
+   "institutions": [
+    "Zhejiang University of Science and Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL3A1",
+     "MMP3",
+     "TIMP1",
+     "collagen type I",
+     "matrix metalloproteinase*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42352881",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Probenecid-Mediated Pannexin-1 Inhibition Preserves βFGF-Driven Regenerative Responses in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42352881/",
+   "doi": "10.3390/ijms27125155",
+   "pmid": "42352881",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 06",
+   "authors": [
+    "Ceriani Ricardo",
+    "Maripillan Jaime",
+    "Ordenes Stefany",
+    "Flores-Muñoz Carolina",
+    "Novoa-Molina Joel",
+    "Martínez Agustín D"
+   ],
+   "author_count": 8,
+   "last_author": "Martínez Agustín D",
+   "affiliation": "Laboratorio de Innovación Terapéutica y Diagnóstico Molecular, Escuela de Química y Farmacia, Facultad de Farmacia, Universidad de Valparaíso, Valparaíso 2340000, Chile.",
+   "last_affiliation": "Laboratorio de Comunicación Intercelular, Instituto de Neurociencia, Facultad de Ciencias, Universidad de Valparaíso, Valparaíso 2340000, Chile.",
+   "institutions": [
+    "Instituto de Neurociencia",
+    "Universidad de Valparaíso"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42352039",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Skin-Protective Activities of Dioscorea batatas Decne Peel Extracts with Differential Phenanthrene Contents.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42352039/",
+   "doi": "10.3390/antiox15060733",
+   "pmid": "42352039",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Jun 09",
+   "authors": [
+    "Kim Yu Hyeon",
+    "Kim Taewon",
+    "Kim Jiwon",
+    "Tran Thi Yen Nhi",
+    "Hahn Dongyup",
+    "Kang Nam Joo"
+   ],
+   "author_count": 6,
+   "last_author": "Kang Nam Joo",
+   "affiliation": "School of Food Science and Biotechnology, Kyungpook National University, Daegu 41566, Republic of Korea.",
+   "last_affiliation": "Department of Biotechnology, The Catholic University of Korea, Bucheon 14662, Republic of Korea.",
+   "institutions": [
+    "The Catholic University of Korea",
+    "Kyungpook National University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP-1",
+     "collagen type I",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42356493",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Incretin-Based Drugs for Obesity: Common and Drug-Specific Reporting Patterns of Adverse Drug Reactions-A Comparative Disproportionality Analysis Using EudraVigilance Reports Integrating SmPC Data.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42356493/",
+   "doi": "10.3390/ph19060876",
+   "pmid": "42356493",
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "published": "2026 May 31",
+   "authors": [
+    "Popa Ilie Ioana Rada",
+    "Ghibu Steliana",
+    "Butuca Anca",
+    "Dobrea Carmen Maximiliana",
+    "Frum Adina",
+    "Morgovan Claudiu"
+   ],
+   "author_count": 8,
+   "last_author": "Morgovan Claudiu",
+   "affiliation": "Endocrinology Department, Faculty of Medicine, \"Iuliu Haţieganu\" University of Medicine and Pharmacy, 3-5 Louis Pasteur Street, 400349 Cluj-Napoca, Romania.",
+   "last_affiliation": "Preclinical Department, Faculty of Medicine, \"Lucian Blaga\" University of Sibiu, 550169 Sibiu, Romania.",
+   "institutions": [
+    "\"Lucian Blaga\" University of Sibiu",
+    "\"Iuliu Haţieganu\" University of Medicine and Pharmacy"
+   ],
+   "country": "",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "E",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42356579",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Amphibian Skin-Derived Peptides as Emerging Therapeutic Scaffolds for Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42356579/",
+   "doi": "10.3390/ph19060962",
+   "pmid": "42356579",
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "published": "2026 Jun 22",
+   "authors": [
+    "Amatya Reeju",
+    "Min Kyoung Ah",
+    "Shin Meong Cheol"
+   ],
+   "author_count": 3,
+   "last_author": "Shin Meong Cheol",
+   "affiliation": "College of Pharmacy and Research Institute of Pharmaceutical Sciences, Gyeongsang National University, 501 Jinju Daero, Jinju 52828, Republic of Korea.",
+   "last_affiliation": "College of Pharmacy and Research Institute of Pharmaceutical Sciences, Gyeongsang National University, 501 Jinju Daero, Jinju 52828, Republic of Korea.",
+   "institutions": [
+    "College of Pharmacy and Research Institute of Pharmaceutical Sciences"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

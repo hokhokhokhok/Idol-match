@@ -1,0 +1,319 @@
+{
+ "date": "2026-10-08",
+ "generated_at": "2026-12-12T23:51:42+09:00",
+ "window": {
+  "start": "2026-10-06",
+  "end": "2026-10-08"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 19,
+  "per_source": {
+   "pubmed": 9,
+   "ctgov": 10
+  },
+  "passed_filter": 10,
+  "no_axis": 9,
+  "excluded": 0,
+  "duplicate_of_past": 7,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42849802",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A soluble form of 5-methyltetrahydrofolate modulates UVA-induced oxidative stress and cellular recovery processes in human dermal fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42849802/",
+   "doi": "10.1016/j.freeradbiomed.2026.10.017",
+   "pmid": "42849802",
+   "journal": "Free radical biology & medicine",
+   "published": "2026 Dec 02",
+   "authors": [
+    "Luccarini Alessia",
+    "Barbarossa Sara",
+    "Orlando Patrick",
+    "Morosetti Marco",
+    "Miraglia Niccolò",
+    "Damiani Elisabetta"
+   ],
+   "author_count": 9,
+   "last_author": "Damiani Elisabetta",
+   "affiliation": "Department of Life and Environmental Sciences, Polytechnic University of Marche, Ancona, 60131, Italy.",
+   "last_affiliation": "Department of Life and Environmental Sciences, Polytechnic University of Marche, Ancona, 60131, Italy.",
+   "institutions": [
+    "Polytechnic University of Marche"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP1",
+     "collagen type I",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42847170",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Photo-downregulation of SIRT4 mitigates aging in mice by enhancing H3K9ac via fatty acid metabolism.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42847170/",
+   "doi": "10.7554/elife.111498",
+   "pmid": "42847170",
+   "journal": "eLife",
+   "published": "2026 Oct 08",
+   "authors": [
+    "Deng Fangqing",
+    "Yang Rong",
+    "Niu Jinyun",
+    "Wang Monian",
+    "Liu Yang",
+    "Zhang Lianbing"
+   ],
+   "author_count": 12,
+   "last_author": "Zhang Lianbing",
+   "affiliation": "School of Life Science and Technology, Northwestern Polytechnical University, Xi'an, China.",
+   "last_affiliation": "School of Life Science and Technology, Northwestern Polytechnical University, Xi'an, China.",
+   "institutions": [
+    "Northwestern Polytechnical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42849556",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Purine availability determines survival of complex I-deficient fibroblasts under OXPHOS-reliant condition.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42849556/",
+   "doi": "10.1016/j.mito.2026.102223",
+   "pmid": "42849556",
+   "journal": "Mitochondrion",
+   "published": "2027 Jan",
+   "authors": [
+    "Ermert Melisa Emel",
+    "Pennings Bas",
+    "Perkovic Anja",
+    "Pecheritsyna Svetlana",
+    "Schomakers Bauke",
+    "Renkema Herma"
+   ],
+   "author_count": 10,
+   "last_author": "Renkema Herma",
+   "affiliation": "Khondrion B.V. Nijmegen, the Netherlands; Laboratory Genetic Metabolic Diseases, Amsterdam UMC location University of Amsterdam, Meibergdreef 9, 1105, AZ, Amsterdam, the Netherlands; Amsterdam Gastroe",
+   "last_affiliation": "Khondrion B.V. Nijmegen, the Netherlands. Electronic address: renkema@khondrion.com.",
+   "institutions": [
+    "Khondrion B.V. Nijmegen",
+    "Amsterdam UMC location University of Amsterdam"
+   ],
+   "country": "Netherlands",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 3,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "NAD+"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

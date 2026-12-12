@@ -1,0 +1,231 @@
+{
+ "date": "2026-09-07",
+ "generated_at": "2026-12-12T23:51:55+09:00",
+ "window": {
+  "start": "2026-09-05",
+  "end": "2026-09-07"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 4,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 0
+  },
+  "passed_filter": 3,
+  "no_axis": 0,
+  "excluded": 1,
+  "duplicate_of_past": 1,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42705064",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrated bioinformatics and experimental validation reveal Luteolin targets the PI3K/AKT/NRF2 Axis in diabetic wound healing.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42705064/",
+   "doi": "10.1016/j.intimp.2026.117383",
+   "pmid": "42705064",
+   "journal": "International immunopharmacology",
+   "published": "2026 Nov 15",
+   "authors": [
+    "Pandey Shricharan",
+    "Chakraborty Mrinmoy",
+    "Jha Krishna Priya",
+    "Arvind Dube Aakash",
+    "Sharma Satyam",
+    "Sinha Suhani"
+   ],
+   "author_count": 10,
+   "last_author": "Sinha Suhani",
+   "affiliation": "Department of Pharmacology and Toxicology, National Institute of Pharmaceutical Education and Research, Hajipur, Bihar, India.",
+   "last_affiliation": "Department of Pharmacology and Toxicology, National Institute of Pharmaceutical Education and Research, Hajipur, Bihar, India. Electronic address: suhani.sinha@gmail.com.",
+   "institutions": [
+    "National Institute of Pharmaceutical Education and Research"
+   ],
+   "country": "India",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 3,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "mTOR"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42702991",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Stiffness-Dependent Mechanotransductive Signaling in Silicone Implant-Associated Fibrotic Encapsulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42702991/",
+   "doi": "10.1021/acsabm.6c01259",
+   "pmid": "42702991",
+   "journal": "ACS applied bio materials",
+   "published": "2026 Sep 07",
+   "authors": [
+    "Park Jun Ho",
+    "Lee Mi Hyun",
+    "Kim Ki-Myo",
+    "Lee Yan",
+    "Park Ji-Ung"
+   ],
+   "author_count": 5,
+   "last_author": "Park Ji-Ung",
+   "affiliation": "Department of Plastic and Reconstructive Surgery, Seoul National University College of Medicine, SMG-SNU Boramae Medical Center, 20 Boramae-ro 5-gil, Dongjak-gu07061, Republic of Korea.",
+   "last_affiliation": "Department of Plastic and Reconstructive Surgery, Seoul National University College of Medicine, SMG-SNU Boramae Medical Center, 20 Boramae-ro 5-gil, Dongjak-gu07061, Republic of Korea.",
+   "institutions": [
+    "Seoul National University College of Medicine"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL3A1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

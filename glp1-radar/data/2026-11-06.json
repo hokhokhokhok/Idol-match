@@ -1,0 +1,396 @@
+{
+ "date": "2026-11-06",
+ "generated_at": "2026-12-12T23:54:23+09:00",
+ "window": {
+  "start": "2026-11-04",
+  "end": "2026-11-06"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 21,
+  "per_source": {
+   "pubmed": 8,
+   "ctgov": 13
+  },
+  "passed_filter": 8,
+  "no_axis": 13,
+  "excluded": 0,
+  "duplicate_of_past": 4,
+  "final": 4,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42994305",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Age-related patterns of senescence markers immunoexpression in female human epidermis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42994305/",
+   "doi": "10.1016/j.acthis.2026.152380",
+   "pmid": "42994305",
+   "journal": "Acta histochemica",
+   "published": "2026 Dec",
+   "authors": [
+    "Burgues Tamsin Arabella",
+    "Lopes Jarlene Alecia",
+    "Silva Carla Medeiros da",
+    "Araújo-Silva Carlla Assis",
+    "Araújo Glauber R de S",
+    "Takiya Christina Maeda"
+   ],
+   "author_count": 8,
+   "last_author": "Takiya Christina Maeda",
+   "affiliation": "Programa de Pós-Graduação em Ciências Cirúrgicas, Faculdade de Medicina, Universidade Federal do Rio de Janeiro, UFRJ, Rio de Janeiro, Brazil.",
+   "last_affiliation": "Programa de Pós-Graduação em Ciências Cirúrgicas, Faculdade de Medicina, Universidade Federal do Rio de Janeiro, UFRJ, Rio de Janeiro, Brazil; Instituto de Biofísica Carlos Chagas Filho, UFRJ, Rio de ",
+   "institutions": [
+    "Universidade Federal do Rio de Janeiro"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 15,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p16",
+     "p16INK4a",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42989057",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Role of Sirtuins in the Hallmarks of Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42989057/",
+   "doi": "10.1111/acel.70789",
+   "pmid": "42989057",
+   "journal": "Aging cell",
+   "published": "2026 Nov",
+   "authors": [
+    "Kala Rishabh",
+    "Rella Antonella",
+    "Eagle Whitby",
+    "Goyarts Earl",
+    "Cao Jian",
+    "Trivero Jacqueline"
+   ],
+   "author_count": 11,
+   "last_author": "Trivero Jacqueline",
+   "affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
+   "last_affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
+   "institutions": [
+    "The Estée Lauder Companies"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 11,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "autophagy",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42994958",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Combining fatgrafting, microneedling and fractional radiofrequency (RF) microneedling: a novel approach to autologous regenerative treatment.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42994958/",
+   "doi": "10.1080/14764172.2026.2754242",
+   "pmid": "42994958",
+   "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+   "published": "2026 Nov 06",
+   "authors": [
+    "Brandt Christopher J",
+    "Kadouch Jonathan A",
+    "Decates Tom S"
+   ],
+   "author_count": 3,
+   "last_author": "Decates Tom S",
+   "affiliation": "Kliniek dokter Brandt, Amsterdam, The Netherlands.",
+   "last_affiliation": "Department of Dermatology, Erasmus Medical Center, Rotterdam, The Netherlands.",
+   "institutions": [
+    "Erasmus Medical Center",
+    "Kliniek dokter Brandt"
+   ],
+   "country": "Netherlands",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 25
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "지방이식·마이크로니들링·RF 병용 자가 재생 치료 증례",
+   "abstract_ko": "영구 필러(PAIG) 시술 이력이 있는 59세 여성의 얼굴 볼륨 소실·처짐·광노화를 자가 조직만으로 치료했다. 미세지방 이식, 마이크로니들링, 분획 RF 마이크로니들링, 목 부위 기질혈관분획(SVF) 주사를 병용해 240일까지 개선을 보고했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "자가 지방·SVF 기반 재생 치료로 볼륨·피부 질 개선"
+   ],
+   "implication": "GLP-1과 무관한 일반 노화 증례 — 재생 시술 트렌드 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "microfat graft",
+    "stromal vascular fraction",
+    "fractional RF microneedling"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42989463",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Surgical Management of Hidradenitis Suppurativa: Current Evidence and Practical Guidance.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42989463/",
+   "doi": "10.1177/12034754261501145",
+   "pmid": "42989463",
+   "journal": "Journal of cutaneous medicine and surgery",
+   "published": "2026 Nov 05",
+   "authors": [
+    "Feron Hermon",
+    "Khalilian Katayoun",
+    "Angirekula Aakash",
+    "Ivery Austin",
+    "Gottlieb Alice B"
+   ],
+   "author_count": 5,
+   "last_author": "Gottlieb Alice B",
+   "affiliation": "Department of Dermatology, University of Texas Southwestern Medical Center, Dallas, TX, USA.",
+   "last_affiliation": "Department of Dermatology, University of Texas Southwestern Medical Center, Dallas, TX, USA.",
+   "institutions": [
+    "University of Texas Southwestern Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 29,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "화농성 한선염 수술 관리: 근거와 실무",
+   "abstract_ko": "화농성 한선염의 수술 의뢰 시기, 병변 구조별 술식 선택, 생물학적 제제 병용을 정리했고, 비만 동반 환자에서 GLP-1RA 보조 치료를 새로운 관심 영역으로 언급했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "HS 수술 술식 선택 정리"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  }
+ ]
+}

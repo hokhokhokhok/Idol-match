@@ -1,0 +1,307 @@
+{
+ "date": "2026-07-10",
+ "generated_at": "2026-12-12T23:46:42+09:00",
+ "window": {
+  "start": "2026-07-08",
+  "end": "2026-07-10"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 15,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 9
+  },
+  "passed_filter": 7,
+  "no_axis": 8,
+  "excluded": 0,
+  "duplicate_of_past": 4,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42426654",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Tirzepatide and risk of newly diagnosed aortic stenosis in patients with obesity: a multi-institutional real-world cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42426654/",
+   "doi": "10.1186/s12872-026-06269-8",
+   "pmid": "42426654",
+   "journal": "BMC cardiovascular disorders",
+   "published": "2026 Jul 09",
+   "authors": [
+    "Wu Jheng-Yan",
+    "Lee Keng-Wei",
+    "Huang Sheng-Chi",
+    "Chang Hsuan-Yuan",
+    "Lin Yu-Min"
+   ],
+   "author_count": 5,
+   "last_author": "Lin Yu-Min",
+   "affiliation": "Department of Nutrition, Chi Mei Medical Center, Tainan, Taiwan.",
+   "last_affiliation": "Division of Cardiology, Department of Internal Medicine, Chi Mei Medical Center, Tainan City, Taiwan (R.O.C.). xxpil305a@gmail.com.",
+   "institutions": [
+    "Chi Mei Medical Center"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42425365",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Gut microbiota shapes the effects of saturated and polyunsaturated fatty acids on skin and hair follicle homeostasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42425365/",
+   "doi": "10.1016/j.jid.2026.06.1288",
+   "pmid": "42425365",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Dec",
+   "authors": [
+    "Zhevlakova Irina",
+    "Molokotina Iuliia",
+    "Burrows Amy C",
+    "Horak Anthony J",
+    "Sangwan Naseer",
+    "Byzova Tatiana V"
+   ],
+   "author_count": 8,
+   "last_author": "Byzova Tatiana V",
+   "affiliation": "Department of Genomic Sciences and Systems Biology, Cleveland Clinic Research, Cleveland, Ohio, USA.",
+   "last_affiliation": "Department of Genomic Sciences and Systems Biology, Cleveland Clinic Research, Cleveland, Ohio, USA. Electronic address: byzovat@ccf.org.",
+   "institutions": [
+    "Cleveland Clinic Research"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "B",
+   "score": 60,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 10,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42425350",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Methacrylated gelatin-based microneedles loaded with Polygonatum kingianum-derived extracellular vesicles for the protection against Ultraviolet B induced photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42425350/",
+   "doi": "10.1016/j.ijbiomac.2026.153449",
+   "pmid": "42425350",
+   "journal": "International journal of biological macromolecules",
+   "published": "2026 Sep",
+   "authors": [
+    "Sun Qiong'e",
+    "Li Qiqi",
+    "Zhao Dandan",
+    "Li Ziyue",
+    "Shang Yikun",
+    "Liu Xujie"
+   ],
+   "author_count": 14,
+   "last_author": "Liu Xujie",
+   "affiliation": "School of Chinese Materia Medica, Yunnan University of Chinese Medicine, Kunming, Yunnan, 650500, China; School of Biomedical and Pharmaceutical Sciences, Guangdong University of Technology, Guangzhou",
+   "last_affiliation": "School of Biomedical and Pharmaceutical Sciences, Guangdong University of Technology, Guangzhou, Guangdong, 510060, China. Electronic address: liuxujie@gdut.edu.cn.",
+   "institutions": [
+    "Guangdong University of Technology",
+    "Yunnan University of Chinese Medicine"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "SA-β-gal",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

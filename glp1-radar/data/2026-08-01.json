@@ -1,0 +1,247 @@
+{
+ "date": "2026-08-01",
+ "generated_at": "2026-12-12T23:48:37+09:00",
+ "window": {
+  "start": "2026-07-30",
+  "end": "2026-08-01"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 12,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 8
+  },
+  "passed_filter": 6,
+  "no_axis": 6,
+  "excluded": 0,
+  "duplicate_of_past": 4,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42537461",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Galangin attenuates UVB-induced skin photoaging through SIRT1-dependent LC3 deacetylation and autophagy modulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42537461/",
+   "doi": "10.1016/j.phymed.2026.158642",
+   "pmid": "42537461",
+   "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+   "published": "2026 Oct",
+   "authors": [
+    "Wen Su-Ying",
+    "Ng Shang-Chuan",
+    "Su Mei-Hsin",
+    "Kao Shih-Wen",
+    "Chen Chih-Jung",
+    "Kuo Wei-Wen"
+   ],
+   "author_count": 7,
+   "last_author": "Kuo Wei-Wen",
+   "affiliation": "Department of Dermatology, Taipei City Hospital, Zhongxing Branch, Taipei, Taiwan, ROC; University of Taipei, Taipei, Taiwan, ROC; Mackay Junior College of Medicine, Nursing, and Management, Taipei, T",
+   "last_affiliation": "Department of Biological Science and Technology, College of Life Sciences, China Medical University, Taichung, Taiwan, ROC; School of pharmacy, China Medical University, Taichung, Taiwan, ROC. Electro",
+   "institutions": [
+    "China Medical University",
+    "Taipei City Hospital"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "MMP",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-3",
+     "SIRT1",
+     "autophagy",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42537350",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "USP10-SIRT6-PARP1 axis drives keratinocyte senescence and skin photoaging under chronic UVA exposure.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42537350/",
+   "doi": "10.1016/j.intimp.2026.117222",
+   "pmid": "42537350",
+   "journal": "International immunopharmacology",
+   "published": "2026 Oct 15",
+   "authors": [
+    "Zhang Yuxi",
+    "Zuo Xulei",
+    "Hou Xiaoyu",
+    "Zhang Cong",
+    "Zhang Juan"
+   ],
+   "author_count": 5,
+   "last_author": "Zhang Juan",
+   "affiliation": "Key Laboratory of Environmental Medicine Engineering, Ministry of Education, School of Public Health, Southeast University, Nanjing 210009, Jiangsu, China.",
+   "last_affiliation": "Key Laboratory of Environmental Medicine Engineering, Ministry of Education, School of Public Health, Southeast University, Nanjing 210009, Jiangsu, China; State Key Laboratory of Digital Medical Engi",
+   "institutions": [
+    "Southeast University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "NAD+",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -36,9 +36,9 @@ def _load(name: str) -> dict:
     return json.loads((ROOT / "config" / name).read_text(encoding="utf-8"))
 
 
-def _days(data_dir: Path, since: str | None):
+def _days(data_dir: Path, since: str | None, until: str | None = None):
     for p in sorted(data_dir.glob("????-??-??.json")):
-        if since and p.stem < since:
+        if (since and p.stem < since) or (until and p.stem > until):
             continue
         yield p, json.loads(p.read_text(encoding="utf-8"))
 
@@ -69,7 +69,7 @@ def fetch_abstracts(items: list[dict]) -> dict[str, str]:
 
 def cmd_export(a) -> None:
     todo = []
-    for _, day in _days(Path(a.data_dir), a.since):
+    for _, day in _days(Path(a.data_dir), a.since, a.until):
         for it in day["items"]:
             if it.get("basis") == "abstract_only" and not a.all:
                 continue
@@ -127,6 +127,7 @@ def main(argv=None):
     e = sub.add_parser("export")
     e.add_argument("--data-dir", default=str(ROOT / "data"))
     e.add_argument("--since")
+    e.add_argument("--until")
     e.add_argument("--out", required=True)
     e.add_argument("--all", action="store_true", help="이미 AI 요약이 있는 항목도 포함")
     e.add_argument("--include-reference", action="store_true", help="일반 피부노화(참고용) 항목도 포함")

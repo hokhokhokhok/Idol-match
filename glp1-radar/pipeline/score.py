@@ -49,6 +49,10 @@ def score(item: dict, weights: dict) -> dict:
     bonus_pts += title_pts
 
     total = int(min(100, axis_pts + model_pts + marker_pts + evidence_pts + novelty_pts + bonus_pts))
+    rule_total = total
+    blend = (weights.get("ai_blend") or {}).get("weight", 0)
+    if blend and "relevance" in ai:
+        total = int(round((1 - blend) * total + blend * max(0, min(100, int(ai["relevance"])))))
     gate = weights.get("ai_gate", {}).get("min_relevance")
     gated = gate is not None and "relevance" in ai and int(ai["relevance"]) < gate
     reference_only = bool(req) and not (set(item.get("axes_matched") or []) & set(req))
@@ -66,6 +70,8 @@ def score(item: dict, weights: dict) -> dict:
             "evidence": evidence_pts,
             "novelty": novelty_pts,
             "bonus": bonus_pts,
+            "rule_total": rule_total,
+            "ai_relevance": ai.get("relevance"),
         },
         "head_to_head": bool(h2h),
         "weight_independent": "yes" if wi else ai.get("weight_independent", item.get("weight_independent", "unclear")),

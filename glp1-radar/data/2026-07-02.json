@@ -1,0 +1,476 @@
+{
+ "date": "2026-07-02",
+ "generated_at": "2026-12-12T23:45:56+09:00",
+ "window": {
+  "start": "2026-06-30",
+  "end": "2026-07-02"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 13,
+  "per_source": {
+   "pubmed": 9,
+   "ctgov": 4
+  },
+  "passed_filter": 7,
+  "no_axis": 5,
+  "excluded": 1,
+  "duplicate_of_past": 2,
+  "final": 5,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42390659",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effects of low-level laser therapy on the aging process of human dermal fibroblast cells.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42390659/",
+   "doi": "10.1007/s10103-026-04912-6",
+   "pmid": "42390659",
+   "journal": "Lasers in medical science",
+   "published": "2026 Jul 02",
+   "authors": [
+    "Dehkordi Elham Mardanian",
+    "Fereidounian Mohammad Amin",
+    "BourBour Shahriar",
+    "Shirkavand Afshan",
+    "Yahoo Qaem",
+    "Farivar Shirin"
+   ],
+   "author_count": 6,
+   "last_author": "Farivar Shirin",
+   "affiliation": "Department of Biology, Faculty of Basic Sciences, Islamic Azad University, Science and Research Branch, Tehran, Islamic Republic of Iran.",
+   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Life Sciences and Biotechnology, Shahid Beheshti Universit, Tehran, Islamic Republic of Iran. s_farivar@sbu.ac.ir.",
+   "institutions": [
+    "Shahid Beheshti Universit",
+    "Islamic Azad University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "collagen synthesis",
+     "collagen type I"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42387605",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrative Identification of Anti-Photoaging Peptides From Stress-Tolerant Microorganisms via Machine Learning and KEAP1-NRF2 Docking.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42387605/",
+   "doi": "10.1002/psc.70115",
+   "pmid": "42387605",
+   "journal": "Journal of peptide science : an official publication of the European Peptide Society",
+   "published": "2026 Aug",
+   "authors": [
+    "Lee Hanui",
+    "Jeong Gyeong Han",
+    "Choi Ji Wan",
+    "Kim Taehwan",
+    "Shin Younhee",
+    "Lee Seung Sik"
+   ],
+   "author_count": 9,
+   "last_author": "Lee Seung Sik",
+   "affiliation": "Research Division for Biotechnology, Advanced Radiation Technology Institute (ARTI), Korea Atomic Energy Research Institute (KAERI), Jeongeup, Republic of Korea.",
+   "last_affiliation": "Research Division for Biotechnology, Advanced Radiation Technology Institute (ARTI), Korea Atomic Energy Research Institute (KAERI), Jeongeup, Republic of Korea.",
+   "institutions": [
+    "Advanced Radiation Technology Institute (ARTI)"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP1",
+     "MMP9",
+     "collagen type I",
+     "procollagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42390711",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "MSC-derived extracellular vesicles accelerate wound healing in senescent fibroblast cultures.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42390711/",
+   "doi": "10.1007/s10522-026-10468-3",
+   "pmid": "42390711",
+   "journal": "Biogerontology",
+   "published": "2026 Jul 02",
+   "authors": [
+    "Rudnitsky Ekaterina",
+    "Vineshtock Naomy",
+    "Yakubov Natali",
+    "Braiman Alex",
+    "Segev Yael",
+    "Fraifeld Vadim E"
+   ],
+   "author_count": 11,
+   "last_author": "Fraifeld Vadim E",
+   "affiliation": "The Shraga Segal Department of Microbiology, Immunology and Genetics, Faculty of Health Sciences, Ben-Gurion University of the Negev, 8410501, Beer-Sheva, Israel. rudnitsk@bgu.ac.il.",
+   "last_affiliation": "The Shraga Segal Department of Microbiology, Immunology and Genetics, Faculty of Health Sciences, Ben-Gurion University of the Negev, 8410501, Beer-Sheva, Israel.",
+   "institutions": [
+    "Ben-Gurion University of the Negev"
+   ],
+   "country": "Israel",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42389771",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Clinical and mechanistic effects of GLP-1 receptor agonists in hidradenitis suppurativa and comorbidities.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42389771/",
+   "doi": "10.1177/00368504261464855",
+   "pmid": "42389771",
+   "journal": "Science progress",
+   "published": "2026",
+   "authors": [
+    "Brogaard Emma",
+    "Nielsen Valdemar Wendelboe",
+    "Pedersen Nadja Højgaard",
+    "Holgersen Nikolaj",
+    "Thomsen Simon Francis"
+   ],
+   "author_count": 5,
+   "last_author": "Thomsen Simon Francis",
+   "affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
+   "last_affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
+   "institutions": [
+    "Copenhagen University Hospital - Bispebjerg and Frederiksberg"
+   ],
+   "country": "Denmark",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42389732",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The impact of the six pillars of lifestyle medicine on the biology of skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42389732/",
+   "doi": "10.3389/fragi.2026.1822471",
+   "pmid": "42389732",
+   "journal": "Frontiers in aging",
+   "published": "2026",
+   "authors": [
+    "Piquero-Casals Jaime",
+    "Cruz Adriana R",
+    "Ponti-Concetti Lucas",
+    "Prudkin Ludmila",
+    "Brown Anthony",
+    "Passeron Thierry"
+   ],
+   "author_count": 10,
+   "last_author": "Passeron Thierry",
+   "affiliation": "Department of Aesthetic Dermatology and Laser, Dermacentric Health & Aesthetics, Barcelona, Spain.",
+   "last_affiliation": "Department of Dermatology, Centre Hospitalier Universitaire de Nice, Université Côte d'Azur, Nice, France.",
+   "institutions": [
+    "Centre Hospitalier Universitaire de Nice",
+    "Dermacentric Health & Aesthetics"
+   ],
+   "country": "France",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

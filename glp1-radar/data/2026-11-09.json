@@ -1,0 +1,230 @@
+{
+ "date": "2026-11-09",
+ "generated_at": "2026-12-12T23:54:45+09:00",
+ "window": {
+  "start": "2026-11-07",
+  "end": "2026-11-09"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 10,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 6
+  },
+  "passed_filter": 4,
+  "no_axis": 6,
+  "excluded": 0,
+  "duplicate_of_past": 2,
+  "final": 2,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43000445",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "JUND-DNAJB1-p21 axis drives fibroblast senescence to recruit CD4⁺ T cells in salivary gland pathogenesis of Sjögren's disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43000445/",
+   "doi": "10.1186/s12979-026-00590-8",
+   "pmid": "43000445",
+   "journal": "Immunity & ageing : I & A",
+   "published": "2026 Aug 11",
+   "authors": [
+    "Shi Yingliang",
+    "Guo Yi",
+    "Tu Hanlin",
+    "Yue Jiaqi",
+    "Zou Zhongyang",
+    "Sa Guoliang"
+   ],
+   "author_count": 10,
+   "last_author": "Sa Guoliang",
+   "affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
+   "last_affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
+   "institutions": [
+    "School & Hospital of Stomat"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43002621",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "GLP-1-Based Therapies Across the Menopausal Transition: Dermatologic Considerations and Practical Management.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43002621/",
+   "doi": "10.1097/dss.0000000000005459",
+   "pmid": "43002621",
+   "journal": "Dermatologic surgery : official publication for American Society for Dermatologic Surgery [et al.]",
+   "published": "2026 Dec 01",
+   "authors": [
+    "Sanchez-Melendez Stephanie",
+    "Linkner Rita"
+   ],
+   "author_count": 2,
+   "last_author": "Linkner Rita",
+   "affiliation": "Department of Dermatology, Boston Medical Center, Boston University Chobanian & Avedisian School of Medicine, Boston, Massachusetts.",
+   "last_affiliation": "RVL Skincare, New York, New York.",
+   "institutions": [
+    "RVL Skincare",
+    "Boston Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "E"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 70
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "폐경 이행기 여성의 GLP-1 치료와 피부과 관리",
+   "abstract_ko": "폐경 전후 여성이 GLP-1 치료로 감량할 때 피부·지방·근육·뼈·모발의 폐경 변화와 감량 효과가 겹친다. 감량 경과, 제지방·골 보존, 영양, 모발 변화, 시술 시기, 다학제 관리를 핵심 고려사항으로 제시한다. 감량 중에는 피부 질을 우선 관리하고, 체중이 안정되면 구조 교정을 하는 단계적 접근을 권한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "폐경 변화와 GLP-1 감량 효과가 피부·모발에서 겹침",
+    "감량 중 피부 질 관리 → 안정 후 구조 교정"
+   ],
+   "implication": "폐경기 여성 GLP-1 사용자가 핵심 고객층 — 에스트로겐 저하 조건을 세포 모델 변수로 추가할 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "에스트로겐 결핍(무에스트로겐·저혈청) 조건 NHDF에 당 제한을 겹쳐 COL1A1·COL3A1 감소폭 비교",
+   "ai_relevance": 70,
+   "basis": "abstract_only"
+  }
+ ]
+}

@@ -66,5 +66,9 @@
  "title_match": {
   "_comment": "제목만으로 핵심 축(briefing_requires_axes) 매칭되면 가산 — 초록에 지나가듯 언급한 논문과 구분",
   "points": 10
+ },
+ "ai_blend": {
+  "_comment": "AI 요약이 있으면 최종 점수 = (1-weight)×규칙 점수 + weight×AI 종합 관련도(0~100). 0이면 규칙 점수만",
+  "weight": 0.4
  }
 }

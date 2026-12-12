@@ -1,0 +1,228 @@
+{
+ "date": "2026-09-09",
+ "generated_at": "2026-12-12T23:52:05+09:00",
+ "window": {
+  "start": "2026-09-07",
+  "end": "2026-09-09"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 1,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 15,
+  "per_source": {
+   "pubmed": 9,
+   "ctgov": 6
+  },
+  "passed_filter": 8,
+  "no_axis": 5,
+  "excluded": 2,
+  "duplicate_of_past": 6,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42714323",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Reduced Risk in Melanoma and Nonmelanoma Skin Cancers in Obese Patients on Semaglutide and Tirzepatide.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42714323/",
+   "doi": "10.1097/dss.0000000000005339",
+   "pmid": "42714323",
+   "journal": "Dermatologic surgery : official publication for American Society for Dermatologic Surgery [et al.]",
+   "published": "2026 Dec 01",
+   "authors": [
+    "Alameddine Rashwan",
+    "Roecker Allison",
+    "Jabin Mohamad",
+    "Wagner Richard F"
+   ],
+   "author_count": 4,
+   "last_author": "Wagner Richard F",
+   "affiliation": "Texas A&M Naresh K. Vashisht College of Medicine, Bryan, Texas.",
+   "last_affiliation": "Department of Dermatology, University of Texas Medical Branch, Galveston, Texas.",
+   "institutions": [
+    "University of Texas Medical Branch",
+    "Texas A&M Naresh K. Vashisht College of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 75,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "nct:NCT07419854:2026-09-09",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Restoring Facial Volume After GLP-1 Weight Loss With Radiesse",
+   "url": "https://clinicaltrials.gov/study/NCT07419854",
+   "nct": "NCT07419854",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · PHASE4",
+   "published": "2026-09-09",
+   "authors": [
+    "Kalpna K Durairaj, MD"
+   ],
+   "last_author": "Kalpna K Durairaj, MD",
+   "affiliation": "K. Kay Durairaj, MD, A Medical Corp.",
+   "institutions": [
+    "K. Kay Durairaj, MD, A Medical Corp.",
+    "Kalpna Kay Durairaj, MD, FACS",
+    "Merz Aesthetics Inc."
+   ],
+   "sponsor": "Kalpna Kay Durairaj, MD, FACS",
+   "sponsor_class": "OTHER",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 69,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

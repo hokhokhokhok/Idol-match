@@ -110,7 +110,11 @@ def test_briefing_gates():
     # AI가 관련도 낮다고 판단하면 기준점 아래로
     core["ai"] = {"relevance": 10, "novelty": 15}
     s = score(core, W)
-    assert s["gated"] and s["score"] == th - 1
+    assert s["gated"] and s["score"] < th
+    # AI 관련도가 높으면 순위에 반영된다 (규칙 60% + AI 40%)
+    core["ai"] = {"relevance": 95, "novelty": 10}
+    s = score(core, W)
+    assert not s["gated"] and s["score"] == round(0.6 * s["breakdown"]["rule_total"] + 0.4 * 95)
 
 
 def test_live_noise_regressions():

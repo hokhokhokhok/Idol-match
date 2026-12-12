@@ -1,0 +1,314 @@
+{
+ "date": "2026-10-09",
+ "generated_at": "2026-12-12T23:51:47+09:00",
+ "window": {
+  "start": "2026-10-07",
+  "end": "2026-10-09"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 11,
+   "ctgov": 7
+  },
+  "passed_filter": 11,
+  "no_axis": 7,
+  "excluded": 0,
+  "duplicate_of_past": 8,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42851774",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrated evaluation of umbilical cord mesenchymal stromal cell-derived extracellular vesicles across skin-related cellular and zebrafish models.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42851774/",
+   "doi": "10.3389/fbioe.2026.1939569",
+   "pmid": "42851774",
+   "journal": "Frontiers in bioengineering and biotechnology",
+   "published": "2026",
+   "authors": [
+    "Zhao Peijun",
+    "Xiao Dan",
+    "Xu Jingyu",
+    "Li Qian",
+    "Fang Yue",
+    "Cai Cheguo"
+   ],
+   "author_count": 11,
+   "last_author": "Cai Cheguo",
+   "affiliation": "Henan Engineering Technology Research Center of Food Processing and Circulation Safety Control, College of Food Science and Technology, Henan Agricultural University, Zhengzhou, China.",
+   "last_affiliation": "Shenzhen Beike Biotechnology Co., Ltd., Shenzhen, China.",
+   "institutions": [
+    "Ltd",
+    "Henan Agricultural University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42854374",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Tributyl phosphate induces liver aging via fumarate-mediated mitochondrial DNA escape triggered FPR2 activation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42854374/",
+   "doi": "10.1016/j.ecoenv.2026.120885",
+   "pmid": "42854374",
+   "journal": "Ecotoxicology and environmental safety",
+   "published": "2026 Oct 15",
+   "authors": [
+    "Yang Liwei",
+    "Qian Honghao",
+    "Ge Zhili",
+    "Wang Tianyou",
+    "Zhang Jiaxin",
+    "Zhou Liting"
+   ],
+   "author_count": 10,
+   "last_author": "Zhou Liting",
+   "affiliation": "Department of Occupational and Environmental Health, School of Public Health, Jilin University, Changchun, 130021, China.",
+   "last_affiliation": "Department of Occupational and Environmental Health, School of Public Health, Jilin University, Changchun, 130021, China. Electronic address: zhoulttg@163.com.",
+   "institutions": [
+    "Jilin University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42854343",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Skin thermal damage as an independent pathophysiological entity: Molecular mechanisms distinct from photoaging and implications for systemic conditioning strategies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42854343/",
+   "doi": "10.1016/j.jtherbio.2026.104579",
+   "pmid": "42854343",
+   "journal": "Journal of thermal biology",
+   "published": "2026 Oct",
+   "authors": [
+    "Yang Huiting",
+    "Li Yuanbai",
+    "Meng Hong",
+    "Li Meng",
+    "Du Yu",
+    "Liu Fangzhou"
+   ],
+   "author_count": 12,
+   "last_author": "Liu Fangzhou",
+   "affiliation": "Institute of Information on Traditional Chinese Medicine, China Academy of Chinese Medical Sciences, Beijing, 100700, China. Electronic address: huiting2024@163.com.",
+   "last_affiliation": "Institute of Information on Traditional Chinese Medicine, China Academy of Chinese Medical Sciences, Beijing, 100700, China. Electronic address: 2442028249@qq.com.",
+   "institutions": [
+    "Institute of Information on Traditional Chinese Medicine"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 5,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

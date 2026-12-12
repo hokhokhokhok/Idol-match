@@ -1,0 +1,402 @@
+{
+ "date": "2026-07-14",
+ "generated_at": "2026-12-12T23:47:02+09:00",
+ "window": {
+  "start": "2026-07-12",
+  "end": "2026-07-14"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 12,
+  "per_source": {
+   "pubmed": 5,
+   "ctgov": 7
+  },
+  "passed_filter": 4,
+  "no_axis": 7,
+  "excluded": 1,
+  "duplicate_of_past": 0,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42442629",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Antioxidant efficiency is associated with differential susceptibility to oxidative damage and senescence progression in dermal and lung fibroblasts exposed to occupationally relevant glyphosate concentrations.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42442629/",
+   "doi": "10.1016/j.etap.2026.105096",
+   "pmid": "42442629",
+   "journal": "Environmental toxicology and pharmacology",
+   "published": "2026 Sep",
+   "authors": [
+    "Novaes Rômulo D",
+    "Souza-E-Leite Elda G",
+    "Silva Thiago D",
+    "Pinheiro Aristides",
+    "Reis Luis Felipe C",
+    "Gonçalves Reggiani V"
+   ],
+   "author_count": 8,
+   "last_author": "Gonçalves Reggiani V",
+   "affiliation": "Instituto de Ciências Biomédicas (ICB), Departamento de Biologia Estrutural, Universidade Federal de Alfenas (UNIFAL-MG), Alfenas, Minas Gerais 37130-001, Brazil; Departamento de Biologia Animal (DBA)",
+   "last_affiliation": "Departamento de Biologia Animal (DBA), Programa de Pós-Graduação em Biologia Animal (PPGBA), Universidade Federal de Viçosa (UFV), Viçosa, Minas Gerais 36570-900, Brazil; Programa de Pós-Graduação em ",
+   "institutions": [
+    "Universidade Federal de Viçosa (UFV)",
+    "Instituto de Ciências Biomédicas (ICB)"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p16",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42444277",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GRWD1 as a Novel Signature and It Down Regulates IFN in Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42444277/",
+   "doi": "10.1002/cbf.70258",
+   "pmid": "42444277",
+   "journal": "Cell biochemistry and function",
+   "published": "2026 Jul",
+   "authors": [
+    "Tan Fei",
+    "Wang Yaoqun",
+    "Xu Peng",
+    "Li Yunjin",
+    "Yan Yichen",
+    "Wang Juan"
+   ],
+   "author_count": 10,
+   "last_author": "Wang Juan",
+   "affiliation": "Shanghai Skin Disease Hospital, School of Medicine, Tongji University, Shanghai, China.",
+   "last_affiliation": "Department of Ophthalmology of Tongji Hospital and Laboratory of Clinical and Visual Sciences of Tongji Eye Institute, School of Medicine, Tongji University, Shanghai, China.",
+   "institutions": [
+    "Department of Ophthalmology of Tongji Hospital and Laboratory of Clinical and Vi",
+    "Shanghai Skin Disease Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "IL-8",
+     "p16",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42445113",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "In vitro antioxidant and collagen restoration activities of a standardized Centella asiatica L. extract formulated with phospholipids.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42445113/",
+   "doi": "10.3389/fmolb.2026.1832045",
+   "pmid": "42445113",
+   "journal": "Frontiers in molecular biosciences",
+   "published": "2026",
+   "authors": [
+    "Nezi Paola",
+    "Vella Enrica",
+    "Riva Antonella",
+    "Cicogni Mattia",
+    "Cicaloni Vittoria",
+    "Tinti Laura"
+   ],
+   "author_count": 7,
+   "last_author": "Tinti Laura",
+   "affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
+   "last_affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
+   "institutions": [
+    "Botanicals Lab"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "MMP-1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42445716",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Dual modes of action: direct regulation and ceRNA-mediated mechanisms of ncRNAs in dermal fibroblast senescence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42445716/",
+   "doi": "10.3389/fcell.2026.1874939",
+   "pmid": "42445716",
+   "journal": "Frontiers in cell and developmental biology",
+   "published": "2026",
+   "authors": [
+    "Luo Juanlie",
+    "Ma Jiabao",
+    "Tian Hui",
+    "Yang Wenling",
+    "Wu Meizhen",
+    "Lan Qingtong"
+   ],
+   "author_count": 7,
+   "last_author": "Lan Qingtong",
+   "affiliation": "School of Pharmacy, Guangxi University of Chinese Medicine, Nanning, China.",
+   "last_affiliation": "The First Affiliated Hospital of Guangxi University of Chinese Medicine, Nanning, China.",
+   "institutions": [
+    "The First Affiliated Hospital of Guangxi University of Chinese Medicine",
+    "Guangxi University of Chinese Medicine"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

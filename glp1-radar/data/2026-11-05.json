@@ -1,0 +1,422 @@
+{
+ "date": "2026-11-05",
+ "generated_at": "2026-12-12T23:54:17+09:00",
+ "window": {
+  "start": "2026-11-03",
+  "end": "2026-11-05"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 16,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 12
+  },
+  "passed_filter": 5,
+  "no_axis": 11,
+  "excluded": 0,
+  "duplicate_of_past": 1,
+  "final": 4,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42988253",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Epidermal Wnt5b activates adipogenesis in fibroblasts and drives dermal white adipose tissue hyperplasia.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42988253/",
+   "doi": "10.1016/j.jid.2026.10.029",
+   "pmid": "42988253",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Nov 06",
+   "authors": [
+    "Lee Geon Seong",
+    "Kim Ji Won",
+    "Han Jeong Pil",
+    "Kim Pyeongse",
+    "Kwon Jong-Wan",
+    "Yeom Su Cheong"
+   ],
+   "author_count": 7,
+   "last_author": "Yeom Su Cheong",
+   "affiliation": "Graduate School of International Agricultural Technology and Institute of GreenBio Science and Technology, Seoul National University, Daewha, South Korea.",
+   "last_affiliation": "Graduate School of International Agricultural Technology and Institute of GreenBio Science and Technology, Seoul National University, Daewha, South Korea. Electronic address: scyeom@snu.ac.kr.",
+   "institutions": [
+    "Graduate School of International Agricultural Technology and Institute of GreenB"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [],
+   "weight_independent": "not_applicable",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "B",
+   "score": 90,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 13,
+    "bonus": 10,
+    "rule_total": 92,
+    "ai_relevance": 86
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "표피 Wnt5b가 섬유아세포 지방생성을 활성화해 진피 지방을 늘린다",
+   "abstract_ko": "역유전학으로 각질형성세포 특이적 Foxn1 p.L19M 변이를 찾았고, 이 변이가 Wnt5b 전사를 활성화해 진피 지방생성을 촉진함을 보였다. Wnt5b는 형태형성 단백질(Bmp2/4)을 유도해 인접한 망상 진피 섬유아세포의 지방분화 프로그램을 깨운다. 표피에서 Foxn1 변이나 Wnt5b를 과발현하면 손상·염증·전신 대사 변화 없이도 진피 백색지방(dWAT)이 증식했다.",
+   "conditions": {
+    "model": "마우스 + 각질형성세포/섬유아세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "Wnt5b",
+     "Bmp2/4",
+     "Foxn1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": [
+     "유전자 변형 마우스",
+     "조직학",
+     "분화 분석"
+    ]
+   },
+   "key_findings": [
+    "Foxn1 p.L19M → Wnt5b → Bmp2/4 축이 진피 섬유아세포를 지방세포로 분화",
+    "전신 대사 변화 없이 dWAT 증식 유도 가능"
+   ],
+   "implication": "표피 신호로 dWAT를 늘릴 수 있다는 기전 — GLP-1 감량으로 줄어든 진피 지방을 국소 소재로 회복시키는 표적 후보 (Wnt5b·BMP2/4)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "각질형성세포-섬유아세포 공배양에 후보 소재 처리 후 Wnt5b·BMP4 발현과 섬유아세포 지방분화(PPARG·ADIPOQ·Oil Red O) 측정",
+   "ai_relevance": 86,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42987629",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Anwulignan ameliorates UVB-induced photoaging by activating Nrf2 to promote mitophagy in zebrafish and HaCat cells.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42987629/",
+   "doi": "10.1016/j.tice.2026.104110",
+   "pmid": "42987629",
+   "journal": "Tissue & cell",
+   "published": "2026 Oct 30",
+   "authors": [
+    "Jiang Yuxin",
+    "Gao Qingzhuo",
+    "Xing Xinyu",
+    "Zhang Tianshuo",
+    "Wang Chunyu",
+    "Jing Shu"
+   ],
+   "author_count": 13,
+   "last_author": "Jing Shu",
+   "affiliation": "College of Pharmacy, Beihua University, Jilin 132013, China; Changchun University of Chinese Medicine, Changchun 130117, China. Electronic address: 1574367499@qq.com.",
+   "last_affiliation": "Affiliated Hospital of Beihua University, Jilin 132013, China. Electronic address: yitongjingshu@163.com.",
+   "institutions": [
+    "Affiliated Hospital of Beihua University",
+    "Beihua University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "autophagy",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42986385",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Citrus lemon-derived nanovesicles induced collagen expression in UVB-induced photoaged models.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42986385/",
+   "doi": "10.1007/s40199-026-00680-4",
+   "pmid": "42986385",
+   "journal": "Daru : journal of Faculty of Pharmacy, Tehran University of Medical Sciences",
+   "published": "2026 Nov 05",
+   "authors": [
+    "Modares Kimia",
+    "Atyabi Seyed Mohammad",
+    "Mohamadali Marjan",
+    "Dinarvand Rassoul",
+    "Mirshaby Zeinab Alsadat",
+    "Irani Shiva"
+   ],
+   "author_count": 6,
+   "last_author": "Irani Shiva",
+   "affiliation": "Department of Biology, SR.C., Islamic Azad University, Tehran, Iran.",
+   "last_affiliation": "Department of Biology, SR.C., Islamic Azad University, Tehran, Iran. s.irani@srbiau.ac.ir.",
+   "institutions": [
+    "Islamic Azad University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP1",
+     "MMP3",
+     "collagen type I",
+     "matrix metalloproteinase*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42978591",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Dissecting the reciprocal association between cytoskeletal mechanics and senescence-associated phenotypes in human dermal fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42978591/",
+   "doi": "10.3389/fphys.2026.1882078",
+   "pmid": "42978591",
+   "journal": "Frontiers in physiology",
+   "published": "2026",
+   "authors": [
+    "Tang Han",
+    "Qian Ruonan",
+    "Wang Ning",
+    "Pan Yu",
+    "Xuan Lingling",
+    "Zhang Xiangnan"
+   ],
+   "author_count": 8,
+   "last_author": "Zhang Xiangnan",
+   "affiliation": "Institute of Pharmacology & Toxicology, State Key Laboratory of Advanced Drug Delivery and Release Systems, Zhejiang Key Laboratory of Neuropsychopharmacology, College of Pharmaceutical Sciences, Zhej",
+   "last_affiliation": "Institute of Pharmacology & Toxicology, State Key Laboratory of Advanced Drug Delivery and Release Systems, Zhejiang Key Laboratory of Neuropsychopharmacology, College of Pharmaceutical Sciences, Zhej",
+   "institutions": [
+    "Institute of Pharmacology & Toxicology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP1",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

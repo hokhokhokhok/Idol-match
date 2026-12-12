@@ -1,0 +1,556 @@
+{
+ "date": "2026-09-23",
+ "generated_at": "2026-12-12T23:50:23+09:00",
+ "window": {
+  "start": "2026-09-21",
+  "end": "2026-09-23"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 6,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 26,
+  "per_source": {
+   "pubmed": 16,
+   "ctgov": 10
+  },
+  "passed_filter": 13,
+  "no_axis": 10,
+  "excluded": 3,
+  "duplicate_of_past": 7,
+  "final": 6,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42775285",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Blue Light Exposure Induces Changes Associated With Senescence and Skin Aging in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42775285/",
+   "doi": "10.1096/fba.2026-00200",
+   "pmid": "42775285",
+   "journal": "FASEB bioAdvances",
+   "published": "2026 Sep",
+   "authors": [
+    "McNish Helen",
+    "Mathapathi Mruthyunjaya Swamy",
+    "Figlak Katarzyna",
+    "Damodaran Anita",
+    "Birch-Machin Mark"
+   ],
+   "author_count": 5,
+   "last_author": "Birch-Machin Mark",
+   "affiliation": "Dermatological Sciences, Translational and Clinical Research Institute Newcastle University London UK.",
+   "last_affiliation": "Dermatological Sciences, Translational and Clinical Research Institute Newcastle University London UK.",
+   "institutions": [
+    "Translational and Clinical Research Institute Newcastle University London UK"
+   ],
+   "country": "UK",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42775811",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Engineered Extracellular Vesicle Revitalizing Macrophage Energy Metabolism for Aged Wound Repair.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42775811/",
+   "doi": "10.1002/adma.75099",
+   "pmid": "42775811",
+   "journal": "Advanced materials (Deerfield Beach, Fla.)",
+   "published": "2026 Nov",
+   "authors": [
+    "Ding Jiayi",
+    "Li Jie",
+    "Ji Tongyao",
+    "Huang Mengjie",
+    "Liu Peiyao",
+    "Ji Jiansong"
+   ],
+   "author_count": 14,
+   "last_author": "Ji Jiansong",
+   "affiliation": "Zhejiang Engineering Research Center for Interventional Medicine Engineering and Biotechnology, The Fifth Affiliated Hospital of Wenzhou Medical University, Lishui, Zhejiang, China.",
+   "last_affiliation": "Zhejiang Engineering Research Center for Interventional Medicine Engineering and Biotechnology, The Fifth Affiliated Hospital of Wenzhou Medical University, Lishui, Zhejiang, China.",
+   "institutions": [
+    "The Fifth Affiliated Hospital of Wenzhou Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42773852",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrative Multi-Omics and Machine Learning Reveal Senescent Fibroblast-Associated ADAMTS2 as a Critical Indicator of Intestinal Inflammation in IBD.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42773852/",
+   "doi": "10.1096/fj.202602171rr",
+   "pmid": "42773852",
+   "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+   "published": "2026 Sep 30",
+   "authors": [
+    "Liu Yueqi",
+    "Chen Minggui",
+    "Pan Yueyuan",
+    "Wang Weiting"
+   ],
+   "author_count": 4,
+   "last_author": "Wang Weiting",
+   "affiliation": "Precision Clinical Laboratory, Central People's Hospital of Zhanjiang, Guangdong Medical University Zhanjiang Central Hospital, Zhanjiang, China.",
+   "last_affiliation": "Neonatal Disease Screening Center, Central People's Hospital of Zhanjiang, Guangdong Medical University Zhanjiang Central Hospital, Zhanjiang, China.",
+   "institutions": [
+    "Central People's Hospital of Zhanjiang"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42773974",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Peppermint-Derived Extracellular Vesicles Promote Extracellular Matrix Synthesis and Suppress Matrix Metalloproteinase Expression in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42773974/",
+   "doi": "10.22074/cellj.2026.2082114.1989",
+   "pmid": "42773974",
+   "journal": "Cell journal",
+   "published": "2026 Sep 12",
+   "authors": [
+    "Zahiri Mina",
+    "Bagheri Maryam Sadat",
+    "Yarmohammadi Kimia",
+    "Karimzadeh Bardeei Latifeh",
+    "Nabiuni Mohammad"
+   ],
+   "author_count": 5,
+   "last_author": "Nabiuni Mohammad",
+   "affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran.",
+   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran. Email: nabiuni@khu.ac.ir.",
+   "institutions": [
+    "Kharazmi University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "ELN",
+     "MMP1",
+     "MMP9",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42774394",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Cxcl9 as a Marker of Adipose Tissue Changes Caused by Bariatric Surgery and Psoriasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42774394/",
+   "doi": "10.2147/ccid.s640352",
+   "pmid": "42774394",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Zhou Zheng",
+    "Kuang Ling"
+   ],
+   "author_count": 2,
+   "last_author": "Kuang Ling",
+   "affiliation": "Department of General Surgery, Hunan Provincial People's Hospital, The First Affiliated Hospital of Hunan Normal University, Changsha, 410000, People's Republic of China.",
+   "last_affiliation": "Department of Dermatology, The Fourth Hospital of Changsha, Integrated Traditional Chinese and Western Medicine Hospital of Changsha, Changsha Hospital of Hunan Normal University, Changsha, Hunan, 410",
+   "institutions": [
+    "The Fourth Hospital of Changsha",
+    "Hunan Provincial People's Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "B",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 25
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "비만대사수술 후 지방조직 변화와 건선의 공통 유전자 CXCL9",
+   "abstract_ko": "비만대사수술 전후 지방조직과 건선 병변의 공개 전사체 데이터를 생물정보학으로 비교했다. 공통 차등발현 유전자는 IL-17 신호, 세균 방어, 콜라겐 함유 ECM에 모였고, 머신러닝으로 CXCL9를 핵심 유전자로 선정했다(외부 검증 AUC > 0.85). CXCL9 발현은 M1 대식세포·CD8 T세포와 양의 상관을 보였다.",
+   "conditions": {
+    "model": "공개 전사체 데이터 (GEO)",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "수술 후 지방조직 변화와 건선의 공통 경로: IL-17, ECM",
+    "CXCL9 핵심 유전자 (AUC > 0.85)"
+   ],
+   "implication": "감량 후 지방조직 염증 변화가 피부에 연결된다는 단서 — 구조 노화와는 간접적",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42777891",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "GLP-1 receptor agonists in dermatology: Prescribing frameworks, access, and the emerging pipeline.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42777891/",
+   "doi": "10.1016/j.clindermatol.2026.09.018",
+   "pmid": "42777891",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Bridges Alina G"
+   ],
+   "author_count": 1,
+   "last_author": "Bridges Alina G",
+   "affiliation": "Donald and Barbara Zucker School of Medicine at Hofstra-Northwell Health, New Hyde Park, New York, USA. Electronic address: alinagbridges@gmail.com.",
+   "last_affiliation": "Donald and Barbara Zucker School of Medicine at Hofstra-Northwell Health, New Hyde Park, New York, USA. Electronic address: alinagbridges@gmail.com.",
+   "institutions": [
+    "Donald and Barbara Zucker School of Medicine at Hofstra-Northwell Health"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "exenatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "F",
+   "score": 30,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 30,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "피부과 GLP-1RA 처방 체계·접근성·파이프라인",
+   "abstract_ko": "GLP-1RA는 현재 미국 FDA 승인 피부과 적응증이 없어 건선·HS·상처 치유 처방은 모두 허가 외 사용이라고 정리했다. 허가 외 처방의 법적·전문가 기준, 비만의학 인증, 조제약 논란, 보험·비용 장벽, 차세대 인크레틴 파이프라인을 다룬다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부과 승인 적응증 없음 — 모두 허가 외 사용",
+    "조제약·보험·접근성 문제 정리"
+   ],
+   "implication": "미국 피부과의 GLP-1 처방 환경 — 시장 동향 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  }
+ ]
+}

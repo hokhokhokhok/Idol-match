@@ -1,0 +1,390 @@
+{
+ "date": "2026-10-05",
+ "generated_at": "2026-12-12T23:51:26+09:00",
+ "window": {
+  "start": "2026-10-03",
+  "end": "2026-10-05"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 2,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 12
+  },
+  "passed_filter": 5,
+  "no_axis": 11,
+  "excluded": 2,
+  "duplicate_of_past": 1,
+  "final": 4,
+  "ai_summarized": 4
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42830623",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effects of GLP-1 receptor agonists on aesthetic surgery practice: A contemporary review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42830623/",
+   "doi": "10.47717/turkjsurg.2026.2026-4-35",
+   "pmid": "42830623",
+   "journal": "Turkish journal of surgery",
+   "published": "2026 Dec 07",
+   "authors": [
+    "Ersan Mert",
+    "Özturhan Orhan"
+   ],
+   "author_count": 2,
+   "last_author": "Özturhan Orhan",
+   "affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Yeditepe University Hospital, İstanbul, Türkiye.",
+   "last_affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Yeditepe University Hospital, İstanbul, Türkiye.",
+   "institutions": [
+    "Yeditepe University Hospital"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "review",
+   "axis": "B",
+   "score": 69,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 6,
+    "rule_total": 59,
+    "ai_relevance": 85
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA가 미용 성형에 미치는 영향: 최신 종설",
+   "abstract_ko": "GLP-1RA로 미용 성형 수요(얼굴·가슴·바디)가 늘면서 연부조직 볼륨 소실, 피부 처짐, 영양 결핍, 수술 안전성 문제가 새로 생겼다. 저자들은 'Ozempic face'로 불리는 얼굴 볼륨 소실과 처짐이 약물 특이적 효과라기보다 급속·대량 감량의 결과로 보는 편이 타당하다고 결론지었다. 바디 컨투어링 결과는 합병증률이 비슷하다는 연구와 상처 치유 지연·흉터 변화를 강조하는 연구가 엇갈린다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "'Ozempic face'는 약물 특이 효과보다 급속 감량의 결과로 해석",
+    "바디 컨투어링 상처 치유 결과는 연구마다 엇갈림"
+   ],
+   "implication": "핵심 질문에 대한 현재 문헌 해석은 '감량 속도가 주원인' — 약물 직접 효과를 보이려면 체중 매칭 비교 설계가 필요",
+   "comparison": {
+    "intervention": "GLP-1RA 감량",
+    "comparator": "급속·대량 감량 일반 (문헌 종합)",
+    "skin_outcome": "얼굴 볼륨·피부 처짐",
+    "direction": "similar"
+   },
+   "actives": [],
+   "next_experiment": "동일 감량 조건(당·혈청 제한)에서 liraglutide 유무 비교로 약물 고유 효과 분리",
+   "ai_relevance": 85,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "nct:NCT07224880:2026-10-05",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Ellacor® Micro-Coring Technology® in Fitzpatrick Skin Types I-VI, Including Patients Receiving Glucagon-Like Peptide-1 Receptor Agonists",
+   "url": "https://clinicaltrials.gov/study/NCT07224880",
+   "nct": "NCT07224880",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · COMPLETED · OBSERVATIONAL",
+   "published": "2026-10-05",
+   "authors": [],
+   "last_author": "",
+   "affiliation": "Cytrellis Biosystems, Inc.",
+   "institutions": [
+    "Cytrellis Biosystems, Inc."
+   ],
+   "sponsor": "Cytrellis Biosystems, Inc.",
+   "sponsor_class": "INDUSTRY",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "F",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 7,
+    "bonus": 10,
+    "rule_total": 56,
+    "ai_relevance": 55
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1 사용자 포함 마이크로코어링 장비(ellacor) 관찰 연구",
+   "abstract_ko": "비열성 피부 마이크로코어링 장비(ellacor)의 효과와 안전성을 Fitzpatrick I~VI 피부 유형과 GLP-1 사용자를 포함해 평가한 전향 관찰 연구다(9명, 완료). 표준화 2D 영상으로 주름 심각도 감소를 정량한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": [
+     "2D 영상 주름 평가"
+    ]
+   },
+   "key_findings": [
+    "GLP-1 사용자를 대상에 포함한 미용 장비 연구",
+    "9명 소규모, 완료"
+   ],
+   "implication": "장비 기업이 GLP-1 사용자를 표적 시장으로 보기 시작했다는 신호",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "ellacor micro-coring"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 55,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42833836",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Boomerang-shaped extended latissimus dorsi flap for combined breast reconstruction and body contouring following massive weight loss.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42833836/",
+   "doi": "10.1136/bcr-2025-266811",
+   "pmid": "42833836",
+   "journal": "BMJ case reports",
+   "published": "2026 Oct 05",
+   "authors": [
+    "Sørensen Rasmus",
+    "Chakari Wahida",
+    "Sørensen Jens Ahm",
+    "Thomsen Jørn Bo"
+   ],
+   "author_count": 4,
+   "last_author": "Thomsen Jørn Bo",
+   "affiliation": "Department of Plastic and Reconstructive Surgery, Odense University Hospital, Odense, Denmark rasmus.blahm@gmail.com.",
+   "last_affiliation": "Department of Plastic and Reconstructive Surgery, Odense University Hospital, Odense, Denmark.",
+   "institutions": [
+    "Odense University Hospital"
+   ],
+   "country": "Denmark",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 10,
+    "rule_total": 72,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "대량 감량 후 유방재건·바디 컨투어링 동시 수술 증례",
+   "abstract_ko": "대량 감량 환자의 유방 재건을 등의 늘어진 조직을 이용한 부메랑형 확장 광배근 피판으로 시행해 재건과 등 윤곽 개선을 동시에 달성한 증례다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "등의 잉여 조직을 재건에 활용"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "nct:NCT07859137:2026-10-05",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Semaglutide Before Primary Metabolic and Bariatric Surgery in Patients With BMI 60 kg/m² or Higher",
+   "url": "https://clinicaltrials.gov/study/NCT07859137",
+   "nct": "NCT07859137",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · NOT_YET_RECRUITING · PHASE4",
+   "published": "2026-10-05",
+   "authors": [],
+   "last_author": "",
+   "affiliation": "General Committee of Teaching Hospitals and Institutes, Egypt",
+   "institutions": [
+    "General Committee of Teaching Hospitals and Institutes, Egypt"
+   ],
+   "sponsor": "General Committee of Teaching Hospitals and Institutes, Egypt",
+   "sponsor_class": "OTHER_GOV",
+   "country": "Egypt",
+   "trial_status": "신규",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "B",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 58,
+    "ai_relevance": 12
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "BMI 60 이상 환자의 비만대사수술 전 세마글루타이드 임상",
+   "abstract_ko": "BMI 60 kg/m² 이상 초고도비만 환자에서 수술 전 세마글루타이드가 수술을 더 쉽고 안전하게 만드는지 평가하려는 임상이다(모집 전).",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "수술 전 약물 감량 효과 평가 예정"
+   ],
+   "implication": "피부 엔드포인트 없음 — 관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "date": "2026-09-22",
+ "generated_at": "2026-12-12T23:50:18+09:00",
+ "window": {
+  "start": "2026-09-20",
+  "end": "2026-09-22"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 10,
+   "ctgov": 8
+  },
+  "passed_filter": 8,
+  "no_axis": 8,
+  "excluded": 2,
+  "duplicate_of_past": 4,
+  "final": 4,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42771336",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Beyond Volume: Tissue-Level Considerations on Combined Filler Regimens for GLP-1 RA-Associated Facial Changes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42771336/",
+   "doi": "10.1093/asj/sjag176",
+   "pmid": "42771336",
+   "journal": "Aesthetic surgery journal",
+   "published": "2026 Sep 22",
+   "authors": [
+    "Ou Qifeng",
+    "Pan Ding"
+   ],
+   "author_count": 2,
+   "last_author": "Pan Ding",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 10,
+    "rule_total": 61,
+    "ai_relevance": 55
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 얼굴 변화에 대한 필러 병용의 조직 수준 고려",
+   "abstract_ko": "초록 없음. 제목상 GLP-1RA 사용자의 얼굴 변화에 필러를 병용할 때 볼륨 보충을 넘어 조직 수준에서 고려할 점을 다룬 논평이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA 얼굴 변화에 대한 필러 병용 관점"
+   ],
+   "implication": "시술 시장 동향 참고 — 원문 확인 필요",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "dermal fillers"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 55,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42768111",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "RamanOmics decodes the spatial vibrational-molecular architecture of senescence in aging and repair.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42768111/",
+   "doi": "10.1038/s43587-026-01219-7",
+   "pmid": "42768111",
+   "journal": "Nature aging",
+   "published": "2026 Oct",
+   "authors": [
+    "Zhang Ke",
+    "Chen Xingjian",
+    "Monticolo Francesco",
+    "Sorrentino Salvatore",
+    "Huang Haochun",
+    "Shu Jian"
+   ],
+   "author_count": 25,
+   "last_author": "Shu Jian",
+   "affiliation": "Cutaneous Biology Research Center, Massachusetts General Hospital, Harvard Medical School, Boston, MA, USA.",
+   "last_affiliation": "Cutaneous Biology Research Center, Massachusetts General Hospital, Harvard Medical School, Boston, MA, USA. jian.shu@mgh.harvard.edu.",
+   "institutions": [
+    "Massachusetts General Hospital"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42768164",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "A two-step model of age-associated autoreactivity: B cell-intrinsic aging meets inflammaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42768164/",
+   "doi": "10.1007/s11357-026-02557-5",
+   "pmid": "42768164",
+   "journal": "GeroScience",
+   "published": "2026 Sep 21",
+   "authors": [
+    "Zouali Moncef"
+   ],
+   "author_count": 1,
+   "last_author": "Zouali Moncef",
+   "affiliation": "Graduate Institute of Biomedical Sciences, China Medical University, No. 91, Xueshi Road, North District, 404, Taichung, Taiwan. moncef.zouali@wanadoo.fr.",
+   "last_affiliation": "Graduate Institute of Biomedical Sciences, China Medical University, No. 91, Xueshi Road, North District, 404, Taichung, Taiwan. moncef.zouali@wanadoo.fr.",
+   "institutions": [
+    "Graduate Institute of Biomedical Sciences"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42768237",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Hidradenitis Suppurativa from Preconception to Lactation: Clinical Treatment Decision-Making Review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42768237/",
+   "doi": "10.1007/s13555-026-01909-5",
+   "pmid": "42768237",
+   "journal": "Dermatology and therapy",
+   "published": "2026 Nov",
+   "authors": [
+    "Lewandowski Miłosz",
+    "Szablewska Wiktoria",
+    "Sławińska Martyna",
+    "Kujach Aleksandra",
+    "Nowicki Roman J",
+    "Barańska-Rybak Wioletta"
+   ],
+   "author_count": 6,
+   "last_author": "Barańska-Rybak Wioletta",
+   "affiliation": "Department of Dermatology, Venereology and Allergology, Faculty of Medicine, Medical University of Gdańsk, Smoluchowskiego 17 Street, 80-214, Gdańsk, Poland. milosz.lewandowski@gumed.edu.pl.",
+   "last_affiliation": "Department of Dermatology, Venereology and Allergology, Faculty of Medicine, Medical University of Gdańsk, Smoluchowskiego 17 Street, 80-214, Gdańsk, Poland.",
+   "institutions": [
+    "Medical University of Gdańsk"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 27,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 42,
+    "ai_relevance": 4
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "임신·수유기 화농성 한선염 치료 결정 종설",
+   "abstract_ko": "임신 준비부터 수유기까지 화농성 한선염(HS) 치료의 안전성을 정리한 종설이다. GLP-1RA는 대부분 태아·신생아 안전성 우려로 중단이 권고된다고 언급한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "임신·수유기 GLP-1RA 중단 권고"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 4,
+   "basis": "abstract_only"
+  }
+ ]
+}

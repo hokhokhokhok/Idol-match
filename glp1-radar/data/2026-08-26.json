@@ -1,0 +1,633 @@
+{
+ "date": "2026-08-26",
+ "generated_at": "2026-12-12T23:50:51+09:00",
+ "window": {
+  "start": "2026-08-24",
+  "end": "2026-08-26"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 7,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 19,
+  "per_source": {
+   "pubmed": 16,
+   "ctgov": 3
+  },
+  "passed_filter": 16,
+  "no_axis": 3,
+  "excluded": 0,
+  "duplicate_of_past": 9,
+  "final": 7,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42647305",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Severe Iatrogenic Facial Lipoatrophy Following Intralesional Corticosteroid Injections: Management with a Personalised Multimodal Protocol-A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42647305/",
+   "doi": "10.3390/reports9030261",
+   "pmid": "42647305",
+   "journal": "Reports (MDPI)",
+   "published": "2026 Aug 09",
+   "authors": [
+    "Melfa Fabrizio",
+    "Ciranna Gabriele"
+   ],
+   "author_count": 2,
+   "last_author": "Ciranna Gabriele",
+   "affiliation": "Mediaging Clinic Center, Private Clinic for Aesthetic and Surgical Medicine, Via Marchese di Villabianca, 90143 Palermo, Italy.",
+   "last_affiliation": "Mediaging Clinic Center, Private Clinic for Aesthetic and Surgical Medicine, Via Marchese di Villabianca, 90143 Palermo, Italy.",
+   "institutions": [
+    "Mediaging Clinic Center"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 75,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42643391",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Aging-associated immune and stromal programs mark interferon- and remodeling-linked spatial contexts in psoriatic skin.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42643391/",
+   "doi": "10.3389/fimmu.2026.1903929",
+   "pmid": "42643391",
+   "journal": "Frontiers in immunology",
+   "published": "2026",
+   "authors": [
+    "Wu Xuejingzi",
+    "He Mengwen",
+    "Chen Hongxiang",
+    "Gan Lu"
+   ],
+   "author_count": 4,
+   "last_author": "Gan Lu",
+   "affiliation": "Department of Dermatology, Zhongnan Hospital of Wuhan University, Wuhan, China.",
+   "last_affiliation": "Department of Dermatology, Zhongnan Hospital of Wuhan University, Wuhan, China.",
+   "institutions": [
+    "Zhongnan Hospital of Wuhan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42644958",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effect of Plasma Gel on Viability, Proliferation and Migration of Dermal Human Fibroblasts In Vitro.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42644958/",
+   "doi": "10.3390/gels12080713",
+   "pmid": "42644958",
+   "journal": "Gels (Basel, Switzerland)",
+   "published": "2026 Aug 12",
+   "authors": [
+    "Slompo Camila",
+    "Carvalho Emanuelle Pangoni de",
+    "Silva Thayna Kathllen da",
+    "Roldan Byron Israel Proaño",
+    "Trevizol Juliana Sanches",
+    "Buzalaf Marília Afonso Rabelo"
+   ],
+   "author_count": 11,
+   "last_author": "Buzalaf Marília Afonso Rabelo",
+   "affiliation": "Department of Biological Sciences, Bauru School of Dentistry, University of São Paulo, Al. Dr. Octávio Pinheiro Brisolla, 9-75, Bauru 17012-901, São Paulo, Brazil.",
+   "last_affiliation": "Department of Biological Sciences, Bauru School of Dentistry, University of São Paulo, Al. Dr. Octávio Pinheiro Brisolla, 9-75, Bauru 17012-901, São Paulo, Brazil.",
+   "institutions": [
+    "University of São Paulo"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42644990",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Paeonol-Loaded Cyclodextrin/Composite Hydrogel for Enhanced Transdermal Delivery and Skin Photoaging Repair.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42644990/",
+   "doi": "10.3390/gels12080746",
+   "pmid": "42644990",
+   "journal": "Gels (Basel, Switzerland)",
+   "published": "2026 Aug 20",
+   "authors": [
+    "Chen Xinrui",
+    "Liu Yong",
+    "Zu Ruofei",
+    "Li Wenwen",
+    "Wang Xueer",
+    "Xia Hongmei"
+   ],
+   "author_count": 10,
+   "last_author": "Xia Hongmei",
+   "affiliation": "College of Pharmacy, Anhui University of Chinese Medicine, Hefei 230012, China.",
+   "last_affiliation": "College of Pharmacy, Anhui University of Chinese Medicine, Hefei 230012, China.",
+   "institutions": [
+    "Anhui University of Chinese Medicine"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-3",
+     "collagen type I",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42645226",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "ST6GAL1 Is a Functional Regulator of UVA-Induced Photoaging in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42645226/",
+   "doi": "10.3390/cells15161497",
+   "pmid": "42645226",
+   "journal": "Cells",
+   "published": "2026 Aug 20",
+   "authors": [
+    "Zhong Jiangming",
+    "Liang Ling",
+    "Wu Man",
+    "Liang Yuting",
+    "Li Menggeng",
+    "Shu Peng"
+   ],
+   "author_count": 7,
+   "last_author": "Shu Peng",
+   "affiliation": "HBN Research Institute and Biological Laboratory, Shenzhen Hujia Technology Co., Ltd., Shenzhen 518000, China.",
+   "last_affiliation": "HBN Research Institute and Biological Laboratory, Shenzhen Hujia Technology Co., Ltd., Shenzhen 518000, China.",
+   "institutions": [
+    "HBN Research Institute and Biological Laboratory"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "organoid"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 오가노이드·재구성피부",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "matrix metalloproteinase*",
+     "p16",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42647098",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Nonscarring Alopecia in Adults Treated With GLP-1s: A Propensity Score Matched TriNetX Cohort Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42647098/",
+   "doi": "10.1002/lary.70810",
+   "pmid": "42647098",
+   "journal": "The Laryngoscope",
+   "published": "2026 Aug 26",
+   "authors": [
+    "Katragadda Rishi",
+    "Hayden Jamil",
+    "Saltagi Abdul K",
+    "Welschmeyer Alexandra F",
+    "Quereshy Humzah A",
+    "Goslawski Amanda M"
+   ],
+   "author_count": 9,
+   "last_author": "Goslawski Amanda M",
+   "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA.",
+   "last_affiliation": "Department of Otolaryngology, University Hospitals Cleveland Medical Center, Cleveland, Ohio, USA.",
+   "institutions": [
+    "University Hospitals Cleveland Medical Center",
+    "Case Western Reserve University School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "E",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42648505",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "A multi-scale framework to advance experimental models of skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42648505/",
+   "doi": "10.1016/j.exger.2026.113300",
+   "pmid": "42648505",
+   "journal": "Experimental gerontology",
+   "published": "2026 Oct 15",
+   "authors": [
+    "Li Chiyang",
+    "Guan Teng",
+    "Qi Xiangdong",
+    "Kong Jiming"
+   ],
+   "author_count": 4,
+   "last_author": "Kong Jiming",
+   "affiliation": "Department of Plastic and Aesthetic Surgery, Zhujiang Hospital of Southern Medical University, No. 253, Gongye Middle Avenue, Haizhu District, Guangzhou, Guangdong, 510280, China; Department of Human ",
+   "last_affiliation": "Department of Human Anatomy and Cell Science, University of Manitoba, 745 Bannatyne Avenue, Winnipeg, MB, Canada. Electronic address: Jiming.Kong@umanitoba.ca.",
+   "institutions": [
+    "University of Manitoba",
+    "Zhujiang Hospital of Southern Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

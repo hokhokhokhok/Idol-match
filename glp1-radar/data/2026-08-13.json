@@ -1,0 +1,461 @@
+{
+ "date": "2026-08-13",
+ "generated_at": "2026-12-12T23:49:41+09:00",
+ "window": {
+  "start": "2026-08-11",
+  "end": "2026-08-13"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 11,
+   "ctgov": 7
+  },
+  "passed_filter": 10,
+  "no_axis": 6,
+  "excluded": 2,
+  "duplicate_of_past": 5,
+  "final": 5,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42589634",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Semaglutide and Liraglutide Modulate Oxidative Stress and Wound Repair in Normal Human Skin Cells Exposed to an In Vitro Diabetic-like Environment.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42589634/",
+   "doi": "10.3390/ijms27156981",
+   "pmid": "42589634",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Aug 03",
+   "authors": [
+    "Anastasiou Ioanna A",
+    "Tentolouris Konstantinos",
+    "Katsaouni Athanasia",
+    "Sarantis Panagiotis",
+    "Mourouzis Iordanis",
+    "Tentolouris Nikolaos"
+   ],
+   "author_count": 7,
+   "last_author": "Tentolouris Nikolaos",
+   "affiliation": "1st Department of Propaedeutic Internal Medicine, Medical School, National and Kapodistrian University of Athens, 'Laiko' General Hospital, 11527 Athens, Greece.",
+   "last_affiliation": "1st Department of Propaedeutic Internal Medicine, Medical School, National and Kapodistrian University of Athens, 'Laiko' General Hospital, 11527 Athens, Greece.",
+   "institutions": [
+    "National and Kapodistrian University of Athens"
+   ],
+   "country": "Greece",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "A",
+   "score": 80,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, liraglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42587761",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Hair Follicle Microenvironment Changes in Collagen VI-Myopathy Patients with Alopecia.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42587761/",
+   "doi": "10.3390/cells15151351",
+   "pmid": "42587761",
+   "journal": "Cells",
+   "published": "2026 Jul 28",
+   "authors": [
+    "Pampaloni Francesca",
+    "Piraccini Bianca Maria",
+    "Bruni Francesca",
+    "Quadrelli Federico",
+    "Misciali Cosimo",
+    "Sabatelli Patrizia"
+   ],
+   "author_count": 11,
+   "last_author": "Sabatelli Patrizia",
+   "affiliation": "Dermatology Units, IRCCS Azienda Ospedaliero-Università di Bologna, 40136 Bologna, Italy.",
+   "last_affiliation": "CNR-Institute of Molecular Genetics, 40136 Bologna, Italy.",
+   "institutions": [
+    "CNR-Institute of Molecular Genetics",
+    "IRCCS Azienda Ospedaliero-Università di Bologna"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 70,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42589356",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Structure-Activity Relationship Evaluation of Melatonin and Its Derivatives for Wound-Healing Applications: A Combined Network Pharmacology, Molecular Docking, and Biological Validation Approach.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42589356/",
+   "doi": "10.3390/ijms27156699",
+   "pmid": "42589356",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jul 27",
+   "authors": [
+    "Siriparu Pimolwan",
+    "Sungthong Bunleu",
+    "Puthongking Ploenthip"
+   ],
+   "author_count": 3,
+   "last_author": "Puthongking Ploenthip",
+   "affiliation": "Graduate School, Faculty of Pharmaceutical Sciences, Khon Kaen University, Khon Kaen 40002, Thailand.",
+   "last_affiliation": "Division of Pharmaceutical Chemistry, Faculty of Pharmaceutical Sciences, Khon Kaen University, Khon Kaen 40002, Thailand.",
+   "institutions": [
+    "Khon Kaen University"
+   ],
+   "country": "Thailand",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42590128",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Anti-Obesity Medications in Longevity and Aesthetic Medicine.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42590128/",
+   "doi": "10.3390/jcm15156026",
+   "pmid": "42590128",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Aug 03",
+   "authors": [
+    "Bijoch Julia"
+   ],
+   "author_count": 1,
+   "last_author": "Bijoch Julia",
+   "affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "last_affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "institutions": [
+    "WSB University"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "retatrutide",
+    "survodutide"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 4
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide, liraglutide, retatrutide, survodutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42590998",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Metabolic Revolution in Dermatology: Obesity, Insulin Resistance, and Ultra-Processed Diets as Drivers of Skin Inflammation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42590998/",
+   "doi": "10.1177/12034754261467034",
+   "pmid": "42590998",
+   "journal": "Journal of cutaneous medicine and surgery",
+   "published": "2026 Aug 13",
+   "authors": [
+    "Khalaf Roy",
+    "Chow William",
+    "Lazarowitz Raquel",
+    "Netchiporouk Elena",
+    "Rao Jaggi",
+    "Litvinov Ivan V"
+   ],
+   "author_count": 7,
+   "last_author": "Litvinov Ivan V",
+   "affiliation": "Department of Pathology, McGill University, Montreal, QC, Canada.",
+   "last_affiliation": "Department of Specialized Medicine (Dermatology), St Mary's Research Centre, St Mary's Hospital Centre, Montreal, QC, Canada.",
+   "institutions": [
+    "St Mary's Hospital Centre",
+    "McGill University"
+   ],
+   "country": "Canada",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

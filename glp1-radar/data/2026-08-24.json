@@ -1,0 +1,387 @@
+{
+ "date": "2026-08-24",
+ "generated_at": "2026-12-12T23:50:41+09:00",
+ "window": {
+  "start": "2026-08-22",
+  "end": "2026-08-24"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 7,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 1
+  },
+  "passed_filter": 6,
+  "no_axis": 1,
+  "excluded": 0,
+  "duplicate_of_past": 2,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42637031",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Quercetin and lupeol accelerate keratinocyte wound healing by dual modulation of GLP-1 receptor activity and stability.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42637031/",
+   "doi": "10.1016/j.lfs.2026.124644",
+   "pmid": "42637031",
+   "journal": "Life sciences",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Boonruang Kanokkan",
+    "Nilkhet Sunita",
+    "Kim Tae Eun",
+    "Krisanapun Chutwadee",
+    "Kim Seok-Ki",
+    "Baek Seung Joon"
+   ],
+   "author_count": 7,
+   "last_author": "Baek Seung Joon",
+   "affiliation": "Laboratory of Signal Transduction, College of Veterinary Medicine and Research Institute for Veterinary Science, Seoul National University, Seoul, 08826, South Korea.",
+   "last_affiliation": "Laboratory of Signal Transduction, College of Veterinary Medicine and Research Institute for Veterinary Science, Seoul National University, Seoul, 08826, South Korea. Electronic address: baeksj@snu.ac",
+   "institutions": [
+    "College of Veterinary Medicine and Research Institute for Veterinary Science"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "A",
+   "score": 96,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 14
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP9"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42635645",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Formononetin attenuates cellular senescence through a FOS-mediated mechanism.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42635645/",
+   "doi": "10.1007/s10522-026-10495-0",
+   "pmid": "42635645",
+   "journal": "Biogerontology",
+   "published": "2026 Aug 24",
+   "authors": [
+    "Kim Minseon",
+    "Lee Kyeong Seon",
+    "Yoon Jee Hee",
+    "Park Ji Ho",
+    "Lee Yoo Jin",
+    "Park Joon Tae"
+   ],
+   "author_count": 10,
+   "last_author": "Park Joon Tae",
+   "affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon, 22012, Republic of Korea.",
+   "last_affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon, 22012, Republic of Korea. joontae.park@inu.ac.kr.",
+   "institutions": [
+    "Incheon National University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42637047",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Highlights from JAAD Reviews: Skin in the Game: Dermatologic and Medicolegal Aspects of Glucagon-Like Peptide-1 Receptor Agonists.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42637047/",
+   "doi": "10.1016/j.jaad.2026.08.072",
+   "pmid": "42637047",
+   "journal": "Journal of the American Academy of Dermatology",
+   "published": "2026 Nov",
+   "authors": [
+    "Lipner Shari R"
+   ],
+   "author_count": 1,
+   "last_author": "Lipner Shari R",
+   "affiliation": "Department of Dermatology, Weill Cornell Medicine, New York, New York. Electronic address: shl9032@med.cornell.edu.",
+   "last_affiliation": "Department of Dermatology, Weill Cornell Medicine, New York, New York. Electronic address: shl9032@med.cornell.edu.",
+   "institutions": [
+    "Weill Cornell Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "E"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42637046",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Response to Jean et al, \"Alopecia after glucagon-like peptide-1 agonist therapy: A TriNetX Database active comparator retrospective cohort study\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42637046/",
+   "doi": "10.1016/j.jaad.2026.08.074",
+   "pmid": "42637046",
+   "journal": "Journal of the American Academy of Dermatology",
+   "published": "2026 Dec",
+   "authors": [
+    "Lauck Kyle C",
+    "Ahmed Areeba",
+    "Tolkachjov Stanislav N"
+   ],
+   "author_count": 3,
+   "last_author": "Tolkachjov Stanislav N",
+   "affiliation": "Division of Dermatology, Baylor University Medical Center, Dallas, Texas.",
+   "last_affiliation": "Division of Dermatology, Baylor University Medical Center, Dallas, Texas; Department of Dermatology, University of Texas at Southwestern, Dallas, Texas; Epiphany Dermatology, Dallas, Texas; Texas A&M ",
+   "institutions": [
+    "Baylor University Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "E",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

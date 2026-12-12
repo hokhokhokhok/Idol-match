@@ -1,0 +1,302 @@
+{
+ "date": "2026-09-01",
+ "generated_at": "2026-12-12T23:51:24+09:00",
+ "window": {
+  "start": "2026-08-30",
+  "end": "2026-09-01"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 8,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 2
+  },
+  "passed_filter": 6,
+  "no_axis": 2,
+  "excluded": 0,
+  "duplicate_of_past": 3,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42679742",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Mangiferin attenuates UV-B-induced premature senescence through suppression of mitochondrial ROS and restoration of mitochondrial dynamics in human dermal fibroblasts and BALB/c mice.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42679742/",
+   "doi": "10.1016/j.bioorg.2026.110454",
+   "pmid": "42679742",
+   "journal": "Bioorganic chemistry",
+   "published": "2026 Oct 15",
+   "authors": [
+    "Ragni Gupta",
+    "Mushtaq Malik A",
+    "Irshad Bhat A",
+    "Farhat Khanday N",
+    "Kaiser Peerzada",
+    "Tasduq Sheikh Abdullah"
+   ],
+   "author_count": 7,
+   "last_author": "Tasduq Sheikh Abdullah",
+   "affiliation": "Experimental Toxicology Lab, Pharmacology Division, CSIR-Indian Institute of Integrative Medicine, Canal Road, Jammu 180001, India; Academy of Scientific and Innovative Research (AcSIR), Ghaziabad 201",
+   "last_affiliation": "Experimental Toxicology Lab, Pharmacology Division, CSIR-Indian Institute of Integrative Medicine, Canal Road, Jammu 180001, India; Academy of Scientific and Innovative Research (AcSIR), Ghaziabad 201",
+   "institutions": [
+    "CSIR-Indian Institute of Integrative Medicine"
+   ],
+   "country": "India",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42675286",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Critical Insights on \"Psychosocial Outcomes and Aesthetic Expectations in Female Patients Undergoing Body Contouring After GLP-1-Induced Weight Loss: A Prospective Pilot Comparative Study with Post-Bariatric Patients\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42675286/",
+   "doi": "10.1007/s00266-026-06242-y",
+   "pmid": "42675286",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Oct",
+   "authors": [
+    "Irfan Aiman",
+    "Imran Junaid"
+   ],
+   "author_count": 2,
+   "last_author": "Imran Junaid",
+   "affiliation": "Karachi Medical and Dental College, Karachi, Pakistan. olxcomputer@gmail.com.",
+   "last_affiliation": "Hayatabad Medical Complex Peshawar, Peshawar, Pakistan.",
+   "institutions": [
+    "Hayatabad Medical Complex Peshawar",
+    "Karachi Medical and Dental College"
+   ],
+   "country": "Pakistan",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [
+    "B"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 16
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42679800",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1 Receptor Agonists and Pediatric Dermatology: An Emerging Clinical Intersection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42679800/",
+   "doi": "10.1111/pde.70353",
+   "pmid": "42679800",
+   "journal": "Pediatric dermatology",
+   "published": "2026",
+   "authors": [
+    "Kumar Seema"
+   ],
+   "author_count": 1,
+   "last_author": "Kumar Seema",
+   "affiliation": "Division of Pediatric Endocrinology, Department of Pediatric and Adolescent Medicine, Mayo Clinic Children's, Rochester, Minnesota, USA.",
+   "last_affiliation": "Division of Pediatric Endocrinology, Department of Pediatric and Adolescent Medicine, Mayo Clinic Children's, Rochester, Minnesota, USA.",
+   "institutions": [
+    "Mayo Clinic Children's"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

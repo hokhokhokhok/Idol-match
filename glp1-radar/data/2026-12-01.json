@@ -1,0 +1,308 @@
+{
+ "date": "2026-12-01",
+ "generated_at": "2026-12-12T23:56:59+09:00",
+ "window": {
+  "start": "2026-11-29",
+  "end": "2026-12-01"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 10,
+  "per_source": {
+   "pubmed": 4,
+   "ctgov": 6
+  },
+  "passed_filter": 4,
+  "no_axis": 6,
+  "excluded": 0,
+  "duplicate_of_past": 1,
+  "final": 3,
+  "ai_summarized": 2
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43119046",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "FHL1 restrains cellular senescence partly by rescuing ENO1-related mitochondrial dysfunction.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43119046/",
+   "doi": "10.1016/j.freeradbiomed.2026.11.048",
+   "pmid": "43119046",
+   "journal": "Free radical biology & medicine",
+   "published": "2026 Dec 01",
+   "authors": [
+    "Zhao He",
+    "Yan Qiuyu",
+    "Yuan Haonan",
+    "Tang Jin",
+    "Zhao Han",
+    "Zhang Yiya"
+   ],
+   "author_count": 14,
+   "last_author": "Zhang Yiya",
+   "affiliation": "Department of Dermatology, Xiangya Hospital, Central South University, Changsha, 410008, China; Department of Dermatology, Traditional Chinese and Western Medicine Hospital of Wuhan, Tongji Medical co",
+   "last_affiliation": "Department of Dermatology, Xiangya Hospital, Central South University, Changsha, 410008, China; Hunan key laboratory of aging biology, Xiangya Hospital, Central South University, Changsha, 410008, Chi",
+   "institutions": [
+    "Xiangya Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43119830",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Prurigo pigmentosa after bariatric surgery: a narrative review and multidisciplinary management algorithm.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43119830/",
+   "doi": "10.1016/j.soard.2026.11.003",
+   "pmid": "43119830",
+   "journal": "Surgery for obesity and related diseases : official journal of the American Society for Bariatric Surgery",
+   "published": "2026 Nov 06",
+   "authors": [
+    "Wang Yun",
+    "Ma Kai"
+   ],
+   "author_count": 2,
+   "last_author": "Ma Kai",
+   "affiliation": "Department of Dermatology, Shanxi Provincial People's Hospital, Taiyuan, China.",
+   "last_affiliation": "Department of Bariatric and Metabolic Surgery, Shanxi Bethune Hospital, Taiyuan, China. Electronic address: makai@sxbqeh.com.cn.",
+   "institutions": [
+    "Shanxi Bethune Hospital",
+    "Shanxi Provincial People's Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 51,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 55
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "비만대사수술 후 색소성 양진(케토 발진): 종설·관리 알고리즘",
+   "abstract_ko": "색소성 양진(나가시마병, '케토 발진')은 비만대사수술 후 점점 더 많이 보고되는 드문 염증성 피부질환이다. 급속 감량에 따른 필연적 케톤증이 주된 원인이며, 주로 소매위절제술을 받은 젊은 여성(70~75%)에서 생긴다. 역학·병인·진단·치료·재발 예방을 정리하고 다학제 관리 알고리즘을 제안했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "급속 감량에 따른 케톤증이 피부 염증(색소성 양진)의 주 원인",
+    "젊은 여성·소매위절제술에서 호발"
+   ],
+   "implication": "'급격 감량' 고유의 피부 반응 사례 — GLP-1 감량과 대비되는 수술 감량 특유 표현형 (케톤체 조건 실험 근거)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "각질형성세포에 β-hydroxybutyrate(1~4 mM)를 처리해 염증 사이토카인(IL-8·CXCL1) 반응 확인, GLP-1RA 병용과 비교",
+   "ai_relevance": 55,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43115415",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Persistent endothelial dysfunction after glycaemic improvement: intervention timing and functional outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115415/",
+   "doi": "10.3389/fendo.2026.2030665",
+   "pmid": "43115415",
+   "journal": "Frontiers in endocrinology",
+   "published": "2026",
+   "authors": [
+    "Gu Yuan-Ye",
+    "Qiao Si-Yu",
+    "Feng Xiao-Teng",
+    "Zhou Duan",
+    "Shen Lin",
+    "Wei Yi-Hong"
+   ],
+   "author_count": 7,
+   "last_author": "Wei Yi-Hong",
+   "affiliation": "Department of Internal Medicine, Longhua Hospital Affiliated to Shanghai University of Traditional Chinese Medicine, Shanghai, China.",
+   "last_affiliation": "Department of Cardiology, Longhua Hospital Affiliated to Shanghai University of Traditional Chinese Medicine, Shanghai, China.",
+   "institutions": [
+    "Longhua Hospital Affiliated to Shanghai University of Traditional Chinese Medici"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "C",
+   "score": 32,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 40,
+    "ai_relevance": 20
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "혈당 개선 후에도 지속되는 혈관내피 기능 장애",
+   "abstract_ko": "혈당이 개선된 뒤에도 남는 내피 기능 장애('대사 기억')의 가역성을 개입 시점과 결과 지표별로 비교한 종설이다. 사람 연구에서 일부 전완·피부 미세혈관 반응과 GLP-1 반응성이 개선됐지만, 혈류매개 확장은 개선이 없다는 연구도 있다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "고혈당 후 내피 기능 장애가 지속('대사 기억')",
+    "피부 미세혈관 반응은 일부 개선"
+   ],
+   "implication": "고혈당 이력이 남긴 세포 기억 — 당 조건 세포 실험에서 이전 고당 노출 이력을 변수로 고려할 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  }
+ ]
+}

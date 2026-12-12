@@ -1,0 +1,320 @@
+{
+ "date": "2026-09-21",
+ "generated_at": "2026-12-12T23:50:13+09:00",
+ "window": {
+  "start": "2026-09-19",
+  "end": "2026-09-21"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 12,
+  "per_source": {
+   "pubmed": 6,
+   "ctgov": 6
+  },
+  "passed_filter": 5,
+  "no_axis": 6,
+  "excluded": 1,
+  "duplicate_of_past": 2,
+  "final": 3,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42767469",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Hair and scalp effects of glucagon-like peptide-1 receptor agonists in practice.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42767469/",
+   "doi": "10.1016/j.clindermatol.2026.09.017",
+   "pmid": "42767469",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Bridges Alina G",
+    "Jackson Tiaranesha"
+   ],
+   "author_count": 2,
+   "last_author": "Jackson Tiaranesha",
+   "affiliation": "Department of Dermatology, Donald and Barbara Zucker School of Medicine at Hofstra/Northwell Health, New Hyde Park, New York, USA. Electronic address: alinagbridges@gmail.com.",
+   "last_affiliation": "Cook County Health Department of Medicine, Division of Dermatology, Chicago, Illinois, USA.",
+   "institutions": [
+    "Chicago",
+    "Donald and Barbara Zucker School of Medicine at Hofstra/Northwell Health"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A",
+    "B",
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "exenatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "review",
+   "axis": "E",
+   "score": 68,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 9,
+    "bonus": 16,
+    "rule_total": 55,
+    "ai_relevance": 88
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA의 모발·두피 영향 임상 종설",
+   "abstract_ko": "GLP-1RA 치료 중 탈모는 주요 임상시험에서 약 3~5%에 나타나며 위약 대비 위험비는 약 3.3이다. 주된 기전은 급속 감량·열량 제한에 따른 휴지기 탈모다. 모낭 주변 진피 백색지방(dWAT)의 GLP-1 수용체를 통한 직접 작용, 호르몬 변화, 영양 부족도 기여한다. 비만대사수술 후 탈모(47~57%)와 비교했고, 단백질 1.2~2.0 g/kg/일, 저용량 경구 미녹시딜 등 관리법을 제시한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA 탈모 3~5%, 위약 대비 위험비 약 3.3",
+    "비만대사수술 후 탈모 47~57%보다 빈도 낮음"
+   ],
+   "implication": "감량 방식별 탈모 빈도 차이와 dWAT GLP-1R 경로 — 두피 소재 기획의 핵심 근거",
+   "comparison": {
+    "intervention": "GLP-1RA",
+    "comparator": "비만대사수술 (문헌 간 비교)",
+    "skin_outcome": "탈모 빈도",
+    "direction": "glp1_better"
+   },
+   "actives": [
+    "minoxidil (low-dose oral)",
+    "protein supplementation"
+   ],
+   "next_experiment": "모유두세포·dWAT 지방세포 공배양에 liraglutide와 영양 제한 배지를 따로·함께 처리해 직접 효과와 감량 효과 분리",
+   "ai_relevance": 88,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42765288",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Layer-Specific Dermal and Subcutaneous Delivery via Modular LNP-Hydrogel-Integrated Threaded Microneedles.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42765288/",
+   "doi": "10.1002/advs.77624",
+   "pmid": "42765288",
+   "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+   "published": "2026 Sep 21",
+   "authors": [
+    "Xie Fangzhou",
+    "Zhang Yixiang",
+    "Ling Shifeng",
+    "Huang Yuxuan",
+    "Wei Yingying",
+    "Xie Yun"
+   ],
+   "author_count": 15,
+   "last_author": "Xie Yun",
+   "affiliation": "Department of Plastic & Reconstructive Surgery, Shanghai Ninth People's Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, People's Republic of China.",
+   "last_affiliation": "Department of Plastic & Reconstructive Surgery, Shanghai Ninth People's Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, People's Republic of China.",
+   "institutions": [
+    "Shanghai Ninth People's Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42764426",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Skin Aging: From Molecular Mechanisms to Therapeutic and Technological Innovations.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42764426/",
+   "doi": "10.1111/jcmm.71357",
+   "pmid": "42764426",
+   "journal": "Journal of cellular and molecular medicine",
+   "published": "2026 Sep",
+   "authors": [
+    "Chen Sanyin",
+    "Yang Yi",
+    "Pan Xiaohua",
+    "Pan Yu",
+    "Cai Sa"
+   ],
+   "author_count": 5,
+   "last_author": "Cai Sa",
+   "affiliation": "Medical School, Shenzhen University, Shenzhen, China.",
+   "last_affiliation": "Medical School, Shenzhen University, Shenzhen, China.",
+   "institutions": [
+    "Shenzhen University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

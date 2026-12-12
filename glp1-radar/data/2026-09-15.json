@@ -1,0 +1,726 @@
+{
+ "date": "2026-09-15",
+ "generated_at": "2026-12-12T23:49:42+09:00",
+ "window": {
+  "start": "2026-09-13",
+  "end": "2026-09-15"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 8,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 19,
+  "per_source": {
+   "pubmed": 16,
+   "ctgov": 3
+  },
+  "passed_filter": 14,
+  "no_axis": 3,
+  "excluded": 2,
+  "duplicate_of_past": 6,
+  "final": 8,
+  "ai_summarized": 3
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42738881",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Age-Associated YBX1 Phosphorylation Regulates the Keratinocyte Senescence-Associated Secretory Phenotype Through Translational Control.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42738881/",
+   "doi": "10.3390/cells15171586",
+   "pmid": "42738881",
+   "journal": "Cells",
+   "published": "2026 Sep 01",
+   "authors": [
+    "Japranata Valdi Ven",
+    "Liu Michelle",
+    "Boncimino Fabiana",
+    "Di Cicco Emery",
+    "Palumbo Sara",
+    "Mandinova Anna"
+   ],
+   "author_count": 9,
+   "last_author": "Mandinova Anna",
+   "affiliation": "Cutaneous Biology Research Center, Massachusetts General Hospital and Harvard Medical School, Boston, MA 02129, USA.",
+   "last_affiliation": "Cutaneous Biology Research Center, Massachusetts General Hospital and Harvard Medical School, Boston, MA 02129, USA.",
+   "institutions": [
+    "Massachusetts General Hospital and Harvard Medical School"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42737625",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Liposomal Helix aspersa Snail Mucus: A Biomacromolecular Platform for Attenuating Chronological Skin Aging Through Modulation of miR-34a-Associated Senescence and Extracellular Matrix Remodeling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42737625/",
+   "doi": "10.3390/ijms27177729",
+   "pmid": "42737625",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Aug 28",
+   "authors": [
+    "Mosalam Esraa M",
+    "Abdel-Bar Hend Mohamed",
+    "AbdElhafez AbdElhafez R",
+    "Ghoneim Mai El-Sayed",
+    "Metwally Ebtehal M",
+    "Elberri Aya Ibrahim"
+   ],
+   "author_count": 7,
+   "last_author": "Elberri Aya Ibrahim",
+   "affiliation": "Biochemistry Department, Faculty of Pharmacy, Menoufia University, Shebin EL-Kom 32511, Menoufia, Egypt.",
+   "last_affiliation": "Genetic Engineering and Molecular Biology Division, Department of Zoology, Faculty of Science, Menoufia University, Shebin El-Kom 32511, Menoufia, Egypt.",
+   "institutions": [
+    "Menoufia University"
+   ],
+   "country": "Egypt",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP1",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42737802",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Pulsed Electromagnetic Field Exposure Attenuates Ultraviolet B-Induced Dermal Collagen Loss in Association with A2A Adenosine Receptor Signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42737802/",
+   "doi": "10.3390/ijms27177904",
+   "pmid": "42737802",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Sep 04",
+   "authors": [
+    "Byun Kyung-A",
+    "Lee Jae Ik",
+    "Oh Seyeon",
+    "Kim So Eun",
+    "Seo Suk Bae",
+    "Byun Kyunghee"
+   ],
+   "author_count": 7,
+   "last_author": "Byun Kyunghee",
+   "affiliation": "Department of Anatomy & Cell Biology, College of Medicine, Gachon University, Incheon 21936, Republic of Korea.",
+   "last_affiliation": "Department of Anatomy & Cell Biology, College of Medicine, Gachon University, Incheon 21936, Republic of Korea.",
+   "institutions": [
+    "Gachon University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP3",
+     "MMP9",
+     "collagen I",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42741157",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Glucagon-like peptide-1 receptor agonists and tirzepatide are associated with reduced mortality, cardiovascular, and psychiatric risks in patients with hidradenitis suppurativa and type 2 diabetes and/or obesity: a retrospective cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42741157/",
+   "doi": "10.3389/fmed.2026.1909537",
+   "pmid": "42741157",
+   "journal": "Frontiers in medicine",
+   "published": "2026",
+   "authors": [
+    "Brouer Inga C",
+    "Zani Aida",
+    "Olbrich Henning",
+    "Ludwig Ralf J",
+    "Thaçi Diamant"
+   ],
+   "author_count": 5,
+   "last_author": "Thaçi Diamant",
+   "affiliation": "Institute for Inflammation Medicine, University of Lübeck, Lübeck, Germany.",
+   "last_affiliation": "Institute for Inflammation Medicine, University of Lübeck, Lübeck, Germany.",
+   "institutions": [
+    "Institute for Inflammation Medicine"
+   ],
+   "country": "Germany",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 25
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "HS 환자에서 GLP-1RA·티르제파타이드 사용과 사망·심혈관 위험 감소",
+   "abstract_ko": "TriNetX 미국 데이터로 2형 당뇨 또는 비만을 동반한 화농성 한선염(HS) 환자를 분석한 후향 코호트 연구다. GLP-1RA·티르제파타이드를 1년 이상 쓴 환자(8,564명)와 다른 대사 약물 사용자를 성향점수로 짝지어 2년간 추적했다. 전체 사망(HR 0.24)과 주요 심혈관 사건(HR 0.61), 뇌졸중·심부전, 우울증(HR 0.78) 등 정신과 결과의 위험이 낮았다.",
+   "conditions": {
+    "model": "HS + 당뇨/비만 성인 (성향점수 매칭)",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "2년 추적",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "전체 사망 HR 0.24, MACE HR 0.61",
+    "우울증 등 정신과 결과 위험 감소"
+   ],
+   "implication": "염증성 피부질환의 전신 결과 연구 — 피부 구조 노화와는 관련 약함",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42735799",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Anaphylaxis to tirzepatide confirmed by positive skin prick testing.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42735799/",
+   "doi": "10.1016/j.anai.2026.09.727",
+   "pmid": "42735799",
+   "journal": "Annals of allergy, asthma & immunology : official publication of the American College of Allergy, Asthma, & Immunology",
+   "published": "2026 Sep 14",
+   "authors": [
+    "Steele Caitlin",
+    "Crisp Howard"
+   ],
+   "author_count": 2,
+   "last_author": "Crisp Howard",
+   "affiliation": "North Texas Allergy and Asthma Associates, Dallas, Texas.",
+   "last_affiliation": "North Texas Allergy and Asthma Associates, Dallas, Texas. Electronic address: howard.crisp@texasallergyonline.com.",
+   "institutions": [
+    "North Texas Allergy and Asthma Associates"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 10,
+    "rule_total": 72,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "피부단자검사로 확인한 티르제파타이드 아나필락시스",
+   "abstract_ko": "초록 없음. 제목상 티르제파타이드에 의한 아나필락시스를 피부단자검사로 확인한 증례 보고다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "티르제파타이드 아나필락시스 증례"
+   ],
+   "implication": "관련 낮음 (약물 과민반응)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42737609",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Zinc-Senescence Axis in Skin Aging and Wound Healing: A Narrative Review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42737609/",
+   "doi": "10.3390/ijms27177713",
+   "pmid": "42737609",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Aug 28",
+   "authors": [
+    "Mutig Kerim",
+    "Singh Prim B",
+    "Azhibek Dulat",
+    "Lebedeva Svetlana"
+   ],
+   "author_count": 4,
+   "last_author": "Lebedeva Svetlana",
+   "affiliation": "Department of Biosciences, School of Medicine, Nazarbayev University, Astana 010000, Kazakhstan.",
+   "last_affiliation": "Department of Pharmacology, Institute of Pharmacy Named After A.P. Nelyubin, Sechenov First Moscow State Medical University, 119991 Moscow, Russia.",
+   "institutions": [
+    "Institute of Pharmacy Named After A.P. Nelyubin",
+    "Nazarbayev University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42737774",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Polyphenols as Multi-Target Regulators of Oxidative Stress, Mitochondrial Function, and Cell Survival Signaling in Skin Diseases.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42737774/",
+   "doi": "10.3390/ijms27177877",
+   "pmid": "42737774",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Sep 03",
+   "authors": [
+    "Cho Moon-Kyun",
+    "Choi Min Hyuk",
+    "Kim Ki Dam",
+    "Park Sukh Que",
+    "Lee Sang-Han",
+    "Lee Yoon-Jin"
+   ],
+   "author_count": 7,
+   "last_author": "Lee Yoon-Jin",
+   "affiliation": "Division of Molecular Cancer Research, Soonchunhyang Medical Research Institute, Soonchunhyang University, Cheonan 31511, Republic of Korea.",
+   "last_affiliation": "Division of Molecular Cancer Research, Soonchunhyang Medical Research Institute, Soonchunhyang University, Cheonan 31511, Republic of Korea.",
+   "institutions": [
+    "Soonchunhyang Medical Research Institute"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 3,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "AMPK"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42739555",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Solid Organ Transplantation and Body Contouring Surgery: A Case Series and Single-Center Experience.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42739555/",
+   "doi": "10.3390/jcm15176549",
+   "pmid": "42739555",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Aug 25",
+   "authors": [
+    "Tratnig-Frankl Philipp",
+    "Wiland Andrea",
+    "Freystätter Christian",
+    "Placheta-Györi Eva",
+    "Radtke Christine"
+   ],
+   "author_count": 5,
+   "last_author": "Radtke Christine",
+   "affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Vienna General Hospital, Medical University of Vienna, 1090 Vienna, Austria.",
+   "last_affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Vienna General Hospital, Medical University of Vienna, 1090 Vienna, Austria.",
+   "institutions": [
+    "Vienna General Hospital"
+   ],
+   "country": "Austria",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 41,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 10
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "장기이식 환자의 바디 컨투어링 수술 증례",
+   "abstract_ko": "고형 장기이식 후 바디 컨투어링 수술을 받은 환자를 단일 기관에서 후향 분석했다. 422명 중 조건에 맞는 4명에서 Clavien-Dindo I~II등급 합병증이 4건 있었다. 면역억제 환자에서도 바디 컨투어링이 비교적 안전하지만 다학제 환자 선별이 필요하다고 결론지었다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "4명 중 3명에서 경미한 합병증 4건",
+    "면역억제 환자도 선별 시 시행 가능"
+   ],
+   "implication": "관련 낮음 (수술 안전성)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  }
+ ]
+}

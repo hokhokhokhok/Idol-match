@@ -202,7 +202,9 @@
     var b = it.score_breakdown || {};
     var sb = node.querySelector(".scorebar");
     var track = el("div", "track"); var fill = el("div", "fill"); fill.style.width = Math.min(100, it.score) + "%"; track.appendChild(fill); sb.appendChild(track);
-    sb.appendChild(document.createTextNode("축 " + (b.axis || 0) + " + 모델 " + (b.model || 0) + " + 마커 " + (b.marker || 0) + " + 근거 " + (b.evidence || 0) + " (" + (EVIDENCE_LABEL[it.evidence] || it.evidence) + ") + 신규성 " + (b.novelty || 0) + (b.bonus ? " + 핵심질문 가산 " + b.bonus : "") + " = " + it.score));
+    sb.appendChild(document.createTextNode("축 " + (b.axis || 0) + " + 모델 " + (b.model || 0) + " + 마커 " + (b.marker || 0) + " + 근거 " + (b.evidence || 0) + " (" + (EVIDENCE_LABEL[it.evidence] || it.evidence) + ") + 신규성 " + (b.novelty || 0) + (b.bonus ? " + 가산 " + b.bonus : "") +
+      (b.ai_relevance != null ? " = 규칙 " + b.rule_total + " → AI 관련도 " + b.ai_relevance + " 반영 후 " + it.score : " = " + it.score) +
+      (it.ai_gated ? " (AI가 관련 낮다고 판단해 Top 5에서 제외)" : "")));
 
     var dl = node.querySelector(".cond dl");
     var cond = it.conditions || {};
@@ -239,7 +241,10 @@
 
     var msgs = [];
     if (state.days.some(function (d) { return d.sample; })) msgs.push("샘플(데모) 데이터입니다. 실제 수집 결과가 아닙니다.");
-    if (state.days.length && !latest.ai_enabled) msgs.push("최근 브리핑은 AI 요약 없이 규칙 기반 점수만 계산됐습니다.");
+    var coreItems = state.items.filter(function (i) { return !i.reference_only; });
+    var noAi = coreItems.filter(function (i) { return i.basis !== "abstract_only"; }).length;
+    if (coreItems.length && noAi === coreItems.length) msgs.push("이 기간 항목은 AI 요약 없이 규칙 기반 점수만 계산됐습니다.");
+    else if (noAi) msgs.push("핵심 항목 " + coreItems.length + "건 중 " + noAi + "건은 아직 AI 요약이 없습니다 (규칙 기반 점수).");
     var per = s.per_source || {};
     Object.keys(per).forEach(function (k) { if (String(per[k]).indexOf("error") === 0) msgs.push((SOURCE_LABEL[k] || k) + " 수집 실패 (" + per[k] + ")"); });
     $("banner").hidden = !msgs.length;
@@ -431,7 +436,8 @@
   var INDUSTRY_RE = /\b(inc|ltd|llc|gmbh|corp|corporation|company|co\.|s\.a\.|s\.p\.a|ag)\b|l'or[ée]al|galderma|amorepacific|shiseido|beiersdorf|unilever|est[ée]e lauder|procter|novo nordisk|eli lilly|lilly and|merz|allergan|abbvie|sinclair|evolus|croma|teoxane|nestl[ée]|haleon|kenvue|johnson|innovation|r&d/i;
   function groupItems() {
     var ax = $("gAxis").value, inclRef = $("gRef").checked;
-    return state.items.filter(function (i) { return visible(i) && (inclRef || !i.reference_only) && (!ax || i.axis === ax); });
+    // 기본: 일반 피부노화(참고용)와 AI가 관련 낮다고 판단한 항목은 빼고 집계
+    return state.items.filter(function (i) { return visible(i) && (inclRef || (!i.reference_only && !i.ai_gated)) && (!ax || i.axis === ax); });
   }
   function groupBy(items, keyFn) {
     var map = {};
@@ -465,7 +471,8 @@
         top.appendChild(wb);
       }
       top.appendChild(el("div", "rank-name", g.name));
-      var bar = el("div", "rank-bar"); var sp = el("span"); sp.style.width = Math.max(4, g.items.length / max * 100) + "%"; bar.appendChild(sp); top.appendChild(bar);
+      var bar = el("div", "rank-bar"); var sp = el("span"); sp.style.width = Math.max(4, g.items.length / max * 100) + "%"; bar.appendChild(sp);
+      if (max > 1) top.appendChild(bar); else top.appendChild(el("div", "rank-bar rank-bar-off"));
       top.appendChild(el("div", "rank-n", g.items.length + "건"));
       row.appendChild(top);
       var axes = {}; g.items.forEach(function (i) { axes[i.axis] = (axes[i.axis] || 0) + 1; });

@@ -1,0 +1,226 @@
+{
+ "date": "2026-11-28",
+ "generated_at": "2026-12-12T23:56:44+09:00",
+ "window": {
+  "start": "2026-11-26",
+  "end": "2026-11-28"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 22,
+  "per_source": {
+   "pubmed": 18,
+   "ctgov": 4
+  },
+  "passed_filter": 16,
+  "no_axis": 4,
+  "excluded": 2,
+  "duplicate_of_past": 14,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43104727",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Spatially Organized Core-Shell Microcapsules Harness Epidermal-Dermal Coupling for Anti-Photoaging Therapy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43104727/",
+   "doi": "10.1002/smll.76848",
+   "pmid": "43104727",
+   "journal": "Small (Weinheim an der Bergstrasse, Germany)",
+   "published": "2026 Nov 27",
+   "authors": [
+    "Xiong Yiling",
+    "Cao Hua",
+    "Li Zhibo",
+    "Li Shiyi",
+    "Li Ya",
+    "He Jing"
+   ],
+   "author_count": 7,
+   "last_author": "He Jing",
+   "affiliation": "National Engineering Research Center for Biomaterials, College of Biomedical Engineering, Sichuan University, Chengdu, People's Republic of China.",
+   "last_affiliation": "National Engineering Research Center for Biomaterials, College of Biomedical Engineering, Sichuan University, Chengdu, People's Republic of China.",
+   "institutions": [
+    "Sichuan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 10,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "collagen synthesis",
+     "mTOR"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43105964",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Beyond Anti-aging: A Resilience-Centered Framework for Skin Longevity and the Emerging Role of Topical Adaptogens.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43105964/",
+   "doi": "10.7759/cureus.118744",
+   "pmid": "43105964",
+   "journal": "Cureus",
+   "published": "2026 Oct",
+   "authors": [
+    "Blyumin-Karasik Marianna",
+    "Colon Jessica"
+   ],
+   "author_count": 2,
+   "last_author": "Colon Jessica",
+   "affiliation": "Medical School, Nova Southeastern University Dr. Kiran C. Patel College of Allopathic Medicine, Davie, USA.",
+   "last_affiliation": "Dermatology, Precision Skin and Body Institute, Fort Lauderdale, USA.",
+   "institutions": [
+    "Precision Skin and Body Institute",
+    "Nova Southeastern University Dr. Kiran C. Patel College of Allopathic Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

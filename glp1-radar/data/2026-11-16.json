@@ -1,0 +1,473 @@
+{
+ "date": "2026-11-16",
+ "generated_at": "2026-12-12T23:55:21+09:00",
+ "window": {
+  "start": "2026-11-14",
+  "end": "2026-11-16"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 18,
+  "per_source": {
+   "pubmed": 14,
+   "ctgov": 4
+  },
+  "passed_filter": 9,
+  "no_axis": 6,
+  "excluded": 3,
+  "duplicate_of_past": 4,
+  "final": 5,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43036407",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Metabolic boosting via mitochondrial transfer for enhanced cell-based wound healing therapy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43036407/",
+   "doi": "10.1177/20417314261492514",
+   "pmid": "43036407",
+   "journal": "Journal of tissue engineering",
+   "published": "2026",
+   "authors": [
+    "Lee Seung Hyun",
+    "Park Hyun Su",
+    "Ko Ga Ryang",
+    "Song Yoonji",
+    "Hyun Jiyu",
+    "Lee Jung Seung"
+   ],
+   "author_count": 7,
+   "last_author": "Lee Jung Seung",
+   "affiliation": "Department of Intelligent Precision Healthcare Convergence, Sungkyunkwan University (SKKU), Suwon, Republic of Korea.",
+   "last_affiliation": "Department of Intelligent Precision Healthcare Convergence, Sungkyunkwan University (SKKU), Suwon, Republic of Korea.",
+   "institutions": [
+    "Sungkyunkwan University (SKKU)"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43036720",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Skin secretion of Andrias davidianus aqueous extract delays skin aging by suppressing the MAPK pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43036720/",
+   "doi": "10.1016/j.gendis.2026.102255",
+   "pmid": "43036720",
+   "journal": "Genes & diseases",
+   "published": "2027 Mar",
+   "authors": [
+    "Zhou Runqi",
+    "Yang Jing",
+    "Chen Liuting",
+    "Peng Siyu",
+    "Feng Xing",
+    "Song Jinlin"
+   ],
+   "author_count": 7,
+   "last_author": "Song Jinlin",
+   "affiliation": "The Affiliated Stomatological Hospital of Chongqing Medical University, Chongqing 401147, China.",
+   "last_affiliation": "The Affiliated Stomatological Hospital of Chongqing Medical University, Chongqing 401147, China.",
+   "institutions": [
+    "The Affiliated Stomatological Hospital of Chongqing Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43038781",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Top-down strategy for discovering bioavailable and bioactive natural compounds targeting aging and obesity: A human-to-cellular investigation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43038781/",
+   "doi": "10.1016/j.foodchem.2026.151530",
+   "pmid": "43038781",
+   "journal": "Food chemistry",
+   "published": "2026 Dec 30",
+   "authors": [
+    "Sánchez-Marzo Noelia",
+    "Bonet-García Raúl",
+    "Echeberria María Losada-",
+    "Olivares-Vicente Mariló",
+    "Ruiz-Torres Verónica",
+    "Barrajón-Catalán Enrique"
+   ],
+   "author_count": 16,
+   "last_author": "Barrajón-Catalán Enrique",
+   "affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain.",
+   "last_affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain; Alicante Institute for Health and Biomedical Research (ISABIAL-FISABIO Foundation)",
+   "institutions": [
+    "Instituto de Investigación en Biotecnología y Salud (IDIBE)"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "rct",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43036749",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Skin Longevity Medicine: A Hierarchical Framework for Personalized Skin Health and Aging Intervention.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43036749/",
+   "doi": "10.7759/cureus.117987",
+   "pmid": "43036749",
+   "journal": "Cureus",
+   "published": "2026 Oct",
+   "authors": [
+    "Zhao Liangsen",
+    "Liao Yong"
+   ],
+   "author_count": 2,
+   "last_author": "Liao Yong",
+   "affiliation": "Department of Medicine, Bloomage Biotechnology Corporation Limited, Beijing, CHN.",
+   "last_affiliation": "Department of Medicine, Bloomage Biotechnology Corporation Limited, Beijing, CHN.",
+   "institutions": [
+    "Bloomage Biotechnology Corporation Limited"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43038446",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Impact of Glucagon-Like Peptide-1 Receptor Agonist Use on Clinical Outcomes After Spinal Surgery: A Systematic Review and Meta-Analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43038446/",
+   "doi": "10.1177/21925682261509580",
+   "pmid": "43038446",
+   "journal": "Global spine journal",
+   "published": "2026 Nov 16",
+   "authors": [
+    "Xu Xunpei",
+    "Zhang Xuanrui",
+    "Cai Zhuyun",
+    "Yang Yue",
+    "Lin Tao",
+    "Meng Yichen"
+   ],
+   "author_count": 7,
+   "last_author": "Meng Yichen",
+   "affiliation": "Department of Orthopedics, Second Affiliated Hospital of Naval Medical University, Shanghai, People's Republic of China.",
+   "last_affiliation": "Department of Orthopedics, Second Affiliated Hospital of Naval Medical University, Shanghai, People's Republic of China.",
+   "institutions": [
+    "Second Affiliated Hospital of Naval Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 30,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 10
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "척추 수술과 GLP-1RA: 메타분석",
+   "abstract_ko": "척추 수술 환자 435,085명(후향 코호트 36편)을 메타분석했다. GLP-1RA 사용은 6개월 이후 가관절증과 재수술 위험 감소, 일부 감염·상처 합병증 감소와 관련됐지만, 저혈당과 인접 분절 질환 위험은 높았다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "가관절증·재수술 위험 감소",
+    "일부 상처 합병증 감소"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  }
+ ]
+}

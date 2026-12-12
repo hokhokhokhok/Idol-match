@@ -1,0 +1,472 @@
+{
+ "date": "2026-10-07",
+ "generated_at": "2026-12-12T23:51:37+09:00",
+ "window": {
+  "start": "2026-10-05",
+  "end": "2026-10-07"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 5,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 29,
+  "per_source": {
+   "pubmed": 10,
+   "ctgov": 19
+  },
+  "passed_filter": 11,
+  "no_axis": 16,
+  "excluded": 2,
+  "duplicate_of_past": 6,
+  "final": 5,
+  "ai_summarized": 3
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42842067",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1R expression and dermatological diseases: a mendelian randomization and real-world study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42842067/",
+   "doi": "10.1007/s12020-026-04808-z",
+   "pmid": "42842067",
+   "journal": "Endocrine",
+   "published": "2026 Oct 07",
+   "authors": [
+    "Duan Xiangling",
+    "Liu Wenhui",
+    "Ma Junlong",
+    "Sun Bao"
+   ],
+   "author_count": 4,
+   "last_author": "Sun Bao",
+   "affiliation": "Department of Pharmacy, The Second Xiangya Hospital, Central South University, No. 139, People's Middle Street, Changsha, 410011, China.",
+   "last_affiliation": "Department of Pharmacy, The Second Xiangya Hospital, Central South University, No. 139, People's Middle Street, Changsha, 410011, China. scy_csu2016@csu.edu.cn.",
+   "institutions": [
+    "The Second Xiangya Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 63,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 9,
+    "bonus": 4,
+    "rule_total": 73,
+    "ai_relevance": 48
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1R 발현과 피부질환: 멘델 무작위화·실사용 분석",
+   "abstract_ko": "GLP-1 수용체(GLP-1R) 발현의 유전 변이(cis-eQTL)를 도구 변수로 써서 피부질환과의 인과 관련성을 이표본 멘델 무작위화로 분석하고, FAERS 이상사례 자료로 보완했다. GLP-1R 발현이 높을수록 수포성 유사천포창 위험은 낮고(OR 0.47), 건선(OR 1.19)과 두드러기(OR 1.41) 위험은 높았다. B세포 HLA-DR이 매개 인자로 제시됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1R 발현↑ → 수포성 유사천포창 위험↓ (OR 0.47)",
+    "건선 OR 1.19, 두드러기 OR 1.41"
+   ],
+   "implication": "피부 GLP-1R 경로의 감량 무관 직접 효과에 대한 유전학적 근거 — 다만 구조 노화 지표는 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 48,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42840803",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Lipid matrix composition-tuned nanoparticles for enhanced topical retinol delivery and anti-photoaging efficacy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42840803/",
+   "doi": "10.1016/j.ijpx.2026.100668",
+   "pmid": "42840803",
+   "journal": "International journal of pharmaceutics: X",
+   "published": "2026 Dec",
+   "authors": [
+    "Shin Hae Kyung",
+    "Lee Eun Yong",
+    "Lee Seunghyeon",
+    "Min Chaelin",
+    "Yi Minyoung",
+    "Roh Young Hoon"
+   ],
+   "author_count": 8,
+   "last_author": "Roh Young Hoon",
+   "affiliation": "Department of Biotechnology, College of Life Science and Biotechnology, Yonsei University, 50 Yonsei-ro, Seodaemun-gu, Seoul 03722, South Korea.",
+   "last_affiliation": "Department of Biotechnology, College of Life Science and Biotechnology, Yonsei University, 50 Yonsei-ro, Seodaemun-gu, Seoul 03722, South Korea.",
+   "institutions": [
+    "Yonsei University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42842562",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "The Role of Endoplasmic Reticulum Stress in Extrinsic Skin Aging and Protective Strategies of Natural Plant Products.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42842562/",
+   "doi": "10.1159/spp/aetag013",
+   "pmid": "42842562",
+   "journal": "Skin pharmacology and physiology",
+   "published": "2026 Oct 07",
+   "authors": [
+    "Liu Ying",
+    "Huang Huiyuan",
+    "Ji Xiaotian",
+    "Li Lei",
+    "Ma Liping",
+    "Zhu Mingfang"
+   ],
+   "author_count": 6,
+   "last_author": "Zhu Mingfang",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 7,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "autophagy",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42842741",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Unified Approach to the Correction of Male Torso Deformities After Massive Weight Loss: A 443-Patient Consecutive Series.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42842741/",
+   "doi": "10.1097/prs.0000000000013493",
+   "pmid": "42842741",
+   "journal": "Plastic and reconstructive surgery",
+   "published": "2026 Oct 06",
+   "authors": [
+    "Diyarbakirlioglu Murat",
+    "Dogan Yunus",
+    "Cinar Fatih"
+   ],
+   "author_count": 3,
+   "last_author": "Cinar Fatih",
+   "affiliation": ". Department of Plastic, Reconstructive and Aesthetic Surgery,Private Clinic of Murat Diyarbakirlioglu, Istanbul, Turkey.",
+   "last_affiliation": ". Department of Plastic, Reconstructive and Aesthetic Surgery,Private Clinic of Fatih Cinar, Istanbul, Turkey.",
+   "institutions": [
+    "Private Clinic of Fatih Cinar",
+    "Private Clinic of Murat Diyarbakirlioglu"
+   ],
+   "country": "Türkiye",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 18
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "대량 감량 남성 몸통 교정: 443명 연속 증례",
+   "abstract_ko": "대량 감량 후 남성 443명에게 후방 바디리프트, 흉부 축소, 복부성형을 결합한 표준 프로토콜을 적용했다. 혈종 3~4%, 장액종 11.7%, 비후성 반흔 0.9%였고 BODY-Q 만족도가 모든 영역에서 개선됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "장액종 11.7%, 비후성 반흔 0.9%",
+    "BODY-Q 전 영역 개선"
+   ],
+   "implication": "수술 기법 연구 — 관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 18,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42843413",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Adverse Oral and Salivary Effects Associated With Glucagon-Like Peptide-1 Receptor Agonists: Clinical Insights.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42843413/",
+   "doi": "10.1111/jop.70191",
+   "pmid": "42843413",
+   "journal": "Journal of oral pathology & medicine : official publication of the International Association of Oral Pathologists and the American Academy of Oral Pathology",
+   "published": "2026 Oct 07",
+   "authors": [
+    "Gilligan Gerardo",
+    "Garola Federico",
+    "Wagner Vivian Petersen",
+    "Martins Manoela Domingues"
+   ],
+   "author_count": 4,
+   "last_author": "Martins Manoela Domingues",
+   "affiliation": "Department of Oral Medicine, Facultad de Odontología, Universidad Nacional de Córdoba, Argentina.",
+   "last_affiliation": "Department of Oral Pathology, School of Dentistry, Universidade Federal Do Rio Grande Do Sul, Porto Alegre, Rio Grande do Sul, Brazil.",
+   "institutions": [
+    "Universidade Federal Do Rio Grande Do Sul",
+    "Universidad Nacional de Córdoba"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 48,
+    "ai_relevance": 15
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "GLP-1RA 관련 구강·침샘 이상반응",
+   "abstract_ko": "GLP-1RA·티르제파타이드의 구강 이상반응을 증례·약물감시·간접 실험 근거로 정리했다. 구강건조, 침 분비 감소, 미각 이상, 작열감이 보고되며, 급속 감량에 따른 얼굴 연부조직 변화도 언급된다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "구강건조·미각 이상 보고",
+    "근거 대부분 간접적"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  }
+ ]
+}

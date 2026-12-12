@@ -1,0 +1,1257 @@
+{
+ "date": "2026-11-26",
+ "generated_at": "2026-12-12T23:56:33+09:00",
+ "window": {
+  "start": "2026-11-24",
+  "end": "2026-11-26"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 14,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 30,
+  "per_source": {
+   "pubmed": 24,
+   "ctgov": 6
+  },
+  "passed_filter": 24,
+  "no_axis": 6,
+  "excluded": 0,
+  "duplicate_of_past": 10,
+  "final": 14,
+  "ai_summarized": 3
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43093684",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Novel Salcaprozate Sodium Deep Eutectic System for Oral Semaglutide Delivery and Enhanced Skin Penetration.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43093684/",
+   "doi": "10.3390/pharmaceutics18111399",
+   "pmid": "43093684",
+   "journal": "Pharmaceutics",
+   "published": "2026 Oct 31",
+   "authors": [
+    "Chen Jiawen",
+    "Chen Keting",
+    "Wang Tiansheng",
+    "Lin Yixin",
+    "Wang Mi",
+    "Zhang Jiaheng"
+   ],
+   "author_count": 6,
+   "last_author": "Zhang Jiaheng",
+   "affiliation": "Sauvage Laboratory for Smart Materials, Harbin Institute of Technology, Shenzhen 518055, China.",
+   "last_affiliation": "Sauvage Laboratory for Smart Materials, Harbin Institute of Technology, Shenzhen 518055, China.",
+   "institutions": [
+    "Harbin Institute of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "animal",
+    "ex_vivo"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "A",
+   "score": 68,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 9,
+    "bonus": 10,
+    "rule_total": 84,
+    "ai_relevance": 45
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "세마글루타이드 경구 전달·피부 침투를 높인 공융용매(BGS)",
+   "abstract_ko": "베타인·글리세롤·SNAC로 만든 공융용매(BGS)가 세마글루타이드 응집을 줄여 입자 크기를 125.9 nm에서 51.7 nm로 낮췄다. Caco-2 투과도는 4.22배 높아졌고, ex vivo 돼지 피부에서 24시간 피부 잔류량이 86.34 μg/cm²로 PBS의 약 4.51배였다. 경구 생체이용률은 1.02%로 기존 경구 세마글루타이드의 14.57배였다.",
+   "conditions": {
+    "model": "Caco-2 + ex vivo 돼지 피부 + 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide in BGS",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": [
+     "Franz cell 피부 투과",
+     "생체이용률"
+    ]
+   },
+   "key_findings": [
+    "ex vivo 돼지 피부 세마글루타이드 잔류 4.51배 증가",
+    "경구 생체이용률 14.57배 향상"
+   ],
+   "implication": "GLP-1 펩타이드를 피부에 머물게 하는 제형 기술 — 국소 GLP-1(유사) 소재 개발 시 참고할 경쟁 기술",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "같은 공융용매로 GLP-1 유사 펩타이드를 ex vivo 사람 피부에 적용해 진피 도달량과 COL1A1 변화 측정",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43090863",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Abdominal Body Contouring After Bariatric, Pharmacological, and Combined Weight Loss: A Narrative Review and Clinical Decision Framework.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43090863/",
+   "doi": "10.3390/jcm15228828",
+   "pmid": "43090863",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Nov 11",
+   "authors": [
+    "Ciccarelli Feliciano",
+    "Moccia Felice",
+    "Vastarella Maria Giovanna",
+    "Vastarella Claudia",
+    "Vastarella Vincenzo",
+    "Pieretti Gorizio"
+   ],
+   "author_count": 8,
+   "last_author": "Pieretti Gorizio",
+   "affiliation": "Plastic Surgery Unit, Villa dei Fiori, Acerra, 80011 Naples, Italy.",
+   "last_affiliation": "Multidisciplinary Department of Medical-Surgical and Dental Specialties, Plastic Surgery Unit, Università degli Studi della Campania \"Luigi Vanvitelli\", 80138 Naples, Italy.",
+   "institutions": [
+    "Università degli Studi della Campania \"Luigi Vanvitelli\"",
+    "Villa dei Fiori"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "review",
+   "axis": "B",
+   "score": 64,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 7,
+    "bonus": 6,
+    "rule_total": 54,
+    "ai_relevance": 80
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "비만대사수술·약물·병용 감량 후 복부 바디 컨투어링: 결정 틀",
+   "abstract_ko": "비만대사수술, 인크레틴 약물, 또는 둘 다로 감량한 환자의 복부 바디 컨투어링을 시기, 영양·혈액 준비, 술식, 인크레틴 관리, 합병증 중심으로 정리했다. 비교 연구는 관찰 연구 위주로 이질적이다. 감량 방식의 독립 효과가 없다는 코호트와, GLP-1RA 노출·급속 감량·병용이 일부 상처 합병증과 관련된다는 코호트가 엇갈린다. 메타분석 2편도 일관되지 않은 제한된 신호만 확인했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "감량 방식별 상처 합병증 결과는 연구마다 엇갈림",
+    "급속 감량·GLP-1 노출·병용이 일부 상처 합병증과 관련"
+   ],
+   "implication": "근거 지도상 '불일치' 상태 — 체중 매칭 설계의 직접 비교 연구가 공백",
+   "comparison": {
+    "intervention": "인크레틴 약물 감량",
+    "comparator": "비만대사수술 감량",
+    "skin_outcome": "복부 성형 후 상처 합병증",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 80,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43093349",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Therapeutic Repositioning of Antidiabetic Drugs in Dermatology: Biguanides, Incretin-Based Therapies, and PPARγ Agonists in Cutaneous Disease Processes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43093349/",
+   "doi": "10.3390/ph19111764",
+   "pmid": "43093349",
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "published": "2026 Nov 06",
+   "authors": [
+    "Erdenekhuu Yalguunsanaa",
+    "Kim Jintae",
+    "Kim Sung Joon"
+   ],
+   "author_count": 3,
+   "last_author": "Kim Sung Joon",
+   "affiliation": "Graduate School of Biomedical Sciences, Seoul National University College of Medicine, Seoul 03080, Republic of Korea.",
+   "last_affiliation": "Graduate School of Biomedical Sciences, Seoul National University College of Medicine, Seoul 03080, Republic of Korea.",
+   "institutions": [
+    "Seoul National University College of Medicine"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 62,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 7,
+    "bonus": 10,
+    "rule_total": 62,
+    "ai_relevance": 62
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "당뇨약의 피부과 재창출: 비구아나이드·인크레틴·PPARγ",
+   "abstract_ko": "메트포르민, 인크레틴 기반 치료(GLP-1RA·DPP-4 억제제), PPARγ 작용제의 피부 관련 전임상·임상 근거를 정리했다. 인크레틴 계열은 당뇨 상처 치유, 혈관신생, 재상피화와 연관되고, DPP-4(CD26) 억제는 진피 섬유화를 억제하는 리모델링과 연결된다. 피부 병리와의 관계를 연결하는 미검증 틀을 제안한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA: 상처 치유·혈관신생·재상피화 근거",
+    "DPP-4(CD26) 억제가 진피 섬유화 억제와 연결"
+   ],
+   "implication": "CD26 양성 섬유아세포(섬유화) 경로와 GLP-1 신호의 관계 — 흉터 이상 신호(비후성 반흔)를 해석할 기전 후보",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "NHDF의 CD26(DPP4) 발현을 영양 제한·liraglutide 조건별로 측정하고 섬유화 마커와 상관 분석",
+   "ai_relevance": 62,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43087256",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Dimethyl α-Ketoglutarate-Loaded Hydrogel Attenuates Chronic UVA-Induced Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43087256/",
+   "doi": "10.3390/gels12111052",
+   "pmid": "43087256",
+   "journal": "Gels (Basel, Switzerland)",
+   "published": "2026 Nov 19",
+   "authors": [
+    "Sun Yuhao",
+    "Wu Shiqi",
+    "Liu Xiaohan",
+    "Xu Wanyu",
+    "Hu Yusang",
+    "Zhang Yixin"
+   ],
+   "author_count": 9,
+   "last_author": "Zhang Yixin",
+   "affiliation": "Department of Plastic and Reconstructive Surgery, Shanghai Ninth People's Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai 200011, China.",
+   "last_affiliation": "Department of Plastic and Reconstructive Surgery, Shanghai Ninth People's Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai 200011, China.",
+   "institutions": [
+    "Shanghai Ninth People's Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "HA",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 20,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "IL-8",
+     "MMP-1",
+     "MMP-3",
+     "MMP3",
+     "NAD+",
+     "hyaluronic acid",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43089111",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Novel Antioxidant Peptide Nacrein-LP20 Derived from the Matrix Protein of Hepu Pearl (Pinctada fucata) Protects Against UVB-Induced Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43089111/",
+   "doi": "10.3390/antiox15111491",
+   "pmid": "43089111",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Nov 17",
+   "authors": [
+    "Li Qiting",
+    "Mo Xiaojian",
+    "Liu Jianbing",
+    "Liang Xinyu",
+    "Zou Dongchen",
+    "Liu Peng"
+   ],
+   "author_count": 9,
+   "last_author": "Liu Peng",
+   "affiliation": "Comprehensive Laboratory of Medical Innovation, School of Basic Medical Science, Guangxi University of Chinese Medicine, Nanning 530200, China.",
+   "last_affiliation": "Comprehensive Laboratory of Medical Innovation, School of Basic Medical Science, Guangxi University of Chinese Medicine, Nanning 530200, China.",
+   "institutions": [
+    "Guangxi University of Chinese Medicine"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-9",
+     "matrix metalloproteinase*",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43088446",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Polycomponent Vitamin-Amino Acid Formula Rejuvenates Aged Human Dermal Fibroblasts and Adipose-Derived Stem Cells by Modulating Senescence and Regenerative Pathways.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43088446/",
+   "doi": "10.3390/cimb48111145",
+   "pmid": "43088446",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Martínez-Gutiérrez Alfredo",
+    "Camí Helena",
+    "Grau-Romero Laia",
+    "Sanchez Laura"
+   ],
+   "author_count": 4,
+   "last_author": "Sanchez Laura",
+   "affiliation": "Biotechnology Unit, Mesoestetic Pharma Group S.L., 08840 Viladecans, Spain.",
+   "last_affiliation": "R+D Department, Mesoestetic Pharma Group S.L., 08840 Viladecans, Spain.",
+   "institutions": [
+    "Mesoestetic Pharma Group S.L"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43096890",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Activation of SIRT6 Using a Hydrolyzed Yeast Protein Extract to Enhance Skin Longevity by Targeting Multiple Hallmarks of Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43096890/",
+   "doi": "10.1159/spp/aetag015",
+   "pmid": "43096890",
+   "journal": "Skin pharmacology and physiology",
+   "published": "2026 Oct 12",
+   "authors": [
+    "Dong Kelly",
+    "Rella Antonella",
+    "Goyarts Earl C",
+    "Trivero Jacqueline",
+    "Pernodet Nadine",
+    "Kala Rishabh"
+   ],
+   "author_count": 6,
+   "last_author": "Kala Rishabh",
+   "affiliation": "The Estée Lauder Companies, Research and Development, Melville, NY, United States.",
+   "last_affiliation": "The Estée Lauder Companies, Research and Development, Melville, NY, United States.",
+   "institutions": [
+    "The Estée Lauder Companies"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "organoid"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 오가노이드·재구성피부",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43089063",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Eriodictyol Modulates Cell-Type-Specific Stress Response Pathways In Vitro and Improves Visible Signs of Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43089063/",
+   "doi": "10.3390/antiox15111444",
+   "pmid": "43089063",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Nov 07",
+   "authors": [
+    "Oswald Taylor",
+    "Shao Zixuan",
+    "Zambrano Daniel",
+    "Freese Jillian M",
+    "Ludes Elizabeth B",
+    "Brideau Nicholas J"
+   ],
+   "author_count": 6,
+   "last_author": "Brideau Nicholas J",
+   "affiliation": "Debut Biotechnology, Inc., 11545 Sorrento Valley Road, Suite 310, San Diego, CA 92121, USA.",
+   "last_affiliation": "Debut Biotechnology, Inc., 11545 Sorrento Valley Road, Suite 310, San Diego, CA 92121, USA.",
+   "institutions": [
+    "Inc"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "autophagy",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43088459",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "First Direct In Vitro Comparison Between Cordycepin (MDRN) and PDRN: Skin-Repair-Related Cellular Responses at Lower Tested Mass Concentrations.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43088459/",
+   "doi": "10.3390/cimb48111158",
+   "pmid": "43088459",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Nov 04",
+   "authors": [
+    "Kim Gyeonghyeon",
+    "Park Byeongho",
+    "Oh Sae Woong",
+    "Kim Yeonsoo",
+    "Lee Seon Bin",
+    "Seo Won-Sang"
+   ],
+   "author_count": 11,
+   "last_author": "Seo Won-Sang",
+   "affiliation": "Molecular Dermatology Laboratory, Department of Integrative Biotechnology, College of Biotechnology and Bioengineering, Sungkyunkwan University, Suwon 16419, Republic of Korea.",
+   "last_affiliation": "Marketing Division, UCL Co., Ltd., Yeongdeungpo, Seoul 07236, Republic of Korea.",
+   "institutions": [
+    "Ltd",
+    "Sungkyunkwan University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 15,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "MMP-1",
+     "autophagy"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43089092",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "H/J-Aggregates Astaxanthin Nanoparticles Alleviate UV-Induced Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43089092/",
+   "doi": "10.3390/antiox15111473",
+   "pmid": "43089092",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Nov 13",
+   "authors": [
+    "Qu Wenhui",
+    "Sun Yuting",
+    "Liang Yien",
+    "Chen Yuqing",
+    "Xie Shiying",
+    "Zhao Yingyuan"
+   ],
+   "author_count": 9,
+   "last_author": "Zhao Yingyuan",
+   "affiliation": "College of Biological Engineering, Henan University of Technology, Zhengzhou 450001, China.",
+   "last_affiliation": "College of Food Science and Engineering, Henan University of Technology, Zhengzhou 450001, China.",
+   "institutions": [
+    "Henan University of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43089030",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Lichen-Derived Polysaccharide from Cladina rangiferina Alleviates UVB-Induced Skin Photoaging: Potential Role of the NRF2-Mediated Antioxidant Response.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43089030/",
+   "doi": "10.3390/antiox15111412",
+   "pmid": "43089030",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Liu Boxuan",
+    "Yu Xijin",
+    "Qi Rou",
+    "Bi Hongtao",
+    "Zhao Min",
+    "Ni Weihua"
+   ],
+   "author_count": 8,
+   "last_author": "Ni Weihua",
+   "affiliation": "Department of Immunology, College of Basic Medical Sciences, Jilin University, 126 Xinmin Street, Changchun 130021, China.",
+   "last_affiliation": "Department of Immunology, College of Basic Medical Sciences, Jilin University, 126 Xinmin Street, Changchun 130021, China.",
+   "institutions": [
+    "Jilin University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SA-β-gal",
+     "p21",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43088512",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Rhamnose Acetamide Attenuates Glycation-Associated Skin Yellowness and Preserves Collagen-Positive Area in a Human Skin Explant Model.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43088512/",
+   "doi": "10.3390/cimb48111211",
+   "pmid": "43088512",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Nov 13",
+   "authors": [
+    "Kim Daehyun",
+    "Chun Hyeyeon",
+    "Park Jiwon",
+    "Ok Yechan",
+    "Shin Jae Young",
+    "Kang Nae-Gyu"
+   ],
+   "author_count": 9,
+   "last_author": "Kang Nae-Gyu",
+   "affiliation": "LG Household and Health Care R&D Center, Seoul 07795, Republic of Korea.",
+   "last_affiliation": "LG Household and Health Care R&D Center, Seoul 07795, Republic of Korea.",
+   "institutions": [
+    "LG Household and Health Care R&D Center"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "ex_vivo",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, ex vivo 피부조직",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43091400",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Transethosomes Loaded with Morin Semicarbazone and Fucoxanthin Attenuate Solar-Simulated Radiation-Induced Skin Damage in a Phenion® Full-Thickness Model.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43091400/",
+   "doi": "10.3390/medsci14070762",
+   "pmid": "43091400",
+   "journal": "Medical sciences (Basel, Switzerland)",
+   "published": "2026 Nov 09",
+   "authors": [
+    "García-Gil Sara",
+    "Rodríguez-Luna Azahara",
+    "Ávila-Román Javier",
+    "Montero Paula",
+    "González-Rodríguez María Luisa",
+    "Talero Elena"
+   ],
+   "author_count": 11,
+   "last_author": "Talero Elena",
+   "affiliation": "Department of Pharmacology, Faculty of Pharmacy, Universidad de Sevilla, 41012 Seville, Spain.",
+   "last_affiliation": "Department of Pharmacology, Faculty of Pharmacy, Universidad de Sevilla, 41012 Seville, Spain.",
+   "institutions": [
+    "Universidad de Sevilla"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "organoid"
+   ],
+   "marker_groups": [
+    "COL",
+    "HA",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 19,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "오가노이드·재구성피부",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "IL-6",
+     "MMP-1",
+     "MMP-9",
+     "hyaluronic acid"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43093307",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Combating Skin Photoaging with Natural Products: Molecular Mechanisms, Nanodelivery Strategies, and Clinical Translation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43093307/",
+   "doi": "10.3390/ph19111722",
+   "pmid": "43093307",
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "published": "2026 Oct 31",
+   "authors": [
+    "Li Jishan",
+    "Li Silu",
+    "Wen Jiahui",
+    "Fu Junjie",
+    "Yao Jingyue",
+    "Liu Xuqiang"
+   ],
+   "author_count": 10,
+   "last_author": "Liu Xuqiang",
+   "affiliation": "College of Marine Sciences, Fujian Agriculture and Forestry University, Fuzhou 350002, China.",
+   "last_affiliation": "National R&D Center for Edible Fungus Processing Technology, Henan University, Kaifeng 475004, China.",
+   "institutions": [
+    "Henan University",
+    "Fujian Agriculture and Forestry University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SASP",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

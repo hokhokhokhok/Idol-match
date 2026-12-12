@@ -1,0 +1,376 @@
+{
+ "date": "2026-08-20",
+ "generated_at": "2026-12-12T23:50:17+09:00",
+ "window": {
+  "start": "2026-08-18",
+  "end": "2026-08-20"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 4,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 22,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 15
+  },
+  "passed_filter": 7,
+  "no_axis": 15,
+  "excluded": 0,
+  "duplicate_of_past": 3,
+  "final": 4,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42619511",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Steatocystoma multiplex occurring during a strict diet: report of a case treated with Er:YAG laser.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42619511/",
+   "doi": "10.1080/14764172.2026.2718063",
+   "pmid": "42619511",
+   "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+   "published": "2026 Dec",
+   "authors": [
+    "Yıldız Kadir Atacan",
+    "Serdaroğlu Server"
+   ],
+   "author_count": 2,
+   "last_author": "Serdaroğlu Server",
+   "affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
+   "last_affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
+   "institutions": [
+    "İstanbul University-Cerrahpaşa"
+   ],
+   "country": "Türkiye",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42620155",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "preprint",
+   "title": "Coupling fibroblast mechanotransduction signaling to tissue growth in a multiscale model of skin expansion.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42620155/",
+   "doi": "10.64898/2026.07.31.742141",
+   "pmid": "42620155",
+   "journal": "bioRxiv : the preprint server for biology",
+   "published": "2026 Aug 03",
+   "authors": [
+    "Nunez-Alvarez Laura",
+    "Ledwon Joanna K",
+    "Rai Parul",
+    "Reisner Kathryn",
+    "Han Tianhong",
+    "Buganza Tepole Adrian"
+   ],
+   "author_count": 8,
+   "last_author": "Buganza Tepole Adrian",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 10,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL6",
+     "MMP1",
+     "collagen I"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42620743",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Glucagon-like peptide-1-based therapies and the intersection of metabolic and skin disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42620743/",
+   "doi": "10.1016/j.jdcr.2026.07.008",
+   "pmid": "42620743",
+   "journal": "JAAD case reports",
+   "published": "2026 Sep",
+   "authors": [
+    "Ormaza-Vera Ana",
+    "Enos Clinton W"
+   ],
+   "author_count": 2,
+   "last_author": "Enos Clinton W",
+   "affiliation": "Department of Dermatology, Eastern Virginia Medical School, Macon & Joan Brock Virginia Health Sciences at Old Dominion University, Norfolk, Virginia.",
+   "last_affiliation": "Department of Dermatology, Eastern Virginia Medical School, Macon & Joan Brock Virginia Health Sciences at Old Dominion University, Norfolk, Virginia.",
+   "institutions": [
+    "Macon & Joan Brock Virginia Health Sciences at Old Dominion University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42621629",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "GLP-1 Receptor Agonists and Alopecia: A Systematic Review and Meta-Analysis of Incidence, Risk, Subtypes, and Mechanisms.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42621629/",
+   "doi": "10.1159/000553070",
+   "pmid": "42621629",
+   "journal": "Skin appendage disorders",
+   "published": "2026 Jun 30",
+   "authors": [
+    "Viquez Burboa Gerardo Uriel",
+    "Flores Guillén Miguel Ángel Rafael",
+    "Duardo González Vania Sofia"
+   ],
+   "author_count": 3,
+   "last_author": "Duardo González Vania Sofia",
+   "affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
+   "last_affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
+   "institutions": [
+    "Hospital General Regional No. 2"
+   ],
+   "country": "Mexico",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "E",
+   "score": 41,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

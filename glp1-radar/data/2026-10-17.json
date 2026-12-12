@@ -1,0 +1,149 @@
+{
+ "date": "2026-10-17",
+ "generated_at": "2026-12-12T23:52:29+09:00",
+ "window": {
+  "start": "2026-10-15",
+  "end": "2026-10-17"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 17,
+  "per_source": {
+   "pubmed": 9,
+   "ctgov": 8
+  },
+  "passed_filter": 8,
+  "no_axis": 8,
+  "excluded": 1,
+  "duplicate_of_past": 7,
+  "final": 1,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42889677",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Combination of Technologies in Body Contouring: Evidence Mapping and a Decision-Making Algorithm.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42889677/",
+   "doi": "10.7759/cureus.116270",
+   "pmid": "42889677",
+   "journal": "Cureus",
+   "published": "2026 Sep",
+   "authors": [
+    "Reichmann Losso Igo",
+    "Sousa Oliveira Luiz Augusto",
+    "Araújo Gomes Camila",
+    "Cabette Filho Nélio Nunes",
+    "da Costa Sacksida Valladão Victor",
+    "Abreu Collado Joel"
+   ],
+   "author_count": 8,
+   "last_author": "Abreu Collado Joel",
+   "affiliation": "Plastic Surgery, Hospital Niterói D'Or, Serviço de Pós-Graduação em Cirurgia Plástica Prof. Ronaldo Pontes, Niterói, BRA.",
+   "last_affiliation": "Plastic Surgery, Hospital Niterói D'Or, Serviço de Pós-Graduação em Cirurgia Plástica Prof. Ronaldo Pontes, Niterói, BRA.",
+   "institutions": [
+    "Hospital Niterói D'Or"
+   ],
+   "country": "Brazil",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 46,
+    "ai_relevance": 42
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "바디 컨투어링 기술 병용: 근거 지도와 결정 알고리즘",
+   "abstract_ko": "지방흡입, 에너지 기반 장비, 약물 보조, 근육 자극을 병용하는 근거를 조직 표적별로 정리했다. GLP-1RA로 감량한 환자는 피부 잉여와 상대적으로 큰 제지방 소실을 보이는 별도 집단으로, 절제가 기본이고 근육 표적 치료의 근거가 생긴다고 제안했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1 감량자를 별도 시술 집단으로 분류",
+    "근육 표적 장비 병용 근거"
+   ],
+   "implication": "GLP-1 감량 피부를 독립 세그먼트로 보는 시술 업계 시각 — 시장 포지셔닝 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 42,
+   "basis": "abstract_only"
+  }
+ ]
+}

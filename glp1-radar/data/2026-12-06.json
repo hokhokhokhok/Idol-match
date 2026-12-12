@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-06",
+ "generated_at": "2026-12-12T23:57:25+09:00",
+ "window": {
+  "start": "2026-12-04",
+  "end": "2026-12-06"
+ },
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 10,
+  "per_source": {
+   "pubmed": 5,
+   "ctgov": 5
+  },
+  "passed_filter": 4,
+  "no_axis": 5,
+  "excluded": 1,
+  "duplicate_of_past": 1,
+  "final": 3,
+  "ai_summarized": 1
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43143400",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Antioxidant and anti-skin aging effects of gelatins from different sources: Evidence from in vitro and in vivo studies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43143400/",
+   "doi": "10.1016/j.foodres.2026.121244",
+   "pmid": "43143400",
+   "journal": "Food research international (Ottawa, Ont.)",
+   "published": "2027 Jan 01",
+   "authors": [
+    "Peng Chun-Yan",
+    "Li Xin",
+    "Hu Zi-Zi",
+    "Hu Ming-Ming",
+    "Shao Yan-Hong",
+    "Tu Zong-Cai"
+   ],
+   "author_count": 8,
+   "last_author": "Tu Zong-Cai",
+   "affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China.",
+   "last_affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China; State Key Laboratory of Food Science and Resources, Nanchang Un",
+   "institutions": [
+    "Jiangxi Normal University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL3A1",
+     "MMP-1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43143488",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Recombinant type III collagen attenuates UVA-induced photoaging-associated cellular responses in human dermal fibroblasts with involvement of NRF2, MAPK/AP-1 and TGF-β/Smad signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43143488/",
+   "doi": "10.1007/s11626-026-01268-7",
+   "pmid": "43143488",
+   "journal": "In vitro cellular & developmental biology. Animal",
+   "published": "2026 Dec 05",
+   "authors": [
+    "Liu Fei",
+    "Wang Qian",
+    "Liu Hui",
+    "Wang Tiange",
+    "Li Guodong",
+    "Yang Suzhen"
+   ],
+   "author_count": 8,
+   "last_author": "Yang Suzhen",
+   "affiliation": "Shandong Freda Biotech Co., Ltd, Jinan, 250101, Shandong, China.",
+   "last_affiliation": "Shandong Freda Biotech Co., Ltd, Jinan, 250101, Shandong, China. Suzhen_Y_Freda@163.com.",
+   "institutions": [
+    "Ltd"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-3",
+     "matrix metalloproteinase*",
+     "type I collagen"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43144255",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Poly-L-Lactic Acid in Aesthetic Dermatology: Injection Techniques, Clinical Protocols, Skin Quality Outcomes, and Risk Management.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43144255/",
+   "doi": "10.7759/cureus.119189",
+   "pmid": "43144255",
+   "journal": "Cureus",
+   "published": "2026 Nov",
+   "authors": [
+    "Bou Farah Elie",
+    "El Hajj Alexandre",
+    "El Hamoui Reine",
+    "Harouny Thea",
+    "Ammar Aya",
+    "Berjawi Ahmad"
+   ],
+   "author_count": 12,
+   "last_author": "Berjawi Ahmad",
+   "affiliation": "Dermatology, University of Balamand, Beirut, LBN.",
+   "last_affiliation": "Dermatology, Clémenceau Medical Center, Beirut, LBN.",
+   "institutions": [
+    "Clémenceau Medical Center",
+    "University of Balamand"
+   ],
+   "country": "Lebanon",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "HA"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "F",
+   "score": 44,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 0,
+    "marker": 10,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 41,
+    "ai_relevance": 48
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "미용 피부과에서 PLLA: 주입법·프로토콜·피부 질·위험 관리",
+   "abstract_ko": "PLLA는 HIV 관련 얼굴 지방위축 교정에서 출발한 생분해성 콜라겐 바이오스티뮬레이터다. 미세입자가 통제된 이물 반응을 일으켜 대식세포 분극, TGF-β1/Smad 섬유아세포 활성화, 점진적 1형 콜라겐 생성을 유도한다. 재구성 용량을 늘리고, 고르게 현탁하고, 진피하에 분산 주입하면 구진·결절이 줄어든다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "PLLA 기전: 대식세포 분극 → TGF-β1/Smad → 1형 콜라겐 생성",
+    "희석·분산 주입으로 결절 감소"
+   ],
+   "implication": "'지방위축 교정' 기원의 소재 — GLP-1 얼굴 지방 소실의 표준 비교 대상(벤치마크)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "poly-L-lactic acid"
+   ],
+   "next_experiment": "대식세포 conditioned medium(PLLA 자극)을 영양 제한 NHDF에 처리해 COL1A1 유도를 후보 소재와 비교",
+   "ai_relevance": 48,
+   "basis": "abstract_only"
+  }
+ ]
+}

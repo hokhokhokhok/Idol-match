@@ -1,0 +1,311 @@
+{
+ "date": "2026-09-11",
+ "generated_at": "2026-12-12T23:52:15+09:00",
+ "window": {
+  "start": "2026-09-09",
+  "end": "2026-09-11"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 3,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 17,
+  "per_source": {
+   "pubmed": 7,
+   "ctgov": 10
+  },
+  "passed_filter": 6,
+  "no_axis": 9,
+  "excluded": 2,
+  "duplicate_of_past": 3,
+  "final": 3,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:42726124",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Chitosan-based hydrogel, along with citrus-derived extracellular vesicles and clove extract: advanced skin wound dressing.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42726124/",
+   "doi": "10.1007/s00449-026-03421-8",
+   "pmid": "42726124",
+   "journal": "Bioprocess and biosystems engineering",
+   "published": "2026 Nov",
+   "authors": [
+    "Nemati Meysam",
+    "Mohamadali Marjan",
+    "Shemshad Sevda",
+    "Atyabi Seyed Mohammad",
+    "Sharifi Fereshteh",
+    "Irani Shiva"
+   ],
+   "author_count": 8,
+   "last_author": "Irani Shiva",
+   "affiliation": "Department of Biology, SR.C., Islamic Azad University, Tehran, Iran.",
+   "last_affiliation": "Department of Biology, SR.C., Islamic Azad University, Tehran, Iran. S.irani@srbiau.ac.ir.",
+   "institutions": [
+    "Islamic Azad University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1",
+     "COL3A1",
+     "MMP9"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42723546",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The Secretome Derived From Human Umbilical Cord Mesenchymal Stem Cells Improves Skin Photoaging by Enhancing Mitophagy to Inhibit the cGAS-STING Pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42723546/",
+   "doi": "10.1111/acel.70701",
+   "pmid": "42723546",
+   "journal": "Aging cell",
+   "published": "2026 Sep",
+   "authors": [
+    "Tang Tingting",
+    "Lin Meifen",
+    "Yang Jingjing",
+    "Yang Xinyu",
+    "Xu Xunhong",
+    "Wang Xueer"
+   ],
+   "author_count": 14,
+   "last_author": "Wang Xueer",
+   "affiliation": "Department of Histology and Embryology, School of Basic Medical Sciences, Southern Medical University, Guangzhou, China.",
+   "last_affiliation": "Department of Histology and Embryology, School of Basic Medical Sciences, Southern Medical University, Guangzhou, China.",
+   "institutions": [
+    "Southern Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6",
+     "IL-8",
+     "autophagy",
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:42727867",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Where the future lies: Glucagon-like peptide-1 receptor agonists as therapeutics for dermatologic comorbidities.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42727867/",
+   "doi": "10.1016/j.clindermatol.2026.09.003",
+   "pmid": "42727867",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "DeCoster Mikaela",
+    "Narla Shanthi"
+   ],
+   "author_count": 2,
+   "last_author": "Narla Shanthi",
+   "affiliation": "Department of Dermatology, Medical College of Wisconsin, Milwaukee, Wisconsin, USA.",
+   "last_affiliation": "Department of Dermatology, Medical College of Wisconsin, Milwaukee, Wisconsin, USA. Electronic address: snarla@mcw.edu.",
+   "institutions": [
+    "Medical College of Wisconsin"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "abstract_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide, tirzepatide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}
