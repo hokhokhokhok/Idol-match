@@ -61,6 +61,10 @@ jobs:
           (cd ipsi-2027 && python -m pytest -q tests)
           python ipsi-2027/web/build_web.py www/ipsi/full
           python ipsi-2027/web/html/build_html.py www/ipsi/index.html
+      # GLP-1 × 뷰티 리서치 레이더: 정적 대시보드 + data/*.json → /Idol-match/glp1-radar/web/
+      - run: |
+          mkdir -p www/glp1-radar
+          cp -r glp1-radar/web glp1-radar/data www/glp1-radar/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

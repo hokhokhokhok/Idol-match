@@ -1,0 +1,56 @@
+[
+ {
+  "id": "doi:10.0000/sample.bx.1",
+  "source": "biorxiv",
+  "type": "preprint",
+  "evidence": "preprint",
+  "title": "[SAMPLE] Tirzepatide preserves dermal collagen in a full-thickness skin model under nutrient deprivation",
+  "abstract": "Full-thickness skin models (reconstructed skin) were exposed to nutrient deprivation and treated with tirzepatide. Procollagen I and SIRT1 were preserved, MMP3 reduced.",
+  "url": "https://example.org/sample/biorxiv/1",
+  "doi": "10.0000/sample.bx.1",
+  "published_doi": "",
+  "journal": "biorxiv (cell biology)",
+  "published": "2026-11-29",
+  "authors": [
+   "Sample C"
+  ],
+  "affiliation": "Sample Institute",
+  "version": "1"
+ },
+ {
+  "id": "doi:10.0000/sample.bx.2",
+  "source": "biorxiv",
+  "type": "preprint",
+  "evidence": "preprint",
+  "title": "[SAMPLE] A new CRISPR screen in yeast metabolism",
+  "abstract": "Unrelated preprint about yeast.",
+  "url": "https://example.org/sample/biorxiv/2",
+  "doi": "10.0000/sample.bx.2",
+  "published_doi": "",
+  "journal": "biorxiv (genetics)",
+  "published": "2026-11-29",
+  "authors": [
+   "Sample D"
+  ],
+  "affiliation": "",
+  "version": "1"
+ },
+ {
+  "id": "doi:10.0000/sample.mx.3",
+  "source": "medrxiv",
+  "type": "preprint",
+  "evidence": "preprint",
+  "title": "[SAMPLE] Ex vivo human skin explants from bariatric surgery patients show altered collagen architecture",
+  "abstract": "Skin explants obtained after bariatric surgery and massive weight loss were cultured ex vivo. COL1A1 and elastin were reduced; MMP1 increased compared with controls.",
+  "url": "https://example.org/sample/medrxiv/3",
+  "doi": "10.0000/sample.mx.3",
+  "published_doi": "",
+  "journal": "medrxiv (dermatology)",
+  "published": "2026-11-28",
+  "authors": [
+   "Sample E"
+  ],
+  "affiliation": "",
+  "version": "2"
+ }
+]
