@@ -106,6 +106,9 @@ class Keywords:
                 out[g] = hits
         return out
 
+    def mention_count(self, text: str, group: str) -> int:
+        return sum(len(compile_term(t).findall(text)) for t in self.raw["groups"].get(group, []))
+
     def drugs(self, text: str) -> list[str]:
         found = [d for d, terms in self.raw.get("drugs", {}).items() if any_term(text, terms)]
         if not found and any_term(text, self.raw["groups"].get("glp1", [])):

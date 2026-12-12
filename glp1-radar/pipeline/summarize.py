@@ -18,6 +18,7 @@ OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
         "summary_ko": {"type": "string", "description": "한 줄 한국어 요약, 40자 이내"},
+        "abstract_ko": {"type": "string", "description": "초록 한글 요약 3~5문장: 배경·방법(모델·대상·용량)·주요 결과(수치)·결론"},
         "conditions": {
             "type": "object",
             "properties": {
@@ -42,7 +43,7 @@ OUTPUT_SCHEMA = {
             "type": "array",
             "items": {"type": "string", "enum": ["COL", "MMP", "SIRT1", "SENESCENCE", "ENERGY"]},
         },
-        "study_design": {"type": "string", "enum": ["rct", "observational", "case_report", "pharmacovigilance", "in_vitro", "ex_vivo", "animal", "review", "trial_registration", "other"]},
+        "study_design": {"type": "string", "enum": ["rct", "observational", "case_report", "pharmacovigilance", "in_vitro", "ex_vivo", "animal", "review", "commentary", "trial_registration", "other"]},
         "weight_independent": {"type": "string", "enum": ["yes", "no", "unclear", "not_applicable"], "description": "약물 효과를 감량 효과와 분리했는가 (pair-fed·weight-matched 대조, 감량 없는 세포·조직 처리 등)"},
         "comparison": {
             "type": "object",
@@ -61,7 +62,7 @@ OUTPUT_SCHEMA = {
         "relevance": {"type": "integer", "description": "우리 연구와의 종합 관련도 0~100"},
     },
     "required": [
-        "summary_ko", "conditions", "key_findings", "implication", "axis",
+        "summary_ko", "abstract_ko", "conditions", "key_findings", "implication", "axis",
         "model_category", "marker_groups", "study_design", "weight_independent", "comparison",
         "actives", "next_experiment", "novelty", "relevance",
     ],
@@ -83,6 +84,7 @@ def build_system_prompt(settings: dict, kw) -> str:
 ## 작성 규칙
 - 근거는 제공된 초록과 메타데이터뿐이다. 초록에 없는 수치·조건은 지어내지 말고 "{NONE}"이라고 쓴다.
 - summary_ko: 무엇을 했고 무엇을 찾았는지 한국어 한 줄, 40자 이내.
+- abstract_ko: 초록을 한국어로 3~5문장 요약한다. 배경 1문장, 방법(모델·대상 수·용량·기간), 주요 결과(방향과 수치), 저자 결론 순서. 초록 문장을 그대로 번역하지 말고 요약한다. 초록이 없으면 제목과 메타데이터로 1문장만 쓰고 "초록 없음"을 밝힌다.
 - conditions: 실험 설계 벤치마크용이다. 세포주, 약물 농도, 처리 기간, 배지(glucose mM / FBS %), 측정 마커를 초록에 나온 그대로 옮긴다. 임상시험이면 model에 대상자, drug_dose에 투약 용량, duration에 기간을 쓴다.
 - key_findings: 핵심 결과 2개. 방향(증가/감소)과 수치가 있으면 포함.
 - implication: 팀의 실험(NHDF 당·혈청 제한, 피부조직 배양, GLP-1RA 처리, COL/MMP/SIRT1/노화 마커)에 어떻게 쓸 수 있는지 한 줄. 관련이 약하면 약하다고 솔직히 쓴다.
@@ -117,6 +119,7 @@ def _user_content(item: dict) -> str:
 
 def _clean(data: dict) -> dict:
     data["summary_ko"] = (data.get("summary_ko") or "").strip()
+    data["abstract_ko"] = (data.get("abstract_ko") or "").strip()
     c = data.get("conditions") or {}
     for k in ("model", "cell_line", "drug_dose", "duration", "media", "weight_loss", "donor"):
         c[k] = (c.get(k) or "").strip() or NONE
@@ -206,6 +209,7 @@ def rule_based_summary(item: dict, kw) -> dict:
     markers = sorted({m for hits in (item.get("marker_groups") or {}).values() for m in hits})
     return {
         "summary_ko": "",
+        "abstract_ko": "",
         "conditions": {
             "model": ", ".join(labels.get(m, m) for m in item.get("models", [])) or NONE,
             "cell_line": NONE,

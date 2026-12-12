@@ -40,7 +40,15 @@ def normalize(study: dict, start: date) -> dict:
     cond = p.get("conditionsModule", {})
     arms = p.get("armsInterventionsModule", {})
     outc = p.get("outcomesModule", {})
-    sponsor = p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "")
+    spm = p.get("sponsorCollaboratorsModule", {})
+    sponsor = spm.get("leadSponsor", {}).get("name", "")
+    sponsor_class = spm.get("leadSponsor", {}).get("class", "")
+    collaborators = [c.get("name", "") for c in spm.get("collaborators", []) if c.get("name")]
+    officials = p.get("contactsLocationsModule", {}).get("overallOfficials", [])
+    pi = next((o.get("name", "") for o in officials if o.get("name")), "")
+    pi_aff = next((o.get("affiliation", "") for o in officials if o.get("affiliation")), "")
+    locs = p.get("contactsLocationsModule", {}).get("locations", [])
+    trial_country = next((l.get("country", "") for l in locs if l.get("country")), "")
     design = p.get("designModule", {})
 
     nct = ident.get("nctId", "")
@@ -76,8 +84,13 @@ def normalize(study: dict, start: date) -> dict:
         "doi": "",
         "journal": f"ClinicalTrials.gov · {status.get('overallStatus', '')} · {', '.join(design.get('phases', []) or [design.get('studyType', '')])}",
         "published": last_update,
-        "authors": [sponsor] if sponsor else [],
-        "affiliation": sponsor,
+        "authors": [x for x in [pi] if x],
+        "last_author": pi,
+        "affiliation": pi_aff or sponsor,
+        "institutions": [x for x in [pi_aff, sponsor] + collaborators if x][:4],
+        "sponsor": sponsor,
+        "sponsor_class": sponsor_class,  # INDUSTRY / OTHER(학계·병원) / NIH ...
+        "country": {"United States": "USA", "Korea, Republic of": "Korea", "United Kingdom": "UK"}.get(trial_country, trial_country),
         "trial_status": "신규" if is_new else "업데이트",
     }
 

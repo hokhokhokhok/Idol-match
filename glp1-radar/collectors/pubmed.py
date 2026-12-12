@@ -7,6 +7,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import date
 
+from .affil import country, institution
 from .http import TIMEOUT, session
 
 log = logging.getLogger(__name__)
@@ -91,13 +92,22 @@ def parse_xml(xml_bytes: bytes) -> list[dict]:
         published = " ".join(_text(pd.find(k)) for k in ("Year", "Month", "Day") if pd is not None and pd.find(k) is not None)
         if not published and pd is not None:
             published = _text(pd.find("MedlineDate"))
-        authors = []
+        authors, affs = [], []
         for au in a.findall("AuthorList/Author"):
-            last, ini = _text(au.find("LastName")), _text(au.find("Initials"))
-            name = f"{last} {ini}".strip() or _text(au.find("CollectiveName"))
+            last, fore, ini = _text(au.find("LastName")), _text(au.find("ForeName")), _text(au.find("Initials"))
+            # 그룹 트래킹용 이름은 이니셜이 아닌 전체 이름 (Kim J 같은 동명이인 충돌 방지)
+            name = f"{last} {fore or ini}".strip() or _text(au.find("CollectiveName"))
             if name:
                 authors.append(name)
-        affil = _text(a.find("AuthorList/Author/AffiliationInfo/Affiliation"))
+                affs.append(_text(au.find("AffiliationInfo/Affiliation")))
+        affil = next((x for x in affs if x), "")
+        # 교신·책임 저자는 보통 마지막 저자
+        last_aff = next((x for x in reversed(affs) if x), "")
+        insts = []
+        for x in [last_aff, affil] + affs:
+            inst = institution(x)
+            if inst and inst not in insts:
+                insts.append(inst)
         pub_types = [_text(p) for p in a.findall("PublicationTypeList/PublicationType")]
         doi = ""
         for aid in art.findall("PubmedData/ArticleIdList/ArticleId"):
@@ -138,8 +148,13 @@ def parse_xml(xml_bytes: bytes) -> list[dict]:
                 "pmid": pmid,
                 "journal": journal,
                 "published": published,
-                "authors": authors[:6],
+                "authors": authors[:5] + (authors[-1:] if len(authors) > 5 else []),
+                "author_count": len(authors),
+                "last_author": authors[-1] if len(authors) > 1 else (authors[0] if authors else ""),
                 "affiliation": affil[:200],
+                "last_affiliation": last_aff[:200],
+                "institutions": insts[:4],
+                "country": country(last_aff) or country(affil),
                 "pub_types": pub_types,
             }
         )

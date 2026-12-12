@@ -21,6 +21,9 @@ def score(item: dict, weights: dict) -> dict:
     if ai.get("model_category") and ai["model_category"] != "none":
         models.add(ai["model_category"])
     model_pts = max((weights["model"].get(m, 0) for m in models), default=0)
+    design = ai.get("study_design") or item.get("study_design")
+    if design in ("review", "commentary"):
+        model_pts = 0  # 리뷰·논평은 직접 실험이 아니므로 모델 점수 없음
 
     groups = set((item.get("marker_groups") or {}).keys())
     groups.update(g for g in ai.get("marker_groups", []) if g in weights["marker"]["groups"])

@@ -9,6 +9,7 @@ import logging
 import time
 from datetime import date
 
+from .affil import country
 from .http import TIMEOUT, session
 
 log = logging.getLogger(__name__)
@@ -65,8 +66,12 @@ def normalize(row: dict, server: str) -> dict:
         "published_doi": published_doi.lower(),
         "journal": f"{server} ({row.get('category', '')})",
         "published": row.get("date", ""),
-        "authors": authors[:6],
+        "authors": authors[:5] + (authors[-1:] if len(authors) > 5 else []),
+        "author_count": len(authors),
+        "last_author": row.get("author_corresponding") or (authors[-1] if authors else ""),
         "affiliation": (row.get("author_corresponding_institution") or "")[:200],
+        "institutions": [(row.get("author_corresponding_institution") or "")[:80]] if row.get("author_corresponding_institution") else [],
+        "country": country(row.get("author_corresponding_institution") or ""),
         "version": version,
     }
 

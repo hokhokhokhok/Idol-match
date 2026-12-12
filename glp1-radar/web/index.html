@@ -23,6 +23,8 @@
         <button type="button" data-period="1" aria-pressed="false">오늘</button>
         <button type="button" data-period="7" aria-pressed="true">7일</button>
         <button type="button" data-period="30" aria-pressed="false">30일</button>
+        <button type="button" data-period="90" aria-pressed="false">90일</button>
+        <button type="button" data-period="180" aria-pressed="false">180일</button>
       </div>
       <select id="dateSelect" aria-label="기준 날짜"></select>
       <button type="button" id="themeBtn" class="icon-btn" aria-label="테마 전환" title="테마 전환"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
@@ -32,6 +34,7 @@
     <button type="button" role="tab" data-view="brief" aria-selected="true">브리핑</button>
     <button type="button" role="tab" data-view="evidence" aria-selected="false">근거 지도</button>
     <button type="button" role="tab" data-view="conditions" aria-selected="false">실험 조건</button>
+    <button type="button" role="tab" data-view="groups" aria-selected="false">연구 그룹</button>
     <button type="button" role="tab" data-view="actives" aria-selected="false">소재 워치</button>
     <button type="button" role="tab" data-view="trends" aria-selected="false">트렌드</button>
     <button type="button" role="tab" data-view="method" aria-selected="false">방법론</button>
@@ -104,6 +107,27 @@
     <div class="table-wrap"><table id="condTable"><thead><tr><th>점수</th><th>연구</th><th>설계</th><th>모델·세포주</th><th>약물·농도</th><th>처리 시간</th><th>배지 (glucose / FBS)</th><th>감량</th><th>측정 마커</th><th>측정법</th><th>공여자</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <!-- 연구 그룹 -->
+  <section class="view" id="view-groups" hidden>
+    <h2>연구 그룹 동향</h2>
+    <p class="hint">책임저자(마지막 저자)와 소속 기관 기준으로 묶었습니다. 기간을 90일·180일로 늘리면 반복해서 내는 그룹이 보입니다. ☆로 관심 그룹을 등록하면 맨 위에 고정됩니다.</p>
+    <div class="filters no-print">
+      <select id="gAxis" aria-label="연구 축"><option value="">축 전체</option></select>
+      <label class="check"><input type="checkbox" id="gRef"> 일반 피부노화(참고용) 포함</label>
+      <input id="gSearch" type="search" placeholder="연구자·기관 검색" aria-label="연구자·기관 검색">
+    </div>
+    <div id="gKpis" class="kpis"></div>
+    <h2 class="small-h">책임저자별</h2>
+    <div id="gPIs" class="rank"></div>
+    <div class="two-col">
+      <div><h2 class="small-h">기관별</h2><div id="gInst" class="rank"></div></div>
+      <div><h2 class="small-h">국가별</h2><div id="gCountry" class="rank"></div></div>
+    </div>
+    <h2 class="small-h">기업·임상 스폰서</h2>
+    <p class="hint">기업 소속 저자의 논문과 기업이 스폰서인 임상시험입니다. 경쟁사·원료사 동향을 볼 때 씁니다.</p>
+    <div id="gIndustry" class="rank"></div>
+  </section>
+
   <!-- 소재 워치 -->
   <section class="view" id="view-actives" hidden>
     <h2>소재 워치</h2>
@@ -116,7 +140,7 @@
   <!-- 트렌드 -->
   <section class="view" id="view-trends" hidden>
     <div class="sec-head">
-      <h2>최근 30일 신규 항목 (축별)</h2>
+      <h2 id="trendTitle">최근 30일 신규 항목 (축별)</h2>
       <div class="sec-actions"><button type="button" id="trendTableBtn" aria-pressed="false">표로 보기</button></div>
     </div>
     <div id="trendLegend" class="legend"></div>
@@ -157,6 +181,7 @@
       </span>
     </div>
     <p class="summary"></p>
+    <p class="abs"></p>
     <a class="title" target="_blank" rel="noopener"></a>
     <div class="src"></div>
     <ul class="findings"></ul>

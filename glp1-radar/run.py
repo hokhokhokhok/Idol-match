@@ -26,8 +26,9 @@ from pipeline import mailer, storage  # noqa: E402
 from pipeline.dedupe import dedupe  # noqa: E402
 from pipeline.filter import tag_and_filter  # noqa: E402
 from pipeline.keywords import Keywords  # noqa: E402
-from pipeline.score import prescore, score  # noqa: E402
-from pipeline.summarize import Summarizer, rule_based_summary  # noqa: E402
+from pipeline.finalize import finalize  # noqa: E402
+from pipeline.score import prescore  # noqa: E402
+from pipeline.summarize import Summarizer  # noqa: E402
 
 log = logging.getLogger("radar")
 
@@ -100,36 +101,7 @@ def run(args) -> dict:
         log.info("AI 요약 %d/%d건", ai_count, len(targets))
 
     # 4. 점수 계산 + 출력 필드 정리
-    out_items = []
-    for it in items:
-        s = score(it, weights)
-        ai = it.get("ai")
-        summary = ai or rule_based_summary(it, kw)
-        it.update(
-            {
-                "axis": s["axis"],
-                "score": s["score"],
-                "score_breakdown": s["breakdown"],
-                "reference_only": s["reference_only"],
-                "ai_gated": s["gated"],
-                "models": s["models"],
-                "marker_groups": s["marker_groups"],
-                "summary_ko": summary["summary_ko"],
-                "conditions": summary["conditions"],
-                "key_findings": summary["key_findings"],
-                "implication": summary["implication"],
-                "study_design": summary["study_design"],
-                "weight_independent": s["weight_independent"],
-                "head_to_head": s["head_to_head"],
-                "comparison": summary["comparison"],
-                "actives": summary["actives"],
-                "next_experiment": summary["next_experiment"],
-                "ai_relevance": ai.get("relevance") if ai else None,
-                "basis": "abstract_only" if ai else "rule_only",
-            }
-        )
-        it.pop("ai", None)
-        out_items.append(storage.public_item(it))
+    out_items = [finalize(it, weights, kw) for it in items]
     out_items.sort(key=lambda i: (-i["score"], i.get("title", "")))
 
     counts = {"paper": 0, "preprint": 0, "trial": 0, "patent": 0, "product": 0}
@@ -174,7 +146,13 @@ def run(args) -> dict:
 def send_mail(day: dict, args) -> None:
     weights, settings = load_json("weights.json"), load_json("settings.json")
     url = os.environ.get("DASHBOARD_URL") or settings.get("dashboard_url", "")
-    subject, txt, html = mailer.render(day, weights, url)
+    data_dir = Path(args.data_dir)
+    recent = []
+    for i in range(1, 7):
+        prev = storage.load_day(data_dir, date.fromisoformat(day["date"]) - timedelta(days=i))
+        if prev:
+            recent.extend(prev.get("items", []))
+    subject, txt, html = mailer.render(day, weights, url, recent)
     if args.mail_preview:
         Path(args.mail_preview).write_text(html, encoding="utf-8")
         log.info("메일 미리보기 저장: %s", args.mail_preview)

@@ -20,14 +20,26 @@ def top_items(day: dict, weights: dict) -> list[dict]:
     return sorted(items, key=lambda i: -i["score"])[: weights["top_n"]]
 
 
-def render(day: dict, weights: dict, dashboard_url: str = "") -> tuple[str, str, str]:
+def render(day: dict, weights: dict, dashboard_url: str = "", recent: list[dict] | None = None) -> tuple[str, str, str]:
     top = top_items(day, weights)
+    # 오늘 기준점 이상이 top_n보다 적으면 최근 7일 상위 항목으로 채운다 ("이번 주 다시 보기")
+    th = weights["briefing_threshold"]
+    seen = {i["id"] for i in top}
+    extra = [i for i in sorted(recent or [], key=lambda x: -x.get("score", 0)) if i["id"] not in seen and i.get("score", 0) >= th][: max(0, weights["top_n"] - len(top))]
     c = day.get("counts", {})
-    subject = f"[GLP-1×뷰티 레이더] {day['date']} Top {len(top)} · 신규 {sum(c.values())}건"
+    subject = f"[GLP-1×뷰티 레이더] {day['date']} Top {len(top)} · 신규 {sum(c.values())}건" + (f" · 이번 주 {len(extra)}건" if extra else "")
     counts = " · ".join(f"{TYPE_LABEL.get(k, k)} {v}" for k, v in c.items() if v)
 
     rows_html, rows_txt = [], []
-    for n, it in enumerate(top, 1):
+    def section(title):
+        rows_html.append(f'<tr><td style="padding:16px 0 4px;font-size:13px;font-weight:700;color:#0d6e57">{html.escape(title)}</td></tr>')
+        rows_txt.append(f"[{title}]")
+    if not top and extra:
+        rows_html.append(f'<tr><td style="padding:12px 0;color:#666">오늘은 {th}점 이상 신규 항목이 없습니다.</td></tr>')
+        rows_txt.append(f"오늘은 {th}점 이상 신규 항목이 없습니다.")
+    for n, it in enumerate(top + extra, 1):
+        if n == len(top) + 1 and extra:
+            section("이번 주 다시 보기")
         summ = it.get("summary_ko") or it.get("title", "")
         imp = it.get("implication") or ""
         flags = " · ".join(x for x in ["직접 비교" if it.get("head_to_head") else "", "체중 독립" if it.get("weight_independent") == "yes" else ""] if x)
@@ -36,6 +48,7 @@ def render(day: dict, weights: dict, dashboard_url: str = "") -> tuple[str, str,
 <div style="font-size:12px;color:#666">{n}. {it['score']}점 · 축 {html.escape(it.get('axis', ''))} · {TYPE_LABEL.get(it['type'], it['type'])} · {html.escape(it.get('journal', ''))}{(' · <b style="color:#0d6e57">' + flags + '</b>') if flags else ''}</div>
 <div style="font-size:15px;font-weight:600;margin:4px 0">{html.escape(summ)}</div>
 <div style="font-size:13px;color:#333">{html.escape(it.get('title', ''))}</div>
+{f'<div style="font-size:13px;color:#222;background:#f3f5f3;border-radius:6px;padding:6px 8px;margin-top:6px;line-height:1.6">{html.escape(it.get("abstract_ko", ""))}</div>' if it.get("abstract_ko") else ''}
 {f'<div style="font-size:13px;color:#0b6b4f;margin-top:4px">→ {html.escape(imp)}</div>' if imp else ''}
 {f'<div style="font-size:13px;color:#333;margin-top:4px">다음 실험: {html.escape(it.get("next_experiment", ""))}</div>' if it.get("next_experiment") else ''}
 <div style="font-size:12px;margin-top:4px"><a href="{html.escape(it['url'])}">원문 보기</a></div>
@@ -43,7 +56,7 @@ def render(day: dict, weights: dict, dashboard_url: str = "") -> tuple[str, str,
         )
         rows_txt.append(f"{n}. [{it['score']}점/{it.get('axis', '')}] {summ}\n   {it.get('title', '')}\n   → {imp}\n   {it['url']}")
 
-    if not top:
+    if not top and not extra:
         rows_html.append(f'<tr><td style="padding:12px 0;color:#666">오늘은 {weights["briefing_threshold"]}점 이상 항목이 없습니다.</td></tr>')
         rows_txt.append(f"오늘은 {weights['briefing_threshold']}점 이상 항목이 없습니다.")
 

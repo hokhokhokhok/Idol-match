@@ -125,6 +125,14 @@ button:hover { border-color: var(--accent); }
 .actions button { min-height: 30px; padding: 2px 8px; font-size: 13px; }
 .star.on { color: var(--star); border-color: var(--star); }
 .summary { font-weight: 650; margin: 8px 0 2px; font-size: 16px; letter-spacing: -0.01em; }
+.abs { margin: 6px 0 6px; font-size: 14px; line-height: 1.65; color: var(--text); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
+.abs::before { content: "초록 요약"; display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.abs:empty { display: none; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rank-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.rank-row.watch { border-color: var(--star); }
+.rank-row .wbtn { min-height: 28px; padding: 0 8px; font-size: 13px; }
+.rank-row .wbtn.on { color: var(--star); border-color: var(--star); }
 .title { display: block; font-size: 13.5px; text-decoration: none; }
 .title:hover { text-decoration: underline; }
 .src { color: var(--muted); font-size: 12px; margin-top: 2px; }
@@ -192,6 +200,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .footer { color: var(--muted); font-size: 12px; margin: 34px 0 40px; border-top: 1px solid var(--line); padding-top: 14px; }
 
 @media (max-width: 720px) {
+  .two-col { grid-template-columns: minmax(0, 1fr); }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .top { position: static; }
   .rank-name { flex-basis: 42%; }

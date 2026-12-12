@@ -208,3 +208,52 @@ def test_build_standalone(tmp_path):
     assert "window.RADAR_DATA=" in html and '"2026-11-30.json"' in html
     # 데이터 안의 </script>가 페이지를 깨지 않는다
     assert html.count("</script>") == 2
+
+
+def test_affiliation_parsing():
+    from collectors.affil import country, institution
+    assert institution("Department of Dermatology, Seoul National University College of Medicine, Seoul, Republic of Korea. a@b.kr") == "Seoul National University College of Medicine"
+    assert country("Department of Dermatology, Seoul National University College of Medicine, Seoul, Republic of Korea.") == "Korea"
+    assert country("Vanderbilt University Medical Center, Nashville, TN, USA.") == "USA"
+    assert institution("Plastic Surgery Unit, Villa dei Fiori, Acerra, 80011 Naples, Italy.") == "Villa dei Fiori"
+
+
+def test_pubmed_full_names_and_last_author():
+    xml = PUBMED_XML.replace(
+        b"<Author><LastName>Kim</LastName><Initials>H</Initials></Author>",
+        b"<Author><LastName>Kim</LastName><ForeName>Hana</ForeName><Initials>H</Initials></Author>"
+        b"<Author><LastName>Lee</LastName><ForeName>Jun-Ho</ForeName><Initials>JH</Initials>"
+        b"<AffiliationInfo><Affiliation>Department of Dermatology, Yonsei University, Seoul, Korea.</Affiliation></AffiliationInfo></Author>",
+    )
+    [it] = pubmed.parse_xml(xml)
+    assert it["authors"] == ["Kim Hana", "Lee Jun-Ho"] and it["last_author"] == "Lee Jun-Ho"
+    assert it["institutions"] == ["Yonsei University"] and it["country"] == "Korea"
+
+
+def test_review_gets_no_model_points():
+    item = {"axes_matched": ["A"], "models": ["cell", "human"], "marker_groups": {}, "evidence": "review", "study_design": "review"}
+    assert score(item, W)["breakdown"]["model"] == 0
+
+
+def test_mail_fills_from_recent_week():
+    from pipeline import mailer
+    day = {"date": "2026-12-12", "counts": {"paper": 1}, "items": [{"id": "x", "score": 40, "type": "paper", "url": "u", "title": "low"}]}
+    recent = [{"id": "r1", "score": 80, "type": "paper", "url": "u1", "title": "good", "summary_ko": "좋은 연구", "abstract_ko": "초록 요약 문장"}]
+    subject, txt, html = mailer.render(day, W, "", recent)
+    assert "이번 주 다시 보기" in html and "초록 요약 문장" in html and "이번 주 1건" in subject
+
+
+def test_annotate_apply(tmp_path):
+    from scripts import annotate, make_demo
+    make_demo.main(["--out", str(tmp_path / "data"), "--days", "1", "--end", "2026-11-30"])
+    day = json.loads((tmp_path / "data/2026-11-30.json").read_text())
+    target = day["items"][0]["id"]
+    ann = {target: {
+        "summary_ko": "요약", "abstract_ko": "한글 초록 요약입니다.", "conditions": {"model": "NHDF", "cell_line": "NHDF", "drug_dose": "x", "duration": "48 h", "media": "", "markers": [], "weight_loss": "", "donor": "", "readouts": []},
+        "key_findings": ["a"], "implication": "b", "axis": "C", "model_category": "cell", "marker_groups": ["COL"], "study_design": "in_vitro",
+        "weight_independent": "not_applicable", "comparison": {"intervention": "", "comparator": "", "skin_outcome": "", "direction": "not_applicable"},
+        "actives": ["NMN"], "next_experiment": "c", "novelty": 9, "relevance": 80}}
+    (tmp_path / "ann.json").write_text(json.dumps(ann, ensure_ascii=False))
+    annotate.main(["apply", "--data-dir", str(tmp_path / "data"), "--annotations", str(tmp_path / "ann.json"), "--label", "test"])
+    it = next(i for i in json.loads((tmp_path / "data/2026-11-30.json").read_text())["items"] if i["id"] == target)
+    assert it["abstract_ko"] == "한글 초록 요약입니다." and it["axis"] == "C" and it["actives"] == ["NMN"] and it["basis"] == "abstract_only"

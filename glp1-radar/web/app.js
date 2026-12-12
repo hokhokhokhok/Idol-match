@@ -24,11 +24,11 @@
 
   // ---------- 저장소 (try/catch: 사생활 보호 모드 등에서도 동작) ----------
   function loadStore() {
-    var empty = { star: {}, hide: {}, memo: {}, read: {}, prefs: {} };
+    var empty = { star: {}, hide: {}, memo: {}, read: {}, watch: {}, prefs: {} };
     try {
       var raw = window.localStorage.getItem(STORE_KEY) || window.localStorage.getItem("glp1radar.v1");
       var s = raw ? JSON.parse(raw) : {};
-      return { star: s.star || {}, hide: s.hide || {}, memo: s.memo || {}, read: s.read || {}, prefs: s.prefs || {} };
+      return { star: s.star || {}, hide: s.hide || {}, memo: s.memo || {}, read: s.read || {}, watch: s.watch || {}, prefs: s.prefs || {} };
     } catch (e) { return empty; }
   }
   var store = loadStore();
@@ -171,13 +171,16 @@
       saveStore(); renderBrief();
     });
 
+    node.querySelector(".abs").textContent = it.abstract_ko || "";
     var summ = node.querySelector(".summary");
     if (store.memo[it.id]) node.querySelector(".cond summary").textContent = "실험 조건 · 점수 근거 · 메모 ✎";
     if (it.summary_ko) summ.textContent = it.summary_ko; else summ.hidden = true;
     var a = node.querySelector(".title");
     a.textContent = it.title; a.href = it.url;
     a.addEventListener("click", function () { markRead(it); node.classList.remove("unread"); });
-    node.querySelector(".src").textContent = [SOURCE_LABEL[it.source] || it.source, it.journal, it.published, (it.authors || []).slice(0, 3).join(", ")].filter(Boolean).join(" · ");
+    var who = it.last_author ? "책임 " + it.last_author : (it.authors || []).slice(0, 2).join(", ");
+    var where = [(it.institutions || [])[0] || it.sponsor, it.country].filter(Boolean).join(", ");
+    node.querySelector(".src").textContent = [SOURCE_LABEL[it.source] || it.source, it.journal, it.published, who, where].filter(Boolean).join(" · ");
 
     var ul = node.querySelector(".findings");
     (it.key_findings || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
@@ -424,6 +427,96 @@
     downloadText("glp1-radar-conditions-" + state.endDate + ".csv", csv(rows), "text/csv;charset=utf-8");
   }
 
+  // ---------- 연구 그룹 ----------
+  var INDUSTRY_RE = /\b(inc|ltd|llc|gmbh|corp|corporation|company|co\.|s\.a\.|s\.p\.a|ag)\b|l'or[ée]al|galderma|amorepacific|shiseido|beiersdorf|unilever|est[ée]e lauder|procter|novo nordisk|eli lilly|lilly and|merz|allergan|abbvie|sinclair|evolus|croma|teoxane|nestl[ée]|haleon|kenvue|johnson|innovation|r&d/i;
+  function groupItems() {
+    var ax = $("gAxis").value, inclRef = $("gRef").checked;
+    return state.items.filter(function (i) { return visible(i) && (inclRef || !i.reference_only) && (!ax || i.axis === ax); });
+  }
+  function groupBy(items, keyFn) {
+    var map = {};
+    items.forEach(function (i) {
+      keyFn(i).forEach(function (k) {
+        if (!k) return;
+        var id = k.toLowerCase().replace(/\s+/g, " ").trim();
+        if (!map[id]) map[id] = { key: id, name: k, items: [] };
+        if (map[id].items.indexOf(i) < 0) map[id].items.push(i);
+      });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+  function groupRows(box, groups, opts) {
+    box.textContent = "";
+    var q = $("gSearch").value.trim().toLowerCase();
+    groups = groups.filter(function (g) { return !q || (g.name + " " + (g.sub || "")).toLowerCase().indexOf(q) >= 0; });
+    groups.sort(function (a, b) {
+      var wa = store.watch[opts.kind + ":" + a.key] ? 1 : 0, wb = store.watch[opts.kind + ":" + b.key] ? 1 : 0;
+      return wb - wa || b.items.length - a.items.length || sumScore(b) - sumScore(a);
+    });
+    if (!groups.length) { box.appendChild(emptyBox(opts.empty)); return; }
+    var max = Math.max.apply(null, groups.map(function (g) { return g.items.length; }));
+    groups.slice(0, opts.limit || 25).forEach(function (g) {
+      var wk = opts.kind + ":" + g.key, watched = !!store.watch[wk];
+      var row = el("div", "rank-row" + (watched ? " watch" : ""));
+      var top = el("div", "rank-top");
+      if (opts.watchable) {
+        var wb = el("button", "wbtn" + (watched ? " on" : ""), watched ? "★" : "☆"); wb.type = "button"; wb.title = "관심 그룹";
+        wb.addEventListener("click", function () { if (store.watch[wk]) delete store.watch[wk]; else store.watch[wk] = { name: g.name, sub: g.sub || "" }; saveStore(); renderGroups(); });
+        top.appendChild(wb);
+      }
+      top.appendChild(el("div", "rank-name", g.name));
+      var bar = el("div", "rank-bar"); var sp = el("span"); sp.style.width = Math.max(4, g.items.length / max * 100) + "%"; bar.appendChild(sp); top.appendChild(bar);
+      top.appendChild(el("div", "rank-n", g.items.length + "건"));
+      row.appendChild(top);
+      var axes = {}; g.items.forEach(function (i) { axes[i.axis] = (axes[i.axis] || 0) + 1; });
+      var dates = g.items.map(function (i) { return i._date; }).sort();
+      var meta = [g.sub, Object.keys(axes).sort().map(function (a) { return a + " " + axes[a]; }).join(" · "), "최근 " + (dates[dates.length - 1] || "").slice(5)].filter(Boolean).join("  |  ");
+      row.appendChild(el("div", "rank-meta", meta));
+      if (opts.refs !== false) {
+        var refs = el("div", "rank-refs");
+        g.items.slice().sort(function (a, b) { return (b._date || "").localeCompare(a._date || ""); }).slice(0, 3).forEach(function (i) {
+          refs.appendChild(link((i._date || "").slice(5) + " " + (i.summary_ko || i.title).slice(0, 48), i.url));
+        });
+        row.appendChild(refs);
+      }
+      box.appendChild(row);
+    });
+  }
+  function sumScore(g) { return g.items.reduce(function (s, i) { return s + i.score; }, 0); }
+  function renderGroups() {
+    var sel = $("gAxis");
+    if (sel.options.length === 1) AXES.forEach(function (a) { if ((meta().axes || {})[a]) { var o = el("option", null, a + " " + axisName(a)); o.value = a; sel.appendChild(o); } });
+    var items = groupItems();
+    var pis = groupBy(items.filter(function (i) { return i.last_author && i.type !== "trial"; }), function (i) { return [i.last_author]; });
+    pis.forEach(function (g) {
+      var inst = {}; g.items.forEach(function (i) { var x = (i.institutions || [])[0]; if (x) inst[x] = (inst[x] || 0) + 1; });
+      var best = Object.keys(inst).sort(function (a, b) { return inst[b] - inst[a]; })[0] || "";
+      var ctry = (g.items.find(function (i) { return i.country; }) || {}).country || "";
+      g.sub = [best, ctry].filter(Boolean).join(", ");
+    });
+    var insts = groupBy(items, function (i) { return (i.institutions || []).slice(0, 2); });
+    insts.forEach(function (g) { g.sub = (g.items.find(function (i) { return i.country; }) || {}).country || ""; });
+    var countries = groupBy(items, function (i) { return [i.country]; });
+    var industry = groupBy(items, function (i) {
+      var out = (i.institutions || []).filter(function (x) { return INDUSTRY_RE.test(x); });
+      if (i.sponsor && (i.sponsor_class === "INDUSTRY" || INDUSTRY_RE.test(i.sponsor))) out.push(i.sponsor);
+      return out;
+    });
+    industry.forEach(function (g) { g.sub = g.items.some(function (i) { return i.type === "trial"; }) ? "임상 스폰서 포함" : "논문 소속"; });
+
+    var k = $("gKpis"); k.textContent = "";
+    var repeat = pis.filter(function (g) { return g.items.length >= 2; }).length;
+    k.appendChild(kpi(String(pis.length), "책임저자", "2건 이상 " + repeat + "명"));
+    k.appendChild(kpi(String(insts.length), "기관", null));
+    k.appendChild(kpi(String(countries.length), "국가", (countries.sort(function (a, b) { return b.items.length - a.items.length; })[0] || {}).name || ""));
+    k.appendChild(kpi(String(industry.length), "기업·스폰서", Object.keys(store.watch).length ? "관심 " + Object.keys(store.watch).length : null));
+
+    groupRows($("gPIs"), pis, { kind: "pi", watchable: true, empty: "이 기간·조건에 해당하는 논문이 없습니다.", limit: 30 });
+    groupRows($("gInst"), insts, { kind: "inst", watchable: true, empty: "기관 정보가 없습니다.", limit: 15, refs: false });
+    groupRows($("gCountry"), countries, { kind: "country", empty: "국가 정보가 없습니다.", limit: 12, refs: false });
+    groupRows($("gIndustry"), industry, { kind: "ind", watchable: true, empty: "이 기간에는 기업 소속 논문·기업 스폰서 임상이 없습니다.", limit: 15 });
+  }
+
   // ---------- 소재 워치 ----------
   function rankList(box, entries, emptyMsg) {
     box.textContent = "";
@@ -461,8 +554,27 @@
 
   // ---------- 트렌드 (축별 누적 막대) ----------
   var trendShowTable = false;
+  function weekly(days) {
+    // 긴 기간은 주(월요일 시작) 단위로 합친다
+    var out = [], map = {};
+    days.forEach(function (d) {
+      var dt = new Date(d.date + "T00:00:00"); var wd = (dt.getDay() + 6) % 7;
+      var monday = new Date(dt.getTime() - wd * 86400000);
+      var key = monday.getFullYear() + "-" + String(monday.getMonth() + 1).padStart(2, "0") + "-" + String(monday.getDate()).padStart(2, "0");
+      if (!map[key]) { map[key] = { date: key, axes: {}, briefing: 0, top_score: 0, week: true }; out.push(map[key]); }
+      var w = map[key];
+      AXES.forEach(function (a) { w.axes[a] = (w.axes[a] || 0) + ((d.axes || {})[a] || 0); });
+      w.briefing += d.briefing || 0; w.top_score = Math.max(w.top_score, d.top_score || 0);
+    });
+    return out;
+  }
   function renderTrends() {
-    var days = state.index.slice(0, 30).slice().reverse();
+    var span = Math.max(30, state.period);
+    var start = state.index.map(function (d) { return d.date; }).indexOf(state.endDate);
+    var raw = state.index.slice(Math.max(0, start), Math.max(0, start) + span).slice().reverse();
+    var isWeekly = span > 45;
+    var days = isWeekly ? weekly(raw) : raw;
+    $("trendTitle").textContent = isWeekly ? "최근 " + span + "일 신규 항목 (축별, 주 단위)" : "최근 30일 신규 항목 (축별)";
     var legend = $("trendLegend"); legend.textContent = "";
     var totals = {};
     AXES.forEach(function (a) { totals[a] = days.reduce(function (s, d) { return s + ((d.axes || {})[a] || 0); }, 0); });
@@ -504,7 +616,7 @@
       });
       var last = idx === days.length - 1;
       if ((idx % labelEvery === 0 && days.length - 1 - idx >= labelEvery / 2 + 1) || last) {
-        var lt = node("text", { x: cx, y: H - 8, "text-anchor": "middle", "class": "axis-t" }); lt.textContent = d.date.slice(5); svg.appendChild(lt);
+        var lt = node("text", { x: cx, y: H - 8, "text-anchor": "middle", "class": "axis-t" }); lt.textContent = (d.week ? "" : "") + d.date.slice(5); svg.appendChild(lt);
       }
       var hit = node("rect", { x: L + slot * idx, y: T, width: slot, height: H - T - B, "class": "hit" });
       hit.addEventListener("mousemove", function (e) { showTip(e, d); });
@@ -517,7 +629,7 @@
     // 표 보기 (색만으로 구분하지 않도록)
     var tw = $("trendTable"); tw.textContent = "";
     var table = el("table"); var thead = el("thead"); var hr = el("tr");
-    ["날짜"].concat(AXES.map(function (a) { return a + " " + axisName(a); })).concat(["합계", th() + "점+"]).forEach(function (h) { hr.appendChild(el("th", null, h)); });
+    [isWeekly ? "주 시작일" : "날짜"].concat(AXES.map(function (a) { return a + " " + axisName(a); })).concat(["합계", th() + "점+"]).forEach(function (h) { hr.appendChild(el("th", null, h)); });
     thead.appendChild(hr); table.appendChild(thead);
     var tbody = el("tbody");
     days.slice().reverse().forEach(function (d) {
@@ -534,14 +646,14 @@
     var total = days.reduce(function (s, d) { return s + AXES.reduce(function (t, a) { return t + ((d.axes || {})[a] || 0); }, 0); }, 0);
     var brief = days.reduce(function (s, d) { return s + (d.briefing || 0); }, 0);
     var topAxis = AXES.slice().sort(function (a, b) { return totals[b] - totals[a]; })[0];
-    tiles.appendChild(kpi(String(total), days.length + "일 신규 합계", "하루 평균 " + (total / days.length).toFixed(1) + "건"));
+    tiles.appendChild(kpi(String(total), raw.length + "회 브리핑 신규 합계", "하루 평균 " + (total / Math.max(1, raw.length)).toFixed(1) + "건"));
     tiles.appendChild(kpi(String(brief), th() + "점 이상 합계", null));
     tiles.appendChild(kpi(topAxis, "가장 활발한 축", axisName(topAxis) + " " + totals[topAxis] + "건", axisColor(topAxis)));
     tiles.appendChild(kpi(String(Math.max.apply(null, days.map(function (d) { return d.top_score || 0; }))), "최고 점수", null));
   }
   function showTip(e, d) {
     var tip = $("tooltip"); tip.textContent = "";
-    tip.appendChild(el("div", "tt-h", d.date));
+    tip.appendChild(el("div", "tt-h", d.week ? d.date + " 주" : d.date));
     var sum = 0;
     AXES.slice().reverse().forEach(function (a) {
       var n = (d.axes || {})[a] || 0; if (!n) return; sum += n;
@@ -599,7 +711,7 @@
     $("fbStat").textContent = "별표 " + Object.keys(store.star).length + " · 숨김 " + Object.keys(store.hide).length + " · 메모 " + Object.keys(store.memo).length + " · 읽음 " + Object.keys(store.read).length;
   }
   function exportFeedback() {
-    var payload = { exported_at: new Date().toISOString(), starred: store.star, hidden: store.hide, memos: store.memo };
+    var payload = { exported_at: new Date().toISOString(), starred: store.star, hidden: store.hide, memos: store.memo, watched_groups: store.watch };
     downloadText("glp1-radar-feedback-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(payload, null, 1), "application/json");
   }
 
@@ -608,7 +720,7 @@
     document.querySelectorAll("#views button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.view === state.view); });
     document.querySelectorAll(".view").forEach(function (s) { s.hidden = s.id !== "view-" + state.view; });
     if (!state.days.length) return;
-    ({ brief: renderBrief, evidence: renderEvidence, conditions: renderConditions, actives: renderActives, trends: renderTrends, method: renderMethod })[state.view]();
+    ({ brief: renderBrief, evidence: renderEvidence, conditions: renderConditions, groups: renderGroups, actives: renderActives, trends: renderTrends, method: renderMethod })[state.view]();
   }
   function saveHash() {
     try { history.replaceState(null, "", "#" + [state.view, state.endDate, state.period].join("/")); } catch (e) { /* noop */ }
@@ -646,6 +758,8 @@
     ["fType", "fModel", "fDrug", "fMarker", "fDesign", "fSort", "fH2H", "fWI", "fUnread", "fHidden"].forEach(function (id) { $(id).addEventListener("change", renderList); });
     $("fSearch").addEventListener("input", renderList);
     $("cModel").addEventListener("change", renderConditions);
+    ["gAxis", "gRef"].forEach(function (id) { $(id).addEventListener("change", renderGroups); });
+    $("gSearch").addEventListener("input", renderGroups);
     $("cSearch").addEventListener("input", renderConditions);
     $("csvBtn").addEventListener("click", exportListCSV);
     $("condCsvBtn").addEventListener("click", exportCondCSV);
@@ -678,7 +792,7 @@
       if (h[0] && $("view-" + h[0])) state.view = h[0];
       state.endDate = state.index.some(function (d) { return d.date === h[1]; }) ? h[1] : state.index[0].date;
       var p = Number(h[2]) || store.prefs.period || 7;
-      state.period = [1, 7, 30].indexOf(p) >= 0 ? p : 7;
+      state.period = [1, 7, 30, 90, 180].indexOf(p) >= 0 ? p : 7;
       sel.value = state.endDate;
       return loadPeriod();
     }).catch(function (e) {
