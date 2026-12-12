@@ -36,7 +36,7 @@ python run_all.py --skip-fetch --focus   # 수집 없이 다시 계산하고 오
 | EU CosIng 내보내기 (csv/xlsx) | INCI name · CAS No · Function · Restriction (위쪽 안내문 줄은 자동으로 건너뜀) |
 | `notified_ingredients.csv` (식약처 기능성 고시 원료) | 성분명 · INCI · 효능 · 고시함량 — **수작업 초안이 들어 있으니 최신 고시와 대조하세요** |
 
-성분사전이 없으면 내장 목록 `seed_ingredients.csv`(561종)를 씁니다. 미백·주름 활성 성분, 식물 추출물·오일(학명 검색), 펩타이드, 비타민 유도체, 폴리페놀·트리테르펜, 아미노산, 세라마이드, 두피·탈모, 장수 관련(NMN·NR·우로리틴 A 등), 자외선 차단제, 보존제·향료 알레르겐, 대조군용 제형 성분이 들어 있습니다. seed의 CosIng 기능·사용제한 값은 예시라서, CosIng 파일을 넣으면 그 값으로 덮어씁니다.
+성분사전이 없으면 내장 목록 `seed_ingredients.csv`(561종 = 기본 522 + 오토파지 추가 39, `origin` 열로 구분)를 씁니다. 여기에 0단계 화장품 단일 성분 라이브러리 중 기존 성분과 이름·CAS·동의어가 겹치지 않는 약 2,600종이 `origin=library`로 더해집니다. 라이브러리 성분은 시간을 줄이려고 오토파지 3축 + 미백·항노화만 수집하며(`02_fetch_pubmed.py --full-library`면 전체 효능), 기본 선별기(`index.html`)에는 나오지 않고 오토파지 화면에서만 보입니다. 미백·주름 활성 성분, 식물 추출물·오일(학명 검색), 펩타이드, 비타민 유도체, 폴리페놀·트리테르펜, 아미노산, 세라마이드, 두피·탈모, 장수 관련(NMN·NR·우로리틴 A 등), 자외선 차단제, 보존제·향료 알레르겐, 대조군용 제형 성분이 들어 있습니다. seed의 CosIng 기능·사용제한 값은 예시라서, CosIng 파일을 넣으면 그 값으로 덮어씁니다.
 
 **성분사전 데이터는 사내 연구용입니다.** 이 저장소는 공개 저장소이므로 `data/raw/`의 원본, DB, 결과 파일, `config.yaml`(API 키)은 `.gitignore`로 커밋에서 빠집니다.
 
@@ -44,6 +44,7 @@ python run_all.py --skip-fetch --focus   # 수집 없이 다시 계산하고 오
 
 | 단계 | 파일 | 하는 일 |
 |---|---|---|
+| 0 | `src/00_fetch_library.py` | 화장품 단일 성분 라이브러리를 PubChem에서 받습니다: EU 화장품 성분 인벤토리(EUCOSMETICS, CosIng의 전신, CC-BY 4.0)와 미국 CIR 안전성 평가 성분 중 구조가 정해진 화합물. 단일 유기 저분자(분자식에 C·H, 혼합물 아님, 분자량 60~1500)이면서 검색 가능한 이름인 것만 남겨 `data/raw/library_eucosmetics.csv`로 저장합니다(한 번만, `--refresh`로 갱신). |
 | 1 | `src/01_build_master.py` | 성분사전 + CosIng + 고시 원료를 정규화 INCI → CAS 순으로 병합해 `ingredients` 테이블을 만듭니다. PubChem에서 CAS(없으면 INCI)로 동의어를 최대 10개 가져옵니다. 제품명·코드형 동의어는 걸러 냅니다(예: “Whitening serum”, “UNII-…”). 추출물은 학명·일반명으로 검색합니다(`Glycyrrhiza Glabra (Licorice) Root Extract` → `Glycyrrhiza glabra`, `licorice`). `data/exclude.txt`의 일반어 성분(water, alcohol, parfum, CI 색소 등)은 검색에서 뺍니다. |
 | 2 | `src/02_fetch_pubmed.py` | 성분 × 효능마다 `(성분명[tiab] OR 동의어[tiab]…) AND (core 키워드…) AND (피부 필터)`로 ESearch를 돌립니다. 건수와 PMID 최대 200개(usehistory=y)를 받고, 처음 보는 PMID만 EFetch(XML)로 받아 연도·PublicationType·MeSH·제목·초록을 저장합니다. 성분명+피부필터 결과가 0건인 성분은 효능별 검색을 생략합니다. |
 | 2b | `src/05_focus_discovery.py` | 오토파지 3축 검색식만으로(성분명 없이) 피부·멜라노사이트 논문을 축별 최대 4,000편 받아 MeSH 화학물질 목록을 셉니다. 단백질·효소·실험 시약·항암제를 거르고, DB에 없는 물질을 `data/focus_candidates.csv`와 화면 05 탭에 보여 줍니다. |

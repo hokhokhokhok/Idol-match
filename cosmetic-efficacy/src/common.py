@@ -178,6 +178,10 @@ def connect() -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
+    try:  # seed(기본 목록) / autophagy(오토파지 추가) / library(화장품 단일 성분 라이브러리)
+        con.execute("ALTER TABLE ingredients ADD COLUMN origin TEXT DEFAULT 'seed'")
+    except sqlite3.OperationalError:
+        pass
     return con
 
 

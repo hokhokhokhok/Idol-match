@@ -80,7 +80,7 @@ def main():
     extra = ["--pilot"] if "--pilot" in args else []
     t0 = time.time()
     try:
-        stages = ["01_build_master.py", "02_fetch_pubmed.py", "05_focus_discovery.py", "03_score.py", "04_export_json.py"]
+        stages = ["00_fetch_library.py", "01_build_master.py", "02_fetch_pubmed.py", "05_focus_discovery.py", "03_score.py", "04_export_json.py"]
         if "--skip-fetch" in args:
             stages = ["03_score.py", "04_export_json.py"]
         for s in stages:

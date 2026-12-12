@@ -25,6 +25,7 @@ from common import (DATA, PILOT_EFFECTS, Progress, RateLimiter, connect, fmt_dur
                     load_config, load_focus, load_keywords, ncbi_rate, pilot_ingredient_ids, with_backoff)
 
 RETMAX = 200
+LIBRARY_EFFECTS = ("미백", "항노화")
 MAX_NAMES = 11  # INCI + 동의어 10
 SKIN_FILTER = ('(skin OR keratinocyte* OR fibroblast* OR epidermis OR dermis OR cosmetic* '
                'OR topical OR scalp OR "hair follicle")')
@@ -197,7 +198,8 @@ def main():
     if is_pilot():
         effects = [e for e in PILOT_EFFECTS if e in kw] + list(focus)
         ids = set(pilot_ingredient_ids(con))
-    rows = con.execute("SELECT id, inci FROM ingredients WHERE excluded=0 ORDER BY is_notified DESC, priority DESC, id").fetchall()
+    rows = con.execute("SELECT id, inci, origin FROM ingredients WHERE excluded=0 "
+                       "ORDER BY is_notified DESC, priority DESC, id").fetchall()
     if ids is not None:
         rows = [r for r in rows if r["id"] in ids]
     syn = {}
@@ -207,23 +209,29 @@ def main():
 
     # 할 일 계산
     plan = []
+    ndone = 0
     for r in rows:
         block = ingredient_block([r["inci"]] + syn.get(r["id"], []))
         if not block:
             continue
         todo = []
-        for e in effects:
+        # 라이브러리 성분(2,600여 종)은 시간 절약을 위해 중점 축 + 미백·항노화만 (--full-library 면 전부)
+        effs = effects if r["origin"] != "library" or "--full-library" in sys.argv else \
+            [e for e in effects if e in focus or e in LIBRARY_EFFECTS]
+        for e in effs:
             flt = FOCUS_FILTER if e in focus else SKIN_FILTER
             q = f"{block} AND {effect_query(kw[e])} AND {flt}"
             if existing.get((r["id"], e)) != q:
                 todo.append((e, q))
+            else:
+                ndone += 1
         plan.append((r, block, todo))
 
-    total = len(plan) * len(effects)
+    total = sum(len(t) for _, _, t in plan) + ndone
     remaining = sum(len(t) for _, _, t in plan)
     done = total - remaining
     rate = ncbi_rate(cfg)
-    print(f"  - 성분 {len(plan):,}개 × 효능 {len(effects)}개 = {total:,}조합 (이미 수집 {done:,}, 남음 {remaining:,})")
+    print(f"  - 성분 {len(plan):,}개 × 효능 최대 {len(effects)}개 = {total:,}조합 (이미 수집 {done:,}, 남음 {remaining:,})")
     print(f"  - 요청 속도: 초당 {rate:.0f}회 ({'API 키 사용' if cfg['ncbi_api_key'] else 'API 키 없음'})")
     if remaining == 0:
         print("  - 새로 수집할 조합이 없습니다.")

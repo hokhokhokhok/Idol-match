@@ -129,7 +129,7 @@ class Master:
             key = self.make_key(inci, cas, ko)
             rec = {"key": key, "name_ko": "", "inci": "", "cas": "", "cosing_function": "",
                    "is_notified": 0, "notified_effect": "", "notified_dose": "", "restricted": 0,
-                   "priority": priority}
+                   "priority": priority, "origin": "seed"}
             self.recs[key] = rec
         rec["name_ko"] = rec["name_ko"] or ko
         rec["inci"] = rec["inci"] or inci
@@ -157,12 +157,48 @@ def classify(df) -> str:
     return "unknown"
 
 
-def build_master() -> Master:
+LIBRARY_FILE = RAW / "library_eucosmetics.csv"
+LIBRARY_SYNONYMS: dict[str, list[str]] = {}  # key → PubChem 동의어 원본(1단계 동의어 수집에서 사용)
+INCHIKEY_LIKE = re.compile(r"^[A-Za-z]{14}-[A-Za-z]{8,10}(-[A-Za-z])?$")
+
+
+def add_library(m: Master, con=None):
+    if not LIBRARY_FILE.exists():
+        return
+    known = {}
+    if con is not None:
+        for r in con.execute("SELECT i.key, s.synonym FROM synonyms s JOIN ingredients i ON i.id=s.ingredient_id "
+                             "WHERE i.origin<>'library'"):
+            known.setdefault(norm_inci(r[1]), r[0])
+    df = pd.read_csv(LIBRARY_FILE, dtype=str).fillna("")
+    added = dup = 0
+    for _, r in df.iterrows():
+        name, cas = r["name"].strip(), r["cas"].strip()
+        syns = [x for x in r["synonyms"].split("|") if x]
+        if not name or INCHIKEY_LIKE.match(name):
+            continue
+        rec = m.find(name, cas)
+        if rec is None:
+            hit = next((known[norm_inci(x)] for x in [name] + syns[:15] if norm_inci(x) in known), None)
+            rec = m.recs.get(hit) if hit else None
+        if rec is not None:
+            dup += 1
+            if not rec["cas"] and cas:
+                rec["cas"] = cas
+                m._index(rec)
+            continue
+        rec = m.add(inci=name, cas=cas, priority=0, origin="library")
+        LIBRARY_SYNONYMS[rec["key"]] = syns
+        added += 1
+    print(f"  - 화장품 단일 성분 라이브러리: {len(df):,}개 중 신규 {added:,} (기존 성분과 겹침 {dup:,})")
+
+
+def build_master(con=None) -> Master:
     m = Master()
     files = sorted(p for p in RAW.glob("*") if p.is_file() and not p.name.startswith(("~", ".")))
     notified_files = [p for p in files if "notified" in p.name.lower() or "고시" in p.name]
     seed_file = RAW / "seed_ingredients.csv"
-    others = [p for p in files if p not in notified_files and p != seed_file
+    others = [p for p in files if p not in notified_files and p != seed_file and p != LIBRARY_FILE
               and p.suffix.lower() in (".csv", ".xlsx", ".xls", ".xlsm", ".tsv", ".txt")]
 
     dict_tables, cosing_tables = [], []
@@ -193,7 +229,10 @@ def build_master() -> Master:
         for i, r in df.iterrows():
             m.add(ko=r["name_ko"], inci=r["inci"], cas=r["cas"], priority=n - i,
                   cosing_function=r.get("cosing_function", ""),
-                  restricted=int(r.get("restricted") or 0))
+                  restricted=int(r.get("restricted") or 0), origin=r.get("origin") or "seed")
+
+    # 1-b) 화장품 단일 성분 라이브러리(0단계 결과) — 기존 성분과 이름·CAS·동의어가 겹치면 건너뜀
+    add_library(m, con)
 
     # 2) CosIng 보강 (Function, 제한사항, 빠진 CAS)
     for df in cosing_tables:
@@ -262,14 +301,15 @@ def save_master(con, m: Master):
         excluded = int(n in ex_names or any(re.search(p, n) for p in ex_pats) or not rec["inci"])
         con.execute(
             """INSERT INTO ingredients (key,name_ko,inci,cas,cosing_function,is_notified,notified_effect,
-                   notified_dose,restricted,excluded,priority)
+                   notified_dose,restricted,excluded,priority,origin)
                VALUES (:key,:name_ko,:inci,:cas,:cosing_function,:is_notified,:notified_effect,
-                   :notified_dose,:restricted,:excluded,:priority)
+                   :notified_dose,:restricted,:excluded,:priority,:origin)
                ON CONFLICT(key) DO UPDATE SET name_ko=excluded.name_ko, inci=excluded.inci,
                    cas=CASE WHEN excluded.cas<>'' THEN excluded.cas ELSE ingredients.cas END,
                    cosing_function=excluded.cosing_function, is_notified=excluded.is_notified,
                    notified_effect=excluded.notified_effect, notified_dose=excluded.notified_dose,
-                   restricted=excluded.restricted, excluded=excluded.excluded, priority=excluded.priority""",
+                   restricted=excluded.restricted, excluded=excluded.excluded, priority=excluded.priority,
+                   origin=excluded.origin""",
             {**rec, "excluded": excluded},
         )
         keys.append(rec["key"])
@@ -372,7 +412,7 @@ def collect_synonyms(con):
     ex_names, _ = load_exclude()
     pilot = set(pilot_ingredient_ids(con)) if is_pilot() else None
     rows = con.execute(
-        "SELECT id, inci, cas FROM ingredients WHERE excluded=0 AND id NOT IN (SELECT ingredient_id FROM pubchem_done) ORDER BY id"
+        "SELECT id, key, inci, cas FROM ingredients WHERE excluded=0 AND id NOT IN (SELECT ingredient_id FROM pubchem_done) ORDER BY id"
     ).fetchall()
     if pilot is not None:
         rows = [r for r in rows if r["id"] in pilot]
@@ -390,7 +430,10 @@ def collect_synonyms(con):
             iid, inci, cas = r["id"], r["inci"] or "", r["cas"] or ""
             syns: list[tuple[str, str]] = []
             status = "none"
-            if BOTANICAL_RE.search(inci):
+            if r["key"] in LIBRARY_SYNONYMS:  # 라이브러리 성분: 0단계에서 받은 PubChem 동의어 사용(요청 없음)
+                syns = [(x, "pubchem") for x in LIBRARY_SYNONYMS[r["key"]] if good_synonym(x)]
+                status = "library"
+            elif BOTANICAL_RE.search(inci):
                 syns = [(s, "botanical") for s in botanical_names(inci)]
                 status = "botanical"
             else:
@@ -441,7 +484,7 @@ def collect_synonyms(con):
 def main():
     print("[1단계] 성분 마스터 구축")
     con = connect()
-    m = build_master()
+    m = build_master(con)
     save_master(con, m)
     tot = con.execute("SELECT COUNT(*), SUM(excluded=1), SUM(is_notified), SUM(restricted) FROM ingredients WHERE excluded<2").fetchone()
     print(f"  - 성분 {tot[0]:,}개 (일반어 제외 {tot[1] or 0}, 고시 {tot[2] or 0}, 사용제한 {tot[3] or 0})")

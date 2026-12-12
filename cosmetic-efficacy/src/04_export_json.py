@@ -39,7 +39,8 @@ def main():
 
     top_all = set()
     ingredients = []
-    for ing in con.execute("SELECT * FROM ingredients WHERE excluded=0 ORDER BY id"):
+    # 기본 선별기는 기본 목록 + 오토파지 추가 성분만 (라이브러리 성분은 효능 2개만 수집해 autophagy 화면 전용)
+    for ing in con.execute("SELECT * FROM ingredients WHERE excluded=0 AND origin<>'library' ORDER BY id"):
         iid = ing["id"]
         eff = {}
         for e, s in scores.get(iid, {}).items():
@@ -117,8 +118,8 @@ def export_focus(con, cfg, syn, scores):
         iid = ing["id"]
         sc = scores.get(iid, {})
         ax = {a: pack(sc[a], iid, a) for a in focus if a in sc}
-        if not ax:
-            continue
+        if not ax and ing["origin"] == "library":
+            continue  # 라이브러리 성분 중 아직 수집 안 된 것
         ctx = {e: pack(sc[e], iid, e) for e in CONTEXT_EFFECTS if e in sc}
         for d in list(ax.values()) + list(ctx.values()):
             top_all.update(d["top"])
@@ -126,7 +127,7 @@ def export_focus(con, cfg, syn, scores):
         ings.append({"id": iid, "ko": ing["name_ko"] or "", "inci": ing["inci"] or "", "cas": ing["cas"] or "",
                      "fn": ing["cosing_function"] or "", "notified": ing["is_notified"],
                      "nEff": ing["notified_effect"] or "", "restricted": ing["restricted"],
-                     "syn": syn.get(iid, [])[:8], "ax": ax, "ctx": ctx,
+                     "syn": syn.get(iid, [])[:8], "ax": ax, "ctx": ctx, "origin": ing["origin"] or "seed",
                      "direct": max((mel.get(t, 0) for t in DIRECT_TERMS), default=0)})
 
     cands = []
