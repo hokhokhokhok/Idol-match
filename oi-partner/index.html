@@ -426,6 +426,44 @@ details.morefilters .row{margin-top:10px}
 .mdcard.virtual{background:transparent;border:1px dashed var(--border)}
 .mdcard .badge,.drow .badge,.sugg .badge{margin:2px 3px 2px 0}
 .badge.arch{background:transparent;color:var(--text-2);border:0;padding:0 2px}
+.prof-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prof-nav select{flex:1 1 260px;min-width:0}
+.prof-one{font-size:14px;line-height:1.6;margin:10px 0}
+.prof-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0 6px}
+.prof-metrics div{background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.prof-metrics b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.prof-metrics span{display:block;font-size:12px;font-weight:600}.prof-metrics small{color:var(--text-2);font-size:11px}
+.prof-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}
+.prof-sec .pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--ink-text);font-size:12px}
+.prof-lbl{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px}
+.prof-bars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--border);padding-bottom:14px;position:relative}
+.prof-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.prof-bars i{display:block;background:var(--accent);border-radius:3px 3px 0 0;min-height:1px}
+.prof-bars span{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-2)}
+.prof-hbar{display:grid;grid-template-columns:140px 1fr 28px;gap:8px;align-items:center;font-size:12px;margin:4px 0}
+.prof-hbar i{display:block;height:10px;background:var(--t1);border-radius:5px}.prof-hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.prof-eras{margin-top:14px;display:grid;gap:10px}
+.prof-era{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+.prof-era-y{font-weight:800;color:var(--accent);font-size:13px}.prof-era p{margin:4px 0;font-size:13px;line-height:1.6}
+ul.plain{margin:2px 0;padding-left:16px;font-size:12px}
+.table-wrap{overflow-x:auto}
+.prof-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;min-width:640px}.prof-tbl td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.prof-tbl th,.prof-tbl td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--border)}
+.prof-tbl th{color:var(--text-2);font-weight:600;white-space:nowrap}.prof-tbl tr.warn td{background:var(--warn-bg);color:var(--warn-ink)}
+.prof-str{color:var(--accent);letter-spacing:1px;font-size:11px}
+.prof-list{list-style:none;margin:0;padding:0;font-size:13px}.prof-list li{padding:5px 0;border-bottom:1px dashed var(--border);line-height:1.5}
+.prof-tag{display:inline-block;min-width:44px;font-size:11px;font-weight:700;color:var(--text-2);margin-right:6px}.prof-tag.yt{color:#d62020}
+.prof-note{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
+.prof-fit{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7}
+.prof-src{margin:0;padding-left:18px;font-size:12px;columns:2}
+@media (max-width:640px){.prof-era{grid-template-columns:1fr;gap:2px}.prof-src{columns:1}.prof-hbar{grid-template-columns:100px 1fr 24px}}
+.badge.key4{background:var(--accent)!important;color:var(--accent-ink)!important;border:0!important;font-weight:700}
+.key4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.key4-col{background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.key4-kr{padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.key4-col ul{list-style:none;margin:0;padding:0}.key4-col li{padding:6px 0;border-bottom:1px dashed var(--border)}.key4-col li:last-child{border-bottom:0}
+.key4-col li.indb{background:var(--rose-bg);margin:2px -6px;padding:6px;border-radius:8px;border-bottom:0}.key4-col li.cur{outline:2px solid var(--accent)}
+.key4-note{font-size:11px;color:var(--warn-ink);background:var(--warn-bg);border-radius:6px;padding:2px 6px;margin-top:3px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline}
+.key4-hl{margin-top:10px;background:var(--rose-bg);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.6}
+.badge.scalp-low{background:var(--surface-2);color:var(--text-2);border:1px dashed var(--gray-mark)}
 </style>
 </head>
 <body>
@@ -451,6 +489,7 @@ details.morefilters .row{margin-top:10px}
   <button role="tab" data-tab="map" aria-selected="false"><span class="n">04</span>포지셔닝 맵</button>
   <button role="tab" data-tab="detail" aria-selected="false"><span class="n">05</span>상세·실행</button>
   <button role="tab" data-tab="report" aria-selected="false"><span class="n">06</span>선정 근거 리포트</button>
+  <button role="tab" data-tab="profile" aria-selected="false"><span class="n">07</span>교수 프로필</button>
 </nav>
 <div class="procwrap"><div class="procbar" id="procBar" aria-label="실행 프로세스"></div></div>
 
@@ -459,6 +498,7 @@ details.morefilters .row{margin-top:10px}
 <section class="tab active" id="tab-home" role="tabpanel"><div id="homeBody"></div></section>
 <!-- 리포트 -->
 <section class="tab" id="tab-report" role="tabpanel"><div id="reportBody"></div></section>
+<section class="tab" id="tab-profile" role="tabpanel"><div id="profileBody"></div></section>
 <!-- 탭1 -->
 <section class="tab" id="tab-agenda" role="tabpanel">
   <div class="grid2">
@@ -604,6 +644,7 @@ details.morefilters .row{margin-top:10px}
       <div><label for="flStatus">실행 단계</label><select id="flStatus"></select></div>
       <div><label for="flMin">최소 총점</label><input id="flMin" type="number" min="0" max="100" step="5" style="width:80px"></div>
       <div><label><input type="checkbox" id="flGated"> 탈락 후보 보기</label></div>
+      <div><label title="두피·탈모가 주 분야인 연구자를 순위 맨 뒤로 보냅니다(스킨 롱지비티 우선)"><input type="checkbox" id="flScalpLow"> 두피·탈모 연구자 후순위</label></div>
       <div style="margin-left:auto" class="toolbar">
         <label for="topN" style="margin:0">상위</label><input id="topN" type="number" min="1" value="10" style="width:60px">
         <button id="btnTopCsv">명 CSV 내보내기</button>
@@ -1354,6 +1395,12 @@ function dbDraftScores(e) {
   return out;
 }
 const AREAS = { scalp: '두피·모발', skin: '스킨 롱지비티', glp1: 'GLP-1·지방', derma: '더마' };
+// 2026-12: 당분간 스킨 롱지비티 우선. 두피·탈모가 주 분야인 연구자(scalp가 첫 분야이거나 skin 없이 scalp만)는 순위를 뒤로 보냄
+const SCALP_EXEMPT = new Set(['db-us-rubedo']); // 광노화 피부 세놀리틱 — 분야 태그와 달리 스킨 롱지비티 성격
+function scalpFocus(x) { if (!x || SCALP_EXEMPT.has(x.id)) return false; const a = areasOf(x); return a.includes('scalp') && (a[0] === 'scalp' || !a.includes('skin')); }
+function scalpLowOn() { return state.ui.scalpLow !== false; }
+function scalpFocusC(c) { return scalpFocus(c && c.dbId ? (DB_BY_ID.get(c.dbId) || c) : c); }
+function scalpBadge(x) { return scalpLowOn() && scalpFocus(x) ? '<span class="badge scalp-low" title="두피·탈모 중심 연구자 — 스킨 롱지비티 우선 방침에 따라 후순위">두피·탈모 후순위</span>' : ''; }
 const AREA_RX = {
   scalp: /hair|follic|alopecia|scalp|dermal papilla|모발|모낭|탈모|두피/i,
   glp1: /GLP-1|semaglutide|tirzepatide|adipo|obesity|cryolipolysis|지방|비만/i,
@@ -1658,8 +1705,8 @@ function kolMatch(e, f) {
   return true;
 }
 function kolBadges(e) {
-  const k = kolOf(e); if (!k) return '';
-  const b = [degBadge(e)];
+  const k = kolOf(e); if (!k) return scalpBadge(e);
+  const b = [keyBadge(e), scalpBadge(e), degBadge(e)];
   if (k.tier) b.push(`<span class="badge elite t${k.tier}" title="${k.tier === 1 ? '아이비리그·스탠퍼드·UC버클리·UCLA(하버드 계열 병원 포함)' : '최상위 연구기관'}">${ELITE_LABEL[k.tier]}</span>`);
   if (k.has('eic')) b.push('<span class="badge kol" title="저널·교과서 편집장">편집장</span>');
   else if (k.has('ed')) b.push('<span class="badge kol" title="저널 부·섹션 에디터">에디터</span>');
@@ -2090,7 +2137,7 @@ function freshState() {
     contacts: [],
     pins: clone(DEFAULT_PINS),
     progress: {},
-    ui: { quadrant: 60, showGated: false, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '', deg: '', kr: '' }, selectedId: null, homeStep: 0, phaseView: null, reportExtra: true, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
+    ui: { quadrant: 60, showGated: false, scalpLow: true, mapMode: 'axis', mapY: '협업가능성', sort: { key: 'rank', dir: 1 }, filters: { type: '', country: '', status: '', min: '', area: '', q: '', lon: false, elite: '', acad: '', media: '', co: '', deg: '', kr: '' }, selectedId: null, homeStep: 0, phaseView: null, reportExtra: true, rater: DEFAULT_RATER, sensK: 10, topN: 10, dbVersionSeen: DB_VERSION },
   };
 }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -2267,9 +2314,10 @@ function scoreCandidates(weights, idx, gates) {
   });
 }
 function rankOf(results) {
-  const ranked = results.filter(r => !r.gated && r.total != null).sort((a, b) => b.total - a.total);
+  const low = scalpLowOn(), tier = r => low && scalpFocusC(r.c) ? 1 : 0;
+  const ranked = results.filter(r => !r.gated && r.total != null).sort((a, b) => tier(a) - tier(b) || b.total - a.total);
   const ranks = new Map(); let prev = null, prevRank = 0;
-  ranked.forEach((r, i) => { const rk = (prev !== null && Math.abs(r.total - prev) < 1e-9) ? prevRank : i + 1; ranks.set(r.id, rk); prev = r.total; prevRank = rk; });
+  let prevT = null; ranked.forEach((r, i) => { const t = tier(r); const rk = (prev !== null && prevT === t && Math.abs(r.total - prev) < 1e-9) ? prevRank : i + 1; prevT = t; ranks.set(r.id, rk); prev = r.total; prevRank = rk; });
   return ranks;
 }
 let R = null; // 계산 결과 캐시
@@ -2279,7 +2327,7 @@ function recompute() {
   const weights = {}; state.criteria.forEach(cr => weights[cr.id] = weightOf(p, cr.id));
   const results = scoreCandidates(weights, idx, p.gates);
   const ranks = rankOf(results);
-  results.forEach(r => r.rank = ranks.get(r.id) ?? null);
+  results.forEach(r => { r.rank = ranks.get(r.id) ?? null; r.scalpLow = scalpLowOn() && scalpFocusC(r.c); });
   // 민감도: 고정 시드로 매번 같은 결과(배지가 깜빡이지 않게)
   const K = Math.max(1, Number(state.ui.sensK) || 10);
   const hits = new Map(results.map(r => [r.id, 0]));
@@ -2367,7 +2415,250 @@ function renderSummary() {
   const sumW = state.criteria.reduce((a, cr) => a + weightOf(p, cr.id), 0);
   const ranked = R.results.filter(r => r.rank != null).length;
   const gated = R.results.filter(r => r.gated).length;
-  $('#summary').textContent = `프리셋: ${p.name} · 후보 ${state.candidates.length}명 (순위 ${ranked} · 탈락 ${gated}) · 가중치 합 ${sumW}`;
+  $('#summary').textContent = `프리셋: ${p.name} · 후보 ${state.candidates.length}명 (순위 ${ranked} · 탈락 ${gated}) · 가중치 합 ${sumW}${scalpLowOn() ? ` · 두피·탈모 후순위 ${R.results.filter(r => r.scalpLow).length}명` : ''}`;
+}
+/* =========================================================
+   2026-12g: 교수 프로필(한 명씩 심층 보기)
+   PROFILES = 심층 조사를 마친 교수. 나머지는 DB 정보로 자동 구성
+   ========================================================= */
+const PROFILES = {
+  'db-us-sinclair': {
+    asof: '2026-12-12',
+    title: 'David A. Sinclair, AO, PhD',
+    born: '1969년 호주 시드니',
+    positions: [
+      'Harvard Medical School 유전학과 교수 (Blavatnik Institute) — 1999년 HMS 합류',
+      'Paul F. Glenn Center for Biology of Aging Research 공동 소장 (HMS 페이지 기준 · 위키백과는 현직 아님으로 기재 — 확인 필요)',
+      'UNSW Sydney 겸임교수 · University of Sydney 명예교수',
+      '학술지 Aging (Albany NY) 공동 창간·공동 편집장'
+    ],
+    edu: 'UNSW 분자유전학 박사(1995) → MIT Leonard Guarente 연구실 박사후연구원(효모 노화·서투인)',
+    oneLine: '“노화 = 후성유전 정보의 상실”이라는 정보 이론(Information Theory of Aging)을 내세우고, OSK 부분 재프로그래밍으로 조직 회춘을 시도하는 연구자입니다. 서투인·NAD+ 연구로 이름을 알렸고, 대중 영향력은 노화 연구자 중 최상위입니다.',
+    metrics: [
+      ['PubMed 논문', '239', '1993–2026 · 저자명+소속 검색'],
+      ['교신(마지막) 저자', '91', '연구실 주도 논문'],
+      ['CNS 논문', '30', 'Cell 14 · Science 10 · Nature 6'],
+      ['h-index', '~90–106', 'OpenAlex 90 / Scinapse 106'],
+      ['피인용', '68k–83k', 'Scinapse 67.9k / OpenAlex 83.2k'],
+      ['국내 공저자', '5명', '한국 소속 기준 · 4개 기관']
+    ],
+    perYear: [[1993,1],[1994,1],[1995,1],[1996,1],[1997,3],[1998,1],[1999,4],[2000,0],[2001,1],[2002,4],[2003,5],[2004,4],[2005,3],[2006,6],[2007,9],[2008,6],[2009,5],[2010,8],[2011,7],[2012,7],[2013,15],[2014,14],[2015,8],[2016,14],[2017,8],[2018,14],[2019,15],[2020,13],[2021,5],[2022,10],[2023,13],[2024,13],[2025,13],[2026,7]],
+    journals: [['Cell Metabolism',16],['Cell',14],['Science',10],['Aging',10],['Aging Cell',9],['Nature Aging',8],['Nature',6],['Nature Communications',5]],
+    eras: [
+      { y: '1995–2002', t: '효모 노화', d: 'Guarente 연구실에서 효모 수명을 결정하는 rDNA 고리(ERC) 축적을 규명했습니다. 이 단계에서 “노화는 유전체 불안정의 결과”라는 관점이 출발했습니다.', p: [['9428525','Cell 1997 — ERC가 효모 노화의 원인'],['9271578','Science 1997 — SGS1(베르너 증후군 상동 유전자) 돌연변이의 조기 노화']] },
+      { y: '2003–2013', t: '서투인·레스베라트롤', d: 'SIRT1 활성화 화합물(STAC)과 레스베라트롤의 수명 연장 효과를 보고해 대중적 명성을 얻었습니다. 2004년 Sirtris를 공동 창업했고 2008년 GSK가 7.2억 달러에 인수했습니다. 이후 활성화 기전이 실험 인공물(형광 기질)이라는 반론이 이어졌고, 2013년 Science 논문으로 알로스테릭 활성화를 재반박했습니다.', p: [['12939617','Nature 2003 — 서투인 활성화 소분자(STAC)'],['15205477','Science 2004 — 칼로리 제한과 SIRT1'],['17086191','Nature 2006 — 레스베라트롤이 고칼로리 식이 마우스 수명 개선'],['23471411','Science 2013 — SIRT1 알로스테릭 활성화 기전']] },
+      { y: '2013–2018', t: 'NAD+ 대사', d: '노화에 따른 NAD+ 감소가 핵–미토콘드리아 신호를 끊는다(가성 저산소)는 모델을 제시하고, NMN 등 NAD+ 전구체로 근육·혈관 노화를 되돌리는 실험을 발표했습니다. Metro Biotech(NAD+ 기반) 창업으로 이어졌습니다.', p: [['24360282','Cell 2013 — NAD+ 감소와 가성 저산소 상태'],['28336669','Science 2017 — NAD+가 DBC1–PARP1 결합을 조절'],['29570999','Cell 2018 — 내피 NAD+–H2S로 혈관 노화 회복']] },
+      { y: '2019–현재', t: '정보 이론·재프로그래밍', d: '후성유전 정보 상실이 노화를 일으키고(ICE 마우스), OSK 유전자로 이를 부분적으로 되돌릴 수 있다는 주장을 체계화했습니다. 시신경 회복(Nature 2020)은 Life Biosciences의 ER-100 임상으로 이어졌습니다. 2023년 화학적 재프로그래밍 칵테일, 2024년 저가 후성유전 시계(TIME-seq)를 발표했습니다. 이 시기 논문의 1저자 상당수가 한국인 연구자 양재현 박사입니다.', p: [['33268865','Nature 2020 — OSK로 노화·손상 시신경 회복'],['36638792','Cell 2023 — 후성유전 정보 상실이 노화를 유발(ICE)'],['37437248','Aging 2023 — 화학적 재프로그래밍으로 세포 회춘'],['38102202','Nat Aging 2023 — Information Theory of Aging (리뷰)'],['38200273','Nat Aging 2024 — TIME-seq 저가 후성유전 시계'],['39695280','Nature 2025 — 담즙산과 칼로리 제한 모방']] }
+    ],
+    kr: [
+      { n: '양재현 (Jae-Hyun Yang)', now: 'KAIST 뇌인지과학과 조교수 · Reprogramming Aging Lab', rel: 'Sinclair 연구실 박사후연구원 출신. 정보 이론 핵심 논문의 1저자', papers: [['36638792','Cell 2023 (1저자)'],['37437248','Aging 2023 (1저자)'],['38428391','Cell 2024 반론 답변 (1저자)'],['33268865','Nature 2020 (공저)']], n2: '5편', path: '가장 강한 웜 인트로 경로. 국내에서 Sinclair 정보 이론·재프로그래밍 방법론을 직접 다룰 수 있는 연구자', strong: 3 },
+      { n: '이준원 (Junwon Lee)', now: '연세대 의대 안과 부교수 · 강남세브란스', rel: '2024년 3월부터 Sinclair 연구실 방문교수(현재 진행). HMS·연세대 이중 소속', papers: [['41577329','Prog Retin Eye Res 2026 (1저자, Sinclair 교신)']], n2: '1편', path: '현재 Sinclair 연구실에 상주. 임상(안과) 관점의 재프로그래밍 협력 창구', strong: 3 },
+      { n: '한민석 (Minseok Han)', now: '연세대 의대 안과 · 강남세브란스', rel: '이준원 교수와 동일 논문 공저', papers: [['41577329','Prog Retin Eye Res 2026']], n2: '1편', path: '이준원 교수 경유', strong: 1 },
+      { n: '안교한 (Kyo Han Ahn)', now: 'POSTECH 화학과 (형광 프로브)', rel: 'H2S 형광 프로브 제공 — 공동연구 성격이 약함', papers: [['29570992','Cell 2018 (공저)']], n2: '1편', path: '약함 — 도구 제공 관계', strong: 1 },
+      { n: '김은영 (Eun Young Kim)', now: '한국생명공학연구원(KRIBB) 기능유전체연구센터 · 당시 NIA 겸임', rel: '니코틴아마이드 장기 투여 마우스 연구 공저', papers: [['29514072','Cell Metab 2018 (공저)']], n2: '1편', path: '약함 — NIA 주도 컨소시엄 논문', strong: 1 }
+    ],
+    krNote: '한국계 이름이지만 해외 소속인 공저자(Lynn-Jee Kim·Myung-Jin Kang — UNSW, Kyung M. Kim — HMS)는 제외했습니다. 2012년 Autophagy 가이드라인(수천 명 공저)도 제외했습니다.',
+    talks: [
+      ['2026', 'PMWC 2026 Silicon Valley (정밀의학 세계 학회) 연사', ''],
+      ['2025', 'SXSW 2025 — 장수 과학 세션(Jeffrey Lieberman 대담)', ''],
+      ['2025', 'GDI Food Innovation Conference (3월)', ''],
+      ['2023', 'Milken Institute Global Conference — 장수 패널', ''],
+      ['상시', 'ITU AI for Good · World Science Festival(호주) · Munk Debates 등', ''],
+      ['국내', '방한 강연 이력 확인되지 않음. 저서 『노화의 종말』(부키, 2020, 이한음 옮김)으로 국내 인지도는 높음', 'https://www.yes24.com/Product/Search?query=%EB%85%B8%ED%99%94%EC%9D%98%20%EC%A2%85%EB%A7%90']
+    ],
+    media: [
+      ['유튜브', 'Lifespan with Dr. David Sinclair (본인 채널·팟캐스트, 2022~ 격주)', 'https://www.youtube.com/channel/UCwD5YYkbYmN2iFHON9FyDXg'],
+      ['유튜브', 'Lifespan 팟캐스트 1화 — The Science Behind Why We Age', 'https://www.youtube.com/watch?v=X1kLizzdb2c'],
+      ['유튜브', 'Huberman Lab #52 — The Biology of Slowing & Reversing Aging (2021-12)', 'https://www.youtube.com/watch?v=fGiyE8NINys'],
+      ['유튜브', 'The Diary of a CEO 출연', 'https://www.youtube.com/watch?v=DnvWAP99r3Y'],
+      ['팟캐스트', 'Lex Fridman Podcast #189 (2021-06)', 'https://lexfridman.com/david-sinclair'],
+      ['팟캐스트', 'Joe Rogan Experience #1234(2019-01) · #1349(2019-09) · #2537(2026)', ''],
+      ['팟캐스트', 'Huberman Lab 에피소드 페이지', 'https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging']
+    ],
+    roles: [
+      ['학술지', 'Aging (Albany NY) 공동 창간·공동 편집장'],
+      ['학회', 'Academy for Health & Lifespan Research 공동 창립·회장(2019~2024.3). 반려견 보충제 “노화 역전” 주장 논란으로 2024-03-13 회장직 사임 (Kaeberlein 선행 탈퇴, 후임 Barzilai)'],
+      ['센터', 'Paul F. Glenn Center 공동 소장 — Glenn 재단 500만 달러 기부로 설립된 연구소'],
+      ['수상', 'TIME 100 (2014) · 호주 의학연구 메달 (2014) · NIH Director’s Pioneer Award (2017) · Officer of the Order of Australia(AO, 2018)'],
+      ['저서', '『Lifespan』 (2019, NYT 베스트셀러) — 국문판 『노화의 종말』 (부키, 2020)']
+    ],
+    grants: [
+      ['NIH R01 AG019719', 'NIA', '후성유전 붕괴와 노화', '장기 R01 (연도별 갱신)'],
+      ['NIH R01 AG028730', 'NIA', '서투인 연구', '2007–2011 · 연 32–35만 달러'],
+      ['NIH R01 DK100263', 'NIDDK', '대사·NAD+', '2016–2021 · FY2016 51.6만 달러'],
+      ['NIH DP1 Pioneer', 'NIH 원장실', '고위험·고수익 연구', '2017 선정 (5년 · 통상 총 350만 달러 규모)'],
+      ['NIH (FY2024)', 'NIH', '—', '1건 · 45.4만 달러'],
+      ['2025-05 종료 통보', 'NIH', '마우스 노화 역전·ALS 관련 R01 (5년 150만 달러) + 연구원 경력 지원금(6년 43.8만 달러)', '연방 연구비 삭감 조치로 중단 (Harvard Gazette · Boston Globe 보도)']
+    ],
+    companies: [
+      ['Life Biosciences', '2017', 'OSK 재프로그래밍 치료제', 'Series B 5,000만(2019) → Series C 8,200만(2022) → Series D 8,000만 달러(2026-04), 누적 약 2.4억 달러. ER-100 FDA IND 승인(2026-01), 1상 NCT07290244 (녹내장·NAION) 2026-07 첫 투여'],
+      ['Tally Health', '2023', '소비자 후성유전 나이 검사', '시드 1,000만 달러 — 당사 소비자 접점과 겹칠 수 있는 브랜드'],
+      ['Sirtris', '2004', '서투인 활성화제', '2008년 GSK 7.2억 달러 인수 → 2013년 GSK 프로그램 종료'],
+      ['Metro Biotech', '2015', 'NAD+ 전구체 치료제', ''],
+      ['Animal Biosciences', '2017', '반려동물 노화', '2024년 보충제 논란의 당사자'],
+      ['기타', '2006–2022', 'OvaScience · CohBar · Genocea · EdenRoc · Immetas · Fully Aligned 등', '공동 창업·자문']
+    ],
+    fundingNote: '연구실 운용 규모는 공개되지 않았습니다. 공개 NIH 수주액으로 보면 최근 연 50만 달러 안팎이고, 나머지는 Glenn 재단 기부와 민간 재단·기업 후원으로 충당하는 구조로 추정됩니다. 2025년 NIH 종료 통보로 정부 연구비 비중은 줄어드는 추세여서, 기업 후원(Gift/SRA)을 받아들일 여지는 커졌습니다.',
+    risks: [
+      ['평판', '레스베라트롤·STAC 재현성 논쟁(2000년대), 2024년 반려견 보충제 “노화 역전” 발언으로 학회장 사임, WSJ 등 언론 비판. 당사 브랜드에 “과장 광고” 이미지가 전이될 수 있음'],
+      ['이해상충', '10여 개 기업 창업·자문. Tally Health(소비자 노화 검사)는 당사 소비자 사업과 경계가 겹침 → 독점·비경쟁 조항 확인 필수'],
+      ['연구 적합성', '주력 조직은 눈·근육·뇌·혈관이며 피부 논문은 드묾. 피부 적용은 당사가 설계해야 함'],
+      ['연구비 변동', '2025년 NIH 과제 중단 — 연구실 인력·일정 변동 가능']
+    ],
+    fit: [
+      '측정 축이 맞습니다. TIME-seq 같은 저가 후성유전 시계를 피부 섬유아세포·표피 시료에 적용하면 원료 효능을 “후성유전 나이”로 정량화할 수 있습니다.',
+      '화학적 재프로그래밍(2023) 칵테일 개념을 화장품 원료 스크리닝(피부 세포 회춘 마커)으로 축소 적용하는 공동연구 설계가 가능합니다.',
+      '접근 경로는 KAIST 양재현 교수(전 연구실 1저자)와 연세대 이준원 교수(현 방문교수)입니다. 직접 접촉보다 두 사람을 통한 소개가 성공 확률이 높습니다.',
+      '연사·브랜드 활용은 평판 리스크를 고려해 단독 얼굴로 쓰기보다 심포지엄 기조연설 수준으로 제한하는 것이 안전합니다.'
+    ],
+    src: [
+      ['Wikipedia — David A. Sinclair', 'https://en.wikipedia.org/wiki/David_A._Sinclair'],
+      ['Sinclair Lab (HMS)', 'https://sinclair.hms.harvard.edu/'],
+      ['Sinclair Lab — Junwon Lee', 'https://sinclair.hms.harvard.edu/people/junwon-lee'],
+      ['KAIST 뇌인지과학과 — 양재현', 'https://bcs.kaist.ac.kr/sub020101/view/id/193'],
+      ['PubMed 검색 (Sinclair DA, Harvard)', 'https://pubmed.ncbi.nlm.nih.gov/?term=Sinclair+DA%5BAuthor%5D+AND+Harvard%5BAffiliation%5D'],
+      ['Harvard Gazette — NIH 연구비 중단 보도(2025-06)', 'https://news.harvard.edu/gazette/'],
+      ['Longevity.Technology — Academy 회장 사임(2024)', 'https://longevity.technology/news/'],
+      ['NIH RePORTER — Sinclair 과제', 'https://reporter.nih.gov/'],
+      ['Huberman Lab 에피소드', 'https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging'],
+      ['Lex Fridman #189', 'https://lexfridman.com/david-sinclair']
+    ]
+  }
+};
+/* 국내 핵심 연구자 4인과 해외 교수 연결 (PubMed 공저 기준, 2026-12-12 조사)
+   o[]: db = 후보 DB id(있으면 강조), n = 공저 논문 수, lv = 3 핵심·2 실질·1 약함 */
+const KEY_KR = [
+  { k: 'jeon', name: '전옥희', en: 'Ok Hee Jeon', db: 'db-kr-jeonoh', aff: '고려대 의대 의생명과학과', bg: 'Johns Hopkins(Elisseeff 연구실)·Buck Institute(Campisi 연구실) 박사후연구원 출신. 세포노화·SASP·이종 혈액 교환', papers: 56,
+    o: [
+      { nm: 'Judith Campisi', aff: 'Buck Institute (2024 작고)', db: 'db-us-campisi', n: 6, lv: 3, rel: 'Buck 연구소 시절 지도교수. 노화세포 제거 Nat Med 2017(1저자), 이종 혈액 교환 Nat Metab 2022(1저자)', pm: ['28436958', '35902645'] },
+      { nm: 'Irina M. Conboy', aff: 'UC Berkeley 생명공학과', db: 'db-us-conboy', n: 3, lv: 3, rel: '현재 진행형 공동연구. Metabolism 2025(전옥희 교신), Nat Metab 2022, GeroScience 2021 혈장 희석', pm: ['40189139', '35902645', '33191466'] },
+      { nm: 'Jennifer H. Elisseeff', aff: 'Johns Hopkins Wilmer 안연구소·생명공학과', n: 9, lv: 3, rel: '박사후 지도교수. 9편 모두 Elisseeff가 교신. 노화세포·골관절염 JCI 2018, JCI Insight 2019, Aging Cell 2023', pm: ['29608139', '30944259', '37749958'], note: '재생의학·조직공학 — 후보 DB 미등재' },
+      { nm: 'Michael J. Conboy', aff: 'UC Berkeley', n: 3, lv: 2, rel: 'Irina Conboy 공동 연구실', pm: ['35902645'] },
+      { nm: 'Hak Soo Choi', aff: 'MGH Gordon Center 영상의학', n: 3, lv: 1, rel: '근적외선 형광 프로브 공동연구', pm: ['37749958'] },
+      { nm: 'Nathaniel David', aff: 'Unity Biotechnology 공동 창업자', n: 2, lv: 1, rel: '노화세포 제거제(senolytic) 산업 연결', pm: ['28436958'] }
+    ] },
+  { k: 'yang', name: '양재현', en: 'Jae-Hyun Yang', aff: 'KAIST 뇌인지과학과 조교수 (Reprogramming Aging Lab)', bg: 'Harvard Sinclair 연구실 박사후연구원 출신. 노화의 정보 이론·화학적 재프로그래밍 1저자', papers: 12,
+    o: [
+      { nm: 'David A. Sinclair', aff: 'Harvard Medical School 유전학과', db: 'db-us-sinclair', n: 5, lv: 3, rel: '박사후 지도교수. Cell 2023·Aging 2023·Cell 2024(모두 1저자), Nature 2020 공저', pm: ['36638792', '37437248', '33268865'] },
+      { nm: 'Vadim N. Gladyshev', aff: 'Brigham and Women’s / Harvard', n: 2, lv: 2, rel: '노화 시계·회춘 측정. Nature 2020, Aging 2023 공저', pm: ['33268865', '37437248'], note: '노화 바이오마커 권위자 — 후보 DB 미등재' },
+      { nm: 'Steve Horvath', aff: 'UCLA (前 Altos Labs)', db: 'db-us-horvath', n: 1, lv: 1, rel: 'Nature 2020 OSK 시신경 논문에서 후성유전 시계 분석', pm: ['33268865'] }
+    ] },
+  { k: 'ryu', name: '류동렬', en: 'Dongryeol Ryu', aff: 'GIST 의생명공학과 (2023~, 前 성균관대 의대)', bg: 'EPFL Auwerx 연구실 박사후연구원 출신. NAD+·미토콘드리아·유로리틴 A·근감소증', papers: 185,
+    o: [
+      { nm: 'Johan Auwerx', aff: 'EPFL 통합시스템생리학 연구실 · Amazentis(Timeline, 유로리틴 A) 공동 창업', n: 30, lv: 3, rel: '박사후 지도교수, 귀국 후에도 공동연구 지속. 유로리틴 A Nat Med 2016(1저자), NAD+ 보충 Science 2016, De novo NAD+ Nature 2018', pm: ['27127236', '27400265', '30356218'], note: '후보 DB 미등재. Timeline은 유로리틴 A 스킨케어 출시·글로벌 뷰티 기업 투자설 — 경쟁사 COI 확인 필요' },
+      { nm: 'Karim Gariani', aff: 'Geneva University Hospitals 내분비내과', n: 22, lv: 3, rel: 'EPFL 동문. 근감소증·대사 리뷰와 유로리틴 A 임상 메타분석(2026) 공동 교신', pm: ['42559151', '43103987'] },
+      { nm: 'Kristina Schoonjans', aff: 'EPFL 대사신호 연구실', n: 12, lv: 2, rel: 'SIRT7·간암, De novo NAD+ Nature 2018', pm: ['30356218', '38277756'] },
+      { nm: 'Keir J. Menzies', aff: 'University of Ottawa', n: 7, lv: 2, rel: 'NAD+·근육 줄기세포 Science 2016, 근감소증 리뷰', pm: ['27127236', '33397034'] },
+      { nm: 'Riekelt H. Houtkooper', aff: 'Amsterdam UMC', n: 5, lv: 2, rel: '미토콘드리아 단백질 불균형과 수명 Nature 2013', pm: ['23698443', '37612409'] },
+      { nm: 'Eduardo R. Ropelle', aff: 'University of Campinas (브라질)', n: 5, lv: 1, rel: 'NAD+ 보충·근이영양증', pm: ['27798264'] }
+    ] },
+  { k: 'lee', name: '이주희', en: 'Ju Hee Lee', aff: '연세대 의대 피부과 · 피부생물학연구소', bg: '색소·광노화·피부 재생 임상 연구. 국내 화장품·시술 임상 다수(교신 87편)', papers: 157,
+    o: [
+      { nm: 'David E. Fisher', aff: 'MGH 피부과 · Cutaneous Biology Research Center', db: 'db-us-dfisher', n: 2, lv: 2, rel: '피부 색소 NNT 기전 Cell 2021 공저 (Fisher 교신)', pm: ['34233163'] },
+      { nm: 'Alexander A. Navarini', aff: 'University of Basel 피부과', n: 2, lv: 1, rel: 'Cell 2021, 피부질환 AI 국제 검증 npj Digit Med 2025', pm: ['34233163', '41062650'] },
+      { nm: 'Martin C. Mihm', aff: 'Brigham and Women’s 피부과', n: 1, lv: 1, rel: '피부 염증 복합 성분 연구 (이주희 교신)', pm: ['37629159'] },
+      { nm: 'Nam Hao Chau', aff: 'Ho Chi Minh City 의약대 피부과', n: 3, lv: 1, rel: '피부 시술·기능성 원료 임상 (이주희 교신)', pm: ['41828422'] }
+    ] }
+];
+const KEY_BY_DB = (() => { const m = new Map(); KEY_KR.forEach(p => p.o.forEach(o => { if (o.db) { if (!m.has(o.db)) m.set(o.db, []); m.get(o.db).push({ p, o }); } })); return m; })();
+function keyBadge(e) {
+  const l = e && KEY_BY_DB.get(e.id); if (!l) return '';
+  return `<span class="badge key4" title="국내 핵심 4인 공저: ${h(l.map(x => `${x.p.name} ${x.o.n}편`).join(', '))}">★ ${h(l.map(x => x.p.name).join('·'))} 연결</span>`;
+}
+function key4Card(cur) {
+  return `<div class="card key4-card"><div class="eyebrow">KEY KOREAN NETWORK</div><h3 style="margin:2px 0 4px">국내 핵심 4인과 연결된 해외 교수</h3>
+  <p class="hint" style="margin:0 0 10px">PubMed 공저 기준(국내 연구자 이름+소속으로 검색, 해외 소속 공저자만 집계). <b>★ 표시</b>는 후보 DB에 있는 교수이며 누르면 해당 프로필로 이동합니다. 후보 DB·점수 매트릭스·상세 화면에도 같은 배지가 붙습니다.</p>
+  <div class="key4-grid">${KEY_KR.map(p => `<div class="key4-col">
+    <div class="key4-kr"><b>${h(p.name)}</b> <span class="muted">${h(p.en)}</span><div class="muted" style="font-size:12px">${h(p.aff)}</div><div style="font-size:12px;margin-top:3px">${h(p.bg)}</div></div>
+    <ul>${p.o.map(o => `<li class="${o.db ? 'indb' : ''} ${o.db && o.db === cur ? 'cur' : ''}">
+      <div>${o.db ? `<button class="linkbtn" data-prof-go="${h(o.db)}">★ ${h(o.nm)}</button>` : `<b>${h(o.nm)}</b>`} <span class="prof-str">${'●'.repeat(o.lv)}${'○'.repeat(3 - o.lv)}</span> <span class="muted">${o.n}편</span></div>
+      <div class="muted" style="font-size:11.5px">${h(o.aff)}</div>
+      <div style="font-size:12px">${h(o.rel)} ${o.pm.map(id => pmA(id, '↗' + id)).join(' ')}</div>
+      ${o.note ? `<div class="key4-note">${h(o.note)}</div>` : ''}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+function profileList() {
+  return CANDIDATE_DB.filter(e => e.type === '해외교수' || e.type === '국내교수')
+    .sort((a, b) => (PROFILES[b.id] ? 1 : 0) - (PROFILES[a.id] ? 1 : 0) || (KEY_BY_DB.has(b.id) ? 1 : 0) - (KEY_BY_DB.has(a.id) ? 1 : 0) || (scalpLowOn() && scalpFocus(a) ? 1 : 0) - (scalpLowOn() && scalpFocus(b) ? 1 : 0) || (a.type === b.type ? 0 : a.type === '해외교수' ? -1 : 1) || a.name.localeCompare(b.name, 'ko'));
+}
+const pmA = (id, t) => `<a href="https://pubmed.ncbi.nlm.nih.gov/${h(id)}/" target="_blank" rel="noopener noreferrer">${h(t || 'PMID ' + id)}</a>`;
+const extA = (u, t) => safeUrl(u) ? `<a href="${h(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${h(t)}</a>` : h(t);
+function renderProfile() {
+  const list = profileList();
+  if (!state.ui.profileId || !list.some(e => e.id === state.ui.profileId)) state.ui.profileId = PROFILES['db-us-sinclair'] ? 'db-us-sinclair' : list[0].id;
+  const i = list.findIndex(e => e.id === state.ui.profileId), e = list[i], P = PROFILES[e.id];
+  const sel = `<div class="card prof-nav">
+    <button class="small" data-prof-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="이전 교수">◀</button>
+    <select id="profileSel" aria-label="교수 선택">${list.map(x => `<option value="${h(x.id)}" ${x.id === e.id ? 'selected' : ''}>${PROFILES[x.id] ? '★ ' : ''}${KEY_BY_DB.has(x.id) ? '◆ ' : ''}${h(x.name)}${KEY_BY_DB.has(x.id) ? ' [' + KEY_BY_DB.get(x.id).map(k => k.p.name).join('·') + ' 연결]' : ''}${scalpLowOn() && scalpFocus(x) ? ' (두피·탈모 후순위)' : ''} · ${h(x.affiliation.split(/[,/]/)[0].trim())}</option>`).join('')}</select>
+    <button class="small" data-prof-step="1" ${i >= list.length - 1 ? 'disabled' : ''} aria-label="다음 교수">▶</button>
+    <span class="muted">${i + 1} / ${list.length} · ★ 심층 조사 ${Object.keys(PROFILES).length}명 · ◆ 국내 핵심 4인 연결 ${KEY_BY_DB.size}명</span>
+  </div>`;
+  $('#profileBody').innerHTML = sel + key4Card(e.id) + (P ? profileDeep(e, P) : profileAuto(e));
+}
+function profHead(e, sub) {
+  return `<div class="card prof-head">
+    <div class="eyebrow">PROFESSOR PROFILE</div>
+    <h2 style="margin:2px 0 4px">${typeDot(e.type)}${h(sub.title || e.name)}</h2>
+    <div class="muted">${h(e.affiliation)} · ${h(e.country)}</div>
+    <div style="margin-top:6px">${kolBadges(e)}${coiBadge(e)}</div>
+    ${KEY_BY_DB.has(e.id) ? `<div class="key4-hl"><b>★ 국내 핵심 연구자 연결</b>${KEY_BY_DB.get(e.id).map(({ p, o }) => `<div>${h(p.name)} (${h(p.aff)}) — 공저 ${o.n}편 · ${h(o.rel)} ${o.pm.map(id => pmA(id, '↗' + id)).join(' ')}</div>`).join('')}</div>` : ''}
+    ${sub.html || ''}
+  </div>`;
+}
+function profileDeep(e, P) {
+  const max = Math.max(...P.perYear.map(x => x[1]));
+  const jmax = Math.max(...P.journals.map(x => x[1]));
+  const sec = (n, t, body) => `<div class="card prof-sec"><h3><span class="pn">${n}</span>${h(t)}</h3>${body}</div>`;
+  return profHead(e, { title: P.title, html: `
+    <p class="prof-one">${h(P.oneLine)}</p>
+    <dl class="kv"><dt>출생</dt><dd>${h(P.born)}</dd><dt>학력</dt><dd>${h(P.edu)}</dd><dt>현직</dt><dd><ul class="plain">${P.positions.map(x => `<li>${h(x)}</li>`).join('')}</ul></dd></dl>
+    <div class="prof-metrics">${P.metrics.map(m => `<div><b>${h(m[1])}</b><span>${h(m[0])}</span><small>${h(m[2])}</small></div>`).join('')}</div>
+    <div class="muted" style="font-size:11px">조사 기준일 ${h(P.asof)} · 수치는 공개 자료 기준이며 출처는 맨 아래에 있습니다.</div>` })
+  + sec(1, '연구 업적', `
+    <div class="grid2">
+      <div><div class="prof-lbl">연도별 PubMed 논문 수</div>
+        <div class="prof-bars" role="img" aria-label="연도별 논문 수, 최대 ${max}편">${P.perYear.map(([y, n]) => `<div title="${y}년 ${n}편"><i style="height:${Math.round(n / max * 100)}%"></i><span>${y % 5 === 0 ? String(y).slice(2) : ''}</span></div>`).join('')}</div>
+      </div>
+      <div><div class="prof-lbl">주요 게재 저널</div>
+        ${P.journals.map(([j, n]) => `<div class="prof-hbar"><span>${h(j)}</span><i style="width:${Math.round(n / jmax * 100)}%"></i><b>${n}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="prof-eras">${P.eras.map(r => `<div class="prof-era"><div class="prof-era-y">${h(r.y)}</div><div><b>${h(r.t)}</b><p>${h(r.d)}</p><ul class="plain">${r.p.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></div></div>`).join('')}</div>`)
+  + sec(2, '국내 연구자 공저 현황', `
+    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:22%"><col style="width:20%"><col style="width:21%"></colgroup><thead><tr><th>연구자</th><th>현 소속</th><th>관계</th><th>공저 논문</th><th>협력 경로</th></tr></thead><tbody>
+    ${P.kr.map(k => `<tr><td><b>${h(k.n)}</b><div class="prof-str">${'●'.repeat(k.strong)}${'○'.repeat(3 - k.strong)}</div></td><td>${h(k.now)}</td><td>${h(k.rel)}</td><td>${h(k.n2)}<ul class="plain">${k.papers.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></td><td>${h(k.path)}</td></tr>`).join('')}
+    </tbody></table></div><p class="hint">●●● 핵심 경로 · ●○○ 약한 연결. ${h(P.krNote)}</p>`)
+  + sec(3, '강연·미디어 (유튜브·팟캐스트)', `
+    <div class="grid2"><div><div class="prof-lbl">주요 강연·학회 연사</div><ul class="prof-list">${P.talks.map(t => `<li><span class="prof-tag">${h(t[0])}</span>${extA(t[2], t[1])}</li>`).join('')}</ul></div>
+    <div><div class="prof-lbl">출연 영상·팟캐스트</div><ul class="prof-list">${P.media.map(m => `<li><span class="prof-tag ${m[0] === '유튜브' ? 'yt' : ''}">${h(m[0])}</span>${extA(m[2], m[1])}${safeUrl(m[2]) ? ' <span aria-hidden="true">↗</span>' : ''}</li>`).join('')}</ul></div></div>`)
+  + sec(4, '학회·편집·직책 및 수상', `<dl class="kv">${P.roles.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>`)
+  + sec(5, '연구비·운용 자금', `
+    <div class="prof-lbl">정부 연구비 (NIH)</div>
+    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:20%"><col style="width:10%"><col style="width:35%"><col></colgroup><thead><tr><th>과제</th><th>기관</th><th>주제</th><th>기간·규모</th></tr></thead><tbody>${P.grants.map(g => `<tr${/종료/.test(g[0]) ? ' class="warn"' : ''}><td><b>${h(g[0])}</b></td><td>${h(g[1])}</td><td>${h(g[2])}</td><td>${h(g[3])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="prof-lbl" style="margin-top:12px">창업 기업·투자 유치 (단위: 달러)</div>
+    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:16%"><col style="width:9%"><col style="width:20%"><col></colgroup><thead><tr><th>기업</th><th>설립</th><th>분야</th><th>투자·현황</th></tr></thead><tbody>${P.companies.map(c => `<tr><td><b>${h(c[0])}</b></td><td>${h(c[1])}</td><td>${h(c[2])}</td><td>${h(c[3])}</td></tr>`).join('')}</tbody></table></div>
+    <p class="prof-note">${h(P.fundingNote)}</p>`)
+  + sec(6, '리스크·확인 사항', `<dl class="kv">${P.risks.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>`)
+  + sec(7, '당사 협력 시사점', `<ol class="prof-fit">${P.fit.map(x => `<li>${h(x)}</li>`).join('')}</ol>`)
+  + sec(8, '출처', `<ul class="prof-src">${P.src.map(s => `<li>${extA(s[1], s[0])}</li>`).join('')}</ul>`);
+}
+function profileAuto(e) {
+  const k = kolOf(e), g = coiGrade(e), tn = TEAM_NOTES[e.id];
+  const li = (items, kinds) => items.map(i => `<li><span class="prof-tag">${h(kinds[i.k] || i.k)}</span>${h(i.t)}</li>`).join('');
+  return profHead(e, { html: e.note ? `<p class="prof-one">${h(e.note)}</p>` : '' })
+  + `<div class="card"><span class="badge hold">심층 조사 전</span> <span class="muted">DB에 있는 정보로 자동 구성한 화면입니다. 강연·유튜브·연구비 등은 아직 조사하지 않았습니다.</span></div>
+  <div class="grid2"><div>
+    <div class="card prof-sec"><h3><span class="pn">1</span>연구 업적</h3><dl class="kv">
+      <dt>학위</dt><dd>${h((degOf(e) || {}).t || '–')}</dd>
+      <dt>키워드</dt><dd>${(e.keywords || []).map(x => `<span class="chip">${h(x)}</span>`).join('') || '–'}</dd>
+      ${e.mol ? `<dt>핵심 분자</dt><dd>${molChips(e)}</dd>` : ''}
+      <dt>대표 성과</dt><dd>${(e.links || []).map(u => `<div>${extA(u, u.replace(/^https?:\/\//, '').slice(0, 60))}</div>`).join('') || '–'}</dd>
+    </dl></div>
+    <div class="card prof-sec"><h3><span class="pn">2</span>국내 연구자 공저 현황</h3>${krBlock(e) || '<span class="muted">한국 소속 공저 논문이 확인되지 않았습니다.</span>'}</div>
+  </div><div>
+    <div class="card prof-sec"><h3><span class="pn">3</span>학회·미디어·기업 역할</h3>${k && (k.acad.length || k.media.length || k.roles.length) ? `<ul class="prof-list">${li(k.acad, ACAD_KIND)}${li(k.media, MEDIA_KIND)}${li(k.roles, ROLE_KIND)}</ul>` : '<span class="muted">공개 근거 미확인</span>'}</div>
+    <div class="card prof-sec"><h3><span class="pn">4</span>이해상충·리스크</h3><dl class="kv"><dt>COI 등급</dt><dd>${g ? h(g.g + (g.co ? ' · ' + g.co : '') + (g.why ? ' — ' + g.why : '')) : '–'}</dd>${e.check ? `<dt>확인 필요</dt><dd>${h(e.check)}</dd>` : ''}</dl></div>
+    ${tn ? `<div class="card prof-sec"><h3><span class="pn">5</span>팀 메모</h3><dl class="kv"><dt>분야</dt><dd>${h(tn.field)}</dd><dt>이유</dt><dd>${h(tn.why)}</dd><dt>방법</dt><dd>${h(tn.how)}</dd><dt>계약</dt><dd>${h(tn.contract)}</dd></dl></div>` : ''}
+  </div></div>`;
 }
 function switchTab(t) {
   activeTab = t;
@@ -2384,6 +2675,7 @@ function renderTab(t, opts = {}) {
   else if (t === 'matrix') renderMatrix();
   else if (t === 'map') renderMap();
   else if (t === 'detail') renderDetail();
+  else if (t === 'profile') renderProfile();
 }
 
 /* ---------- 탭1 ---------- */
@@ -2608,6 +2900,7 @@ function renderMatrix() {
   ['Elite', 'Acad', 'Media', 'Co', 'Deg', 'Kr'].forEach(k => { $('#fl' + k).value = f[k.toLowerCase()] || ''; });
   if (document.activeElement !== $('#flQ')) $('#flQ').value = f.q ?? '';
   $('#flGated').checked = !!state.ui.showGated;
+  $('#flScalpLow').checked = scalpLowOn();
   { const n = ['elite', 'acad', 'media', 'co', 'deg', 'kr'].filter(k => f[k]).length + (f.lon ? 1 : 0); $('#flMoreN').textContent = n ? n + '개 적용' : ''; if (n) $('#flMore').open = true; }
   if (document.activeElement !== $('#topN')) $('#topN').value = state.ui.topN;
   const list = sortResults(filteredResults());
@@ -2865,7 +3158,7 @@ function renderDetail() {
   <div class="grid2">
     <div>
       <div class="card">
-        <h2>${typeDot(c.type)}${h(c.name)} ${r.gated ? '<span class="badge gate">필수 조건 탈락</span>' : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}</h2>
+        <h2>${typeDot(c.type)}${h(c.name)} ${r.gated ? '<span class="badge gate">필수 조건 탈락</span>' : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.scalpLow ? '<span class="badge scalp-low">두피·탈모 후순위</span>' : ''}</h2>
         <div class="stat">
           <div><small>순위</small><b>${r.rank ?? '–'}</b></div>
           <div><small>총점</small><b>${fmt(r.total)}</b></div>
@@ -3125,6 +3418,7 @@ function bind() {
   $('#flStatus').addEventListener('change', e => { state.ui.filters.status = e.target.value; changed(); });
   $('#flMin').addEventListener('input', e => { state.ui.filters.min = e.target.value; changed(); });
   $('#flGated').addEventListener('change', e => { state.ui.showGated = e.target.checked; changed(); });
+  $('#flScalpLow').addEventListener('change', e => { state.ui.scalpLow = e.target.checked; changed(); });
   $('#topN').addEventListener('change', e => { state.ui.topN = Math.max(1, Number(e.target.value) || 10); save(); });
   $('#matrixWrap').addEventListener('click', e => {
     const s = e.target.closest('[data-sort]');
@@ -3173,6 +3467,9 @@ function bind() {
   });
 
   // 탭5
+  document.addEventListener('change', e => { if (e.target.id === 'profileSel') { state.ui.profileId = e.target.value; save(); renderProfile(); } });
+  document.addEventListener('click', e => { const g = e.target.closest('[data-prof-go]'); if (g) { state.ui.profileId = g.dataset.profGo; save(); switchTab('profile'); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-prof-step]'); if (!b) return; const l = profileList(), i = l.findIndex(x => x.id === state.ui.profileId); const n = l[i + Number(b.dataset.profStep)]; if (n) { state.ui.profileId = n.id; save(); renderProfile(); window.scrollTo({ top: 0 }); } });
   $('#detailSel').addEventListener('change', e => { state.ui.selectedId = e.target.value; state.ui.phaseView = null; save(); renderDetail(); });
   $('#detailBody').addEventListener('submit', e => {
     if (e.target.id !== 'contactForm') return;
