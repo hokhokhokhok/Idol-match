@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LEPR–STAT Agonist Scout</title>
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#0e141f;
+    --panel:#121a28;
+    --panel2:#16202f;
+    --line:#223148;
+    --line2:#2d4160;
+    --txt:#e6edf6;
+    --mut:#8ba0bd;
+    --mut2:#60748f;
+    --teal:#2dd4bf;
+    --teal-d:#0f766e;
+    --amber:#f5b942;
+    --violet:#a78bfa;
+    --rose:#fb7185;
+    --green:#4ade80;
+    --blue:#60a5fa;
+    --shadow:0 18px 50px -24px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(45,212,191,.09), transparent 55%),
+      radial-gradient(900px 500px at 5% 0%, rgba(167,139,250,.08), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:1360px;margin:0 auto;padding:28px 24px 80px}
+
+  /* ---------- header ---------- */
+  header.top{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;margin-bottom:24px;
+  }
+  .brand{display:flex;gap:16px;align-items:center}
+  .logo{
+    width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(145deg,#0f766e,#2dd4bf);
+    display:grid;place-items:center;font-weight:800;font-size:20px;color:#04201c;
+    box-shadow:0 0 0 1px rgba(45,212,191,.35),0 12px 30px -10px rgba(45,212,191,.5);
+    position:relative;overflow:hidden;
+  }
+  .logo svg{width:30px;height:30px}
+  h1{font-size:22px;letter-spacing:-.3px;font-weight:750}
+  .sub{color:var(--mut);font-size:13px;margin-top:3px;max-width:560px}
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+    color:var(--teal);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);
+    padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle;
+  }
+  .kpis{display:flex;gap:10px;flex-wrap:wrap}
+  .kpi{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:11px 15px;min-width:116px;
+  }
+  .kpi .v{font-size:21px;font-weight:750;letter-spacing:-.4px}
+  .kpi .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+  .kpi .v small{font-size:12px;color:var(--mut);font-weight:600}
+
+  /* ---------- pathway strip ---------- */
+  .pathway{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px;
+    box-shadow:var(--shadow);
+  }
+  .pathway h3{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .node{
+    flex:1 1 140px;min-width:140px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:12px 13px;position:relative;
+  }
+  .node .nt{font-size:12.5px;font-weight:700;color:var(--teal)}
+  .node .nd{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+  .arrow{display:flex;align-items:center;justify-content:center;flex:0 0 26px;color:var(--mut2)}
+  .arrow svg{width:18px;height:18px}
+  .node.hl{border-color:var(--teal-d);box-shadow:0 0 0 1px rgba(45,212,191,.3) inset}
+  .node .step{position:absolute;top:-9px;left:12px;background:var(--teal);color:#04201c;font-size:10px;font-weight:800;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:288px 1fr;gap:22px;align-items:start}
+  @media(max-width:1040px){.layout{grid-template-columns:1fr}}
+
+  .side{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
+  @media(max-width:1040px){.side{position:static}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h4{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin-bottom:13px;display:flex;align-items:center;justify-content:space-between}
+  .card h4 .mini{font-size:10px;color:var(--mut2);text-transform:none;letter-spacing:0}
+
+  /* weight sliders */
+  .wrow{margin-bottom:13px}
+  .wrow:last-child{margin-bottom:4px}
+  .wlab{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px}
+  .wlab .nm{display:flex;align-items:center;gap:7px;font-weight:600}
+  .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .wlab .pct{font-variant-numeric:tabular-nums;color:var(--mut);font-size:11.5px;font-weight:700}
+  input[type=range]{
+    -webkit-appearance:none;width:100%;height:5px;border-radius:999px;
+    background:var(--line2);outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+    background:var(--teal);border:2px solid #04201c;box-shadow:0 0 0 1px var(--teal);
+  }
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--teal);border:2px solid #04201c;cursor:pointer}
+
+  .btn{
+    width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+    font-size:12px;font-weight:600;padding:8px;border-radius:9px;cursor:pointer;margin-top:4px;
+    transition:.15s;
+  }
+  .btn:hover{border-color:var(--teal-d);color:var(--teal)}
+
+  /* filters */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    font-size:11.5px;padding:5px 11px;border-radius:999px;cursor:pointer;
+    background:var(--panel2);border:1px solid var(--line);color:var(--mut);transition:.15s;user-select:none;
+  }
+  .chip:hover{border-color:var(--line2);color:var(--txt)}
+  .chip.on{background:rgba(45,212,191,.14);border-color:var(--teal-d);color:var(--teal)}
+
+  .legend{font-size:11px;color:var(--mut);line-height:1.7}
+  .legend b{color:var(--txt);font-weight:600}
+
+  /* ---------- main ---------- */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .search{position:relative;flex:1 1 220px;max-width:320px}
+  .search input{
+    width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    color:var(--txt);padding:9px 12px 9px 34px;font-size:13px;outline:none;
+  }
+  .search input:focus{border-color:var(--teal-d)}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut2)}
+  .sortsel{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+  select{
+    background:var(--panel);border:1px solid var(--line);color:var(--txt);
+    border-radius:9px;padding:7px 10px;font-size:12.5px;outline:none;cursor:pointer;
+  }
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:16px}
+
+  .cand{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;
+    transition:.18s;position:relative;overflow:hidden;
+  }
+  .cand:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .cand::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--rank-c,var(--teal))}
+  .cand .rk{
+    position:absolute;top:13px;right:14px;font-size:11px;font-weight:800;color:var(--mut2);
+    font-variant-numeric:tabular-nums;
+  }
+  .chead{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;padding-right:28px}
+  .score-ring{flex:0 0 auto}
+  .cmeta .cn{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.25}
+  .cmeta .cmod{font-size:11px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pill{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .cbody{display:flex;gap:14px;align-items:center}
+  .radar{flex:0 0 108px}
+  .barset{flex:1;display:flex;flex-direction:column;gap:6px}
+  .bar{font-size:10.5px}
+  .bar .bl{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:2px}
+  .bar .bl span:last-child{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
+  .track{height:5px;background:var(--line);border-radius:999px;overflow:hidden}
+  .track>i{display:block;height:100%;border-radius:999px}
+  .cfoot{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .conf{display:flex;align-items:center;gap:5px;font-weight:600}
+  .conf .cd{width:7px;height:7px;border-radius:50%}
+
+  .empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--mut)}
+
+  /* ---------- drawer ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(4,8,14,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.22s;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(560px,94vw);z-index:50;
+    background:linear-gradient(180deg,var(--panel),var(--bg2));border-left:1px solid var(--line2);
+    transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+    overflow-y:auto;box-shadow:-30px 0 60px -30px rgba(0,0,0,.9);
+  }
+  .drawer.on{transform:translateX(0)}
+  .dhead{padding:22px 24px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:linear-gradient(180deg,var(--panel),rgba(14,20,31,.97));z-index:2;backdrop-filter:blur(6px)}
+  .dclose{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);cursor:pointer;font-size:18px;display:grid;place-items:center}
+  .dclose:hover{color:var(--txt);border-color:var(--line2)}
+  .dtitle{font-size:20px;font-weight:750;letter-spacing:-.3px;padding-right:40px}
+  .dtags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .dbody{padding:20px 24px 40px}
+  .sec{margin-bottom:22px}
+  .sec h5{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .sec p{font-size:13px;color:#c8d4e4;line-height:1.65}
+  .dscores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ds{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .ds .dsl{font-size:10.5px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
+  .ds .dsl b{color:var(--txt);font-size:13px;font-variant-numeric:tabular-nums}
+  .ds .track{height:4px}
+  .evlist{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .evlist li{display:flex;gap:10px;font-size:12.5px;color:#c8d4e4;line-height:1.55}
+  .evlist li .ic{flex:0 0 auto;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;margin-top:1px;font-size:11px;font-weight:800}
+  .ic.pos{background:rgba(74,222,128,.15);color:var(--green)}
+  .ic.neg{background:rgba(251,113,133,.15);color:var(--rose)}
+  .ic.neu{background:rgba(96,165,250,.15);color:var(--blue)}
+  .verdict{background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--teal);border-radius:10px;padding:14px 16px}
+  .verdict .vl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--teal);font-weight:700;margin-bottom:6px}
+  .verdict p{font-size:13px}
+  .kv{display:flex;flex-wrap:wrap;gap:8px}
+  .kv .k{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:11.5px}
+  .kv .k b{color:var(--mut);font-weight:600;display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+  .kv .k span{color:var(--txt);font-weight:600}
+
+  .disc{margin-top:30px;font-size:11px;color:var(--mut2);line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+  .disc b{color:var(--mut)}
+  footer{margin-top:40px;text-align:center;color:var(--mut2);font-size:11.5px;line-height:1.8}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04201c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </div>
+      <div>
+        <h1>LEPR–STAT Agonist Scout <span class="tag">● 타깃 기반 스크리닝</span></h1>
+        <div class="sub">Leptin Receptor (LEPRb)에 결합하여 JAK2–STAT3 신호를 활성화할 수 있는 작용제 후보를 모달리티 전반에서 발굴·우선순위화하는 다차원 평가 시스템.</div>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <!-- pathway -->
+  <div class="pathway">
+    <h3><span>⚡</span> 활성화 경로 — 작용제가 반드시 관여해야 하는 분자 사건</h3>
+    <div class="flow">
+      <div class="node hl"><span class="step">1</span><div class="nt">LEPR 결합</div><div class="nd">CRH2 사이토카인 상동 모듈 (site II) + Ig-유사 도메인(IGD, site III) 인게이지먼트</div></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node hl"><span class="step">2</span><div class="nt">수용체 이량체화</div><div class="nd">2:2 리간드–수용체 복합체로 세포외 도메인을 재배열하여 활성 형태 유도</div></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="step">3</span><div class="nt">JAK2 트랜스인산화</div><div class="nd">Box1/Box2에 결합한 JAK2가 근접·활성화되어 수용체 세포내 Tyr 인산화</div></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="step">4</span><div class="nt">STAT3 도킹 @ Y1138</div><div class="nd">pY1138 모티프에 STAT3 SH2 도메인 결합 → STAT3 Y705 인산화</div></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="step">5</span><div class="nt">pSTAT3 전사</div><div class="nd">이량체·핵 이동 → SOCS3·POMC 전사. <b style="color:var(--teal)">주 판독 지표</b></div></div>
+    </div>
+  </div>
+
+  <!-- layout -->
+  <div class="layout">
+    <!-- sidebar -->
+    <aside class="side">
+      <div class="card">
+        <h4>스코어 가중치 <span class="mini" id="wsum">합계 100%</span></h4>
+        <div id="weights"></div>
+        <button class="btn" id="resetW">기본값으로 초기화</button>
+      </div>
+
+      <div class="card">
+        <h4>모달리티 필터</h4>
+        <div class="chips" id="modFilter"></div>
+      </div>
+
+      <div class="card">
+        <h4>확신도 필터</h4>
+        <div class="chips" id="confFilter"></div>
+      </div>
+
+      <div class="card">
+        <h4>평가 축 범례</h4>
+        <div class="legend" id="axisLegend"></div>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <main>
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="q" type="text" placeholder="후보 · 기전 · 표적 검색…" />
+        </div>
+        <div class="sortsel">
+          <span>정렬</span>
+          <select id="sort">
+            <option value="composite">종합 점수</option>
+            <option value="binding">LEPR 결합</option>
+            <option value="stat">STAT3 활성</option>
+            <option value="select">선택성</option>
+            <option value="dev">개발성</option>
+            <option value="novel">신규성/IP</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </main>
+  </div>
+
+  <footer>
+    LEPR–STAT Agonist Scout · 타깃 기반 작용제 스크리닝 프레임워크<br/>
+    점수는 공개 문헌 근거와 기전 추론에 기반한 <b style="color:var(--mut)">우선순위화 추정치</b>이며, 실험적 검증(SPR/BLI 결합, pSTAT3 리포터, pS6K/전기생리)이 선행되어야 합니다.
+  </footer>
+</div>
+
+<!-- drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead">
+    <button class="dclose" id="dclose">✕</button>
+    <div class="dtitle" id="dTitle"></div>
+    <div class="dtags" id="dTags"></div>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script>
+/* ===================== data model ===================== */
+const AXES = [
+  {key:'binding', label:'LEPR 결합', short:'결합', color:'#2dd4bf', desc:'CRH2(site II)/IGD(site III) 인터페이스 결합 친화도·점유 근거'},
+  {key:'stat',    label:'STAT3 활성', short:'STAT3', color:'#f5b942', desc:'pSTAT3(Y705)·SOCS3/POMC 전사로 이어지는 경로 커플링 강도'},
+  {key:'dimer',   label:'이량체/JAK2', short:'이량체', color:'#a78bfa', desc:'활성 2:2 복합체 형성 및 JAK2 근접·트랜스인산화 유도 능력'},
+  {key:'select',  label:'선택성', short:'선택성', color:'#60a5fa', desc:'gp130·다른 class I 사이토카인 수용체 대비 선택성, 오프타깃'},
+  {key:'dev',     label:'개발성', short:'개발성', color:'#4ade80', desc:'ADMET·반감기·제형·CMC·경구/투여 가능성 등 developability'},
+  {key:'novel',   label:'신규성/IP', short:'신규성', color:'#fb7185', desc:'화학적 신규성·특허 공간·조성물 차별성'},
+];
+const DEFAULT_W = {binding:24, stat:28, dimer:16, select:12, dev:12, novel:8};
+
+const MOD_COLORS = {
+  '천연 리간드':'#2dd4bf','펩타이드':'#f5b942','항체/VHH':'#a78bfa',
+  '설계 미니바인더':'#60a5fa','저분자':'#fb7185','민감제':'#94a3b8'
+};
+const CONF = {
+  high:{label:'높음 (임상/검증)', color:'#4ade80'},
+  med:{label:'중간 (전임상 근거)', color:'#f5b942'},
+  low:{label:'낮음 (가설/인실리코)', color:'#fb7185'},
+};
+
+const CANDS = [
+  {
+    id:'leptin', name:'재조합 렙틴 (벤치마크)', mod:'천연 리간드', conf:'high',
+    s:{binding:98, stat:97, dimer:96, select:88, dev:38, novel:5},
+    mech:'내인성 작용제. 세포외 CRH2(site II)와 IGD(site III)를 동시에 결합해 2:2 활성 복합체를 이루고 JAK2–STAT3를 완전 활성화한다.',
+    target:'LEPRb CRH2 + IGD (site I/II/III)', readout:'pSTAT3 완전 작용제',
+    dev:'단백질, 피하주사, 짧은 반감기. 비만에서는 렙틴 저항성으로 효능 제한.',
+    ev:[
+      ['pos','pSTAT3(Y705) 및 SOCS3/POMC 유도의 황금 표준 — 모든 후보의 기준점.'],
+      ['pos','전장(full) 작용 — IGD 결합이 활성화에 필수임을 유전학적으로 확인.'],
+      ['neg','비만/대사질환에서 렙틴 저항성으로 임상 효능이 제한적.'],
+      ['neu','metreleptin으로 지질이영양증·선천성 렙틴 결핍에 승인.'],
+    ],
+    verdict:'직접적 치료제보다 스크리닝의 기준 작용제. 모든 후보는 이 프로파일 대비 상대평가.'
+  },
+  {
+    id:'metreleptin', name:'Metreleptin', mod:'천연 리간드', conf:'high',
+    s:{binding:96, stat:95, dimer:94, select:87, dev:52, novel:10},
+    mech:'렙틴 유사체(N-말단 Met 추가). 네이티브와 동일하게 LEPRb를 완전 활성화하며 안정성이 개선됨.',
+    target:'LEPRb CRH2 + IGD', readout:'pSTAT3 완전 작용제',
+    dev:'FDA/EMA 승인(지질이영양증). 피하주사, 항약물항체 리스크.',
+    ev:[
+      ['pos','임상 승인 — 안전성/PK/효능 데이터가 확립.'],
+      ['pos','렙틴 결핍 상태에서 STAT3 축 정상화 입증.'],
+      ['neg','수용체 저항 환경에서는 민감제 병용 없이는 효과 제한.'],
+    ],
+    verdict:'결핍-구동 적응증의 검증된 작용제. 신규 저항성 적응증엔 병용 전략 필요.'
+  },
+  {
+    id:'ob3', name:'[D-Leu-4]-OB3 펩타이드', mod:'펩타이드', conf:'med',
+    s:{binding:71, stat:74, dimer:58, select:66, dev:68, novel:62},
+    mech:'렙틴 116–130 영역 기반 작용 펩타이드. 부분적 LEPRb 관여로 STAT3/대사 신호를 유도하며 D-아미노산 치환으로 안정화.',
+    target:'LEPRb (site II 영역 모사)', readout:'부분 작용제 — 대사 효과 보고',
+    dev:'소형 펩타이드, 비강/경구 흡수 탐색. 반감기 개선 여지.',
+    ev:[
+      ['pos','설치류에서 체중·당대사 개선 등 렙틴 유사 효과 보고.'],
+      ['pos','저분자 펩타이드로 제형·전달 자유도가 상대적으로 높음.'],
+      ['neu','전장 작용 대비 STAT3 활성 강도는 부분적.'],
+      ['neg','사람 수용체에서의 직접 결합·pSTAT3 정량 데이터 보강 필요.'],
+    ],
+    verdict:'펩타이드 작용제 리드. SPR 결합·세포 pSTAT3로 작용 강도 정량이 다음 관문.'
+  },
+  {
+    id:'lmp', name:'렙틴-모사 펩타이드 (LMP-series)', mod:'펩타이드', conf:'med',
+    s:{binding:68, stat:70, dimer:60, select:64, dev:66, novel:70},
+    mech:'렙틴 수용체 결합 에피토프를 모사한 구조 기반 펩타이드. 이량체화 유도형 설계로 활성 복합체 형성을 목표.',
+    target:'LEPRb CRH2 인터페이스', readout:'작용제(설계 기반)',
+    dev:'합성 접근성 양호, 스테이플링/고리화로 안정성 향상 가능.',
+    ev:[
+      ['pos','구조 기반 에피토프 모사 — 합리적 설계로 결합 최적화 가능.'],
+      ['neu','이량체화 유도 여부가 활성의 핵심 — 이가(bivalent) 포맷 유망.'],
+      ['neg','단가(monovalent) 펩타이드는 길항·부분작용에 그칠 위험.'],
+    ],
+    verdict:'이가/스테이플 포맷으로 재설계 시 상위 리드. 작용 vs 길항 판별이 우선.'
+  },
+  {
+    id:'vhh', name:'작용성 이중파라토프 나노바디 (VHH)', mod:'항체/VHH', conf:'med',
+    s:{binding:90, stat:86, dimer:92, select:91, dev:72, novel:84},
+    mech:'서로 다른 LEPR 에피토프를 동시에 묶어 수용체를 활성 형태로 강제 이량체화하는 이중파라토프 포맷. 사이토카인 수용체 작용제화의 검증된 전략.',
+    target:'LEPR 2개 에피토프 (교차연결)', readout:'작용제 — 공간적 이량체화 유도',
+    dev:'VHH/항체 생산성 우수, 반감기 연장(Fc/알부민) 가능. 단백질 치료제 경로.',
+    ev:[
+      ['pos','다른 사이토카인 수용체에서 이중파라토프/이가 항체 작용제가 실증됨.'],
+      ['pos','에피토프 쌍 선택으로 활성 기하구조를 "프로그래밍" 가능 — 높은 선택성.'],
+      ['pos','렙틴 저항성 우회 — 리간드 결합 부위에 의존하지 않는 활성화 설계 가능.'],
+      ['neg','경구 불가, 조직/뇌 전달 한계(시상하부 접근).'],
+    ],
+    verdict:'기전적으로 가장 합리적인 작용제화 경로. 에피토프 비닝 → 이가 포맷 스크린 권고.'
+  },
+  {
+    id:'minibinder', name:'계산 설계 미니바인더 (de novo)', mod:'설계 미니바인더', conf:'low',
+    s:{binding:82, stat:72, dimer:85, select:88, dev:70, novel:95},
+    mech:'RFdiffusion/단백질 설계로 CRH2 인터페이스에 상보적인 신규 미니단백질을 생성하고, 두 개를 융합해 이량체화 유도형 작용제로 전개.',
+    target:'LEPR CRH2 (de novo 인터페이스)', readout:'작용제(설계 목표) — 검증 전',
+    dev:'소형·고안정 스캐폴드, 대장균 생산. 뇌 전달은 과제.',
+    ev:[
+      ['pos','인터페이스를 정밀 설계 → 매우 높은 선택성·신규 IP 공간.'],
+      ['neu','결합 설계는 성숙했으나 "작용(agonism)" 유도는 기하구조 튜닝 필요.'],
+      ['neg','실험 검증 전 — 결합·발현·활성 모두 인실리코 단계.'],
+    ],
+    verdict:'하이-리스크·하이-리워드 신규 모달리티. 결합 미니바인더 확보 후 이가 작용 포맷으로 전개.'
+  },
+  {
+    id:'macrocycle', name:'펩티도미메틱 거대고리 (macrocycle)', mod:'저분자', conf:'low',
+    s:{binding:64, stat:55, dimer:48, select:70, dev:74, novel:88},
+    mech:'LEPR 핫스팟을 겨냥한 고리형 펩티도미메틱. 큰 PPI 인터페이스를 소분자-유사 특성으로 접근, 알로스테릭 활성 가능성 탐색.',
+    target:'LEPR site II 핫스팟 (알로스테릭)', readout:'미정 — 작용/조절 탐색',
+    dev:'거대고리로 막투과·경구 가능성 일부 확보. 합성 복잡.',
+    ev:[
+      ['pos','mRNA/DNA-encoded 라이브러리로 LEPR 핫스팟 바인더 스크린 가능.'],
+      ['neu','결합은 가능해도 작용(활성화) 유도는 이량체화 없이는 어려움.'],
+      ['neg','단일 분자가 2:2 복합체를 유도하기 어려워 길항으로 기울 위험.'],
+    ],
+    verdict:'바인더로는 유망, 작용제로는 불확실. 알로스테릭 활성 또는 이가 연결 전략 필요.'
+  },
+  {
+    id:'smallmol', name:'알로스테릭 저분자 히트 (VS 체모타입)', mod:'저분자', conf:'low',
+    s:{binding:52, stat:44, dimer:40, select:60, dev:86, novel:82},
+    mech:'가상 스크리닝으로 도출한 가설적 저분자 히트. LEPR 막근접/FNIII 영역 또는 JAK2 인터페이스를 알로스테릭하게 안정화해 신호를 양성 조절.',
+    target:'LEPR FNIII/막근접 또는 JAK2 인터페이스', readout:'가설 — PAM(양성 알로스테릭) 가능성',
+    dev:'경구·저비용·뇌 투과 잠재력 — 성공 시 최고 가치.',
+    ev:[
+      ['pos','성공 시 경구·CNS 투과·저비용으로 가장 높은 치료 가치.'],
+      ['neu','사이토카인 수용체 저분자 직접 작용제는 드묾 — 알로스테릭 PAM이 현실적 경로.'],
+      ['neg','큰 PPI 인터페이스 — 직접 작용제화 확률 낮음, 강한 검증 필요.'],
+    ],
+    verdict:'장기 고가치 베팅. 리포터 세포에서 PAM 활성 1차 확인 전까지는 탐색 단계.'
+  },
+  {
+    id:'celastrol', name:'Celastrol', mod:'민감제', conf:'med',
+    s:{binding:22, stat:60, dimer:20, select:35, dev:62, novel:30},
+    mech:'직접 작용제가 아닌 "렙틴 민감제". 시상하부 ER 스트레스/PTP1B·SOCS3 억제를 통해 기존 LEPR–STAT3 신호 감도를 회복시킴.',
+    target:'간접 — ER 스트레스/PTP1B 축', readout:'STAT3 감작(내인성 렙틴 의존)',
+    dev:'천연물, 경구 활성. 독성 윈도우·선택성 과제.',
+    ev:[
+      ['pos','비만 모델에서 렙틴 감수성 회복·체중 감소 — STAT3 신호 복원.'],
+      ['neg','LEPR 직접 결합/작용 아님 — 렙틴 존재에 의존.'],
+      ['neg','다표적 천연물, 독성·선택성 우려로 개발성 제한.'],
+    ],
+    verdict:'작용제가 아닌 감작제. 저항성 적응증에서 작용제 병용 파트너로서 가치.'
+  },
+  {
+    id:'withaferin', name:'Withaferin A', mod:'민감제', conf:'low',
+    s:{binding:20, stat:52, dimer:18, select:33, dev:58, novel:28},
+    mech:'Celastrol과 유사한 렙틴 민감제. 소포체 스트레스 완화로 중추 렙틴 감수성을 높여 STAT3 신호를 간접 증강.',
+    target:'간접 — ER 스트레스 축', readout:'STAT3 감작(간접)',
+    dev:'천연물, 경구. 다표적성·안전성 과제.',
+    ev:[
+      ['pos','식욕부진·체중감소 효과를 렙틴 감수성 증가와 연관 보고.'],
+      ['neg','직접 LEPR 작용 근거 없음 — 간접 기전.'],
+      ['neg','다표적 천연물, 추가 검증 필요.'],
+    ],
+    verdict:'병용 감작제 후보. 직접 작용제 스크린의 대상은 아님.'
+  },
+];
+
+/* ===================== state ===================== */
+let W = {...DEFAULT_W};
+let activeMods = new Set();
+let activeConf = new Set();
+let query = '';
+let sortKey = 'composite';
+
+/* ===================== scoring ===================== */
+function composite(c){
+  let tot=0, wsum=0;
+  for(const a of AXES){ tot += c.s[a.key]*W[a.key]; wsum += W[a.key]; }
+  return wsum? tot/wsum : 0;
+}
+function rankColor(v){
+  if(v>=80) return '#2dd4bf';
+  if(v>=65) return '#60a5fa';
+  if(v>=50) return '#f5b942';
+  return '#fb7185';
+}
+
+/* ===================== render: sidebar ===================== */
+function renderWeights(){
+  const host = document.getElementById('weights');
+  host.innerHTML = AXES.map(a=>`
+    <div class="wrow">
+      <div class="wlab">
+        <span class="nm"><span class="dot" style="background:${a.color}"></span>${a.label}</span>
+        <span class="pct" id="pct-${a.key}">${W[a.key]}%</span>
+      </div>
+      <input type="range" min="0" max="50" value="${W[a.key]}" data-k="${a.key}" />
+    </div>`).join('');
+  host.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      W[e.target.dataset.k] = +e.target.value;
+      document.getElementById('pct-'+e.target.dataset.k).textContent = e.target.value+'%';
+      updateWsum(); render();
+    });
+  });
+}
+function updateWsum(){
+  const s = Object.values(W).reduce((a,b)=>a+b,0);
+  document.getElementById('wsum').textContent = `원점수 합 ${s} → 정규화`;
+}
+function renderAxisLegend(){
+  document.getElementById('axisLegend').innerHTML = AXES.map(a=>
+    `<div style="margin-bottom:8px"><b style="color:${a.color}">●</b> <b>${a.label}</b><br/><span style="color:var(--mut2)">${a.desc}</span></div>`).join('');
+}
+function renderFilters(){
+  const mods = [...new Set(CANDS.map(c=>c.mod))];
+  document.getElementById('modFilter').innerHTML = mods.map(m=>
+    `<span class="chip" data-m="${m}" style="--c:${MOD_COLORS[m]}">${m}</span>`).join('');
+  document.getElementById('modFilter').querySelectorAll('.chip').forEach(ch=>{
+    ch.onclick=()=>{ toggle(activeMods, ch.dataset.m); ch.classList.toggle('on'); render(); };
+  });
+  document.getElementById('confFilter').innerHTML = Object.entries(CONF).map(([k,v])=>
+    `<span class="chip" data-c="${k}">${v.label}</span>`).join('');
+  document.getElementById('confFilter').querySelectorAll('.chip').forEach(ch=>{
+    ch.onclick=()=>{ toggle(activeConf, ch.dataset.c); ch.classList.toggle('on'); render(); };
+  });
+}
+function toggle(set,v){ set.has(v)?set.delete(v):set.add(v); }
+
+/* ===================== radar svg ===================== */
+function radar(c, size=108){
+  const cx=size/2, cy=size/2, r=size/2-14, n=AXES.length;
+  const pt=(i,rad)=>{ const ang=-Math.PI/2 + i*2*Math.PI/n; return [cx+Math.cos(ang)*rad, cy+Math.sin(ang)*rad]; };
+  let rings='';
+  [.25,.5,.75,1].forEach(f=>{
+    const p = AXES.map((_,i)=>pt(i,r*f).join(',')).join(' ');
+    rings += `<polygon points="${p}" fill="none" stroke="#223148" stroke-width="1"/>`;
+  });
+  let axes='';
+  AXES.forEach((a,i)=>{ const [x,y]=pt(i,r); axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#223148" stroke-width="1"/>`; });
+  const dp = AXES.map((a,i)=>pt(i, r*(c.s[a.key]/100)).join(',')).join(' ');
+  const col = rankColor(composite(c));
+  let dots='';
+  AXES.forEach((a,i)=>{ const [x,y]=pt(i,r*(c.s[a.key]/100)); dots+=`<circle cx="${x}" cy="${y}" r="1.6" fill="${col}"/>`; });
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+    ${rings}${axes}
+    <polygon points="${dp}" fill="${col}22" stroke="${col}" stroke-width="1.6"/>${dots}
+  </svg>`;
+}
+
+/* ===================== score ring ===================== */
+function ring(v,size=58){
+  const r=size/2-5, c=2*Math.PI*r, off=c*(1-v/100), col=rankColor(v);
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="score-ring">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#223148" stroke-width="4"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="4"
+      stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"
+      transform="rotate(-90 ${size/2} ${size/2})"/>
+    <text x="50%" y="50%" text-anchor="middle" dy="0.1em" fill="${col}" font-size="16" font-weight="800">${Math.round(v)}</text>
+    <text x="50%" y="50%" text-anchor="middle" dy="1.5em" fill="#8ba0bd" font-size="7" font-weight="600">SCORE</text>
+  </svg>`;
+}
+
+/* ===================== cards ===================== */
+function visible(){
+  let list = CANDS.filter(c=>{
+    if(activeMods.size && !activeMods.has(c.mod)) return false;
+    if(activeConf.size && !activeConf.has(c.conf)) return false;
+    if(query){
+      const hay=(c.name+' '+c.mod+' '+c.mech+' '+c.target+' '+c.readout).toLowerCase();
+      if(!hay.includes(query)) return false;
+    }
+    return true;
+  });
+  list.forEach(c=>c._comp=composite(c));
+  list.sort((a,b)=> sortKey==='composite' ? b._comp-a._comp : b.s[sortKey]-a.s[sortKey]);
+  return list;
+}
+function miniBars(c){
+  const keys=['binding','stat','dimer'];
+  return keys.map(k=>{
+    const a=AXES.find(x=>x.key===k);
+    return `<div class="bar"><div class="bl"><span>${a.short}</span><span>${c.s[k]}</span></div>
+      <div class="track"><i style="width:${c.s[k]}%;background:${a.color}"></i></div></div>`;
+  }).join('');
+}
+function render(){
+  const list = visible();
+  const grid = document.getElementById('grid');
+  if(!list.length){ grid.innerHTML=`<div class="empty">조건에 맞는 후보가 없습니다. 필터를 완화하세요.</div>`; renderKPIs(list); return; }
+  grid.innerHTML = list.map((c,i)=>{
+    const comp=c._comp, col=rankColor(comp);
+    return `<div class="cand" data-id="${c.id}" style="--rank-c:${col}">
+      <div class="rk">#${i+1}</div>
+      <div class="chead">
+        ${ring(comp)}
+        <div class="cmeta">
+          <div class="cn">${c.name}</div>
+          <div class="cmod">
+            <span class="pill" style="color:${MOD_COLORS[c.mod]};border-color:${MOD_COLORS[c.mod]}55;background:${MOD_COLORS[c.mod]}14">${c.mod}</span>
+            <span class="conf"><span class="cd" style="background:${CONF[c.conf].color}"></span>${CONF[c.conf].label.split(' ')[0]}</span>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="radar">${radar(c)}</div>
+        <div class="barset">${miniBars(c)}</div>
+      </div>
+      <div class="cfoot">
+        <span>${c.readout}</span>
+        <span style="color:var(--teal);font-weight:700">상세 →</span>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.cand').forEach(el=> el.onclick=()=>openDrawer(el.dataset.id));
+  renderKPIs(list);
+}
+function renderKPIs(list){
+  const top = CANDS.map(c=>({...c,_c:composite(c)})).sort((a,b)=>b._c-a._c)[0];
+  const strong = CANDS.filter(c=>composite(c)>=65).length;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="v">${CANDS.length}</div><div class="l">평가 후보</div></div>
+    <div class="kpi"><div class="v">${strong}</div><div class="l">우선순위 (≥65)</div></div>
+    <div class="kpi"><div class="v">${Math.round(composite(top))}<small>/100</small></div><div class="l">최고 점수</div></div>
+    <div class="kpi"><div class="v" style="font-size:13px;line-height:1.3;padding-top:4px">${top.name.split('(')[0].trim()}</div><div class="l">리드 후보</div></div>`;
+}
+
+/* ===================== drawer ===================== */
+function openDrawer(id){
+  const c=CANDS.find(x=>x.id===id); if(!c) return;
+  document.getElementById('dTitle').textContent=c.name;
+  document.getElementById('dTags').innerHTML=`
+    <span class="pill" style="color:${MOD_COLORS[c.mod]};border-color:${MOD_COLORS[c.mod]}55;background:${MOD_COLORS[c.mod]}14">${c.mod}</span>
+    <span class="pill" style="color:${CONF[c.conf].color};border-color:${CONF[c.conf].color}55;background:${CONF[c.conf].color}14">확신도 ${CONF[c.conf].label}</span>
+    <span class="pill" style="color:${rankColor(composite(c))};border-color:${rankColor(composite(c))}55;background:${rankColor(composite(c))}14">종합 ${Math.round(composite(c))}</span>`;
+  document.getElementById('dBody').innerHTML=`
+    <div class="sec">
+      <h5>작용 기전</h5>
+      <p>${c.mech}</p>
+    </div>
+    <div class="sec">
+      <h5>표적 · 판독</h5>
+      <div class="kv">
+        <div class="k"><b>결합 표적</b><span>${c.target}</span></div>
+        <div class="k"><b>경로 판독</b><span>${c.readout}</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h5>평가 축 점수</h5>
+      <div class="dscores">
+        ${AXES.map(a=>`<div class="ds"><div class="dsl"><span>${a.label}</span><b>${c.s[a.key]}</b></div>
+          <div class="track"><i style="width:${c.s[a.key]}%;background:${a.color}"></i></div></div>`).join('')}
+      </div>
+    </div>
+    <div class="sec">
+      <h5>근거 · 리스크</h5>
+      <ul class="evlist">
+        ${c.ev.map(([t,txt])=>`<li><span class="ic ${t}">${t==='pos'?'✓':t==='neg'?'!':'·'}</span><span>${txt}</span></li>`).join('')}
+      </ul>
+    </div>
+    <div class="sec">
+      <h5>개발성 노트</h5>
+      <p>${c.dev}</p>
+    </div>
+    <div class="sec">
+      <h5>스카우트 판정</h5>
+      <div class="verdict"><div class="vl">우선순위 권고</div><p>${c.verdict}</p></div>
+    </div>
+    <div class="disc">
+      <b>면책:</b> 점수는 공개 문헌 근거와 사이토카인 수용체 작용제화 원리에 기반한 우선순위화 추정치이며 실측값이 아닙니다.
+      의사결정 전 SPR/BLI 결합, 세포 pSTAT3 리포터, 기능 분석(식이/대사)으로 검증하십시오.
+    </div>`;
+  document.getElementById('drawer').classList.add('on');
+  document.getElementById('scrim').classList.add('on');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('on');
+  document.getElementById('scrim').classList.remove('on');
+}
+
+/* ===================== wire ===================== */
+document.getElementById('dclose').onclick=closeDrawer;
+document.getElementById('scrim').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+document.getElementById('q').addEventListener('input',e=>{ query=e.target.value.toLowerCase().trim(); render(); });
+document.getElementById('sort').addEventListener('change',e=>{ sortKey=e.target.value; render(); });
+document.getElementById('resetW').onclick=()=>{
+  W={...DEFAULT_W};
+  renderWeights(); updateWsum(); render();
+};
+
+/* init */
+renderWeights(); updateWsum(); renderAxisLegend(); renderFilters(); render();
+</script>
+</body>
+</html>
