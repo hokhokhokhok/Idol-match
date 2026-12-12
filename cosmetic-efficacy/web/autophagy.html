@@ -1026,7 +1026,7 @@ function openDetail(id){
       ${(d.rct || d.hu) ? `<div class="muted" style="font-size:12px">RCT ${d.rct || 0}편 · 인체 ${d.hu || 0}편 (상위 200편 기준)</div>` : ""}
       ${mech.length ? `<div class="mchips">${mech.slice(0, 14).map(([m, n]) => `<span class="mchip">${esc(m)}<b>${n}</b></span>`).join("")}</div>` : ""}
       ${papers ? `<ol class="papers">${papers}</ol>` : `<p class="muted" style="font-size:12.5px;margin:6px 0 0">대표 논문이 없습니다.</p>`}
-      ${d.q ? `<div style="margin-top:8px"><a class="btn small" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.q)}" target="_blank" rel="noopener">PubMed에서 이 검색식 열기 ↗</a></div>` : ""}
+      ${qOf(i, k) ? `<div style="margin-top:8px"><a class="btn small" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(qOf(i, k))}" target="_blank" rel="noopener">PubMed에서 이 검색식 열기 ↗</a></div>` : ""}
     </div>`;
   };
   $("#dBody").innerHTML = `<div class="card">
@@ -1052,6 +1052,13 @@ function openDetail(id){
     <p class="muted" style="font-size:12px">점수는 PubMed 논문에서 성분명과 축 키워드가 함께 나온 정도이며 효능 입증이 아닙니다. 억제(inhibition) 논문도 포함되므로 대표 논문의 방향을 확인하세요.</p>`;
   $("#drawer").classList.add("on"); $("#dbg").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false");
   $("#drawer").scrollTop = 0;
+}
+function qOf(i, k){
+  if (!i.qb) return "";
+  const ax = D.axes.find(a => a.key === k);
+  if (ax) return `${i.qb} AND ${ax.query} AND ${D.filter}`;
+  const cq = (D.ctx_query || {})[k];
+  return cq ? `${i.qb} AND ${cq} AND ${D.skin_filter}` : "";
 }
 function closeDetail(){ DET = null; $("#drawer").classList.remove("on"); $("#dbg").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); }
 $("#dClose").onclick = closeDetail; $("#dbg").onclick = closeDetail;

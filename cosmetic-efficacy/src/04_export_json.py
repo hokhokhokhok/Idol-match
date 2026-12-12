@@ -101,6 +101,7 @@ DIRECT_TERMS = ("melanophagy", "melanosome degradation")
 def export_focus(con, cfg, syn, scores):
     import importlib
     focus = load_focus()
+    kw_main = load_keywords()
     if not focus:
         return
     fetch = importlib.import_module("02_fetch_pubmed")
@@ -111,7 +112,7 @@ def export_focus(con, cfg, syn, scores):
                 "G": r3(s["G"]), "c": s["count"], "n": s["n_papers"],
                 "top": [p for p in (s["top_pmids"] or "").split(",") if p],
                 "rct": s["n_rct"], "hu": s["n_human"], "rc": s["has_recent"],
-                "mech": json.loads(s["mech"] or "{}"), "q": queries.get((iid, e), "")}
+                "mech": json.loads(s["mech"] or "{}")}
 
     ings, top_all = [], set()
     for ing in con.execute("SELECT * FROM ingredients WHERE excluded=0 ORDER BY id"):
@@ -124,11 +125,14 @@ def export_focus(con, cfg, syn, scores):
             continue  # 라이브러리 성분 중 오토파지 3축 논문이 하나도 없는 것
         for d in list(ax.values()) + list(ctx.values()):
             top_all.update(d["top"])
+        # 검색식은 '성분명 블록 AND 축 식 AND 필터'라서 성분명 블록만 싣고 화면에서 조립(파일 크기 절약)
+        qb = next((queries[(iid, e)].split(" AND ")[0] for e in list(focus) + CONTEXT_EFFECTS
+                   if queries.get((iid, e))), "")
         mel = ax.get("멜라노파지", {}).get("mech", {})
         ings.append({"id": iid, "ko": ing["name_ko"] or "", "inci": ing["inci"] or "", "cas": ing["cas"] or "",
                      "fn": ing["cosing_function"] or "", "notified": ing["is_notified"],
                      "nEff": ing["notified_effect"] or "", "restricted": ing["restricted"],
-                     "syn": syn.get(iid, [])[:8], "ax": ax, "ctx": ctx, "origin": ing["origin"] or "seed",
+                     "syn": syn.get(iid, [])[:8], "ax": ax, "ctx": ctx, "qb": qb, "origin": ing["origin"] or "seed",
                      "direct": max((mel.get(t, 0) for t in DIRECT_TERMS), default=0)})
 
     cands = []
@@ -163,7 +167,8 @@ def export_focus(con, cfg, syn, scores):
 
     data = {"generated": dt.datetime.now().isoformat(timespec="minutes"), "axes": axis_meta,
             "context": CONTEXT_EFFECTS, "weights": cfg["weights"], "recent_from": dt.date.today().year - 4,
-            "filter": fetch.FOCUS_FILTER, "ingredients": ings, "papers": papers, "candidates": cands[:300]}
+            "filter": fetch.FOCUS_FILTER, "skin_filter": fetch.SKIN_FILTER,
+            "ctx_query": {e: fetch.effect_query(kw_main[e]) for e in CONTEXT_EFFECTS if e in kw_main}, "ingredients": ings, "papers": papers, "candidates": cands[:300]}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (WEB / "autophagy.js").write_text("window.AP_DATA=" + text + ";\n", encoding="utf-8")
     print(f"  - web/autophagy.js: 성분 {len(ings):,}개, 문헌 발굴 후보 {len(cands):,}개 ({len(text) / 1e6:.1f} MB)")
