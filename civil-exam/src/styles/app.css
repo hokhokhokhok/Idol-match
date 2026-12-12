@@ -1758,3 +1758,61 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* ---------- 문항 정보·상세 해설 ---------- */
+.exp-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.exp-importance {
+  color: #b7791f;
+  letter-spacing: 1px;
+}
+.exp-keyword {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.exp-points {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+}
+.exp-points .exp-h {
+  margin-top: 0;
+}
+.exp-points ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+}
+.exp-note {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+}
+.exp-note .exp-h {
+  margin-top: 0;
+}
+.exp-note p {
+  margin: 0;
+}
+.exp-trap {
+  border-color: color-mix(in srgb, var(--wrong) 40%, var(--chrome-border));
+  background: color-mix(in srgb, var(--wrong) 5%, var(--chrome));
+}
+.exp-trap .exp-h {
+  color: var(--wrong);
+}
+.exp-more {
+  background: var(--chrome);
+}

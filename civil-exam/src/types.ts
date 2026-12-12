@@ -82,6 +82,13 @@ export function pastExamLabel(r: PastExamRef): string {
   return [`${r.year}년`, r.round ? `제${r.round}회` : '', '1차', r.number ? `${r.number}번` : '', r.kind].filter(Boolean).join(' ');
 }
 
+/** 상세 해설 보강: 핵심 정리(암기 포인트), 함정 포인트, 더 알아두기(관련 조문·연계 쟁점) */
+export type ExplanationExtra = {
+  points?: string[];
+  trap?: string;
+  more?: string;
+};
+
 type QuestionBase = {
   id: string;
   setId: string;
@@ -96,6 +103,10 @@ type QuestionBase = {
   difficulty: 1 | 2 | 3;
   /** original: 창작 문항, past: 기출 문항(pastExam에 kind '기출' 기록 필수) */
   source: 'original' | 'past';
+  /** 출제 중요도: 3 자주 출제되는 핵심, 2 보통, 1 지엽 */
+  importance?: 1 | 2 | 3;
+  /** 핵심 키워드(2~4개): 해설·검색에 표시 */
+  keywords?: string[];
   /** 기출 정보(있을 때만) */
   pastExam?: PastExamRef[];
   reviewed: boolean;
@@ -105,7 +116,7 @@ export type CivilQuestion = QuestionBase & {
   subject: '민법';
   unit: Unit;
   type: CivilType;
-  explanation: {
+  explanation: ExplanationExtra & {
     summary: string;
     perChoice: string[];
     statutes: string[];
@@ -119,7 +130,7 @@ export type LawQuestion = QuestionBase & {
   type: LawType;
   /** 문항 유형 필터. 없으면 type·topic에서 추정 */
   pattern?: Pattern;
-  explanation: {
+  explanation: ExplanationExtra & {
     summary: string;
     perChoice: string[];
     legalBasis: LegalBasis[];
@@ -157,7 +168,7 @@ export type EconQuestion = QuestionBase & {
    * claims가 있으면 보기별 주장(길이 5, 판단 대상이 아닌 보기는 null)의 참·거짓으로 정답이 하나뿐인지 검사한다.
    */
   calc?: { solverId: string; params: Record<string, number>; expected: number | string; claims?: (CalcClaim | null)[] };
-  explanation: {
+  explanation: ExplanationExtra & {
     summary: string;
     /** 계산 풀이 단계 */
     steps?: string[];

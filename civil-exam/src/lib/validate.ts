@@ -416,6 +416,7 @@ export function validateQuestion(raw: unknown, setId: string, index: number, cfg
   if (![1, 2, 3].includes(q.difficulty as number)) err('difficulty는 1, 2, 3 중 하나여야 합니다');
   if (q.source !== 'original' && q.source !== 'past') err('source는 "original"(창작) 또는 "past"(기출)여야 합니다');
   pastExamIssues(q, { err, warn, info });
+  richIssues(q, { err, warn, info });
   if (typeof q.reviewed !== 'boolean') err('reviewed는 true/false여야 합니다');
 
   // ── 보기·정답 ──
@@ -504,6 +505,9 @@ export function validateQuestion(raw: unknown, setId: string, index: number, cfg
               ['해설 summary', ex.summary] as [string, unknown],
               ...((Array.isArray(ex.steps) ? ex.steps : []) as unknown[]).map((t, i) => [`풀이 ${i + 1}`, t] as [string, unknown]),
               ...((Array.isArray(ex.perChoice) ? ex.perChoice : []) as unknown[]).map((t, i) => [`보기 ${i + 1} 해설`, t] as [string, unknown]),
+              ...((Array.isArray(ex.points) ? ex.points : []) as unknown[]).map((t, i) => [`핵심 정리 ${i + 1}`, t] as [string, unknown]),
+              ['함정 포인트', ex.trap] as [string, unknown],
+              ['더 알아두기', ex.more] as [string, unknown],
             ]
           : []),
       ];
@@ -734,4 +738,30 @@ function pastExamIssues(q: Record<string, unknown>, { err, warn, info }: Report)
   const hasPast = refs.some((r) => isObj(r) && r.kind === '기출');
   if (q.source === 'past' && !hasPast) err('source가 "past"이면 pastExam에 kind "기출" 항목이 있어야 합니다');
   if (q.source === 'original' && hasPast) err('kind "기출"을 기록하려면 source를 "past"로 바꾸세요 (창작 문항은 "변형" 또는 "유사")');
+}
+
+/**
+ * 문항 정보·상세 해설(선택): importance 1~3, keywords 2~4개, explanation.points 1~4개, trap·more 문자열.
+ * 없으면 참고(info)로 알려 준다 — 새 세트는 모두 채운다.
+ */
+function richIssues(q: Record<string, unknown>, { err, warn, info }: Report) {
+  if (q.importance !== undefined && ![1, 2, 3].includes(q.importance as number)) err('importance는 1, 2, 3 중 하나여야 합니다');
+  if (q.keywords !== undefined) {
+    if (!Array.isArray(q.keywords) || !q.keywords.every(isStr)) err('keywords는 문자열 배열이어야 합니다');
+    else if (q.keywords.length < 1 || q.keywords.length > 5) warn(`keywords는 2~4개를 권장합니다 (현재 ${q.keywords.length}개)`);
+  }
+  const ex = isObj(q.explanation) ? q.explanation : {};
+  if (ex.points !== undefined) {
+    if (!Array.isArray(ex.points) || !ex.points.every(isStr) || !ex.points.length) err('explanation.points는 비어 있지 않은 문자열 배열이어야 합니다');
+    else if (ex.points.length > 4) warn(`핵심 정리(points)는 4개 이하를 권장합니다 (현재 ${ex.points.length}개)`);
+  }
+  for (const k of ['trap', 'more'] as const) if (ex[k] !== undefined && !isStr(ex[k])) err(`explanation.${k}는 비어 있지 않은 문자열이어야 합니다`);
+  const missing = [
+    q.importance === undefined && '중요도',
+    q.keywords === undefined && '키워드',
+    ex.points === undefined && '핵심 정리',
+    ex.trap === undefined && '함정 포인트',
+    ex.more === undefined && '더 알아두기',
+  ].filter(Boolean);
+  if (missing.length) info(`상세 해설 미작성: ${missing.join('·')}`);
 }
