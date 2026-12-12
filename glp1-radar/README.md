@@ -117,6 +117,16 @@ AI 호출은 규칙 점수 상위 `max_items_per_day`(기본 40)건만 한다. A
 카드: 한 줄 요약, 핵심 결과, 시사점, 비교 결과와 방향, **다음 실험 제안**, 시험 성분 칩, 점수 구성 막대, 실험 조건, 메모.
 별표·숨김·메모·읽음은 localStorage(try/catch)에 저장하고 "피드백 JSON 내보내기"로 월 1회 가중치 보정에 쓴다.
 
+### 파일 하나짜리 HTML 리포트 (메일 첨부·공유용)
+
+```bash
+python scripts/build_standalone.py --out radar-report.html            # data/ 전체
+python scripts/build_standalone.py --days 30 --out radar-30d.html     # 최근 30회만
+```
+
+CSS·JS·데이터를 모두 넣은 HTML 한 파일(30일치 약 300KB)이 나온다. 서버 없이 더블클릭으로 열리고 외부 요청이 없다.
+별표·메모는 받는 사람 브라우저에 따로 저장된다.
+
 ### 데모 데이터 (영업 시연용)
 
 ```bash

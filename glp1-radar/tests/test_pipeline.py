@@ -198,3 +198,13 @@ def test_demo_generator(tmp_path):
     assert len(idx["days"]) == 5 and idx["site"]["branding"]["product_name"] and idx["days"][0]["axes"]
     day = json.loads((tmp_path / "data/2026-11-30.json").read_text())
     assert day["sample"] and all(i["title"].startswith("[SAMPLE]") for i in day["items"])
+
+
+def test_build_standalone(tmp_path):
+    from scripts import build_standalone, make_demo
+    make_demo.main(["--out", str(tmp_path / "data"), "--days", "3", "--end", "2026-11-30"])
+    html = build_standalone.build(tmp_path / "data")
+    assert 'href="style.css"' not in html and 'src="app.js"' not in html
+    assert "window.RADAR_DATA=" in html and '"2026-11-30.json"' in html
+    # 데이터 안의 </script>가 페이지를 깨지 않는다
+    assert html.count("</script>") == 2

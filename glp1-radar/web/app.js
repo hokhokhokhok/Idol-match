@@ -46,7 +46,13 @@
   }
 
   // ---------- 데이터 ----------
+  // 단일 HTML 리포트(scripts/build_standalone.py)는 데이터를 window.RADAR_DATA에 담아 온다
+  var EMBEDDED = window.RADAR_DATA || null;
   function fetchJSON(path) {
+    if (EMBEDDED) {
+      var key = path.split("/").pop();
+      return EMBEDDED[key] ? Promise.resolve(EMBEDDED[key]) : Promise.reject(new Error("없음: " + key));
+    }
     return fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status + " " + path); return r.json(); });
   }
   function findBase() {
