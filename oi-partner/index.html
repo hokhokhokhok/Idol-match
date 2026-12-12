@@ -1932,6 +1932,10 @@ function kolBlock(e, compact) {
 const COI_GRADE = {
   'db-kr-chokh': { g: '중', co: '아모레퍼시픽', why: 'PNAS 2020 PDK1 피부 역노화 연구가 아모레퍼시픽 기술연구원과 산학 공동연구', src: ['https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=5631'] },
   'db-us-rahman': { g: '상', co: 'Estée Lauder', why: '에스티로더 Longevity Collective 창립 멤버·장기 파트너(2023~). 에스티로더가 스탠퍼드 장수센터 미용·문화 프로그램을 후원', src: ['https://www.esteelauder.com/skin-longevity/experts', 'https://insider.fitt.co/press-release/estee-lauder-announces-new-skin-longevity-initiative-the-next-frontier-of-beauty/'] },
+  'db-us-manstein': { g: '중', co: 'Shiseido', why: '2026년 논문 COI 공시: 시세이도·PIG Photonics 위탁 연구, Avava·R2 자문', src: ['https://pubmed.ncbi.nlm.nih.gov/42423492/'] },
+  'db-us-draelos': { g: '중', co: "L'Oréal · Estée Lauder · Beiersdorf · Galderma", why: '논문 COI 공시(2024–2025): 다수 경쟁 뷰티사의 시험·자문·연사(비독점 수탁 구조)', src: ['https://pubmed.ncbi.nlm.nih.gov/38638188/', 'https://pubmed.ncbi.nlm.nih.gov/41416032/'] },
+  'db-us-paller': { g: '중', co: 'Procter & Gamble · Johnson & Johnson', why: '논문 COI 공시: P&G·J&J 자문, Galderma 데이터안전모니터링위원(그 외 다수 제약사)', src: ['https://pubmed.ncbi.nlm.nih.gov/39756617/'] },
+  'db-us-dfisher': { g: '중', co: 'Pierre Fabre', why: '2026년 논문 COI 공시: Pierre Fabre 자문, Soltego 등 지분·자문', src: ['https://pubmed.ncbi.nlm.nih.gov/43163952/'] },
   'db-sg-maier': { g: '상', co: "L'Oréal", why: "로레알–NUS 의대 스킨 롱지비티 공동연구소(2026). 연구 결과가 로레알 Longevity Integrative Science로 연결", src: ['https://www.loreal.com/en/singapore/press-releases/commitment/nus/', 'https://www.personalcareinsights.com/news/loreal-skin-longevity-aging.html'] },
 };
 const COMPETITORS = /L'?Or[ée]al|로레알|Est[ée]e Lauder|에스티로더|Shiseido|시세이도|Amore|아모레|Galderma|갈더마|Beiersdorf|Unilever|P&G|Procter|\bKao\b|Kenvue|Pierre Fabre|Kos[ée]\b|설화수/i;
@@ -2803,6 +2807,414 @@ const PROFILES = {
       ['Huberman Lab 에피소드', 'https://www.hubermanlab.com/episode/dr-david-sinclair-the-biology-of-slowing-and-reversing-aging'],
       ['Lex Fridman #189', 'https://lexfridman.com/david-sinclair']
     ]
+  },
+  'db-us-mavram': {
+    asof: '2026-12-12', title: 'Mathew M. Avram, MD, JD',
+    oneLine: 'MGH 피부과 레이저·미용센터를 이끄는 미용 피부과·레이저 시술의 대표 임상가입니다. 에너지 기반 기기(레이저·냉각·RF)의 안전성·합병증·법적 분쟁 연구를 주도하며, 시술 교육(MGH/Wellman 펠로우십)을 맡고 있습니다.',
+    metrics: [['PubMed 논문', '70', 'Avram MM · 2003–2026'], ['교신(마지막) 저자', '31', '연구실 주도 논문'], ['1저자', '9', '본인 주도'], ['상위 학술지', '10', 'JAMA Dermatol 7 · NEJM 3'], ['최다 게재지', '20', 'Dermatol Surg'], ['국내 공저자', '없음', 'PubMed 소속 기준']],
+    perYear: [[2006, 0], [2007, 3], [2008, 0], [2009, 5], [2010, 1], [2011, 3], [2012, 4], [2013, 3], [2014, 7], [2015, 7], [2016, 5], [2017, 0], [2018, 3], [2019, 3], [2020, 2], [2021, 5], [2022, 7], [2023, 1], [2024, 1], [2025, 0], [2026, 4]],
+    journals: [['Dermatol Surg', 20], ['Lasers Surg Med', 18], ['JAAD', 9], ['JAMA Dermatol', 7], ['Semin Cutan Med Surg', 4], ['NEJM', 3]],
+    eras: [
+      { y: '2003–2012', t: 'MGH 증례·레이저 기초', d: 'MGH Case Records(NEJM) 공동 저자로 출발해 레이저 시술의 조직학·적응증 연구로 넓혔습니다.', p: [['19553651', 'NEJM 2009 — MGH 증례 기록(1저자)']] },
+      { y: '2013–2020', t: '기기 안전성·합병증', d: '레이저 수술 부상·소송 원인 분석, 비침습 지방·셀룰라이트 기기 합병증, 문신 제거 연기 성분 등 시술 안전 근거를 축적했습니다.', p: [['35013046', 'Dermatol Surg 2022 — 레이저 시술 부상·소송 원인(2012–2020)'], ['35778250', 'Dermatol Surg 2022 — 비침습 지방 감소 기기 합병증'], ['34397541', 'Dermatol Surg 2021 — 문신 제거 레이저 연기의 가스·입자']] },
+      { y: '2021–현재', t: '미용 피부과 윤리·정량 평가', d: '3D 입체 사진으로 시술 효과를 정량화하고, 미용 환자의 정신과 동반질환·기기 지정 요청의 윤리를 다룹니다.', p: [['33137439', 'JAAD 2022 — 3D 입체사진 정량화'], ['36283511', 'JAAD 2023 — 미용 피부과 환자의 정신과 동반질환'], ['41763317', 'JAAD 2026 — 기기 지정 요청의 윤리']] }
+    ],
+    kr: [],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'MGH 피부과 레이저·미용센터 디렉터 · MGH 피부외과 디렉터 · HMS 피부과 부교수'], ['교육', 'MGH/Wellman 레이저·미용 펠로우십 공동 디렉터 · 시술 교육 Faculty Director'], ['학회', '미국피부외과학회(ASDS) 재무이사(2016 발표) — 이후 직책은 확인 필요'], ['편집', 'J Cosmet Laser Ther 부편집인(학회 약력 기준)']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인 — 임상 중심 연구자로 대형 정부 과제는 드뭄']],
+    companies: [['—', '—', '기업 자문', '공개 자료에서 확인된 자문사 없음(논문 COI 공시로 재확인 필요)']],
+    fundKpi: '–', fundSub: '공개 연구비 미확인', fundSum: '임상·시술 중심 — 기기사 임상시험이 주 재원일 가능성(확인 필요)',
+    fundingNote: '공개된 정부 연구비·창업 이력은 확인되지 않았습니다. 레이저·에너지 기기 임상시험 참여가 많아 기기사 연구비가 주 재원일 가능성이 있으나, 논문 COI 공시로 확인이 필요합니다.',
+    risks: [['연구 적합성', '기초 노화 생물학보다 시술·기기 임상 중심 — 원료 기전 연구에는 맞지 않음'], ['이해상충', '에너지 기기사와의 관계 가능성 — 논문 COI 공시 확인 필요'], ['인맥', '국내 소속 공저자 확인 안 됨(PubMed)']],
+    fit: ['당사 원료를 레이저·에너지 시술 전후 회복 케어(재생·장벽)로 검증하는 임상 설계 자문에 적합합니다.', '시술 안전성·합병증 데이터 권위자라 “시술 병행 스킨케어” 클레임의 근거 설계에 도움이 됩니다.', 'MGH/Wellman 펠로우십 출신 국내 피부과 의사를 통한 접근을 먼저 찾아볼 만합니다.'],
+    src: [['Mass General Brigham 의료진 프로필', 'https://doctors.massgeneralbrigham.org/provider/mathew-m-avram/3009740'], ['MedEsthetics — ASDS 임원 발표(2016)', 'https://www.medestheticsmag.com/business/article/21146943/asds-welcomes-new-officers-and-board-members'], ['MGH 레이저·미용센터 안내', 'https://www.massgeneral.org/assets/mgh/pdf/dermatology/brochure-laser.pdf']]
+  },
+  'db-us-draelos': {
+    asof: '2026-12-12', title: 'Zoe Diana Draelos, MD',
+    oneLine: '화장품 피부과학(cosmetic dermatology) 분야를 사실상 정립한 임상가이자 컨설턴트입니다. 1988년 설립한 Dermatology Consulting Services에서 제약·화장품 회사의 제형·임상 평가를 수행하며, 『Cosmetics in Dermatology』 『Cosmeceuticals』 저자이자 편집자입니다.',
+    metrics: [['PubMed 논문', '297', 'Draelos ZD · 2002–2026'], ['교신(마지막) 저자', '33', '연구실 주도 논문'], ['1저자', '202', '본인 주도'], ['상위 학술지', '5', 'JAMA Dermatol 3 · JAMA 1 · NEJM 1'], ['최다 게재지', '77', 'J Cosmet Dermatol'], ['국내 공저자', '김지희 2편', '용인세브란스병원 피부과']],
+    perYear: [[2006, 16], [2007, 9], [2008, 15], [2009, 8], [2010, 14], [2011, 11], [2012, 10], [2013, 11], [2014, 12], [2015, 16], [2016, 9], [2017, 6], [2018, 13], [2019, 12], [2020, 13], [2021, 15], [2022, 6], [2023, 19], [2024, 25], [2025, 16], [2026, 17]],
+    journals: [['J Cosmet Dermatol', 77], ['J Drugs Dermatol', 67], ['Cutis', 29], ['J Clin Aesthet Dermatol', 19], ['JAAD', 18], ['Dermatol Surg', 10]],
+    eras: [
+      { y: '1988–2010', t: '화장품 피부과학 정립', d: '화장품·헤어케어 제품의 피부 영향과 평가법을 정리한 교과서와 논문으로 분야의 기준을 세웠습니다.', p: [['21247662', 'JAAD 2011 — 시술 후 상처 관리 제품 비교(1저자)'], ['20159307', 'JAAD 2010 — 모발 건강과 단백질 손실(1저자)']] },
+      { y: '2011–2019', t: '코스메슈티컬 임상 평가', d: '미백제·홍조 치료제·보습제 병용 등 스킨케어 성분의 임상 평가를 다수 수행했습니다.', p: [['25440437', 'JAAD 2015 — 신규 미백 성분 반면 비교(1저자)'], ['29409914', 'JAAD 2018 — 옥시메타졸린 크림 홍조(1저자)']] },
+      { y: '2020–현재', t: '외용 신약 임상·피부 질', d: '로플루밀라스트 크림 3상(NEJM·JAMA)에 참여하고, 피부 질(skin quality) 정의·평가 논의를 이끌고 있습니다.', p: [['32668113', 'NEJM 2020 — 로플루밀라스트 크림 건선'], ['36125472', 'JAMA 2022 — DERMIS 3상'], ['33899796', 'Dermatol Surg 2021 — 피부 질 정의 논평(1저자)']] }
+    ],
+    kr: [{ n: '김지희 (Jihee Kim)', now: '용인세브란스병원 피부과', rel: '연세대 피부과 공동 임상·리뷰 2편(2023, 2026)', papers: [['42087526', 'J Cosmet Dermatol 2026'], ['36204969', 'J Cosmet Dermatol 2023']], n2: '2편', path: '게이트 — 연세대 피부과 네트워크', strong: 2 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['인터뷰', 'Cosmetics & Toiletries — 화장품 과학의 여성, Florence Wall Award 수상', 'https://www.cosmeticsandtoiletries.com/news/people/news/21842940/draelos-on-women-in-cosmetic-science-and-winning-the-florence-wall-award'], ['인터뷰', 'Dermatology Times — 코스메슈티컬(Fall Clinical)', 'https://www.dermatologytimes.com/view/zoe-diana-draelos-md-talks-cosmeceuticals-at-fall-clinical'], ['인터뷰', 'Independent Beauty Association — IBA Chats 인터뷰', 'https://independentbeauty.org/about/iba-chats/dr-zoe-interview/'], ['팟캐스트', 'The Eco Well 팟캐스트', 'https://www.theecowell.com/podcast/zoe']],
+    roles: [['현직', 'Dermatology Consulting Services(1988 설립) 대표 · Duke 의대 피부과 consulting professor'], ['편집', 'J Cosmet Dermatol 편집장(위키피디아 기준) · Dermatology Times 편집장 역할은 재검증에서 확인되지 않음'], ['수상', '미국화장품화학자협회(SCC) Florence Wall Award(2019, 초대) · Maison G. de Navarre Award'], ['자문', 'Cosmetics & Toiletries 자문위원']],
+    grants: [['임상시험', '제약·화장품사', '외용제·코스메슈티컬 평가', 'PI 200건 이상(본인 약력)']],
+    companies: [['Dermatology Consulting Services', '1988', '화장품·제약 제형·임상 평가 컨설팅', '본인 소유 — 업계 수탁 연구가 주 사업'], ['논문 COI 공시(2024)', '—', '시험·자문·연사', 'Aveda, Beiersdorf, Estée Lauder, Galderma, La Roche-Posay, L’Oréal, SkinCeuticals (2025 공시: L’Oréal 연구·자문)']],
+    fundKpi: '수탁', fundSub: '업계 임상 수탁 PI 200+', fundSum: '본인 회사가 제약·화장품사 임상을 수탁',
+    fundingNote: '대학 연구비가 아니라 본인 회사의 업계 수탁 연구가 기반입니다. 당사가 원료 임상을 바로 맡길 수 있는 구조이지만, 다수 경쟁사와도 같은 방식으로 일한다는 뜻입니다.',
+    risks: [['이해상충', '논문 공시상 로레알·에스티로더·바이어스도르프·갈더마 등 경쟁사 시험·자문(2024–2025) — 비독점이나 경쟁사 결과와 같은 평가자'], ['학술 신뢰', '대학 소속이 아닌 개인 컨설팅 — “석학 공동연구”보다 “수탁 임상”으로 인식될 수 있음'], ['연구 적합성', '롱지비티 기전 연구가 아니라 제품 효능 평가 중심']],
+    fit: ['원료·완제품의 임상 효능 평가(피부 질·장벽·홍조)를 빠르게 수탁할 수 있는 현실적 파트너입니다.', '“dermatologist tested·co-developed” 클레임을 붙이는 역할을 해 온 만큼 마케팅 근거 설계에 강합니다.', '연세대 세브란스 피부과(김지희 교수 등)와 공저가 있어 국내 공동 임상 설계도 가능합니다.'],
+    src: [['Cosmetics & Toiletries — Florence Wall Award', 'https://www.cosmeticsandtoiletries.com/news/people/news/21842940/draelos-on-women-in-cosmetic-science-and-winning-the-florence-wall-award'], ['Cosmetics & Toiletries 자문위원', 'https://www.cosmeticsandtoiletries.com/magazine/advisory-board/contact/21563086/zoe-diana-draelos-md'], ['Dermatology Times 인터뷰', 'https://www.dermatologytimes.com/view/zoe-diana-draelos-md-talks-cosmeceuticals-at-fall-clinical'], ['IBA 인터뷰', 'https://independentbeauty.org/about/iba-chats/dr-zoe-interview/'], ['본인 클리닉 소개', 'https://www.zoedraelos.com/patients/office/'], ['PubMed 38638188 — COI 공시(2024)', 'https://pubmed.ncbi.nlm.nih.gov/38638188/'], ['PubMed 41416032 — 로레알 연구·자문 공시(2025)', 'https://pubmed.ncbi.nlm.nih.gov/41416032/']]
+  },
+  'db-us-garza': {
+    asof: '2026-12-12', title: 'Luis A. Garza, MD, PhD',
+    oneLine: '피부 재생과 “피부 정체성”을 연구하는 Johns Hopkins 피부과 교수입니다. 손바닥·발바닥(volar) 섬유아세포를 다른 부위 피부에 이식해 피부 성질을 바꾸는 연구(Science 2024)와, 손상 신호(dsRNA·TLR3)가 재생을 일으키는 기전을 밝혔습니다.',
+    metrics: [['PubMed 논문', '84', 'Garza LA · 2004–2027'], ['교신(마지막) 저자', '49', '연구실 주도 논문'], ['1저자', '4', '본인 주도'], ['상위 학술지', '16', 'JAMA Dermatol 3 · Nat Commun 3 · J Clin Invest 3'], ['최다 게재지', '23', 'JID'], ['국내 공저자', '김동원 5편', '동서대 바이오제약공학과']],
+    perYear: [[2006, 0], [2007, 1], [2008, 1], [2009, 1], [2010, 0], [2011, 2], [2012, 2], [2013, 1], [2014, 3], [2015, 6], [2016, 3], [2017, 3], [2018, 1], [2019, 6], [2020, 4], [2021, 6], [2022, 11], [2023, 7], [2024, 7], [2025, 9], [2026, 8]],
+    journals: [['JID', 23], ['Exp Dermatol', 6], ['JAMA Dermatol', 3], ['Nat Commun', 3], ['J Clin Invest', 3], ['Sci Adv', 3]],
+    eras: [
+      { y: '2004–2012', t: '모발·탈모 기전', d: '남성형 탈모 두피에서 PGD2가 늘어 모발 성장을 억제함을 보였습니다.', p: [['22440736', 'Sci Transl Med 2012 — PGD2와 남성형 탈모(1저자)']] },
+      { y: '2013–2021', t: '손상이 재생을 부른다', d: '조직 손상 때 나오는 dsRNA가 TLR3로 모낭 재생을 일으키고, 피부 세균이 IL-1β로 재생을 돕는다는 것을 밝혔습니다.', p: [['26253200', 'Cell Stem Cell 2015 — dsRNA·TLR3와 피부 재생(교신)'], ['33798492', 'Cell Host Microbe 2021 — 세균이 IL-1β로 피부 재생 유도(교신)']] },
+      { y: '2022–현재', t: '피부 정체성 재프로그래밍', d: '손바닥 섬유아세포를 주입해 일반 피부를 손바닥 피부처럼 바꾸는 인체 시험(Science 2024), Piezo1 기계 신호와 피부 성장(Nat Commun 2025), 플라스틱 내분비교란물질과 염증 연구로 확장했습니다.', p: [['39236183', 'Science 2024 — 이소성 volar 섬유아세포로 피부 정체성 변경(교신)'], ['40715139', 'Nat Commun 2025 — Piezo1과 피부 성장(교신)'], ['41315355', 'Nat Commun 2025 — 플라스틱 내분비교란물질과 염증(교신)']] }
+    ],
+    kr: [{ n: '김동원 (Dongwon Kim)', now: '동서대 바이오제약공학과', rel: 'Garza 연구실과 피부 섬유아세포·피부 재생 공동연구(2022–2025) 5편', papers: [['40203898', 'JAAD 2025'], ['39903537', 'J Clin Invest 2025'], ['37442736', 'J Dermatol Sci 2023'], ['36598999', 'Sci Adv 2023'], ['34999109', 'JID 2022']], n2: '5편', path: '게이트 — 최근까지 이어진 공동연구', strong: 2 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['보도', 'Johns Hopkins 피부과 뉴스레터(2024 가을) — 손바닥 섬유아세포 이식 연구', 'https://www.hopkinsmedicine.org/-/media/dermatology/2024-fall-newsletter.pdf']],
+    roles: [['현직', 'Johns Hopkins 의대 피부과 교수 · Daniel Nathans Scholar'], ['임상', 'Volar 섬유아세포 주입 임상(NCT03947450) 책임연구자']],
+    grants: [['SPARC', 'Sun Pharma Advanced Research Co.', 'JHU 소유 IP 연구비(기관 지급)', '라이선스 로열티 발생(논문 COI 공시)'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['SPARC(Sun Pharma 계열) 라이선스', '—', 'JHU 특허 라이선스', '발명자 로열티(공시)']],
+    fundKpi: 'SPARC', fundSub: '제약사 연구비·로열티', fundSum: 'Sun Pharma 계열 SPARC 라이선스(JHU IP)',
+    fundingNote: '논문 COI 공시에 Sun Pharma 계열 SPARC로부터 기관 연구비와 라이선스 로열티를 받는다고 적혀 있습니다. 해당 IP 범위(탈모·재생)와 당사 관심 분야가 겹치는지 확인이 필요합니다.',
+    risks: [['이해상충', 'SPARC(Sun Pharma 계열) 라이선스·로열티 — 범위 확인 필요(제약사, 뷰티 경쟁사는 아님)'], ['두피 비중', '탈모·모발 연구 이력이 있어 당사 “두피 후순위” 기준에 일부 해당 — 현재 주력은 피부 정체성·재생'], ['연구 단계', 'volar 섬유아세포는 세포치료 — 화장품 원료로 바로 연결되지 않음']],
+    fit: ['“피부 정체성(부위별 피부 성질)” 개념은 부위 맞춤 스킨케어(손·얼굴·목) 기전 근거로 쓸 수 있습니다.', '손상 신호→재생(dsRNA·TLR3) 기전은 시술 후 재생 원료의 작용 가설과 맞닿아 있습니다.', '부산 동서대 김동원 교수(공저 5편, 2025년까지)를 통한 접근이 가장 현실적입니다.'],
+    src: [['JHU 피부과 뉴스레터 2024 가을', 'https://www.hopkinsmedicine.org/-/media/dermatology/2024-fall-newsletter.pdf'], ['JID 리뷰 — COI 공시(SPARC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11928270/'], ['ClinicalTrials.gov NCT03947450', 'https://clinicaltrials.gov/study/NCT03947450'], ['PubMed — Science 2024', 'https://pubmed.ncbi.nlm.nih.gov/39236183/'], ['PubMed 39236183 — SPARC 연구비·로열티 공시(Science 2024)', 'https://pubmed.ncbi.nlm.nih.gov/39236183/']]
+  },
+  'db-us-dfisher': {
+    asof: '2026-12-12', title: 'David E. Fisher, MD, PhD',
+    oneLine: '피부 색소·멜라닌 생물학의 세계적 권위자이자 MGH 피부과 과장입니다. 멜라닌세포의 마스터 조절인자 MITF를 규명했고, 햇볕 태닝 반응의 p53 경로, 자외선 중독(β-엔도르핀), 자외선과 무관한 흑색종 발생 경로를 밝혔습니다.',
+    metrics: [['PubMed 논문', '243', 'Fisher DE · 2002–2026'], ['교신(마지막) 저자', '133', '연구실 주도 논문'], ['1저자', '8', '본인 주도'], ['상위 학술지', '33', 'Nature 11 · Cell 8 · Sci Adv 3'], ['최다 게재지', '25', 'JID'], ['국내 공저자', '이주희 1편', '세브란스 피부과(핵심 4인)']],
+    perYear: [[2006, 5], [2007, 6], [2008, 10], [2009, 7], [2010, 14], [2011, 15], [2012, 8], [2013, 17], [2014, 18], [2015, 12], [2016, 9], [2017, 12], [2018, 8], [2019, 11], [2020, 9], [2021, 18], [2022, 4], [2023, 12], [2024, 7], [2025, 7], [2026, 10]],
+    journals: [['JID', 25], ['Pigment Cell Melanoma Res', 15], ['Nature', 11], ['Clin Cancer Res', 8], ['Cell', 8], ['Cancer Res', 7]],
+    eras: [
+      { y: '2002–2010', t: 'MITF와 색소 반응', d: 'MITF가 멜라닌세포 분화·색소를 조절하는 마스터 인자임을 확립하고, 자외선 태닝 반응이 p53을 거친다는 것을 밝혔습니다.', p: [['17350573', 'Cell 2007 — 태닝 반응과 과색소의 p53 경로(교신)'], ['16988713', 'Nature 2006 — Mc1r 기반 국소 약물 구제 전략(교신)'], ['20550935', 'Cell 2010 — MITF의 DICER 조절(교신)']] },
+      { y: '2011–2016', t: '자외선·흑색종·중독', d: '붉은 머리 유전형에서 자외선과 무관한 흑색종 경로, 피부 β-엔도르핀이 자외선 “중독”을 일으킨다는 연구를 냈습니다.', p: [['23123854', 'Nature 2012 — 붉은 머리 배경의 자외선 비의존 흑색종 경로(교신)'], ['24949966', 'Cell 2014 — 피부 β-엔도르핀과 자외선 중독(교신)']] },
+      { y: '2017–현재', t: '국소 치료·면역 관용', d: '거대 선천성 모반의 국소 치료(Cell 2022), 자외선-MITF-PD-L1 면역 관용(Immunity 2026)으로 확장했습니다.', p: [['35561684', 'Cell 2022 — 거대 선천성 모반 국소 치료(교신)'], ['42692007', 'Immunity 2026 — 자외선·MITF·PD-L1 면역 관용(교신)']] }
+    ],
+    kr: [{ n: '이주희 (Ju Hee Lee)', now: '세브란스 피부과(핵심 4인)', rel: 'MGH CBRC 연수 중 공동 논문(2014), 이후 NNT 색소 공동연구 보도자료', papers: [['24438532', 'Exp Dermatol 2014']], n2: '1편', path: '핵심 4인 직접 경로', strong: 3 }, { n: '이영인 (Young In Lee)', now: '세브란스 피부과', rel: '이주희 교수 연구실 공저(2021)', papers: [['33598985', 'Exp Dermatol 2021']], n2: '1편', path: '이주희 경유', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['국내 기사', '세브란스 보도자료 — 이주희 교수·MGH David Fisher 교수 공동연구(NNT 색소 조절)', 'https://sev-rehabil.severance.healthcare/news/press/report.do?mode=view&articleNo=112106']],
+    roles: [['현직', 'MGH 피부과 과장 · Cutaneous Biology Research Center·흑색종센터 디렉터 · HMS Edward Wigglesworth 피부과 교수'], ['학내', 'MGH 연구집행위원회 의장'], ['학회', 'Society for Melanoma Research 회장(3년, 역임)'], ['기업', 'Soltego·Tasca 등 지분/자문, Pierre Fabre 자문(2026 논문 COI 공시)']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['Soltego', '—', 'SIK 억제제 기반 국소 피부 태닝(색소 유도) 치료제', '지분·자문(논문 공시)'], ['Pierre Fabre', '—', '더마 코스메틱(아벤느 등)', '자문(논문 공시) — 경쟁사'], ['Tasca·Swiss Rockets·Coherent Medicines 등', '—', '바이오', '지분·자문(논문 공시)']],
+    fundKpi: 'COI', fundSub: 'Soltego 지분·Pierre Fabre 자문', fundSum: 'NIH 미확인',
+    fundingNote: 'NIH 연구비는 조회 사이트 접속이 막혀 확인하지 못했습니다. 2026년 논문 COI 공시에 Soltego 등 여러 회사의 지분·자문과 Pierre Fabre(더마 코스메틱) 자문이 적혀 있습니다.',
+    risks: [['이해상충', 'Pierre Fabre 자문(더마 코스메틱 경쟁사) · Soltego 지분 — 색소 원료 영역 겹침 확인'], ['시간 제약', '대형 피부과 과장 — 개인 공동연구보다 연구실·CBRC 단위 협력이 현실적'], ['연구 적합성', '흑색종·색소 중심 — 노화 자체보다는 광노화·색소 축']],
+    fit: ['미백·색소(멜라닌) 원료의 기전 자문에서 가장 권위 있는 선택지입니다.', '자외선 반응(p53·MITF) 축은 광노화 방어 원료의 근거 설계와 맞습니다.', '연세대 이주희 교수(핵심 4인)가 MGH CBRC 연수와 공동연구(2014·2021) 이력이 있어 가장 좋은 소개 경로입니다.'],
+    src: [['MGH 의료진 프로필', 'https://www.massgeneral.org/doctors/17718/david-fisher'], ['MGH Fisher Lab', 'https://www.massgeneral.org/dermatology/research/cutaneous-biology-research-center/faculty-labs/david-fisher-lab'], ['Soltégo 팀 페이지', 'https://www.soltego.com/team/david-fisher'], ['세브란스 보도자료 — 이주희·Fisher 공동연구', 'https://sev-rehabil.severance.healthcare/news/press/report.do?mode=view&articleNo=112106'], ['PubMed 43163952 — COI 공시(2026)', 'https://pubmed.ncbi.nlm.nih.gov/43163952/']]
+  },
+  'db-us-alchang': {
+    asof: '2026-12-12', title: 'Anne Lynn S. Chang, MD',
+    oneLine: 'Stanford 피부과 교수로 피부 노화·회춘의 임상 중개연구를 합니다. 2024년 Stanford Skin Longevity Program을 공동 창립했고, 노인 피부암(진행성 기저세포암) 클리닉을 이끌며 동아시아인 대상 레티놀 피부 노화 임상을 진행했습니다.',
+    metrics: [['PubMed 논문', '107', 'Chang AL · 2004–2026'], ['교신(마지막) 저자', '48', '연구실 주도 논문'], ['1저자', '22', '본인 주도'], ['상위 학술지', '13', 'JAMA Dermatol 10 · Nature 1 · Nat Med 1'], ['최다 게재지', '20', 'JAAD'], ['국내 공저자', '없음', 'PubMed 소속 기준']],
+    perYear: [[2006, 1], [2007, 0], [2008, 1], [2009, 2], [2010, 2], [2011, 1], [2012, 4], [2013, 5], [2014, 9], [2015, 12], [2016, 13], [2017, 6], [2018, 9], [2019, 8], [2020, 5], [2021, 4], [2022, 3], [2023, 6], [2024, 6], [2025, 6], [2026, 3]],
+    journals: [['JAAD', 20], ['JAMA Dermatol', 10], ['JID', 10], ['JAAD Case Rep', 8], ['PLoS One', 4], ['Dermatol Surg', 4]],
+    eras: [
+      { y: '2004–2015', t: '노인 피부 질환·피부암', d: '노인층 피부 질환과 진행성 기저세포암 임상 연구로 출발했습니다.', p: [['29863979', 'NEJM 2018 — 세미플리맙 진행성 피부 편평세포암(공저)']] },
+      { y: '2016–2021', t: '건강한 피부 노화 유전학', d: '아슈케나지 노인 약 1,000명에서 젊어 보이는 얼굴 피부와 연관된 유전자 3개를 찾았고(장수 유전자와 구별), 노화 섬유아세포 이질성 연구(Nature 2019)에 참여했습니다.', p: [['31645721', 'Nature 2019 — 노화 섬유아세포 이질성과 재프로그래밍(공저)'], ['31705873', 'JID 2020 — 주사비 전사체(교신)']] },
+      { y: '2022–현재', t: '피부 장수 프로그램', d: 'Stanford 장수센터 협력 교수(2023~)로 Skin Longevity Program을 공동 창립하고(2024), 레티놀·광 치료의 분자 회춘 기전 임상을 진행합니다.', p: [['40493740', 'BJD 2025 — 아시트레틴 피부암 예방(교신)']] }
+    ],
+    kr: [],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'Stanford 의대 피부과 교수 · 진행성 기저세포암 클리닉 디렉터'], ['장수', 'Stanford Center on Longevity 협력 교수(2023~) · Stanford Skin Longevity Program 공동 창립(2024~)'], ['임상', '동아시아인 레티놀 피부 노화(NCT02906566) · 적외선·광대역광(NCT03243981) · 다영양 보충제(NCT00541931)']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '제약 자문', 'Merck·AbbVie·Replimmune·Galderma 자문(2026 논문 공시)']],
+    fundKpi: '–', fundSub: '공개 연구비 미확인', fundSum: '연구자 주도 임상 다수',
+    fundingNote: '연구비 규모는 확인하지 못했습니다. 연구자 주도 임상(레티놀·광치료·보충제)을 여러 건 수행해 원료 임상 협력의 경험이 있습니다.',
+    risks: [['이해상충', 'Galderma 자문(2026 논문 공시) — 더마 경쟁사'], ['이해상충', '같은 Stanford Skin Longevity Program 공동 리더 Rahman이 에스티로더 파트너 — 프로그램 단위 협력 시 경쟁사 접점'], ['인맥', '국내 소속 공저자 확인 안 됨'], ['연구 규모', '기초 기전보다 임상 중개 중심']],
+    fit: ['동아시아인 레티놀 피부 노화 임상 경험은 당사 아시아 소비자 대상 원료 임상과 바로 맞닿습니다.', '“피부 장수” 개념을 대학 프로그램으로 운영하는 몇 안 되는 임상가 — 개인 자문은 Rahman보다 경쟁사 부담이 적습니다(프로그램 계약 구조 확인 필요).', 'Stanford 장수센터와 연계된 피부 노화 바이오마커 공동연구를 제안할 수 있습니다.'],
+    src: [['Stanford 프로필', 'https://med.stanford.edu/profiles/annelynn-chang'], ['본인 연구실 약력', 'https://med.stanford.edu/annechangmd/biography.html'], ['ClinicalTrials.gov NCT02906566', 'https://clinicaltrials.gov/study/NCT02906566'], ['PubMed 42315796 — COI 공시(2026)', 'https://pubmed.ncbi.nlm.nih.gov/42315796/']]
+  },
+  'db-us-paller': {
+    asof: '2026-12-12', title: 'Amy S. Paller, MD',
+    oneLine: '소아피부과와 유전성 피부질환(어린선 등)의 세계적 권위자입니다. 2004년부터 Northwestern 피부과 과장을 맡아 왔고, 2026년 2월 과장직에서 물러난다고 발표됐습니다(후임 미확인). 아토피·건선 소아 임상(듀필루맙·업다시티닙 등)을 이끌고, 웨어러블 피부 센서 등 공학 협업으로 영역을 넓혔습니다.',
+    metrics: [['PubMed 논문', '539', 'Paller AS · 2002–2026'], ['교신(마지막) 저자', '163', '연구실 주도 논문'], ['1저자', '95', '본인 주도'], ['상위 학술지', '48', 'JAMA Dermatol 35 · J Clin Invest 3 · Sci Adv 2'], ['최다 게재지', '117', 'JAAD'], ['국내 공저자', 'Jiyoung Ahn 1편', '국립중앙의료원 피부과']],
+    perYear: [[2006, 9], [2007, 5], [2008, 6], [2009, 8], [2010, 12], [2011, 5], [2012, 15], [2013, 12], [2014, 17], [2015, 21], [2016, 13], [2017, 25], [2018, 23], [2019, 25], [2020, 37], [2021, 41], [2022, 35], [2023, 45], [2024, 48], [2025, 53], [2026, 43]],
+    journals: [['JAAD', 117], ['Pediatr Dermatol', 60], ['JID', 45], ['JAMA Dermatol', 35], ['J Allergy Clin Immunol', 26], ['Am J Clin Dermatol', 20]],
+    eras: [
+      { y: '2002–2012', t: '유전성 피부질환·소아 건선', d: '국소 피부 형성부전의 Wnt 신호 유전 원인, 소아 건선 생물학적 제제 임상을 냈습니다.', p: [['17597772', 'Nat Genet 2007 — 국소 피부 형성부전과 Wnt(1저자)'], ['18199863', 'NEJM 2008 — 소아 건선 에타너셉트(1저자)']] },
+      { y: '2013–2021', t: '소아 아토피 임상', d: '소아·청소년 아토피 피부염 생물학적 제제·JAK 억제제 임상을 이끌었습니다.', p: [['34023008', 'Lancet 2021 — 업다시티닙 청소년·성인 아토피(공저)']] },
+      { y: '2022–현재', t: '영유아 아토피·피부 센서', d: '6개월~6세 듀필루맙(Lancet 2022), 어린선 유전자 기반 분류(2026), 비접촉 웨어러블 피부 분자 흐름 센서(Nature 2025)로 확장했습니다.', p: [['36116481', 'Lancet 2022 — 6개월~6세 듀필루맙(1저자)'], ['40205217', 'Nature 2025 — 비접촉 웨어러블 표피 분자 흐름 측정(공저)'], ['40907761', 'JAAD 2026 — 어린선 유전자 기반 신분류(1저자)']] }
+    ],
+    kr: [{ n: 'Jiyoung Ahn', now: '국립중앙의료원 피부과', rel: '다기관 연구 공저 1편', papers: [['41163262', 'Dermatitis 2025']], n2: '1편', path: '약함 — 다기관', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['인터뷰', 'AJMC — AAD 2024 연례학회 프리뷰', 'https://www.ajmc.com/view/dr-amy-paller-previews-the-2024-aad-annual-conference']],
+    roles: [['현직', 'Northwestern Feinberg 의대 Walter J. Hamlin 피부과 교수 · 피부과 과장(2004~, 2026-02 사임 발표)'], ['학회', 'Society for Investigative Dermatology 회장 · International Society of Pediatric Dermatology 회장(역임)'], ['수상', 'SID Rothman Award · Northwestern Tripartite Legacy Faculty Prize(2022) · Dermatology Hall of Fame']],
+    grants: [['임상시험', '다수 제약사', '소아 아토피·건선·어린선', '다수 3상 책임연구자(논문 기준)'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '제약사 임상·자문', '논문 COI 공시상 다수 제약사 관계(후보 DB COI 항목 참고)']],
+    fundKpi: '제약 임상', fundSub: '다수 3상 PI', fundSum: '소아 아토피·건선 신약 임상',
+    fundingNote: '소아 피부질환 신약 3상 임상의 책임연구자로, 제약사 연구비 비중이 큽니다. 당사(화장품) 입장에서는 장벽·보습 영역 자문이 현실적입니다.',
+    risks: [['이해상충', '다수 제약사 자문·임상 + P&G·J&J 자문(2025 논문 공시)'], ['연구 적합성', '소아·유전 질환 중심 — 노화 연구와 거리'], ['시간 제약', '대형 학과장']],
+    fit: ['영유아·민감 피부 장벽 보습 제품의 안전성·효능 자문에 최고 권위입니다.', 'Northwestern 공학팀(웨어러블 피부 센서, Nature 2025)과의 협업은 피부 상태 측정 기기와 연결할 수 있습니다.', '국내 공저는 약함(KIST 등 센서 공동연구) — 학회 경유 접근이 현실적입니다.'],
+    src: [['Northwestern — 과장 임명(2004)', 'https://news.feinberg.northwestern.edu/2004/02/01/paller'], ['Dermatology Hall of Fame', 'https://www.dermatologyhalloffame.org/inductees/amy-paller-md'], ['AJMC 인터뷰 — AAD 2024', 'https://www.ajmc.com/view/dr-amy-paller-previews-the-2024-aad-annual-conference'], ['Northwestern — 과장 사임 발표(2026-02-12)', 'https://news.feinberg.northwestern.edu/2026/02/12/transitions-in-dermatology-leadership-dr-amy-s-paller-to-step-down-as-chair/'], ['PubMed 39756617 — COI 공시', 'https://pubmed.ncbi.nlm.nih.gov/39756617/']]
+  },
+  'db-us-gallo': {
+    asof: '2026-12-12', title: 'Richard L. Gallo, MD, PhD',
+    oneLine: '피부 선천면역과 피부 미생물 연구의 개척자로, 포유류 피부의 항균 펩타이드(cathelicidin)를 발견했습니다. UC San Diego 피부과 창립 과장이며, 피부 미생물 치료제 기업 MatriSys Bioscience 공동 창업자입니다. 진피 지방세포가 세균 감염을 막는다는 연구(Science 2015)로 피부 지방 면역 분야를 열었습니다.',
+    metrics: [['PubMed 논문', '364', 'Gallo RL · 2002–2026'], ['교신(마지막) 저자', '178', '연구실 주도 논문'], ['1저자', '24', '본인 주도'], ['상위 학술지', '38', 'J Clin Invest 7 · Sci Transl Med 7 · Nat Commun 5'], ['최다 게재지', '73', 'JID'], ['국내 공저자', '박현정 2편', '가톨릭대 성모병원 피부과']],
+    perYear: [[2006, 11], [2007, 18], [2008, 25], [2009, 19], [2010, 21], [2011, 22], [2012, 20], [2013, 20], [2014, 12], [2015, 18], [2016, 20], [2017, 13], [2018, 10], [2019, 13], [2020, 14], [2021, 13], [2022, 7], [2023, 9], [2024, 13], [2025, 14], [2026, 12]],
+    journals: [['JID', 73], ['J Allergy Clin Immunol', 22], ['J Immunol', 18], ['JAAD', 12], ['J Biol Chem', 11], ['PLoS One', 11]],
+    eras: [
+      { y: '2002–2010', t: '항균 펩타이드', d: '아토피 피부에서 항균 펩타이드가 부족해 감염이 잦다는 것(NEJM 2002), 비타민D가 항균 펩타이드를 유도하는 경로(Science 2006)를 밝혔습니다.', p: [['12374875', 'NEJM 2002 — 아토피 피부의 내인성 항균 펩타이드(공저)'], ['16497887', 'Science 2006 — TLR·비타민D 항균 반응(공저)']] },
+      { y: '2011–2019', t: '피부 지방 면역', d: '진피 지방세포가 황색포도알균 침입을 막는다는 발견(Science 2015)으로 피부 지방의 면역 역할을 제시했습니다.', p: [['25554785', 'Science 2015 — 진피 지방세포의 황색포도알균 방어(교신)']] },
+      { y: '2020–현재', t: '미생물·스트레스·가려움', d: '모낭 주변 전지방세포의 항균 기능(Sci Transl Med 2022), 심리적 스트레스가 TGFβ로 피부 감염을 늘리는 기전(Sci Immunol 2025), 황색포도알균이 가려움을 일으키는 기전(Cell 2023)을 밝혔습니다.', p: [['35171653', 'Sci Transl Med 2022 — 모낭 주변 전지방세포 항균(교신)'], ['40215323', 'Sci Immunol 2025 — 스트레스·TGFβ와 피부 감염(교신)'], ['37995657', 'Cell 2023 — 황색포도알균 V8 프로테아제와 가려움(공저)']] }
+    ],
+    kr: [{ n: '박현정 (Hyun Jeong Park)', now: '가톨릭대 성모병원 피부과', rel: 'UCSD 연수 시기 공저 2편(2007, 2009)', papers: [['18923445', 'JID 2009'], ['17235324', 'JID 2007']], n2: '2편', path: '약함 — 오래됨', strong: 1 }, { n: '홍승필 (Seung-Phil Hong)', now: '(PubMed 소속 기준 국내 피부과)', rel: '공저 1편(2024)', papers: [['39353440', 'Immunity 2024']], n2: '1편', path: '약함', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [['2019', 'SILAB — SCC 연례학회 공동연구 발표(S. epidermidis)', 'https://www.silab.fr/en/news/99/meet-us-at-the-scc-annual-scientific-meeting']],
+    media: [],
+    roles: [['현직', 'UC San Diego 피부과 Distinguished Professor · 창립 과장(부임 연도 재검증에서 미확인)'], ['수상', 'SID Rothman Award(2022) · 미국피부협회 David Martin Carter Award(2022)']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['MatriSys Bioscience', '—', '피부 미생물(유익균) 치료제', '공동 창업·과학 자문·지분(논문 공시, BioSpace)'], ['Sente', '—', '스킨케어(코스메슈티컬)', '자문·지분(2026 논문 공시)'], ['SILAB(프랑스 화장품 원료사)', '—', '피부 미생물(S. epidermidis) 공동연구', '2019 SCC 학회에서 공동 발표 — 원료사 협업 이력']],
+    fundKpi: 'Founder', fundSub: 'MatriSys 공동 창업', fundSum: 'Sente 자문·지분 · SILAB 공동연구',
+    fundingNote: 'MatriSys Bioscience 공동 창업자이자 지분 보유자이고, 스킨케어 브랜드 Sente 자문·지분도 공시돼 있습니다. 화장품 원료사 SILAB과 공동연구 발표 이력도 있어 원료·스킨케어 업계와 일한 경험이 많습니다.',
+    risks: [['이해상충', 'MatriSys(미생물 치료제) 공동 창업·Sente(스킨케어) 지분 — 미생물·장벽 원료 영역 독점 조항 확인'], ['인맥', '국내 공저 약함(가톨릭대 박현정 2007·2009, 홍승필 2024)']],
+    fit: ['피부 장벽·항균 펩타이드·마이크로바이옴 원료의 기전 자문에 최적입니다.', '“피부 지방(진피 지방세포)” 축은 탄력·볼륨 노화와 면역을 잇는 새로운 원료 스토리가 됩니다.', '원료사(SILAB)와 일한 경험이 있어 산학 계약 구조에 익숙합니다.'],
+    src: [['UCSD 피부과 프로필', 'https://dermatology.ucsd.edu/faculty/richard-gallo.html'], ['미국피부협회 2022 수상', 'https://www.americanskin.org/research/research-achievement2022.php'], ['SILAB — UCSD 공동연구 발표', 'https://www.silab.fr/en/news/99/meet-us-at-the-scc-annual-scientific-meeting'], ['Wikipedia — Richard Gallo', 'https://en.wikipedia.org/wiki/Richard_Gallo'], ['BioSpace — MatriSys 공동 창업자 Gallo 수상', 'https://www.biospace.com/article/releases/matrisys-bioscience-co-founder-richard-gallo-md-phd-honored-by-aad-and-aaaai/'], ['PubMed 42332095 — COI 공시(2026)', 'https://pubmed.ncbi.nlm.nih.gov/42332095/']]
+  },
+  'db-us-silverberg': {
+    asof: '2026-12-12', title: 'Jonathan I. Silverberg, MD, PhD, MPH',
+    oneLine: '아토피 피부염 임상·역학의 대표 연구자로, 신약 3상(레브리키주맙·네몰리주맙 등)의 1저자를 다수 맡았습니다. George Washington 의대 피부과 교수·임상연구 디렉터이며, PubMed 논문이 약 700편에 이르는 다작 연구자입니다.',
+    metrics: [['PubMed 논문', '697', 'Silverberg JI · 2008–2026'], ['교신(마지막) 저자', '254', '연구실 주도 논문'], ['1저자', '193', '본인 주도'], ['상위 학술지', '41', 'JAMA Dermatol 30 · NEJM 5 · Lancet 3'], ['최다 게재지', '124', 'JAAD'], ['국내 공저자', '손상욱 1편', '고려대 안산병원 피부과']],
+    perYear: [[2008, 1], [2009, 4], [2010, 4], [2011, 5], [2012, 7], [2013, 10], [2014, 14], [2015, 24], [2016, 26], [2017, 38], [2018, 35], [2019, 46], [2020, 53], [2021, 91], [2022, 80], [2023, 84], [2024, 74], [2025, 34], [2026, 67]],
+    journals: [['JAAD', 124], ['Dermatitis', 100], ['Dermatol Ther (Heidelb)', 41], ['Arch Dermatol Res', 38], ['Ann Allergy Asthma Immunol', 36], ['Am J Clin Dermatol', 34]],
+    eras: [
+      { y: '2008–2016', t: '아토피 역학', d: '미국 아토피 피부염의 유병률·동반질환·삶의 질 역학 연구로 이름을 알렸습니다.', p: [['28604169', 'NEJM 2017 — 과체중·비만의 건강 영향(GBD, 공저)']] },
+      { y: '2017–2022', t: '신약 임상 주도', d: 'JAK 억제제·생물학적 제제 임상의 책임연구자로 활동했습니다.', p: [['33761207', 'NEJM 2021 — 아브로시티닙 vs 듀필루맙(공저)'], ['34023009', 'Lancet 2021 — 업다시티닙+국소 스테로이드(교신)']] },
+      { y: '2023–현재', t: '3상 1저자', d: '레브리키주맙 3상(NEJM 2023), 네몰리주맙(Lancet 2024), 레즈페갈데스류킨(Lancet 2026)의 1저자입니다.', p: [['36920778', 'NEJM 2023 — 레브리키주맙 3상 2건(1저자)'], ['39067461', 'Lancet 2024 — 네몰리주맙+국소 치료(1저자)'], ['42628554', 'Lancet 2026 — 레즈페갈데스류킨 아토피(1저자)']] }
+    ],
+    kr: [{ n: '손상욱 (Sang Wook Son)', now: '고려대 안산병원 피부과', rel: '다기관 아토피 연구 공저 1편', papers: [['41081535', 'J Eur Acad Dermatol Venereol 2026']], n2: '1편', path: '약함 — 다기관', strong: 1 }, { n: '김문범 (Moon Bum Kim)', now: '부산대병원 피부과', rel: '다기관 연구 공저 1편', papers: [['36723913', 'JAMA Dermatol 2023']], n2: '1편', path: '약함 — 다기관', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['국내 기사', '메디게이트뉴스 — 갈더마 네몰리주맙 FDA 승인 기사(Silverberg 코멘트 인용)', 'https://m.medigatenews.com/news/3127925843'], ['인터뷰', 'HCPLive — 최근 FDA 승인 아토피 치료제', 'https://www.hcplive.com/view/recent-fda-approvals-atopic-dermatitis-jonathan-silverberg-md-phd-mph'], ['인터뷰', 'Dermatology Times — 아토피와 환경', 'https://www.dermatologytimes.com/view/jonathan-silverberg-discusses-role-of-environment-on-atopic-dermatitis']],
+    roles: [['현직', 'George Washington 의대 피부과 교수 · 임상연구 디렉터(前 Northwestern)'], ['편집', 'JAAD·BJD 부편집인'], ['학회', 'Revolutionizing Atopic Dermatitis 컨퍼런스 의장']],
+    grants: [['임상시험', '다수 제약사', '아토피 신약 3상', '다수 책임연구자'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '제약사 자문·임상', 'Galderma·P&G·AbbVie·Eli Lilly·Pfizer 등 자문(논문 공시)']],
+    fundKpi: '제약 임상', fundSub: '아토피 신약 3상 다수', fundSum: '제약사 연구비 중심',
+    fundingNote: '아토피 신약 임상의 핵심 연구자로 제약사 관계가 매우 넓습니다. 갈더마(네몰리주맙) 임상 1저자이기도 해 뷰티·더마 경쟁사 접점을 확인해야 합니다.',
+    risks: [['이해상충', '갈더마(네몰리주맙) 등 다수 제약사 — 더마 코스메틱 경쟁 접점'], ['연구 적합성', '신약·역학 중심 — 화장품 원료·노화와 거리'], ['인맥', '국내 공저는 다기관 임상 수준(건양대·고려대 안산 등)']],
+    fit: ['아토피·민감 피부 보습제의 임상 설계(평가 척도·환자 보고 결과)에 정통합니다.', '대규모 임상 네트워크로 “장벽 케어” 제품의 다기관 근거를 설계할 때 자문할 수 있습니다.', '롱지비티 메인 후보보다는 장벽·가려움 라인의 임상 자문으로 한정하는 것이 맞습니다.'],
+    src: [['GW 의료진 프로필', 'https://gwdocs.com/profile/jonathan-silverberg'], ['HCPLive 인터뷰(2025)', 'https://www.hcplive.com/view/recent-fda-approvals-atopic-dermatitis-jonathan-silverberg-md-phd-mph'], ['Dermatology Times 인터뷰', 'https://www.dermatologytimes.com/view/jonathan-silverberg-discusses-role-of-environment-on-atopic-dermatitis'], ['메디게이트 — 네몰리주맙 FDA 승인', 'https://m.medigatenews.com/news/3127925843'], ['PubMed 28709566 — COI 공시', 'https://pubmed.ncbi.nlm.nih.gov/28709566/']]
+  },
+  'db-us-khavari': {
+    asof: '2026-12-12', title: 'Paul A. Khavari, MD, PhD',
+    oneLine: '표피 분화·재생의 분자 조절과 피부 유전자치료의 선구자이며 2010년부터 Stanford 피부과 과장입니다. 수포성 표피박리증(EB) 유전자 교정 피부 이식을 개척했고, RNA-단백질 상호작용·단일세포 CRISPR 등 첨단 기법으로 상피 항상성을 연구합니다. 미국 국립의학원(NAM) 회원입니다.',
+    metrics: [['PubMed 논문', '139', 'Khavari PA · 2002–2026'], ['교신(마지막) 저자', '111', '연구실 주도 논문'], ['1저자', '2', '본인 주도'], ['상위 학술지', '34', 'Nat Med 7 · Nature 6 · Nat Commun 5'], ['최다 게재지', '10', 'Nat Genet'], ['국내 공저자', 'Namyoung Jung 1편', '(Stanford 상피생물학 프로그램)']],
+    perYear: [[2006, 4], [2007, 4], [2008, 1], [2009, 3], [2010, 4], [2011, 0], [2012, 7], [2013, 6], [2014, 7], [2015, 6], [2016, 6], [2017, 6], [2018, 5], [2019, 9], [2020, 5], [2021, 8], [2022, 4], [2023, 4], [2024, 6], [2025, 10], [2026, 10]],
+    journals: [['Nat Genet', 10], ['bioRxiv', 8], ['Nat Methods', 8], ['Nat Med', 7], ['JID', 6], ['Nature', 6]],
+    eras: [
+      { y: '2002–2012', t: '표피 분화와 유전자치료', d: '표피 전구세포의 분화 조절 인자와, EB 환자 피부를 유전자로 교정하는 치료법을 개발했습니다.', p: [['30580963', 'Cell 2019 — 단일세포 CRISPR·후성유전체로 원인 유전자 규명(교신)']] },
+      { y: '2013–2020', t: 'RNA·조직 구조', d: '편평세포암의 조성과 공간 구조를 다중 분석(Cell 2020)했습니다.', p: [['32579974', 'Cell 2020 — 편평세포암 공간 구조 다중 분석(교신)']] },
+      { y: '2021–현재', t: '대사·단백질 신호와 상피 항상성', d: '포도당이 DDX21 이량체를 풀어 분화를 조절하고(Cell 2023), NEDD8·SUMO2가 상피 재생을 조절함(Science 2026)을 밝혔습니다.', p: [['36608661', 'Cell 2023 — 포도당과 DDX21, 조직 분화(교신)'], ['40140581', 'Nature 2025 — irCLIP-RNP·Re-CLIP(교신)'], ['42348677', 'Science 2026 — NEDD8·SUMO2와 상피 재생(교신)']] }
+    ],
+    kr: [{ n: 'Namyoung Jung', now: '(Stanford 상피생물학 프로그램)', rel: '공저 1편', papers: [['36742369', 'Cell Genom 2022']], n2: '1편', path: '약함 — 미국 체류', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'Stanford 의대 피부과 과장(2010~) · VA Palo Alto 피부과장 · 상피생물학 프로그램'], ['선출', '미국 국립의학원(NAM) 회원(2014) · ASCI 회원'], ['수상', 'SID Rothman Award · AAD Sulzberger Award · SID Montagna Award']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '—', 'Abeona·Krystal 창업설 등은 확인되지 않음']],
+    fundKpi: '–', fundSub: 'NIH 미확인', fundSum: '대형 기초연구 연구실',
+    fundingNote: '대형 NIH 연구실로 보이지만 금액은 확인하지 못했습니다. 기업 창업 이력은 공개 자료에서 확인되지 않았습니다.',
+    risks: [['시간 제약', '학과장·대형 연구실 — 개인 공동연구 진입 장벽 높음'], ['연구 적합성', '기초 분자생물학 중심 — 원료 효능과는 간접적'], ['인맥', '국내 공저 거의 없음(PubMed 1명)']],
+    fit: ['표피 분화·재생 조절 신호(대사·단백질 수식)는 각질형성세포 활성 원료의 기전 근거가 됩니다.', 'Stanford 피부과 전체(Chang·Rahman의 장수 프로그램 포함)의 결정권자라 기관 협력 창구로서 의미가 큽니다.', '개인 공동연구보다 펠로우십·기관 후원 형태가 현실적입니다.'],
+    src: [['Stanford 프로필', 'https://med.stanford.edu/profiles/paul-khavari'], ['ASCI 프로필', 'https://the-asci.org/controllers/asci/DirectoryController.php?action=profile&entryId=160554'], ['Stanford Faculty Spotlight', 'https://med.stanford.edu/content/dam/sm/cutaneouslymphoma/livestream/Spotlight-PaulKhavari.pdf'], ['Wikipedia — Paul Khavari', 'https://en.wikipedia.org/wiki/Paul_Khavari'], ['Stanford — IOM(현 NAM) 회원 선출(2014-10)', 'https://med.stanford.edu/news/all-news/2014/10/three-faculty-members-elected-to-institute-of-medicine.html']]
+  },
+  'db-us-jharris': {
+    asof: '2026-12-12', title: 'John E. Harris, MD, PhD',
+    oneLine: '백반증 면역학의 대표 연구자로, CXCL10·IL-15 경로를 밝혀 JAK 억제 크림(룩솔리티닙) 백반증 치료의 근거를 만들었습니다. 창업한 Villaris Therapeutics는 Incyte에 인수됐고, UMass 피부과 과장을 거쳐 2025년 11월부터 Mass General Brigham 통합 피부과장(Lancer Endowed Chair)입니다.',
+    metrics: [['PubMed 논문', '129', 'Harris JE · 2012–2026'], ['교신(마지막) 저자', '53', '연구실 주도 논문'], ['1저자', '11', '본인 주도'], ['상위 학술지', '15', 'JAMA Dermatol 4 · Sci Transl Med 3 · Nat Commun 2'], ['최다 게재지', '23', 'JID'], ['국내 공저자', '배정민 4편', '가톨릭대 성빈센트병원 피부과']],
+    perYear: [[2012, 1], [2013, 3], [2014, 2], [2015, 8], [2016, 6], [2017, 12], [2018, 6], [2019, 6], [2020, 7], [2021, 10], [2022, 7], [2023, 17], [2024, 8], [2025, 20], [2026, 16]],
+    journals: [['JID', 23], ['JAAD', 19], ['J Eur Acad Dermatol Venereol', 5], ['Dermatol Ther (Heidelb)', 4], ['JAMA Dermatol', 4], ['BJD', 4]],
+    eras: [
+      { y: '2012–2017', t: '백반증 T세포 경로', d: 'IFN-γ–CXCL10 축이 백반증 진행·유지에 핵심임을 밝혔습니다.', p: [['24523323', 'Sci Transl Med 2014 — CXCL10과 백반증(교신)']] },
+      { y: '2018–2021', t: '지속 치료 표적', d: 'IL-15 신호 차단이 기억 T세포를 없애 백반증을 오래 되돌릴 수 있음을 보였고, 룩솔리티닙 크림 2상(Lancet 2020)을 이끌었습니다.', p: [['30021889', 'Sci Transl Med 2018 — IL-15 차단과 백반증 지속 회복(교신)'], ['32653055', 'Lancet 2020 — 룩솔리티닙 크림 백반증 2상(교신)'], ['34516831', 'Sci Transl Med 2021 — 백반증 단일세포 분석(교신)']] },
+      { y: '2022–현재', t: '3상·조직상주 기억 T세포', d: '룩솔리티닙 크림 3상(NEJM 2022) 공저, 조직상주 기억 T세포를 이용한 비침습 면역 모니터링(Nat Biomed Eng 2026)으로 확장했습니다.', p: [['36260792', 'NEJM 2022 — 룩솔리티닙 크림 3상(공저)'], ['41772174', 'Nat Biomed Eng 2026 — 조직상주 기억 T세포 비침습 모니터링(공저)']] }
+    ],
+    kr: [{ n: '배정민 (Jung Min Bae)', now: '가톨릭대 성빈센트병원 피부과', rel: '백반증 공동연구 4편(2019–2026)', papers: [['41879771', 'JAMA Dermatol 2026'], ['41345471', 'Nat Rev Dis Primers 2025'], ['36370907', 'JAAD 2023'], ['31678332', 'JAAD 2020']], n2: '4편', path: '게이트 — 가장 최근·반복 공저', strong: 2 }, { n: '강희영 (Hee Young Kang)', now: '아주대 피부과', rel: '백반증·색소 공동연구 2편(2019)', papers: [['31678332', 'JAAD 2020'], ['30945409', 'Pigment Cell Melanoma Res 2019']], n2: '2편', path: '보조 경로', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['팟캐스트', 'Healio “Beneath the Surface” 4화', 'https://www.healio.com/news/dermatology/podcasts/beneath-the-surface/episode-4'], ['인터뷰', 'The Dermatologist — A conversation with John Harris', 'https://www.hmpgloballearningnetwork.com/site/thederm/spotlight/conversation-john-harris-md-phd']],
+    roles: [['현직', 'Mass General Brigham 통합 피부과장(2025-11-01~, Lancer Endowed Chair) · 前 UMass Chan 피부과 과장'], ['창업', 'Villaris Therapeutics 창업 → Incyte 인수(2022) · Alys Pharmaceuticals Chief Scientific Advisor(Yale 강연 소개 기준)']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['Villaris Therapeutics', '—', '백반증 IL-15 항체', 'Incyte 인수(2022)'], ['Alys Pharmaceuticals', '—', '피부 면역 질환', 'Chief Scientific Advisor(Villaris 등 흡수) — 논문 공시']],
+    fundKpi: 'Exit', fundSub: 'Villaris → Incyte(2022)', fundSum: 'Alys Pharmaceuticals 관여',
+    fundingNote: '창업사를 Incyte에 매각한 경험이 있는 창업가형 연구자입니다. 현재 Alys Pharmaceuticals 과학 자문(Chief Scientific Advisor)입니다.',
+    risks: [['이해상충', 'Incyte(룩솔리티닙)·Alys 관계 — 색소·면역 영역 독점 조항 확인'], ['소속 변동', '2025-11 MGB로 이동 — UMass 시절 국내 공동연구자와의 관계 유지 여부 확인'], ['연구 적합성', '백반증·면역 중심 — 노화와 직접 연결은 약함']],
+    fit: ['색소 재생(멜라닌세포 보존)과 피부 면역 기억 개념은 색소·민감 피부 원료의 기전 자문이 됩니다.', '창업·매각 경험이 있어 산학 계약·라이선스 구조 설계에 실무적입니다.', '가톨릭대 성빈센트 배정민 교수(공저 4편, 2026년까지)와 아주대 강희영 교수(2편)를 통한 접근이 가능합니다.'],
+    src: [['Mass General Giving — MGB 피부과장 선임', 'https://giving.massgeneral.org/stories/john-e-harris-md-phd-named-mgb-chair-of-dermatology'], ['UMass AITI 프로필', 'https://www.umassmed.edu/aiti/team/john-harris/'], ['Healio 팟캐스트(2025-08)', 'https://www.healio.com/news/dermatology/podcasts/beneath-the-surface/episode-4'], ['The Dermatologist 인터뷰', 'https://www.hmpgloballearningnetwork.com/site/thederm/spotlight/conversation-john-harris-md-phd']]
+  },
+  'db-us-manstein': {
+    asof: '2026-12-12', title: 'Dieter Manstein, MD, PhD',
+    oneLine: 'MGH 피부생물학연구센터(CBRC)·Wellman 광의학센터 출신으로, Rox Anderson과 함께 프랙셔널 레이저(2004)와 냉동지방분해(2008)를 처음 발표한 에너지 기반 미용 기기 원천 기술 연구자입니다. 냉동지방분해는 MGH 라이선스로 Juniper Medical(現 Zeltiq, CoolSculpting)에서 상용화돼 Allergan에 인수됐습니다(창업자는 Mitch Levinson). 2026년 논문에 시세이도 위탁 연구가 공시돼 있습니다.',
+    metrics: [['PubMed 논문', '69', 'Manstein D · 2004–2026'], ['교신(마지막) 저자', '30', '연구실 주도 논문'], ['1저자', '6', '본인 주도'], ['상위 학술지', '1', 'Sci Transl Med 1'], ['최다 게재지', '26', 'Lasers Surg Med'], ['국내 공저자', '김정은 1편', '서울아산병원 피부과']],
+    perYear: [[2006, 4], [2007, 2], [2008, 2], [2009, 5], [2010, 2], [2011, 1], [2012, 4], [2013, 1], [2014, 3], [2015, 0], [2016, 2], [2017, 5], [2018, 2], [2019, 2], [2020, 1], [2021, 3], [2022, 2], [2023, 3], [2024, 5], [2025, 8], [2026, 10]],
+    journals: [['Lasers Surg Med', 26], ['Dermatol Surg', 9], ['Sci Rep', 5], ['J Biomed Opt', 3], ['J Cosmet Dermatol', 2], ['JAAD', 2]],
+    eras: [
+      { y: '2004–2008', t: '두 가지 원천 기술', d: '미세 열 손상 기둥으로 피부를 재생시키는 프랙셔널 광열분해(1저자)와, 지방세포만 선택적으로 얼리는 냉동지방분해(1저자)를 발표했습니다.', p: [['15216537', 'Lasers Surg Med 2004 — 프랙셔널 광열분해(1저자)'], ['18951424', 'Lasers Surg Med 2008 — 선택적 냉동분해, 비침습 지방 제거(1저자)']] },
+      { y: '2009–2020', t: '기기 기전·전임상 모델', d: '냉동지방분해 돼지 모델 등 기기 효과의 조직학적 근거를 쌓았습니다.', p: [['19614940', 'Dermatol Surg 2009 — 냉동지방분해 돼지 모델(교신)']] },
+      { y: '2021–현재', t: '차세대 레이저·평가법', d: '3050/3200 nm 광섬유 레이저, 고집속 레이저(Focal point), OCT 미세순환 평가 등 새 기기와 측정법을 개발합니다.', p: [['35395696', 'Lasers Surg Med 2022 — 3050/3200 nm 광섬유 레이저(교신)'], ['35819225', 'Lasers Surg Med 2023 — 선택적 냉동지방분해 마우스 모델(교신)'], ['39251027', 'JAAD 2025 — 고집속 레이저 Focal point(1저자)']] }
+    ],
+    kr: [{ n: '김정은 (Jeong Eun Kim)', now: '서울아산병원 피부과', rel: '공저 1편(2013)', papers: [['23489371', 'Dermatol Surg 2013']], n2: '1편', path: '약함 — 오래됨', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'MGH 피부과 CBRC 연구실(Manstein Lab) · 하버드 의대'], ['발명', '프랙셔널 광열분해·냉동지방분해 공동 발명자(Anderson과 공동)']],
+    grants: [['기업 연구', '기기 기업', '에너지 기반 기기', '공개 금액 미확인']],
+    companies: [['Zeltiq(CoolSculpting)', '2005(Juniper Medical)', '냉동지방분해', 'MGH 라이선스 — Manstein은 발명자(창업자 아님), Allergan 인수(2017)'], ['Shiseido', '—', '위탁 연구', '계약 연구(2026 논문 공시) — 경쟁사'], ['Avava · R2', '—', '에너지 기기', '자문(2026 논문 공시)'], ['Blossom Innovations', '—', '—', '소유·공동 소유(2026 논문 공시)']],
+    fundKpi: 'COI', fundSub: '시세이도 위탁 연구', fundSum: '기기사 자문 · 발명 라이선스(MGH)',
+    fundingNote: '2026년 논문 COI 공시에 시세이도·PIG Photonics 위탁 연구, Avava·R2 자문, Blossom Innovations 소유가 적혀 있습니다. 냉동지방분해는 MGH 라이선스로 Zeltiq에서 상용화됐고, Manstein은 발명자일 뿐 창업자는 아닙니다.',
+    risks: [['연구 적합성', '기기 중심 — 화장품 원료와는 시술 후 케어 쪽에서만 접점'], ['이해상충', '시세이도 위탁 연구(2026 공시) — 직접 경쟁사. 계약 범위·독점 여부 먼저 확인'], ['인맥', '국내 공저 1편(서울아산병원, 2013)']],
+    fit: ['시술 후 회복·장벽 케어 제품의 효능 근거 설계(레이저 손상 모델)에 자문할 수 있습니다.', '에너지 기기와 홈케어 기기·화장품을 결합한 “시술 연계” 라인 기획에 적합합니다.', '롱지비티 원료 메인 파트너보다는 디바이스 연계 자문으로 한정합니다.'],
+    src: [['MGB — Manstein Lab', 'https://research.massgeneralbrigham.org/en/institutes-centers/department-of-dermatology-research/cutaneous-biology-research-center-at-mgh/manstein-lab'], ['Wikipedia — Zeltiq Aesthetics', 'https://en.wikipedia.org/wiki/Zeltiq_Aesthetics'], ['PubMed 42423492 — COI 공시(2026)', 'https://pubmed.ncbi.nlm.nih.gov/42423492/']]
+  },
+  'db-us-jennykim': {
+    asof: '2026-12-12', title: 'Jenny Kim, MD, PhD',
+    oneLine: '여드름의 면역학을 연구하는 UCLA 피부과 교수(Professor of Clinical Medicine)로, UCLA 여드름 클리닉 시술을 맡고 있습니다. 여드름균(C. acnes)이 인플라마좀·Th17 반응을 일으키는 기전과, 비타민 A·D가 이를 조절한다는 연구로 알려져 있습니다. 한국계 연구자입니다.',
+    metrics: [['PubMed 논문', '50', 'Kim J · 2002–2026'], ['교신(마지막) 저자', '23', '연구실 주도 논문'], ['1저자', '3', '본인 주도'], ['상위 학술지', '3', 'JAMA Dermatol 2 · Sci Immunol 1'], ['최다 게재지', '14', 'JID'], ['국내 공저자', 'Myung-Hwa Kim 2편', 'UCLA 피부과(당시 연구원)']],
+    perYear: [[2006, 0], [2007, 0], [2008, 4], [2009, 0], [2010, 2], [2011, 1], [2012, 2], [2013, 3], [2014, 3], [2015, 5], [2016, 2], [2017, 3], [2018, 3], [2019, 1], [2020, 0], [2021, 4], [2022, 2], [2023, 0], [2024, 1], [2025, 1], [2026, 5]],
+    journals: [['JID', 14], ['Dermatol Surg', 6], ['J Immunol', 4], ['JAAD', 2], ['JAMA Dermatol', 2], ['J Cosmet Dermatol', 2]],
+    eras: [
+      { y: '2008–2013', t: '여드름 백신·선천면역', d: '여드름 백신 가능성(단독 저자 리뷰)과 여드름균의 선천면역 자극을 연구했습니다.', p: [['18787542', 'JID 2008 — 여드름 백신(단독 저자)']] },
+      { y: '2014–2018', t: '인플라마좀·Th17', d: '여드름균이 NLRP3 인플라마좀으로 IL-1β를, Th17 반응을 일으키며 비타민 A·D가 이를 조절함을 보였습니다.', p: [['23884315', 'JID 2014 — 여드름균과 NLRP3 인플라마좀(교신)'], ['23924903', 'JID 2014 — 여드름균 IL-17 반응과 비타민 A·D(교신)'], ['28864077', 'JID 2018 — 여드름균 균주별 Th17 세포(교신)']] },
+      { y: '2019–현재', t: '지질·대식세포', d: '피부 지질이 TREM2 대식세포를 유도해 여드름 염증을 일으킨다는 연구(Sci Immunol 2022)에 참여했습니다.', p: [['35867799', 'Sci Immunol 2022 — TREM2 대식세포와 여드름(공저)']] }
+    ],
+    kr: [{ n: 'Myung-Hwa Kim', now: 'UCLA 피부과(당시 연구원)', rel: 'Jenny Kim 연구실 공저 2편(2014)', papers: [['23924903', 'JID 2014'], ['23884315', 'JID 2014']], n2: '2편', path: '약함 — 현 소속 미확인', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [['—', 'UCLA Health — 비타민D 여드름 연구 참여자 모집', 'https://www.uclahealth.org/news/release/ucla-seeks-adults-with-acne-for-study-on-effects-of-vitamin-d']],
+    media: [],
+    roles: [['소속', 'UCLA 의대 피부과 Professor of Clinical Medicine · 여드름 클리닉(UCLA 연구진 페이지)'], ['연구비', 'American Skin Association 연구비(2013, 여드름 인플라마좀)']],
+    grants: [['ASA 연구비', 'American Skin Association', '여드름과 인플라마좀', '2013'], ['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '—', '공개된 창업 이력 없음']],
+    fundKpi: '–', fundSub: 'ASA 2013', fundSum: 'NIH 미확인',
+    fundingNote: '공개 자료로 확인한 연구비는 ASA 2013 한 건뿐입니다.',
+    risks: [['연구 활동', '최근 교신 저자 논문 감소 — 연구실 활동 규모 확인'], ['연구 적합성', '여드름·면역 중심 — 노화와는 간접'], ['인맥', '국내 공저 소수(전남대 2015 등)']],
+    fit: ['여드름·트러블 케어 원료(항염·지질 조절)의 면역 기전 자문에 적합합니다.', '비타민 A·D 기반 원료의 피부 면역 조절 근거를 설명할 수 있습니다.', '한국계 연구자로 소통 장벽이 낮을 수 있으나, 현 직위 확인이 먼저입니다.'],
+    src: [['American Skin Association — 2013 연구비 수혜자', 'https://www.americanskin.org/research/recipients2013.php'], ['UCLA Health — 비타민D 여드름 연구 모집', 'https://www.uclahealth.org/news/release/ucla-seeks-adults-with-acne-for-study-on-effects-of-vitamin-d'], ['UCLA 피부과 연구진', 'https://www.uclahealth.org/departments/medicine/dermatology/research/meet-experts']]
+  },
+  'db-us-anderson': {
+    asof: '2026-12-12', title: 'R. Rox Anderson, MD',
+    oneLine: 'MGH Wellman 광의학센터 디렉터로, 1983년 “선택적 광열분해” 이론(Science)을 세워 현대 피부 레이저(제모·문신·혈관·색소)의 토대를 만든 인물입니다. 프랙셔널 레이저와 냉동지방분해를 공동 발명했고, 미국 발명가 명예의 전당(2022)에 올랐습니다. 다수 의료기기 기업을 공동 창업했습니다.',
+    metrics: [['PubMed 논문', '384', 'Anderson RR · 1967–2026'], ['교신(마지막) 저자', '167', '연구실 주도 논문'], ['1저자', '25', '본인 주도'], ['상위 학술지', '12', 'JAMA Dermatol 5 · Science 3 · Sci Adv 1'], ['최다 게재지', '80', 'Lasers Surg Med'], ['국내 공저자', '없음', 'PubMed 소속 기준']],
+    perYear: [[2006, 11], [2007, 8], [2008, 7], [2009, 8], [2010, 8], [2011, 10], [2012, 11], [2013, 5], [2014, 9], [2015, 10], [2016, 10], [2017, 5], [2018, 11], [2019, 5], [2020, 12], [2021, 10], [2022, 13], [2023, 7], [2024, 11], [2025, 10], [2026, 7]],
+    journals: [['Lasers Surg Med', 80], ['JID', 40], ['JAAD', 36], ['Arch Dermatol', 35], ['Ann Otol Rhinol Laryngol', 10], ['Photochem Photobiol', 10]],
+    eras: [
+      { y: '1980–1990', t: '선택적 광열분해', d: '특정 색소만 골라 열을 주는 레이저 원리를 세웠습니다.', p: [['6836297', 'Science 1983 — 선택적 광열분해(1저자)'], ['3462744', 'PNAS 1986 — 465 nm 레이저 죽상판 선택 제거(교신)']] },
+      { y: '2004–2010', t: '프랙셔널·냉동지방분해', d: 'Manstein과 프랙셔널 광열분해, 냉동지방분해를 공동 개발했습니다.', p: [['15216537', 'Lasers Surg Med 2004 — 프랙셔널 광열분해(교신)'], ['18951424', 'Lasers Surg Med 2008 — 선택적 냉동분해(교신)']] },
+      { y: '2011–현재', t: '조직 공학·광의학 확장', d: '자가 미세조직 코어로 피부를 재건하는 MagneTEskin(Sci Adv 2021), 광선 치료로 일산화탄소 제거(Sci Transl Med 2019) 등 광의학을 넓혔습니다.', p: [['34623914', 'Sci Adv 2021 — MagneTEskin 피부 재건(공저)'], ['31597752', 'Sci Transl Med 2019 — 광치료와 일산화탄소 제거(공저)']] }
+    ],
+    kr: [],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [['2025', 'AAD 2025 연례학회 연사', 'https://meetings.aad.org/IA2025/Speakers/Details/26922']],
+    media: [['국내 기사', '메디컬에스테틱 — Rox Anderson 단독 인터뷰(예고 기사, 본문 확인 필요)', 'https://www.medicalaesthetic.co.kr/web/contents/contents-detail-view?newsId=2073'], ['인터뷰', 'IMCAS 2025 인터뷰', 'https://www.imcas.com/ru/blog/article/1197']],
+    roles: [['현직', 'MGH Wellman 광의학센터 디렉터 · 하버드 의대 피부과 교수'], ['수상', 'AAD Gold Medal · 미국 발명가 명예의 전당(2022 헌액) · AAD 초대 Transforming Dermatology Award'], ['특허', '60~80건 이상(출처별 상이)']],
+    grants: [['기업·국방', '다수', '광의학·의료기기', '공개 금액 미확인']],
+    companies: [['Cytrellis Biosystems', '—', '미세 코어 피부 절제(피부 처짐)', '공동 창업'], ['Follica', '—', '모낭 재생', '공동 창업'], ['Seventh Sense Biosystems', '—', '무통 채혈 기기', '공동 창업'], ['R2 Dermatology(現 R2 Technologies)', '—', '냉각 미백 기기', '공동 창업'], ['Olivo Labs', '—', '2차 피부(Second Skin) 폴리머', '공동 창업'], ['Seven Oaks Biosystems', '—', '—', '공동 창업']],
+    fundKpi: '6+', fundSub: '공동 창업 기업', fundSum: '다수 의료기기 기업',
+    fundingNote: '의료기기 창업가로 기업 관계가 매우 넓습니다. 회사 목록은 NIHF 자료 기준이며, 각 회사에서의 현재 역할은 확인이 필요합니다.',
+    risks: [['이해상충', '다수 기기 기업 공동 창업 — 독점·경쟁 관계 점검'], ['시간 제약', '고령·원로 — 개인 공동연구보다 자문·강연이 현실적'], ['연구 적합성', '기기 중심 — 원료와는 간접']],
+    fit: ['광노화·색소 제품과 기기(LED·냉각) 결합 콘셉트에 원천 이론 권위를 더할 수 있습니다.', 'Olivo Labs(2차 피부)·R2(냉각 미백)는 화장품과 가까운 기술로 협력 접점이 있습니다.', '국내 미용의학 매체 단독 인터뷰가 있어 국내 인지도가 높은 편입니다(확인 필요).'],
+    src: [['Wellman — Rox Anderson', 'https://wellman.massgeneral.org/rox_anderson'], ['NIHF — Anderson 소개 자료', 'https://www.invent.org/sites/default/files/2021-07/Anderson-Listicle.pdf'], ['AAD 2025 연사 프로필', 'https://meetings.aad.org/IA2025/Speakers/Details/26922'], ['IMCAS 2025 인터뷰', 'https://www.imcas.com/ru/blog/article/1197'], ['NIHF — Rox Anderson 헌액자', 'https://www.invent.org/inductees/rox-anderson']]
+  },
+  'db-us-beck': {
+    asof: '2026-12-12', title: 'Lisa A. Beck, MD',
+    oneLine: '아토피 피부염의 피부 장벽·선천면역 결함을 연구하는 Rochester 의대 피부과 교수(Goldsmith Professor)이며, 듀필루맙 첫 성인 아토피 임상(NEJM 2014)의 1저자입니다. 미국 아토피 연구 네트워크(ADRN) 로체스터 책임자입니다.',
+    metrics: [['PubMed 논문', '161', 'Beck LA · 2002–2026'], ['교신(마지막) 저자', '42', '연구실 주도 논문'], ['1저자', '13', '본인 주도'], ['상위 학술지', '7', 'JAMA Dermatol 4 · NEJM 2 · Lancet 1'], ['최다 게재지', '33', 'J Allergy Clin Immunol'], ['국내 공저자', '서성준 1편', '중앙대병원 피부과']],
+    perYear: [[2006, 6], [2007, 1], [2008, 8], [2009, 4], [2010, 4], [2011, 10], [2012, 4], [2013, 3], [2014, 1], [2015, 3], [2016, 6], [2017, 11], [2018, 6], [2019, 9], [2020, 13], [2021, 8], [2022, 10], [2023, 16], [2024, 8], [2025, 10], [2026, 14]],
+    journals: [['J Allergy Clin Immunol', 33], ['JID', 13], ['JAAD', 9], ['Ann Allergy Asthma Immunol', 8], ['J Allergy Clin Immunol Pract', 8], ['Am J Clin Dermatol', 5]],
+    eras: [
+      { y: '2009–2013', t: '장벽·바이러스 감수성', d: '아토피 피부의 장벽(밀착연접) 결함이 헤르페스 등 바이러스 감염을 쉽게 만든다는 연구를 이끌었습니다.', p: [['23223142', 'JID 2013 — 표피 TLR2 활성과 밀착연접 기능(교신)']] },
+      { y: '2014–2016', t: '듀필루맙 임상', d: '듀필루맙 첫 성인 아토피 임상의 1저자, 3상(SOLO)·장기 연구의 공저자입니다.', p: [['25006719', 'NEJM 2014 — 듀필루맙 성인 아토피(1저자)'], ['27690741', 'NEJM 2016 — 듀필루맙 3상 SOLO 1·2(공저)'], ['26454361', 'Lancet 2016 — 듀필루맙, 사이클로스포린 불충분 환자(공저)']] },
+      { y: '2017–현재', t: '각질세포 분화와 장기 성과', d: '각질세포 분화 단계가 바이러스 감수성을 좌우함을 밝히고, 듀필루맙 5년 연장 연구를 발표했습니다.', p: [['36997109', 'JID 2023 — 각질세포 분화와 바이러스 감수성(교신)'], ['38985486', 'JAMA Dermatol 2024 — 듀필루맙 5년 연장 연구(1저자)']] }
+    ],
+    kr: [{ n: '서성준 (Seong Jun Seo)', now: '중앙대병원 피부과', rel: '다기관 연구 공저 1편(2022)', papers: [['35503163', 'Am J Clin Dermatol 2022']], n2: '1편', path: '약함', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'Rochester 의대 피부과 교수(Goldsmith Professor, 2021 자료 기준) · 중개연구'], ['네트워크', 'NIH ADRN 로체스터 사이트 책임자'], ['학회', 'International Eczema Council 회원 · 前 SID 부회장 · 前 JID 부편집인']],
+    grants: [['ADRN', 'NIH NIAID', '아토피 연구 네트워크', '로체스터 사이트 PI'], ['NIH 현행 과제', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '제약 자문', '듀필루맙(사노피·리제네론) 임상 1저자, Galderma·Incyte 등 논문 공시 — 현행 관계 확인']],
+    fundKpi: 'NIH', fundSub: 'ADRN 사이트 PI', fundSum: '제약 임상 다수',
+    fundingNote: 'NIH 네트워크 연구비와 제약 임상이 함께 있습니다. 사노피·리제네론 관계를 확인해야 합니다.',
+    risks: [['이해상충', '사노피·리제네론(듀필루맙) 관계'], ['연구 적합성', '아토피·면역 중심 — 노화와 간접'], ['인맥', '국내 공저 1편(중앙대 2022)']],
+    fit: ['피부 장벽 결함 → 감염 감수성 연구는 장벽 강화 원료의 기능 근거로 연결됩니다.', '각질세포 분화 단계 연구는 분화 촉진 원료(세라마이드·나이아신아마이드 등) 기전 자문에 맞습니다.', 'IEC 회원으로 국제 습진 연구자 네트워크 접근이 가능합니다.'],
+    src: [['ADRN — Rochester 사이트', 'https://nationaljewish.org/research-science/clinical-translational-research/atopic-dermatitis-research-network-adrn/consortium-sites/university-of-rochester-medical-center'], ['URMC 프로필', 'https://www.urmc.rochester.edu/people/20235920-lisa-a-beck']]
+  },
+  'db-us-abaci': {
+    asof: '2026-12-12', title: 'Hasan Erbil Abaci, PhD',
+    oneLine: 'Columbia 피부과의 피부 조직공학자로, 펌프 없는 피부 온칩(2015), 생체 모방 모낭 재생(Nat Commun 2018), 손 모양 이음매 없는 3D 피부(Sci Adv 2023)를 개발했습니다. 노화세포 제거로 모낭 유도능을 되살린 연구(Aging Cell 2025)로 노화와도 연결됩니다.',
+    metrics: [['PubMed 논문', '33', 'Abaci HE · 2010–2026'], ['교신(마지막) 저자', '9', '연구실 주도 논문'], ['1저자', '11', '본인 주도'], ['상위 학술지', '2', 'Sci Adv 1 · Nat Commun 1'], ['최다 게재지', '3', 'Biofabrication'], ['국내 공저자', '신정우 1편', '(당시 Columbia 피부과 연수)']],
+    perYear: [[2010, 2], [2011, 1], [2012, 2], [2013, 0], [2014, 2], [2015, 4], [2016, 1], [2017, 1], [2018, 2], [2019, 2], [2020, 1], [2021, 1], [2022, 3], [2023, 3], [2024, 4], [2025, 3], [2026, 1]],
+    journals: [['Biofabrication', 3], ['Lab Chip', 2], ['Adv Healthc Mater', 2], ['Bioeng Transl Med', 2], ['Sci Rep', 2], ['Am J Physiol Cell Physiol', 2]],
+    eras: [
+      { y: '2015–2018', t: '피부 온칩·모낭 공학', d: '약물 시험용 미세유체 피부 칩과 인간 모낭 조직공학을 개발했습니다.', p: [['25490891', 'Lab Chip 2015 — 펌프 없는 피부 미세유체 플랫폼(1저자)'], ['30546011', 'Nat Commun 2018 — 생체 모방 인간 모낭 조직공학(1저자)']] },
+      { y: '2019–2023', t: '이음매 없는 3D 피부', d: '신체 부위 모양 그대로의 피부 이식편을 만들었습니다(NIH Research Matters 보도).', p: [['36706190', 'Sci Adv 2023 — 이음매 없는 인간 피부(교신)']] },
+      { y: '2024–현재', t: '노화·섬유화 모델', d: '노화세포 제거가 모낭 유도능을 회복시킴을 보였고, 피부 섬유화의 기계 모방 모델을 만들었습니다.', p: [['39614601', 'Aging Cell 2025 — 노화세포 제거와 모낭 유도능 회복(공저)'], ['41521965', 'Lab Chip 2026 — 피부 섬유화 기계 모방 모델(교신)']] }
+    ],
+    kr: [{ n: '신정우 (Jung U Shin)', now: '(당시 Columbia 피부과 연수)', rel: '공저 1편(2020)', papers: [['32139717', 'Sci Rep 2020']], n2: '1편', path: '약함', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [['보도', 'NIH Research Matters — 복잡한 신체 부위용 피부 이식편', 'https://www.nih.gov/news-events/nih-research-matters/engineering-skin-grafts-complex-body-parts']],
+    roles: [['현직', 'Columbia 의대 피부과 조교수(JHU 생명공학 PhD, Cornell 박사후)'], ['연구실', '피부 조직공학·온칩 연구실']],
+    grants: [['NIH', 'NIH', '—', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '—', '공개된 창업 이력 없음']],
+    fundKpi: '–', fundSub: '조교수 연구실', fundSum: 'NIH 미확인',
+    fundingNote: '조교수급으로 산학 공동연구 수요가 높을 수 있습니다. 연구비 규모는 확인하지 못했습니다.',
+    risks: [['연차', '조교수 — 대외 영향력은 아직 제한적'], ['인맥', '국내 공저 2편(PubMed 소속 기준)']],
+    fit: ['3D 인공 피부·피부 온칩은 동물대체 효능 평가 플랫폼으로 바로 쓸 수 있습니다.', '노화세포 제거(세놀리틱) 원료의 모낭·두피 효능을 시험하는 공동연구가 가능합니다.', '조교수라 SRA 조건 협상이 유연한 편입니다.'],
+    src: [['Columbia 피부과 프로필', 'https://www.dermatology.columbia.edu/profile/hasan-e-abaci-phd'], ['NIH Research Matters — 복잡한 신체 부위용 피부 이식편', 'https://www.nih.gov/news-events/nih-research-matters/engineering-skin-grafts-complex-body-parts']]
+  },
+  'db-us-quan': {
+    asof: '2026-12-12', title: 'Taihao Quan, MD, PhD',
+    oneLine: '미시간 의대 피부과 연구교수로, Voorhees·G. Fisher 그룹에서 진피 노화를 연구해 왔습니다. 노화 피부의 섬유아세포가 “쪼그라들어” 기계적 힘을 잃으면 콜라겐 합성이 줄고 분해(MMP-1)가 늘어난다는 모델과 CCN1·TGF-β 경로 연구가 대표적입니다.',
+    metrics: [['PubMed 논문', '66', 'Quan T · 2002–2026'], ['교신(마지막) 저자', '29', '연구실 주도 논문'], ['1저자', '25', '본인 주도'], ['상위 학술지', '0', '해당 없음'], ['최다 게재지', '11', 'JID'], ['국내 공저자', 'Jun Young Kim 3편', '미시간 의대 피부과(국내 소속 병기)']],
+    perYear: [[2006, 1], [2007, 0], [2008, 1], [2009, 3], [2010, 1], [2011, 2], [2012, 1], [2013, 4], [2014, 7], [2015, 5], [2016, 3], [2017, 2], [2018, 4], [2019, 1], [2020, 1], [2021, 3], [2022, 2], [2023, 6], [2024, 3], [2025, 3], [2026, 8]],
+    journals: [['JID', 11], ['J Cell Commun Signal', 9], ['J Dermatol Sci', 6], ['PLoS One', 4], ['Am J Pathol', 4], ['Biomolecules', 3]],
+    eras: [
+      { y: '2014–2016', t: '섬유아세포 크기·기계적 힘', d: '섬유아세포가 퍼지지 못하면 MMP-1이 늘고 TGF-β 수용체가 줄어든다는 노화 기전을 보였습니다.', p: [['25201474', 'Aging Cell 2014 — 세포 퍼짐 감소와 MMP-1 증가(교신)'], ['26780887', 'Aging Cell 2016 — 섬유아세포 크기와 TGF-β II형 수용체(교신)']] },
+      { y: '2010–2024', t: 'CCN1·진피 노화 모델', d: '자외선·산화 스트레스가 CCN1을 올려 콜라겐을 줄이고, 레티노이드가 CCN1을 억제함을 보였으며, 섬유아세포 CCN1 과발현 마우스로 진피 노화를 재현했습니다.', p: [['20164845', 'JID 2010 — 자외선과 CCN1(1저자)'], ['21488975', 'Exp Dermatol 2011 — 레티노이드의 CCN1 억제(1저자)'], ['32800875', 'JID 2021 — 섬유아세포 CCN1 마우스 진피 노화(1저자)']] },
+      { y: '2025–현재', t: '콜라겐 수용체와 생체 내 증거', d: '인테그린 α11β1을 진피 핵심 콜라겐 수용체로 제시하고, 섬유아세포 Tgfbr2 결손 마우스와 생체 내 “쪼그라든 섬유아세포”를 보고했습니다.', p: [['40139564', 'JID 2025 — 인테그린 α11β1과 진피 콜라겐(1저자)'], ['41130513', 'JID 2026 — 섬유아세포 Tgfbr2 결손과 진피 노화(교신)'], ['42586406', 'JID 2026 — 노화 피부의 쪼그라든 섬유아세포(1저자)']] }
+    ],
+    kr: [{ n: 'Jun Young Kim', now: '미시간 의대 피부과(국내 소속 병기)', rel: 'Quan 연구실 공저 3편(2023–2026)', papers: [['41130513', 'JID 2026'], ['38816974', 'Ann Dermatol 2024'], ['37245186', 'J Cell Commun Signal 2023']], n2: '3편', path: '약함 — 미국 체류 연구자', strong: 1 }, { n: '조문균 (Moon Kyun Cho)', now: '순천향대 피부과', rel: '공저 2편(2015)', papers: [['26296527', 'Protein Cell 2015'], ['26215577', 'J Biomed Sci 2015']], n2: '2편', path: '약함 — 오래됨', strong: 1 }],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', '미시간 의대 피부과 연구교수'], ['연구 그룹', 'Voorhees·Gary Fisher 광노화 연구 그룹']],
+    grants: [['NIH', 'NIH', '진피 노화', 'RePORTER 접속 불가로 미확인']],
+    companies: [['—', '—', '—', '공개된 창업 이력 없음']],
+    fundKpi: '–', fundSub: 'NIH 미확인', fundSum: '기초 노화 연구',
+    fundingNote: '미시간 광노화 그룹은 레티노이드·광노화 연구의 원조로, 화장품 업계와의 공동연구 경험이 많은 편입니다(개별 계약은 확인하지 못함).',
+    risks: [['직급', '연구교수 — 계약 주체는 그룹 리더(G. Fisher)일 수 있음'], ['인맥', '국내 공저 소수(순천향대 2015 등) — 약함']],
+    fit: ['“섬유아세포 기계적 힘 → 콜라겐” 모델은 탄력·주름 원료의 기전 근거로 가장 직접적입니다.', '진피 노화 마우스 모델과 사람 피부 시료로 원료 효능을 검증하는 SRA가 현실적입니다.', '롱지비티 피부 후보 중 진피 노화 전문성이 가장 깊은 연구자 중 하나입니다.'],
+    src: [['미시간 의대 프로필', 'https://medschool.umich.edu/profile/1771/taihao-quan']]
+  },
+  'db-us-rahman': {
+    asof: '2026-12-12', title: 'Zakia Rahman, MD',
+    oneLine: 'Stanford 피부과 임상교수이자 레지던트 레이저·미용 클리닉 디렉터입니다. 논문 수는 적지만(PubMed 약 14편) “피부 장수(skin longevity)”를 대중·임상 언어로 설명하는 대표 MD이며, 에스티로더 Longevity Collective 창립 멤버로 대외 활동이 많습니다.',
+    metrics: [['PubMed 논문', '14', 'Rahman Z · 2007–2026'], ['교신(마지막) 저자', '4', '연구실 주도 논문'], ['1저자', '1', '본인 주도'], ['상위 학술지', '0', '해당 없음'], ['최다 게재지', '5', 'Aesthetic Plast Surg'], ['국내 공저자', '없음', 'PubMed 소속 기준']],
+    perYear: [[2007, 1], [2008, 0], [2009, 1], [2010, 0], [2011, 0], [2012, 0], [2013, 0], [2014, 1], [2015, 0], [2016, 0], [2017, 1], [2018, 1], [2019, 1], [2020, 0], [2021, 0], [2022, 1], [2023, 1], [2024, 2], [2025, 2], [2026, 2]],
+    journals: [['Aesthetic Plast Surg', 5], ['Dermatol Surg', 3], ['Lasers Surg Med', 2], ['Facial Plast Surg Clin North Am', 1], ['J Clin Aesthet Dermatol', 1], ['J Cosmet Laser Ther', 1]],
+    eras: [
+      { y: '2007–2009', t: '프랙셔널 레이저 초기 연구', d: 'UCLA(Zachary 그룹)에서 박리형 프랙셔널 레이저의 조직 반응과 피부 탄력 효과를 연구했습니다.', p: [['17311274', 'Lasers Surg Med 2007 — 박리형 프랙셔널 장치 조직 평가(공저)'], ['19226572', 'Lasers Surg Med 2009 — 심부 진피 프랙셔널 박리와 피부 탄력(1저자)']] },
+      { y: '2017–2023', t: '레이저 응용·실무 가이드', d: '레이저로 국소 라파마이신 전달(Birt-Hogg-Dubé), 화학 박피 프로토콜, 비박리 프랙셔널 레이저 권고안 등을 발표했습니다.', p: [['30640787', 'Dermatol Surg 2019 — 레이저 보조 국소 라파마이신 전달(교신)'], ['30214663', 'J Clin Aesthet Dermatol 2018 — 화학 박피 알고리즘(교신)'], ['35050945', 'Dermatol Surg 2022 — 1,550/1,927 nm 비박리 프랙셔널 권고(공저)']] },
+      { y: '2023–현재', t: '피부 장수 대중화', d: '피부 생화학 리뷰(2023)와 미용 시술 안전·인식 연구에 참여하고, 피부 장수를 주제로 팟캐스트·학회 강연을 이어갑니다.', p: [['37806678', 'Facial Plast Surg Clin North Am 2023 — 피부의 중개 생화학(교신)']] }
+    ],
+    kr: [],
+    krNote: 'PubMed 소속(affiliation) 기준 자동 추출입니다. 저자 40명 초과 논문·소속 표기가 없는 논문은 빠질 수 있고, 한글 이름은 로마자·소속으로 확인한 경우에만 적었습니다. 동명이인을 줄이려 이름(Forename)과 소속으로 거른 결과라 실제 논문 수보다 적을 수 있습니다.',
+    talks: [],
+    media: [],
+    roles: [['현직', 'Stanford 의대 피부과 임상교수 · 레지던트 레이저·미용 클리닉 디렉터'], ['산업', '에스티로더 Longevity Collective 창립 멤버·장기 파트너(2023~)']],
+    grants: [['기업', 'Estée Lauder', '피부 장수 캠페인', '파트너 계약(금액 비공개)']],
+    companies: [['—', '—', '—', '공개된 창업 이력 없음']],
+    fundKpi: 'COI', fundSub: '에스티로더 파트너', fundSum: '경쟁사 관계',
+    fundingNote: '연구비보다 기업 파트너 활동이 중심입니다. 에스티로더와의 장기 파트너 관계 때문에 당사와의 SAB·CTA 계약은 독점 조건 확인이 먼저입니다.',
+    risks: [['이해상충', '에스티로더 Longevity Collective 창립 멤버 + Allergan Aesthetics 자문위원·연사(2025 논문 공시)'], ['연구 실적', '논문 수 적음 — 학술 근거보다 커뮤니케이터 역할']],
+    fit: ['피부 장수 개념을 소비자 언어로 풀어내는 스피커형 MD입니다.', '에스티로더 관계상 비독점 강연·웨비나 정도로 한정해야 합니다.', '같은 Stanford 피부 장수 프로그램의 Anne Lynn Chang 교수가 대안 창구가 될 수 있습니다.'],
+    src: [['Stanford 프로필', 'https://med.stanford.edu/profiles/zakia-rahman'], ['에스티로더 Skin Longevity 전문가', 'https://www.esteelauder.com/skin-longevity/experts'], ['PubMed 40593115 — COI 공시(2025)', 'https://pubmed.ncbi.nlm.nih.gov/40593115/']]
   }
 };
 /* 국내 핵심 연구자 4인과 해외 교수 연결 (PubMed 공저 기준, 2026-12-12 조사)
@@ -2877,6 +3289,18 @@ const GATE_KR = [
       { nm: 'Liang-Kung Chen', aff: 'Taipei Veterans General Hospital', n: 10, lv: 3, rel: 'AWGS 공동 저자. AWGS 2019, Nat Aging 2025', pm: ['32033882', '41188603'], note: '후보 DB 미등재' },
       { nm: 'Hidenori Arai', aff: '일본 국립장수의료연구센터(NCGG)', n: 10, lv: 3, rel: 'AWGS 공동 저자', pm: ['32033882', '41188603'], note: '후보 DB 미등재' },
       { nm: 'Jean Woo', aff: 'The Chinese University of Hong Kong', n: 7, lv: 2, rel: 'AWGS 공동 저자', pm: ['32033882', '41188603'], note: '후보 DB 미등재' }
+    ] },
+  { k: 'baejm', use: '게이트', name: '배정민', en: 'Jung Min Bae', aff: '가톨릭대 성빈센트병원 피부과', bg: '백반증 임상·역학 연구자. John Harris(MGB)와 백반증 공동 논문 4편(2019–2026). 아주대 강희영 교수도 Harris와 2편 공저', papers: null,
+    o: [
+      { nm: 'John E. Harris', aff: 'Mass General Brigham 피부과', db: 'db-us-jharris', n: 4, lv: 3, rel: '2019년부터 2026년까지 이어진 반복 공저 — 가장 최근·실질적인 경로', pm: ['41879771', '41345471', '36370907', '31678332'] }
+    ] },
+  { k: 'kimdw', use: '게이트', name: '김동원', en: 'Dongwon Kim', aff: '동서대 바이오제약공학과', bg: 'Luis Garza(JHU) 연구실과 피부 섬유아세포·재생 공동연구 5편(2022–2025)', papers: null,
+    o: [
+      { nm: 'Luis A. Garza', aff: 'Johns Hopkins 피부과', db: 'db-us-garza', n: 5, lv: 3, rel: '최근 4년간 5편 공저 — 직접 소개 가능성 높음', pm: ['40203898', '39903537', '37442736', '36598999', '34999109'] }
+    ] },
+  { k: 'kimjh', use: '자문', name: '김지희', en: 'Jihee Kim', aff: '용인세브란스병원 피부과', bg: '연세대 피부과. Zoe Draelos와 공동 논문 2편(2023, 2026)', papers: null,
+    o: [
+      { nm: 'Zoe D. Draelos', aff: 'Dermatology Consulting Services', db: 'db-us-draelos', n: 2, lv: 2, rel: '공동 리뷰·임상 논문 2편 — 화장품 임상 수탁 자문 경로', pm: ['42087526', '36204969'] }
     ] }
 ];
 const GATE_BY_DB = (() => { const m = new Map(); GATE_KR.forEach(p => p.o.forEach(o => { if (o.db) { if (!m.has(o.db)) m.set(o.db, []); m.get(o.db).push({ p, o }); } })); return m; })();
@@ -2884,7 +3308,7 @@ function gateBadge(e) {
   const l = e && GATE_BY_DB.get(e.id); if (!l) return '';
   return `<span class="badge gate" title="국내 연결 창구: ${h(l.map(x => `${x.p.name}(${x.p.aff}) ${x.o.n}편`).join(', '))}">🔑 ${h(l.map(x => x.p.name).join('·'))} 경유</span>`;
 }
-/* 국내 공개 접점·인터뷰 (2026-12-12 웹 조사). kind: 국내행사 | 사진 | 국내언론 | 해외인터뷰 | 팟캐스트 | 영상
+/* 국내 공개 접점·인터뷰 (2026-12-12 웹 조사). kind: 국내행사 | 사진 | 국내언론 | 해외인터뷰 | 해외보도 | 팟캐스트 | 영상
    kr = 같은 자리·같은 기사에 나온 국내 교수(있을 때), v = '확인' 또는 '확인 필요'(날짜·동석 여부 등 일부 미확인) */
 const PR_KR = {
   'db-us-conboy': {
@@ -2938,6 +3362,99 @@ const PR_KR = {
       { d: '—', kind: '해외인터뷰', kr: '', t: 'Lifespan.io — Andrea Maier on Longevity Medicine for All', u: 'https://lifespan.io/andrea-maier-on-longevity-medicine-for-all/', v: '확인' },
       { d: '—', kind: '해외인터뷰', kr: '', t: 'Boulevard — Chi Longevity 클리닉 인터뷰', u: 'https://boulevard.co/post/interview-prof-andrea-maier-chi-longevity/', v: '확인' },
       { d: '—', kind: '해외인터뷰', kr: '', t: 'TIME Initiative — A Leading Hope in Healthy Longevity Medicine', u: 'https://www.timeinitiative.org/blog/untangling-aging-maier', v: '확인' }
+    ] },
+  'db-us-mavram': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다. 학회 강연·레이저 교육 활동 위주입니다.',
+    items: [
+      { d: '2016', kind: '공식 프로필', kr: '', t: 'ASDS 신임 임원(재무이사) 발표 — MedEsthetics', u: 'https://www.medestheticsmag.com/business/article/21146943/asds-welcomes-new-officers-and-board-members', v: '확인' },
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Mass General Brigham 의료진 프로필(레이저·미용센터 디렉터)', u: 'https://doctors.massgeneralbrigham.org/provider/mathew-m-avram/3009740', v: '확인' }
+    ] },
+  'db-us-draelos': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다. 화장품 업계 매체 인터뷰가 많습니다(2023년 연세대 피부과와 공동 논문은 있음).',
+    items: [
+      { d: '2019', kind: '해외인터뷰', kr: '', t: 'Cosmetics & Toiletries — 화장품 과학의 여성, Florence Wall Award 수상', u: 'https://www.cosmeticsandtoiletries.com/news/people/news/21842940/draelos-on-women-in-cosmetic-science-and-winning-the-florence-wall-award', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Dermatology Times — 코스메슈티컬(Fall Clinical)', u: 'https://www.dermatologytimes.com/view/zoe-diana-draelos-md-talks-cosmeceuticals-at-fall-clinical', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Independent Beauty Association — IBA Chats 인터뷰', u: 'https://independentbeauty.org/about/iba-chats/dr-zoe-interview/', v: '확인' },
+      { d: '—', kind: '팟캐스트', kr: '', t: 'The Eco Well 팟캐스트', u: 'https://www.theecowell.com/podcast/zoe', v: '확인' }
+    ] },
+  'db-us-garza': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다. 동서대 김동원 교수와의 공동 논문(2022–2025)이 유일한 국내 접점입니다.',
+    items: [
+      { d: '2024', kind: '해외보도', kr: '', t: 'Johns Hopkins 피부과 뉴스레터(2024 가을) — 손바닥 섬유아세포 이식 연구', u: 'https://www.hopkinsmedicine.org/-/media/dermatology/2024-fall-newsletter.pdf', v: '확인' }
+    ] },
+  'db-us-dfisher': {
+    note: '세브란스 이주희 교수(핵심 4인)와의 공동연구가 국내 보도자료로 소개됐습니다. 사진·행사 동반 홍보는 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '국내언론', kr: '이주희(세브란스)', t: '세브란스 보도자료 — 이주희 교수·MGH David Fisher 교수 공동연구(NNT 색소 조절)', u: 'https://sev-rehabil.severance.healthcare/news/press/report.do?mode=view&articleNo=112106', v: '확인 필요' },
+      { d: '—', kind: '공식 프로필', kr: '', t: 'MGH 의료진 프로필(피부과 과장·CBRC 디렉터)', u: 'https://www.massgeneral.org/doctors/17718/david-fisher', v: '확인' }
+    ] },
+  'db-us-alchang': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Stanford — Anne Lynn Chang 약력(아슈케나지 장수 노인 피부 유전자 연구)', u: 'https://med.stanford.edu/annechangmd/biography.html', v: '확인' }
+    ] },
+  'db-us-paller': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '2024', kind: '해외인터뷰', kr: '', t: 'AJMC — AAD 2024 연례학회 프리뷰', u: 'https://www.ajmc.com/view/dr-amy-paller-previews-the-2024-aad-annual-conference', v: '확인' },
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Dermatology Hall of Fame 헌액자 소개', u: 'https://www.dermatologyhalloffame.org/inductees/amy-paller-md', v: '확인' }
+    ] },
+  'db-us-gallo': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다. 프랑스 화장품 원료사 SILAB과의 공동연구 발표(2019) 이력이 있습니다.',
+    items: [
+      { d: '2019', kind: '국외행사', kr: '', t: 'SILAB — SCC 연례학회 공동연구 발표(S. epidermidis)', u: 'https://www.silab.fr/en/news/99/meet-us-at-the-scc-annual-scientific-meeting', v: '확인' },
+      { d: '2022', kind: '공식 프로필', kr: '', t: 'American Skin Association — David Martin Carter Award 2022', u: 'https://www.americanskin.org/research/research-achievement2022.php', v: '확인' }
+    ] },
+  'db-us-silverberg': {
+    note: '국내 행사·국내 교수 공동 홍보는 찾지 못했습니다. 국내 의료 매체 기사에 네몰리주맙 임상 연구자로 인용된 정도입니다.',
+    items: [
+      { d: '—', kind: '국내언론', kr: '', t: '메디게이트뉴스 — 갈더마 네몰리주맙 FDA 승인 기사(Silverberg 코멘트 인용)', u: 'https://m.medigatenews.com/news/3127925843', v: '확인 필요' },
+      { d: '2025', kind: '해외인터뷰', kr: '', t: 'HCPLive — 최근 FDA 승인 아토피 치료제', u: 'https://www.hcplive.com/view/recent-fda-approvals-atopic-dermatitis-jonathan-silverberg-md-phd-mph', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'Dermatology Times — 아토피와 환경', u: 'https://www.dermatologytimes.com/view/jonathan-silverberg-discusses-role-of-environment-on-atopic-dermatitis', v: '확인' }
+    ] },
+  'db-us-khavari': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Stanford Faculty Spotlight — EB 유전자치료', u: 'https://med.stanford.edu/content/dam/sm/cutaneouslymphoma/livestream/Spotlight-PaulKhavari.pdf', v: '확인' }
+    ] },
+  'db-us-jharris': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다. 가톨릭대 배정민·아주대 강희영 교수와 공동 논문이 있습니다.',
+    items: [
+      { d: '2025-08', kind: '팟캐스트', kr: '', t: 'Healio “Beneath the Surface” 4화', u: 'https://www.healio.com/news/dermatology/podcasts/beneath-the-surface/episode-4', v: '확인' },
+      { d: '—', kind: '해외인터뷰', kr: '', t: 'The Dermatologist — A conversation with John Harris', u: 'https://www.hmpgloballearningnetwork.com/site/thederm/spotlight/conversation-john-harris-md-phd', v: '확인' },
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Mass General Giving — MGB 피부과장 선임', u: 'https://giving.massgeneral.org/stories/john-e-harris-md-phd-named-mgb-chair-of-dermatology', v: '확인' }
+    ] },
+  'db-us-manstein': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '공식 프로필', kr: '', t: 'Mass General Brigham — Manstein Lab', u: 'https://research.massgeneralbrigham.org/en/institutes-centers/department-of-dermatology-research/cutaneous-biology-research-center-at-mgh/manstein-lab', v: '확인' }
+    ] },
+  'db-us-jennykim': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '국외행사', kr: '', t: 'UCLA Health — 비타민D 여드름 연구 참여자 모집', u: 'https://www.uclahealth.org/news/release/ucla-seeks-adults-with-acne-for-study-on-effects-of-vitamin-d', v: '확인' }
+    ] },
+  'db-us-anderson': {
+    note: '국내 미용의학 매체가 단독 인터뷰를 예고했습니다(본문 미확인). 국내 교수와의 공동 홍보는 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '국내언론', kr: '', t: '메디컬에스테틱 — Rox Anderson 단독 인터뷰(예고 기사, 본문 확인 필요)', u: 'https://www.medicalaesthetic.co.kr/web/contents/contents-detail-view?newsId=2073', v: '확인 필요' },
+      { d: '2025', kind: '해외인터뷰', kr: '', t: 'IMCAS 2025 인터뷰', u: 'https://www.imcas.com/ru/blog/article/1197', v: '확인' },
+      { d: '2025', kind: '국외행사', kr: '', t: 'AAD 2025 연례학회 연사', u: 'https://meetings.aad.org/IA2025/Speakers/Details/26922', v: '확인' }
+    ] },
+  'db-us-beck': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '공식 프로필', kr: '', t: 'ADRN 로체스터 사이트 소개', u: 'https://nationaljewish.org/research-science/clinical-translational-research/atopic-dermatitis-research-network-adrn/consortium-sites/university-of-rochester-medical-center', v: '확인' }
+    ] },
+  'db-us-abaci': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '2023', kind: '해외보도', kr: '', t: 'NIH Research Matters — 복잡한 신체 부위용 피부 이식편', u: 'https://www.nih.gov/news-events/nih-research-matters/engineering-skin-grafts-complex-body-parts', v: '확인' }
+    ] },
+  'db-us-quan': {
+    note: '국내 행사·국내 교수 공동 홍보 기록은 찾지 못했습니다.',
+    items: [
+      { d: '—', kind: '공식 프로필', kr: '', t: '미시간 의대 프로필', u: 'https://medschool.umich.edu/profile/1771/taihao-quan', v: '확인' }
     ] }
 };
 function prSection(e) {
@@ -2945,7 +3462,7 @@ function prSection(e) {
   const withKr = P.items.filter(i => i.kr), dom = P.items.filter(i => /국내/.test(i.kind) || i.kind === '사진');
   const order = ['국내행사', '사진', '공식 프로필', '국내언론', '해외인터뷰', '팟캐스트', '영상', '국외행사'];
   const rows = [...P.items].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || String(b.d).localeCompare(String(a.d)));
-  return { k: 'pr', n: '국내 접점·인터뷰', kpi: withKr.length ? `국내 교수 ${new Set(withKr.map(i => i.kr)).size}명` : dom.length ? `국내 ${dom.length}건` : `인터뷰 ${P.items.length}건`, sub: `국내 ${dom.length} · 전체 ${P.items.length}건`, sum: P.note.split('. ')[0] + '.', full: `
+  return { k: 'pr', n: '국내 접점·인터뷰', kpi: withKr.length ? `국내 교수 ${new Set(withKr.map(i => i.kr)).size}명` : dom.length ? `국내 ${dom.length}건` : P.items.some(i => /인터뷰|팟캐스트|영상/.test(i.kind)) ? `인터뷰 ${P.items.filter(i => /인터뷰|팟캐스트|영상/.test(i.kind)).length}건` : `공개 자료 ${P.items.length}건`, sub: `국내 ${dom.length} · 전체 ${P.items.length}건`, sum: P.note.split('. ')[0].replace(/\.$/, '') + '.', full: `
     <div class="pz-key ${withKr.length ? '' : 'gate'}" style="margin:0 0 12px">${h(P.note)}</div>
     <div class="table-wrap"><table class="prof-tbl pr-table"><colgroup><col style="width:13%"><col style="width:12%"><col><col style="width:20%"></colgroup>
     <thead><tr><th>시점</th><th>유형</th><th>내용</th><th>함께한 국내 교수</th></tr></thead><tbody>
@@ -2994,7 +3511,7 @@ function profSections(e) {
           <div class="prof-bars" role="img" aria-label="연도별 논문 수, 최대 ${max}편">${P.perYear.map(([y, n]) => `<div title="${y}년 ${n}편"><i style="height:${Math.round(n / max * 100)}%"></i><span>${y % 5 === 0 ? String(y).slice(2) : ''}</span></div>`).join('')}</div></div>
           <div><div class="prof-lbl">주요 게재 저널</div>${P.journals.map(([j, n]) => `<div class="prof-hbar"><span>${h(j)}</span><i style="width:${Math.round(n / jmax * 100)}%"></i><b>${n}</b></div>`).join('')}</div></div>
         <div class="prof-eras">${P.eras.map(r => `<div class="prof-era"><div class="prof-era-y">${h(r.y)}</div><div><b>${h(r.t)}</b><p>${h(r.d)}</p><ul class="plain">${r.p.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></div></div>`).join('')}</div>` },
-      { k: 'kr', n: '국내 공저', kpi: P.kr.length + '명', sub: '한국 소속 공저자', sum: P.kr.filter(k => k.strong >= 3).map(k => k.n.split(' (')[0]).join('·') + ' — 핵심 경로', full: `
+      { k: 'kr', n: '국내 공저', kpi: P.kr.length + '명', sub: '한국 소속 공저자', sum: (() => { const st = P.kr.filter(k => k.strong >= 3), md = P.kr.filter(k => k.strong === 2); return st.length ? st.map(k => k.n.split(' (')[0]).join('·') + ' — 핵심 경로' : md.length ? md.map(k => k.n.split(' (')[0]).join('·') + ' — 게이트 후보' : P.kr.length ? '약한 연결만 있음' : '한국 소속 공저자 없음'; })(), full: `
         <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:22%"><col style="width:20%"><col style="width:21%"></colgroup><thead><tr><th>연구자</th><th>현 소속</th><th>관계</th><th>공저 논문</th><th>협력 경로</th></tr></thead><tbody>
         ${P.kr.map(k => `<tr><td><b>${h(k.n)}</b><div class="prof-str">${'●'.repeat(k.strong)}${'○'.repeat(3 - k.strong)}</div></td><td>${h(k.now)}</td><td>${h(k.rel)}</td><td>${h(k.n2)}<ul class="plain">${k.papers.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></td><td>${h(k.path)}</td></tr>`).join('')}
         </tbody></table></div><p class="hint">●●● 핵심 경로 · ●○○ 약한 연결. ${h(P.krNote)}</p>` },
