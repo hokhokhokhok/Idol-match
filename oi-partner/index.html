@@ -464,14 +464,107 @@ ul.plain{margin:2px 0;padding-left:16px;font-size:12px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline}
 .key4-hl{margin-top:10px;background:var(--rose-bg);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.6}
 .badge.scalp-low{background:var(--surface-2);color:var(--text-2);border:1px dashed var(--gray-mark)}
+/* ================= 2026-12 스타트업 스타일 레이어 (토큰 재정의 + 컴포넌트 다듬기) ================= */
+:root{
+  --bg:#f5f6fa; --surface:#ffffff; --surface-2:#f2f3f8; --border:#e4e7ef;
+  --text:#0e1220; --text-2:#5d6578; --accent:#5b4cf5; --accent-2:#8b5cf6; --accent-ink:#ffffff;
+  --ink:#0e1220; --ink-text:#ffffff; --rose-bg:#efecff; --amber-bg:#fff6e0; --green-bg:#e7f7ef;
+  --seq:#5b4cf5; --danger:#e5484d; --warn-bg:#fff4db; --warn-ink:#7a5200;
+  --ok:#12a150; --gray-mark:#b4bac8;
+  --t1:#5b4cf5; --t2:#f59e0b; --t3:#10b981; --t4:#ec4899;
+  --radius:16px; --shadow:0 1px 2px rgb(16 24 64 / .04), 0 8px 24px -14px rgb(16 24 64 / .18);
+  --ring:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0c16; --surface:#121526; --surface-2:#1a1e33; --border:#262b45;
+    --text:#eef0f8; --text-2:#9aa2b8; --accent:#8b80ff; --accent-2:#b18cff; --accent-ink:#0a0c16;
+    --ink:#eef0f8; --ink-text:#0a0c16; --rose-bg:#221f47; --amber-bg:#33280f; --green-bg:#10291e;
+    --seq:#8b80ff; --danger:#ff6b70; --warn-bg:#33280f; --warn-ink:#f6d58b; --ok:#3ddc84; --gray-mark:#4b5270;
+    --t1:#8b80ff; --t2:#fbbf24; --t3:#34d399; --t4:#f472b6; --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -16px rgb(0 0 0 / .6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0c16; --surface:#121526; --surface-2:#1a1e33; --border:#262b45;
+  --text:#eef0f8; --text-2:#9aa2b8; --accent:#8b80ff; --accent-2:#b18cff; --accent-ink:#0a0c16;
+  --ink:#eef0f8; --ink-text:#0a0c16; --rose-bg:#221f47; --amber-bg:#33280f; --green-bg:#10291e;
+  --seq:#8b80ff; --danger:#ff6b70; --warn-bg:#33280f; --warn-ink:#f6d58b; --ok:#3ddc84; --gray-mark:#4b5270;
+  --t1:#8b80ff; --t2:#fbbf24; --t3:#34d399; --t4:#f472b6; --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -16px rgb(0 0 0 / .6);
+}
+body{background:var(--bg);letter-spacing:-.005em}
+/* 헤더: 흰 바 + 로고 */
+header.top{max-width:none;background:var(--surface);border-bottom:1px solid var(--border);padding:12px max(16px,calc((100% - 1400px)/2 + 16px))}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .logo{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;letter-spacing:-.02em;background:linear-gradient(135deg,#5b4cf5,#8b5cf6 55%,#ec4899);box-shadow:0 6px 16px -6px rgb(91 76 245 / .6)}
+header.top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.025em}
+header.top .eyebrow{font-size:10px;letter-spacing:.14em;color:var(--text-2)}
+header.top .sub{margin-top:1px}
+header.top .toolbar button{background:transparent;border-color:transparent;color:var(--text-2)}
+header.top .toolbar button:hover{background:var(--surface-2);color:var(--text)}
+/* 탭: 세그먼트 바 */
+nav.tabs{background:color-mix(in srgb, var(--surface) 86%, transparent);border-bottom:1px solid var(--border);padding:8px max(12px,calc((100% - 1400px)/2 + 12px));gap:2px}
+nav.tabs button{font-size:13px;padding:8px 14px;color:var(--text-2);font-weight:600;border-radius:10px}
+nav.tabs button:hover{background:var(--surface-2);color:var(--text)}
+nav.tabs button .n{color:var(--gray-mark);font-size:11px;font-weight:700;margin-right:6px}
+nav.tabs button[aria-selected="true"]{background:var(--rose-bg);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent)}
+nav.tabs button[aria-selected="true"] .n{color:var(--accent)}
+.procwrap{background:var(--bg)}
+/* 카드 */
+.card{border-radius:var(--radius);border-color:var(--border);box-shadow:var(--shadow);padding:20px 22px}
+.card h2{font-size:17px;font-weight:800;letter-spacing:-.025em}
+.eyebrow{color:var(--accent);letter-spacing:.14em}
+/* 버튼·입력 */
+button,.btn{border-radius:10px;font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+button:hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--border))}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent)}
+button.primary:hover{opacity:1;filter:brightness(1.06)}
+input,select,textarea{border-radius:10px;background:var(--surface);border-color:var(--border);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+button:focus-visible,td.cell:focus-visible{outline:none;box-shadow:var(--ring)}
+label{font-weight:600;color:var(--text-2)}
+/* 히어로 */
+.hero{background:radial-gradient(120% 140% at 100% 0%,rgb(139 92 246 / .45),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgb(91 76 245 / .5),transparent 60%),#0b0f2a;color:#fff;border-radius:22px;box-shadow:0 20px 50px -24px rgb(43 33 160 / .6)}
+.hero .eyebrow{color:#c4bbff}
+.hero h1 em{color:#a99dff}
+.hero .kpi,.hero button.kpi{background:rgb(255 255 255 / .07);border:1px solid rgb(255 255 255 / .12);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .kpi:hover{background:rgb(255 255 255 / .13)}
+.hero .kpi b{font-size:28px;letter-spacing:-.03em}
+.hero .kpi small{color:#c9cce0}
+/* 표 */
+table thead th{font-size:11.5px;font-weight:700;color:var(--text-2);background:var(--surface-2);letter-spacing:.01em}
+table tbody tr:hover td{background:color-mix(in srgb, var(--accent) 4%, transparent)}
+/* 배지·칩 */
+.badge{border-radius:999px;font-weight:600}
+.badge.key4{background:linear-gradient(135deg,#5b4cf5,#8b5cf6)!important;color:#fff!important;box-shadow:0 4px 10px -6px rgb(91 76 245 / .8)}
+.badge.scalp-low{border-style:dashed;background:transparent;color:var(--text-2)}
+.chip{border-radius:999px}
+.chip.mol{background:color-mix(in srgb, var(--accent) 7%, var(--surface))}
+/* 섹션 번호·숫자 강조 */
+.sec-h .no,.step .no,.flow .no,.pcard .no{color:var(--accent)}
+.rk-big{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prof-sec .pn{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.prof-metrics div,.stat div{background:var(--surface);border:1px solid var(--border)}
+.prof-metrics b{font-size:24px;letter-spacing:-.03em;color:var(--text)}
+.key4-col li.indb{background:var(--rose-bg)}
+.key4-hl{background:var(--rose-bg)}
+.step,.flow>div,.pcard{border-radius:14px}
+::selection{background:color-mix(in srgb, var(--accent) 25%, transparent)}
+select,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{background:var(--surface);border:1px solid var(--border)}
+select:hover,input:not([type=checkbox]):not([type=radio]):not([type=range]):hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--border))}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+@media (max-width:640px){header.top{padding:10px 16px}.brand .logo{width:32px;height:32px;font-size:12px}header.top h1{font-size:16px}nav.tabs{padding:6px 8px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div>
-    <div class="eyebrow">SKIN LONGEVITY · STRATEGIC PARTNERSHIP</div>
-    <h1>해외 석학 공동연구 파트너 탐색</h1>
-    <div class="sub" id="summary"></div>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">SL</div>
+    <div style="min-width:0">
+      <div class="eyebrow">SKIN LONGEVITY · STRATEGIC PARTNERSHIP</div>
+      <h1>해외 석학 공동연구 파트너 탐색</h1>
+      <div class="sub" id="summary"></div>
+    </div>
   </div>
   <div class="toolbar">
     <button id="btnExportJson" title="모든 데이터를 JSON 파일로 저장">JSON 내보내기</button>
@@ -2757,8 +2850,9 @@ const dbUi = { country: '', type: '', area: '', q: '', lon: false, via: '', elit
 function kolText(e) { const k = kolOf(e); return k ? [...k.acad, ...k.media, ...k.roles].map(i => i.t).concat(k.coi.map(c => c.name), (KR_CO[e.id] ? KR_CO[e.id].c.map(c => c[0] + ' ' + c[3]) : []), krRev(e.id).map(x => (DB_BY_ID.get(x.id) || {}).name || '')).join(' ') : ''; }
 function dbVisible() {
   const q = dbUi.q.trim().toLowerCase();
-  return CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) && kolMatch(e, dbUi) &&
+  const out = CANDIDATE_DB.filter(e => (!dbUi.country || e.country === dbUi.country) && (!dbUi.type || e.type === dbUi.type) && (!dbUi.area || areasOf(e).includes(dbUi.area)) && (!dbUi.lon || hasLonMol(e)) && (!dbUi.via || e.via === dbUi.via) && kolMatch(e, dbUi) &&
     (!q || [e.name, e.affiliation, e.note, ...(e.keywords || []), ...molOf(e).map(m => m.name), ...(e.partnerCompanies || []), kolText(e)].join(' ').toLowerCase().includes(q)));
+  return scalpLowOn() ? out.filter(e => !scalpFocus(e)).concat(out.filter(scalpFocus)) : out;
 }
 function renderDb() {
   const countries = [...new Set(CANDIDATE_DB.map(e => e.country))];
