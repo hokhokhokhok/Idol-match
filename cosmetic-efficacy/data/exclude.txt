@@ -19,3 +19,58 @@ extract
 wax
 re:^ci \d{5}          # 색소(CI 번호)
 re:^(fd&c|d&c) 
+
+# --- 화장품 단일 성분 라이브러리에서: 실험 시약·염색약·완충액·용매 (논문에 도구로만 등장) ---
+eosin
+hematoxylin
+crystal violet
+sirius red f3b
+alizarin
+phosphate buffered saline
+ethylenediaminetetraacetic acid
+imidazole
+pyridine
+ethyl acetate
+acetic acid
+ethylene glycol
+propionic acid
+phenol
+carbon black
+phthalocyanine
+agar
+povidone-iodine
+benzalkonium chloride
+poly(oxy(methylsilylene))
+nonaethylene glycol nonylphenyl ether
+mocetinostat
+(phenylthio)acetic acid
+menadione
+aspartame
+# --- 내인성 대사물·호르몬·생체 고분자 (기질·표지로 등장해 점수가 부풀려짐) ---
+d-glucose
+beta-d-glucose
+d-ribose
+d-mannose
+d-galactose
+sucrose
+maltose
+mannitol
+glycogen
+melanins
+cytochrome c
+fibronectin
+adenosine monophosphate
+camp
+5'-atp
+guanine
+guanosine
+coenzyme a
+creatinine
+uric acid
+phosphatidylserines
+arachidonic acid
+7-dehydrocholesterol
+estradiol
+progesterone
+ethanolamine
+re:^(\(\+-\)-|\(-\)-|dl-|l-|d-)?(methionine|alanine|asparagine|valine|phenylalanine|leucine|isoleucine|serine|threonine|glycine|histidine|tryptophan|glutamic acid|aspartic acid)$

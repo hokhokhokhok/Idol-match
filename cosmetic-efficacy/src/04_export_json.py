@@ -117,10 +117,11 @@ def export_focus(con, cfg, syn, scores):
     for ing in con.execute("SELECT * FROM ingredients WHERE excluded=0 ORDER BY id"):
         iid = ing["id"]
         sc = scores.get(iid, {})
-        ax = {a: pack(sc[a], iid, a) for a in focus if a in sc}
+        # 0건 축은 싣지 않음(화면에서 0점으로 처리) — 파일 크기 절약
+        ax = {a: pack(sc[a], iid, a) for a in focus if a in sc and sc[a]["count"]}
+        ctx = {e: pack(sc[e], iid, e) for e in CONTEXT_EFFECTS if e in sc and sc[e]["count"]}
         if not ax and ing["origin"] == "library":
-            continue  # 라이브러리 성분 중 아직 수집 안 된 것
-        ctx = {e: pack(sc[e], iid, e) for e in CONTEXT_EFFECTS if e in sc}
+            continue  # 라이브러리 성분 중 오토파지 3축 논문이 하나도 없는 것
         for d in list(ax.values()) + list(ctx.values()):
             top_all.update(d["top"])
         mel = ax.get("멜라노파지", {}).get("mech", {})
