@@ -257,6 +257,127 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .bench dd{margin:0}
 .callout{border-radius:16px;background:var(--rose-bg);color:var(--text);padding:12px 14px;font-size:13px;margin-top:12px}
 .callout b{color:var(--accent)}
+/* ===== 임원 브리핑(초기 화면) ===== */
+.xb-hero,.xb-sec,.xb-decide{word-break:keep-all;overflow-wrap:break-word}
+.xb-hero{background:var(--ink);color:var(--ink-text);border-radius:28px;padding:34px 30px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.xb-hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%);opacity:.55;pointer-events:none}
+.xb-hero > *{position:relative;z-index:1}
+.xb-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:color-mix(in srgb, var(--accent) 75%, var(--ink-text))}
+.xb-hero h1{font-size:clamp(26px,4.2vw,44px);line-height:1.18;letter-spacing:-.035em;margin:10px 0 12px;font-weight:850;max-width:900px}
+.xb-hero h1 em{font-style:normal;color:var(--accent)}
+.xb-lede{font-size:15px;opacity:.85;max-width:780px;margin:0}
+.xb-ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.xb-ask div{background:color-mix(in srgb, var(--ink-text) 9%, transparent);border-radius:16px;padding:14px 16px}
+.xb-ask b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.xb-ask small{font-size:12px;opacity:.78;display:block;line-height:1.45}
+.xb-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.xb-nav a{color:var(--ink-text);text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb, var(--ink-text) 28%, transparent)}
+.xb-nav a:hover{background:color-mix(in srgb, var(--ink-text) 12%, transparent)}
+.xb-sec{scroll-margin-top:12px}
+.xb-sec .sec-h h2{font-size:clamp(18px,2.2vw,22px)}
+.xb-q{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.xb-moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.xb-move{background:var(--surface-2);border-radius:16px;padding:14px;min-width:0}
+.xb-move .co{font-size:11.5px;font-weight:850;letter-spacing:.08em;color:var(--accent)}
+.xb-move b{display:block;font-size:14px;margin:4px 0}
+.xb-move small{display:block;color:var(--text-2);font-size:12px;line-height:1.5}
+.xb-move .yr{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--rose-bg);color:var(--text)}
+.xb-gap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin-top:12px}
+.xb-gap > div{border-radius:16px;padding:14px 16px;font-size:13px}
+.xb-gap .now{background:var(--surface-2)}
+.xb-gap .to{background:var(--green-bg)}
+.xb-gap .arr{display:flex;align-items:center;font-size:22px;color:var(--accent);font-weight:800;background:none;padding:0}
+.xb-gap b{display:block;font-size:12px;letter-spacing:.06em;color:var(--text-2);margin-bottom:4px}
+.xb-stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:6px;border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+.xb-layer{padding:18px 16px;min-width:0;position:relative;background:var(--surface)}
+.xb-layer + .xb-layer{border-left:1px solid var(--border)}
+.xb-layer .n{font-size:11.5px;font-weight:850;letter-spacing:.08em;color:var(--accent)}
+.xb-layer h3{margin:4px 0 6px;font-size:16px;font-weight:850}
+.xb-layer p{margin:0 0 8px;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.xb-layer ul{margin:0;padding-left:16px;font-size:12.5px}
+.xb-layer li{margin:2px 0}
+.xb-layer.l1{background:color-mix(in srgb, var(--t1) 7%, var(--surface))}
+.xb-layer.l2{background:color-mix(in srgb, var(--t3) 7%, var(--surface))}
+.xb-layer.l3{background:color-mix(in srgb, var(--t2) 8%, var(--surface))}
+.xb-layer.l4{background:color-mix(in srgb, var(--accent) 8%, var(--surface))}
+.xb-loop{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--text-2)}
+.xb-loop span{flex:1;height:2px;background:repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px)}
+.xb-loop b{color:var(--text)}
+.xb-hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xb-h{border-radius:18px;padding:16px;background:var(--surface-2);min-width:0;display:flex;flex-direction:column}
+.xb-h .when{font-size:12px;font-weight:850;color:var(--accent);letter-spacing:.06em}
+.xb-h h3{margin:4px 0 8px;font-size:16px;font-weight:850}
+.xb-h dl{margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:5px 8px;font-size:12.5px}
+.xb-h dt{color:var(--text-2);font-weight:700}
+.xb-h dd{margin:0}
+.xb-h .gate{margin-top:auto;padding-top:10px;font-size:12px;color:var(--text-2);border-top:1px dashed var(--border)}
+.xb-h .gate b{color:var(--text)}
+.xb-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xb-p{border:1px solid var(--border);border-radius:18px;padding:14px 15px;background:var(--surface);min-width:0;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.xb-p:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--border))}
+.xb-p .role{font-size:11.5px;font-weight:850;letter-spacing:.06em;color:var(--accent)}
+.xb-p .nm{font-size:15.5px;font-weight:850;line-height:1.25}
+.xb-p .af{font-size:12px;color:var(--text-2)}
+.xb-p .why{font-size:12.5px;line-height:1.5}
+.xb-p .path{font-size:12px;background:var(--surface-2);border-radius:10px;padding:6px 9px}
+.xb-p .path b{color:var(--text)}
+.xb-p .bd{display:flex;flex-wrap:wrap;gap:4px}
+.xb-p .more{font-size:12px;font-weight:800;color:var(--accent);margin-top:auto}
+.xb-legend{font-size:12px;color:var(--text-2);margin-top:10px}
+.xb-money{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.xb-bud{width:100%;border-collapse:collapse;font-size:13px}
+.xb-bud th,.xb-bud td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.xb-bud th{font-size:11.5px;color:var(--text-2);font-weight:800;letter-spacing:.04em}
+.xb-bud td.num{text-align:right;white-space:nowrap}
+.xb-bud input{width:64px;text-align:right;padding:4px 6px;font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text)}
+.xb-bud tr.sub td{font-weight:850;background:var(--surface-2)}
+.xb-bud .hz{font-size:11px;font-weight:850;color:var(--accent)}
+.xb-bars{display:flex;flex-direction:column;gap:10px}
+.xb-bar{font-size:12.5px}
+.xb-bar .t{display:flex;justify-content:space-between;margin-bottom:4px}
+.xb-bar .t b{font-variant-numeric:tabular-nums}
+.xb-bar .tr{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.xb-bar .f{height:100%;border-radius:999px;background:var(--accent)}
+.xb-bar.h2 .f{background:var(--t1)}.xb-bar.h3 .f{background:var(--t3)}
+.xb-ret{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.xb-ret div{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.xb-ret b{display:block;font-size:13px}
+.xb-risk{width:100%;border-collapse:collapse;font-size:13px}
+.xb-risk td,.xb-risk th{padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.xb-risk th{font-size:11.5px;color:var(--text-2);font-weight:800}
+.xb-risk td:first-child{font-weight:800;white-space:nowrap}
+.xb-decide{background:var(--ink);color:var(--ink-text);border-radius:24px;padding:24px 24px 20px;margin-bottom:16px}
+.xb-decide h2{margin:4px 0 12px;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em}
+.xb-decide ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
+.xb-decide ol b{color:color-mix(in srgb, var(--accent) 70%, var(--ink-text))}
+.xb-decide .hero-cta{margin-top:16px}
+.xb-note{font-size:11.5px;color:var(--text-2);margin-top:8px}
+.xb-guide{margin-bottom:16px}
+.xb-guide > summary{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;cursor:pointer;font-weight:850;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.xb-guide > summary::-webkit-details-marker{display:none}
+.xb-guide > summary:before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);font-weight:850}
+.xb-guide[open] > summary:before{content:"–"}
+.xb-guide > summary small{font-weight:600;color:var(--text-2);font-size:12.5px}
+.xb-guide[open] > summary{margin-bottom:14px}
+@media (max-width:860px){
+  .xb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xb-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xb-layer:nth-child(3){border-left:0}
+  .xb-layer:nth-child(n+3){border-top:1px solid var(--border)}
+  .xb-hz,.xb-team{grid-template-columns:minmax(0,1fr)}
+  .xb-money{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .xb-hero{padding:24px 18px 20px;border-radius:22px}
+  .xb-ask{grid-template-columns:minmax(0,1fr)}
+  .xb-moves,.xb-stack,.xb-ret{grid-template-columns:minmax(0,1fr)}
+  .xb-layer + .xb-layer{border-left:0;border-top:1px solid var(--border)}
+  .xb-gap{grid-template-columns:minmax(0,1fr)}
+  .xb-gap .arr{justify-content:center;transform:rotate(90deg)}
+  .xb-risk td:first-child{white-space:normal}
+}
+@media print{.xb-nav,.xb-guide{display:none}.xb-hero,.xb-decide{background:#fff;color:#000;border:1px solid #ccc}}
+
 .callout.ink{background:var(--ink);color:var(--ink-text)}
 .callout.ink b{color:inherit}
 /* 리포트 */
@@ -2059,6 +2180,150 @@ function renderProcessBar() {
 }
 
 /* ---------- 홈: 성공방정식 ---------- */
+/* =========================================================
+   임원 브리핑(초기 화면) — 큰 그림·추천 라인업·투자/리턴·리스크·의사결정
+   금액은 견적 전 가정치(억 원). 화면에서 고치면 state.ui.xbBud에 저장됩니다.
+   ========================================================= */
+const XB = {
+  moves: [
+    { co: 'ESTÉE LAUDER', t: 'Longevity Collective', d: 'PhD·MD 장수 과학 자문단 구성, Stanford 장수센터 프로그램 후원. Stanford 피부과 Rahman 교수가 창립 멤버', yr: '2023~' },
+    { co: "L'ORÉAL", t: 'NUS 스킨 롱지비티 공동연구소', d: 'NUS 의대(Maier 교수)와 공동연구소. 결과를 자사 Longevity 과학 플랫폼으로 연결. 25인 국제 피부과 의사 위원회 운영', yr: '2026' },
+    { co: 'AMOREPACIFIC', t: '존스홉킨스 공동연구', d: '기업 기프트형 공동연구로 진피·면역 노화 연구, SID 발표·브랜드 연계', yr: '기프트형' },
+    { co: 'SHISEIDO', t: 'MGH 석학 위탁 연구', d: '프랙셔널 레이저·냉동지방분해 발명자 Manstein 교수(MGH)에 위탁 연구 — 2026년 논문 이해상충 공시', yr: '2026 공시' }
+  ],
+  layers: [
+    { n: 'LAYER 1 · SCIENCE', t: '기전 발견', p: '피부가 왜 늙는지에 대한 원천 지식을 석학과 함께 확보합니다.', li: ['줄기세포·진피 섬유아세포 노화 기전', '공동연구(SRA) — 원료 라이선스 우선권'] },
+    { n: 'LAYER 2 · PROOF', t: '측정·검증', p: '“더 젊어졌다”를 숫자로 증명합니다.', li: ['피부 노화 시계(후성유전 나이) 측정', 'MD 인체적용 시험(CTA)'] },
+    { n: 'LAYER 3 · PRODUCT', t: '원료·제품', p: '근거가 붙은 히어로 원료와 제품 클레임으로 연결합니다.', li: ['기전 기반 히어로 원료', '측정 가능한 효능 클레임'] },
+    { n: 'LAYER 4 · AUTHORITY', t: '브랜드 권위', p: '석학의 목소리로 카테고리 리더십을 선언합니다.', li: ['석학 자문단·국제 심포지엄', '논문·학회 발표, 펠로우십'] }
+  ],
+  horizons: [
+    { k: 'H1', when: '0–12개월 · 관계와 신뢰', t: '석학 네트워크 확보', act: '국내 연결 창구 교수 자문 → 해외 석학 6인 1차 접촉 → 조건 없는 연구 기부(Gift)·자문단 구성 → 서울 심포지엄', out: '석학 자문단 출범, 공동연구 주제 2개 확정', gate: '석학 2명 이상 공동연구 합의 시 H2 진행' },
+    { k: 'H2', when: '12–24개월 · 근거 만들기', t: '공동연구·인체 검증', act: '기전 공동연구(SRA) 2건 + 인체적용 시험(CTA) 1건 + 피부 노화 시계 측정 도입', out: '원료 기전 데이터, 인체 결과, 논문·학회 발표', gate: '인체적용에서 유의한 결과 시 제품·캠페인 확대' },
+    { k: 'H3', when: '24–36개월+ · 플랫폼화', t: 'Skin Longevity 생태계', act: '펠로우십·공동 연구 거점, 히어로 제품 출시, 피부 나이 측정 서비스', out: '카테고리 권위, 차기 연구 파이프라인', gate: '연 단위 성과 리뷰로 거점 규모 결정' }
+  ],
+  team: [
+    { id: 'db-us-rando', role: '발견 · 줄기세포 회춘', why: '줄기세포 노화·회춘 연구 30년. NIH 최상위 개인 연구상 2개 수상, UCLA 줄기세포센터장', get: '피부 줄기세포 보존 원료의 기전 근거' },
+    { id: 'db-us-conboy', role: '발견 · 회춘 스토리', why: '“젊은 피” 회춘 연구(Nature 2005) 1저자. 2025년 서울 글로벌바이오포럼 기조연설로 국내 인지도 확보', get: '회춘 메시지 + 혈장·전신 환경 기전' },
+    { id: 'db-us-horvath', role: '측정 · 노화 시계', why: '후성유전 노화 시계 창시자. 피부·혈액용 시계(Skin&Blood) 개발. 2025년 성균관대 국제심포지엄 기조연설', get: '“피부 나이 n년 젊어짐”을 측정하는 지표' },
+    { id: 'db-us-quan', role: '검증 · 진피 노화', why: '노화 피부 섬유아세포가 쪼그라들어 콜라겐이 줄어드는 모델을 정립(미시간 광노화 그룹). 경쟁사 이해상충 공시 없음', get: '탄력·주름 원료의 가장 직접적인 기전 근거' },
+    { id: 'db-us-alchang', role: '임상 · MD 검증', why: 'Stanford Skin Longevity Program 공동 디렉터. 동아시아인 레티놀 피부 노화 임상 등 원료 임상 경험', get: '아시아 피부 인체적용 시험 설계' },
+    { id: 'db-us-dfisher', role: '임상 · 광노화·색소', why: '색소 생물학 세계적 권위자, MGH 피부과장. 세브란스 이주희 교수와 공동연구 이력', get: '광노화·톤 개선 원료의 기전·임상' }
+  ],
+  bud: [
+    { k: 'h1a', hz: 'H1', name: '국내 연결 창구 교수 자문(3명)', v: 0.3 },
+    { k: 'h1b', hz: 'H1', name: '해외 석학 연구 기부(Gift) 2건', v: 3.0 },
+    { k: 'h1c', hz: 'H1', name: '과학자문단(SAB) 자문료 3명', v: 0.9 },
+    { k: 'h1d', hz: 'H1', name: '서울 Skin Longevity 심포지엄 1회', v: 1.5 },
+    { k: 'h2a', hz: 'H2', name: '기전 공동연구(SRA) 2건 · 연간', v: 8.0 },
+    { k: 'h2b', hz: 'H2', name: '인체적용 시험(CTA) 1건', v: 5.0 },
+    { k: 'h2c', hz: 'H2', name: '피부 노화 시계 측정 도입', v: 2.0 },
+    { k: 'h3a', hz: 'H3', name: '펠로우십(연 2명)', v: 2.0 },
+    { k: 'h3b', hz: 'H3', name: '공동 연구 거점 운영(연)', v: 10.0 }
+  ],
+  ret: [['논문·학회', '피어리뷰 논문 3편+, SID·AAD 발표 2회'], ['원료·클레임', '기전 근거 원료 1~2개, 측정 기반 효능 클레임'], ['제품', 'Skin Longevity 히어로 제품 1개'], ['권위', '석학 자문단 5~7인, 국제 심포지엄 정례화']],
+  risks: [
+    ['경쟁사 종속', '핵심 석학이 경쟁사와 독점 관계일 수 있음', '논문 이해상충 공시·보도로 사전 등급화(상·중·하). “상” 등급은 비독점 강연으로만 한정'],
+    ['평판', '대중 스타 석학의 과장 주장 논란', '학술형 석학 중심으로 구성, 제품 클레임은 인체적용 결과로만'],
+    ['IP 귀속', '공동연구 결과물의 권리', 'SRA는 대학 소유 + 당사 라이선스 우선권, 측정 데이터는 공동 활용으로 계약'],
+    ['성과 지연', '기초 연구는 결과까지 오래 걸림', '단계별 Go/No-go. 이번엔 H1(12개월) 예산만 승인'],
+    ['접근 실패', '해외 석학이 응답하지 않을 수 있음', '국내 핵심 연구자·연결 창구 교수 경유로 소개받기. 대체 후보 DB 160명 이상 확보']
+  ]
+};
+function xbBud() { const o = state.ui.xbBud || {}; return XB.bud.map(b => ({ ...b, v: Number.isFinite(o[b.k]) ? o[b.k] : b.v })); }
+function xbSum(hz) { return xbBud().filter(b => !hz || b.hz === hz).reduce((a, b) => a + b.v, 0); }
+const xbFmt = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+function execBrief() {
+  const ov = CANDIDATE_DB.filter(e => e.type === '해외교수').length, deep = Object.keys(PROFILES).length;
+  const team = XB.team.map(t => ({ ...t, e: DB_BY_ID.get(t.id) })).filter(t => t.e);
+  const warm = team.filter(t => KEY_BY_DB.has(t.id) || GATE_BY_DB.has(t.id)).length;
+  const pathOf = id => { const k = (KEY_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])}, 핵심 4인)`), g = (GATE_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])})`); const all = [...k, ...g]; return all.length ? '연결 경로: ' + all.join(' · ') : '연결 경로: 국내 창구 없음 — 학회·직접 컨택'; };
+  const H = { H1: xbSum('H1'), H2: xbSum('H2'), H3: xbSum('H3') }, tot = H.H1 + H.H2 + H.H3, mx = Math.max(H.H1, H.H2, H.H3) || 1;
+  const bud = xbBud();
+  return `
+  <div class="xb-hero">
+    <div class="xb-eyebrow">EXECUTIVE BRIEF · SKIN LONGEVITY 석학 파트너십</div>
+    <h1>Anti-aging 다음은 <em>Skin Longevity</em>.<br>그 권위는 세계 석학에게서 나옵니다.</h1>
+    <p class="xb-lede">에스티로더·로레알·아모레퍼시픽·시세이도는 이미 해외 석학·대학과 피부 노화 연구를 묶고 있습니다. 당사는 국내 교수 연결 창구를 통해 검증된 해외 석학과 손잡고, <b>기전 발견 → 측정·검증 → 제품 → 브랜드 권위</b>를 3단계로 쌓습니다.</p>
+    <div class="xb-ask">
+      <div><b>${team.length}명</b><small>1차 접촉 석학 — 이 중 ${warm}명은 국내 교수 연결 경로 확보</small></div>
+      <div><b>${xbFmt(H.H1)}억 원</b><small>오늘 승인 요청: 1단계(12개월) 예산 · 가정치</small></div>
+      <div><b>36개월</b><small>3단계 로드맵 · 단계마다 Go/No-go로 투자 통제</small></div>
+    </div>
+    <nav class="xb-nav" aria-label="브리핑 목차"><a href="#xb-why">왜 지금</a><a href="#xb-big">큰 그림</a><a href="#xb-road">로드맵</a><a href="#xb-team">추천 석학</a><a href="#xb-money">투자·리턴</a><a href="#xb-risk">리스크</a><a href="#xb-ask">의사결정</a></nav>
+  </div>
+
+  <div class="card xb-sec" id="xb-why">
+    <div class="xb-q">01 · 왜 지금인가</div>
+    <div class="sec-h"><h2>경쟁사는 이미 석학을 선점하고 있습니다</h2></div>
+    <p class="sec-sub">글로벌 뷰티 기업의 R&D 경쟁이 “성분”에서 “노화 과학의 권위”로 옮겨가고 있습니다. 좋은 석학은 한정돼 있고, 한번 독점 관계를 맺으면 다른 회사는 들어가기 어렵습니다.</p>
+    <div class="xb-moves">${XB.moves.map(m => `<div class="xb-move"><span class="co">${h(m.co)}</span><b>${h(m.t)}</b><small>${h(m.d)}</small><span class="yr">${h(m.yr)}</span></div>`).join('')}</div>
+    <div class="xb-gap">
+      <div class="now"><b>지금 당사</b>성분·효능 클레임 중심의 Anti-aging. 내부 R&D 단독 검증</div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="to"><b>가야 할 곳</b>노화 기전 근거 + 세계 석학의 검증 + 숫자로 보여주는 “피부 나이”</div>
+    </div>
+  </div>
+
+  <div class="card xb-sec" id="xb-big">
+    <div class="xb-q">02 · 큰 그림</div>
+    <div class="sec-h"><h2>석학 한 명이 아니라, Skin Longevity 플랫폼을 만듭니다</h2></div>
+    <p class="sec-sub">네 개의 층이 서로를 밀어 올리는 구조입니다. 연구가 근거를 만들고, 근거가 제품과 브랜드를 만들고, 브랜드가 다시 더 좋은 석학과 데이터를 불러옵니다.</p>
+    <div class="xb-stack">${XB.layers.map((l, i) => `<div class="xb-layer l${i + 1}"><span class="n">${h(l.n)}</span><h3>${h(l.t)}</h3><p>${h(l.p)}</p><ul>${l.li.map(x => `<li>${h(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="xb-loop"><span></span><b>선순환</b> 브랜드 권위 → 더 좋은 석학·데이터 → 다음 연구<span></span></div>
+  </div>
+
+  <div class="card xb-sec" id="xb-road">
+    <div class="xb-q">03 · 로드맵</div>
+    <div class="sec-h"><h2>3단계로 나눠, 단계마다 확인하고 다음 투자를 결정합니다</h2></div>
+    <div class="xb-hz">${XB.horizons.map(z => `<div class="xb-h"><span class="when">${h(z.k)} · ${h(z.when)}</span><h3>${h(z.t)}</h3><dl><dt>활동</dt><dd>${h(z.act)}</dd><dt>산출물</dt><dd>${h(z.out)}</dd><dt>예산</dt><dd><b>${xbFmt(H[z.k])}억 원</b> (가정)</dd></dl><div class="gate"><b>Go/No-go</b> · ${h(z.gate)}</div></div>`).join('')}</div>
+  </div>
+
+  <div class="card xb-sec" id="xb-team">
+    <div class="xb-q">04 · 추천 석학 (1차 접촉안)</div>
+    <div class="sec-h"><h2>역할별 6인 — 발견 · 측정 · 검증</h2></div>
+    <p class="sec-sub">후보 ${CANDIDATE_DB.length}명(해외 교수 ${ov}명) 중 심층 검증 ${deep}명에서 골랐습니다. 기준: 연구 적합성, 국내 연결 경로, 경쟁사 이해상충(COI). 카드를 누르면 교수 프로필로 이동합니다.</p>
+    <div class="xb-team">${team.map(t => `<button class="xb-p" data-prof="${h(t.id)}"><span class="role">${h(t.role)}</span><span class="nm">${h(t.e.name)}</span><span class="af">${h(t.e.affiliation)}</span><span class="bd">${degBadge(t.e)}${coiBadge(t.e)}</span><span class="why">${h(t.why)}</span><span class="path">${pathOf(t.id)}</span><span class="why"><b>당사가 얻는 것</b> · ${h(t.get)}</span><span class="more">프로필 보기 →</span></button>`).join('')}</div>
+    <p class="xb-legend">COI 하 = 경쟁사 관계 확인 안 됨 · 중 = 경쟁 뷰티·더마 기업 자문·연구 이력(비독점) · 상 = 독점·핵심 자문(이번 1차안에서 제외). 상 등급인 Rahman(에스티로더)·Maier(로레알)는 비독점 강연 후보로만 둡니다.</p>
+  </div>
+
+  <div class="card xb-sec" id="xb-money">
+    <div class="xb-q">05 · 투자와 리턴</div>
+    <div class="sec-h"><h2>3년 ${xbFmt(tot)}억 원, 이번 승인은 1단계 ${xbFmt(H.H1)}억 원</h2></div>
+    <p class="sec-sub">아래 금액은 견적 전 업계 통상 범위로 넣은 <b>가정치</b>입니다. 칸을 고치면 합계와 위 숫자가 바로 바뀌고, 이 브라우저에 저장됩니다.</p>
+    <div class="xb-money">
+      <div class="table-wrap"><table class="xb-bud"><thead><tr><th>단계</th><th>항목</th><th class="num">억 원</th></tr></thead><tbody>
+        ${['H1', 'H2', 'H3'].map(z => bud.filter(b => b.hz === z).map(b => `<tr><td class="hz">${z}</td><td>${h(b.name)}</td><td class="num"><input type="number" min="0" step="0.1" inputmode="decimal" data-xbud="${b.k}" value="${b.v}" aria-label="${h(b.name)} 금액(억 원)"></td></tr>`).join('') + `<tr class="sub"><td>${z}</td><td>소계</td><td class="num">${xbFmt(H[z])}</td></tr>`).join('')}
+        <tr class="sub"><td></td><td>3년 합계</td><td class="num">${xbFmt(tot)}</td></tr>
+      </tbody></table></div>
+      <div>
+        <div class="xb-bars">${['H1', 'H2', 'H3'].map(z => `<div class="xb-bar ${z.toLowerCase()}"><div class="t"><span>${z} ${h(XB.horizons.find(x => x.k === z).t)}</span><b>${xbFmt(H[z])}억</b></div><div class="tr"><div class="f" style="width:${(H[z] / mx * 100).toFixed(1)}%"></div></div></div>`).join('')}</div>
+        <h3 style="margin:18px 0 6px;font-size:14px">36개월 목표 성과(안)</h3>
+        <div class="xb-ret">${XB.ret.map(r => `<div><b>${h(r[0])}</b>${h(r[1])}</div>`).join('')}</div>
+        <p class="xb-note">재무 리턴(매출)은 히어로 제품 계획이 정해진 뒤 별도 산정합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card xb-sec" id="xb-risk">
+    <div class="xb-q">06 · 리스크와 대응</div>
+    <div class="sec-h"><h2>무엇이 잘못될 수 있고, 어떻게 막는가</h2></div>
+    <div class="table-wrap"><table class="xb-risk"><thead><tr><th>리스크</th><th>내용</th><th>대응</th></tr></thead><tbody>${XB.risks.map(r => `<tr><td>${h(r[0])}</td><td>${h(r[1])}</td><td>${h(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+
+  <div class="xb-decide xb-sec" id="xb-ask">
+    <div class="xb-eyebrow">07 · 오늘 결정해 주실 것</div>
+    <h2>1단계(12개월) 착수 승인</h2>
+    <ol>
+      <li><b>예산 ${xbFmt(H.H1)}억 원</b> — 국내 창구 교수 자문, 연구 기부 2건, 자문단, 서울 심포지엄</li>
+      <li><b>1차 접촉 ${team.length}인</b> — 국내 연결 경로가 있는 석학부터 순서대로</li>
+      <li><b>전담 TF</b> — R&D·브랜드 담당 각 1명, 법무(계약·COI) 지원</li>
+      <li><b>12개월 뒤 재보고</b> — 공동연구 합의 2건 이상이면 2단계(${xbFmt(H.H2)}억 원) 상정</li>
+    </ol>
+    <div class="hero-cta"><button data-go="report">선정 근거 리포트</button><button class="ghost" data-go="profile">교수 프로필 20인</button><button class="ghost" data-go="cands">후보 DB ${CANDIDATE_DB.length}명</button></div>
+  </div>`;
+}
+
 function renderHome() {
   const n = state.candidates.length, ov = state.candidates.filter(c => c.type === '해외교수').length;
   const pins = pinnedList(), started = R.results.filter(r => r.status !== '미착수').length;
@@ -2069,21 +2334,8 @@ function renderHome() {
   const scanned = CANDIDATE_DB.filter(e => kolOf(e).any).length, noHi = R.results.filter(r => r.c.type === '해외교수' && !r.gated && (coiGrade(DB_BY_ID.get(r.c.dbId) || r.c) || {}).g !== '상').length;
   const phaseCount = i => R.results.filter(r => r.status === STATUSES[i + 1]).length;
   const scale = [1, 6, 12, 18, 24, 30, 36];
-  $('#homeBody').innerHTML = `
-  <div class="hero">
-    <div class="eyebrow">성공방정식 스터디 · SKIN LONGEVITY</div>
-    <h1>PhD 발견 <em>+</em> MD 검증 <em>=</em> 완성형 Skin Longevity 권위</h1>
-    <p>Anti-aging에서 Skin Longevity로. 해외 석학과의 공동연구로 기술 리더십과 R&D 브랜딩을 함께 확보합니다. 후보 발굴 → 4대 기준 검증 → 선정 근거 → 실행(P0~P4)을 이 화면 하나로 이어서 관리합니다.</p>
-    <div class="kpis">
-      <button class="kpi" data-go="cands"><b>${n}</b><small>후보 DB</small></button>
-      <button class="kpi" data-go="matrix"><b>${ov}</b><small>해외 교수</small></button>
-      <button class="kpi" data-go="report"><b>${pins.length}</b><small>팀 우선순위</small></button>
-      <button class="kpi" data-go="matrix"><b>${started}</b><small>실행 중(P0~P4)</small></button>
-      <button class="kpi" data-go="report"><b>${hi}</b><small>경쟁사 COI 상</small></button>
-    </div>
-    <div class="hero-cta"><button data-go="report">선정 근거 리포트 보기</button><button class="ghost" data-go="cands">후보 DB 탐색</button></div>
-  </div>
-
+  $('#homeBody').innerHTML = execBrief() + `
+  <details class="xb-guide" id="xbGuide"${state.ui.homeGuide ? ' open' : ''}><summary>실무 가이드 <small>도구 읽는 순서 · 4대 평가 기준 · 36개월 로드맵 · 계약 모델 · 벤치마크 · 보고 흐름</small></summary>
   <div class="card">
     <div class="sec-h"><span class="no">00</span><h2>이 도구 읽는 순서</h2></div>
     <p class="sec-sub">위 탭 번호와 같습니다. 처음 여는 분은 ①→④ 순서로 보면 됩니다.</p>
@@ -2174,7 +2426,8 @@ function renderHome() {
       <button data-go="cands"><span class="no">장표 3</span><b>Gemini 리서치 · 검증 프로세스</b><small>자료 수집 → 구조화 → COI 필터 → 숏리스트 → 이 화면 02</small></button>
       <button data-go="report"><span class="no">장표 4</span><b>향후 일정</b><small>1차 타겟 10~15명 스크리닝 → First Call Letter 발송 → 탭 06</small></button>
     </div>
-  </div>`;
+  </div>
+  </details>`;
 }
 
 /* ---------- 선정 근거 리포트 ---------- */
@@ -4215,9 +4468,10 @@ function bind() {
   $$('nav.tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   // 2026-12f: 홈·리포트·상세 공통 위임 이벤트
   document.addEventListener('click', ev => {
-    const t = ev.target.closest('[data-go],[data-copy],[data-phase],[data-hstep],[data-pinadd],[data-openc],[data-phview],[data-phrec],[data-readd],#repPrint,#repResetPins');
+    const t = ev.target.closest('[data-prof],[data-go],[data-copy],[data-phase],[data-hstep],[data-pinadd],[data-openc],[data-phview],[data-phrec],[data-readd],#repPrint,#repResetPins');
     if (!t) return;
-    if (t.dataset.go) switchTab(t.dataset.go);
+    if (t.dataset.prof) { state.ui.profileId = t.dataset.prof; state.ui.profLv = 1; save(); switchTab('profile'); }
+    else if (t.dataset.go) switchTab(t.dataset.go);
     else if (t.dataset.copy) { const el = document.getElementById(t.dataset.copy); if (el) copyText(el.textContent, t); }
     else if (t.dataset.phase) { state.ui.filters.status = t.dataset.phase; state.ui.showGated = true; save(); switchTab('matrix'); }
     else if (t.dataset.hstep != null) { state.ui.homeStep = Number(t.dataset.hstep); save(); renderHome(); }
@@ -4229,8 +4483,11 @@ function bind() {
     else if (t.id === 'repPrint') window.print();
     else if (t.id === 'repResetPins') { if (confirm('팀 우선순위를 제안서 기본값(PhD: Conboy·Sinclair·Campisi·Rando / MD: Rahman·Maier)으로 되돌릴까요? 직접 쓴 접근 전략 메모도 지워집니다.')) { state.pins = clone(DEFAULT_PINS); changed(); } }
   });
+  document.addEventListener('toggle', ev => { if (ev.target.id === 'xbGuide') { state.ui.homeGuide = ev.target.open; save(); } }, true);
+  document.addEventListener('click', ev => { const a = ev.target.closest('.xb-nav a'); if (!a) return; ev.preventDefault(); const el = document.querySelector(a.getAttribute('href')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   document.addEventListener('change', ev => {
     const t = ev.target;
+    if (t.dataset.xbud) { const v = Number(t.value); state.ui.xbBud = Object.assign({}, state.ui.xbBud || {}); if (Number.isFinite(v) && v >= 0) state.ui.xbBud[t.dataset.xbud] = v; else delete state.ui.xbBud[t.dataset.xbud]; save(); renderHome(); return; }
     if (t.id === 'repExtra') { state.ui.reportExtra = t.checked; save(); renderReport(); }
     else if (t.dataset.prog) { const id = state.ui.selectedId; state.progress[id] = state.progress[id] || {}; if (t.checked) state.progress[id][t.dataset.prog] = today(); else delete state.progress[id][t.dataset.prog]; save(); renderDetail(); }
     else if (t.dataset.pinf) {
