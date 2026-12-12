@@ -222,6 +222,17 @@
   .disc b{color:var(--mut)}
   footer{margin-top:40px;text-align:center;color:var(--mut2);font-size:11.5px;line-height:1.8}
   a{color:var(--teal)}
+
+  /* library segmented toggle */
+  .segmented{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;margin-bottom:14px}
+  .segmented button{background:none;border:none;color:var(--mut);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+  .segmented button:hover{color:var(--txt)}
+  .segmented button.on{background:var(--panel2);color:var(--teal);box-shadow:0 0 0 1px var(--line2)}
+  /* direction badge + inci */
+  .dirbadge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .inci{font-size:10.5px;color:var(--mut);font-style:italic;margin-top:5px;letter-spacing:.2px;line-height:1.3}
+  .cand.warn{box-shadow:inset 0 0 0 1px rgba(251,113,133,.22)}
+  .cand.warn:hover{box-shadow:inset 0 0 0 1px rgba(251,113,133,.4),var(--shadow)}
 </style>
 </head>
 <body>
@@ -234,7 +245,7 @@
       </div>
       <div>
         <h1>LEPR–STAT Agonist Scout <span class="tag">● 타깃 기반 스크리닝</span></h1>
-        <div class="sub">Leptin Receptor (LEPRb)에 결합하여 JAK2–STAT3 신호를 활성화할 수 있는 작용제 후보를 모달리티 전반에서 발굴·우선순위화하는 다차원 평가 시스템.</div>
+        <div class="sub">Leptin Receptor (LEPRb)에 결합하여 JAK2–STAT3 신호를 활성화할 수 있는 작용제 후보를 <b style="color:var(--teal)">신약 모달리티 + 화장품 전성분(INCI)</b> 라이브러리 전반에서 발굴·우선순위화하는 다차원 평가 시스템.</div>
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
@@ -272,6 +283,11 @@
       </div>
 
       <div class="card">
+        <h4>작용 방향 필터</h4>
+        <div class="chips" id="dirFilter"></div>
+      </div>
+
+      <div class="card">
         <h4>확신도 필터</h4>
         <div class="chips" id="confFilter"></div>
       </div>
@@ -284,6 +300,7 @@
 
     <!-- main -->
     <main>
+      <div id="libToggle" class="segmented"></div>
       <div class="toolbar">
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -336,13 +353,22 @@ const DEFAULT_W = {binding:24, stat:28, dimer:16, select:12, dev:12, novel:8};
 
 const MOD_COLORS = {
   '천연 리간드':'#2dd4bf','펩타이드':'#f5b942','항체/VHH':'#a78bfa',
-  '설계 미니바인더':'#60a5fa','저분자':'#fb7185','민감제':'#94a3b8'
+  '설계 미니바인더':'#60a5fa','저분자':'#fb7185','민감제':'#94a3b8','식물 추출물':'#84cc16'
 };
 const CONF = {
-  high:{label:'높음 (임상/검증)', color:'#4ade80'},
-  med:{label:'중간 (전임상 근거)', color:'#f5b942'},
-  low:{label:'낮음 (가설/인실리코)', color:'#fb7185'},
+  high:{label:'높음 (검증/승인)', color:'#4ade80'},
+  med:{label:'중간 (근거 보고)', color:'#f5b942'},
+  low:{label:'낮음 (가설/탐색)', color:'#fb7185'},
 };
+// 작용 방향 — STAT3 활성화 목표 기준
+const DIRS = {
+  act: {label:'활성화', color:'#4ade80', ic:'▲'},     // agonist / activator
+  sens:{label:'감작',   color:'#2dd4bf', ic:'◆'},     // sensitizer (내인성 신호 감수성 증강)
+  mod: {label:'조절',   color:'#60a5fa', ic:'●'},     // modulator / 맥락 의존
+  inh: {label:'억제 주의', color:'#fb7185', ic:'▼'},  // STAT3 inhibitor 경향 — 목표와 역방향
+};
+// 라이브러리 구분
+const LIBS = { all:'전체', drug:'신약 모달리티', cosmetic:'화장품 전성분' };
 
 const CANDS = [
   {
@@ -480,10 +506,240 @@ const CANDS = [
   },
 ];
 
+/* ---- 신약 모달리티 후보 정규화 (라이브러리·작용방향 태깅) ---- */
+const DRUGDIR = {leptin:'act',metreleptin:'act',ob3:'act',lmp:'act',vhh:'act',minibinder:'act',macrocycle:'mod',smallmol:'mod',celastrol:'sens',withaferin:'sens'};
+CANDS.forEach(c=>{ c.lib='drug'; c.dir=DRUGDIR[c.id]||'act'; });
+
+/* ===================== 화장품 전성분(INCI) 라이브러리 ===================== */
+const COSMETIC = [
+  {
+    id:'ginseng', name:'진세노사이드 Rb1/Rg1 (인삼 추출물)', mod:'식물 추출물', conf:'low', lib:'cosmetic', dir:'act',
+    inci:'Panax Ginseng Root Extract', src:'식물 (인삼 뿌리)', fn:'항노화·탄력·두피 활력', reg:'KFDA/EU 등재 · 범용',
+    s:{binding:48, stat:66, dimer:30, select:50, dev:82, novel:55},
+    mech:'진세노사이드(Rb1, Rg1)가 대사·STAT3 경로를 활성화한다는 보고. 직접 LEPR 결합보다는 하류/간접 경로 관여 가능성이 높음.',
+    target:'간접 — 렙틴/STAT3 축 (직접 결합 미확정)', readout:'STAT3 활성 가능성 (간접)',
+    dev:'전성분 등재·안전성 이력 풍부, 제형 안정성 양호. 진세노사이드 함량 표준화가 관건.',
+    ev:[
+      ['pos','세포·설치류에서 STAT3·대사 경로 활성 보고 — 두피/항노화 소구와 연결.'],
+      ['pos','화장품 사용 이력 풍부 → 안전성·규제 리스크 낮음.'],
+      ['neu','직접 LEPR 결합 근거 부족 — 표준화 추출물로 pSTAT3 정량 필요.'],
+    ],
+    verdict:'두피·항노화 소구 가능한 활성화 후보. SPR 결합 + 표준화 추출물 pSTAT3 리포터 검증 권고.'
+  },
+  {
+    id:'centella', name:'마데카소사이드 (병풀 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'act',
+    inci:'Centella Asiatica Extract', src:'식물 (병풀)', fn:'재생·진정·장벽·상처치유', reg:'전성분 등재 · 범용',
+    s:{binding:38, stat:60, dimer:30, select:52, dev:85, novel:46},
+    mech:'상처치유·콜라겐·혈관신생을 촉진하는 트리터페노이드. 피부 재생 맥락에서 STAT3 포함 재생 신호를 활성화한다는 보고.',
+    target:'간접 — 재생/STAT3 신호망', readout:'STAT3 활성 (재생 맥락)',
+    dev:'대표 재생 액티브, 안전성·규제 이력 우수. 마데카소사이드/아시아티코사이드 비율 표준화.',
+    ev:[
+      ['pos','상처치유·콜라겐 합성 촉진 다수 보고 — 재생 소구 강력.'],
+      ['pos','범용 원료로 제형·규제 리스크 낮음.'],
+      ['neu','LEPR 직접 작용보다 재생 신호망 활성 — 방향 확정 위한 리포터 필요.'],
+    ],
+    verdict:'피부 재생 라인의 활성화 후보. STAT3 리포터로 방향·강도 확정 권고.'
+  },
+  {
+    id:'fucoxanthin', name:'푸코잔틴 (갈조류/미역 추출물)', mod:'식물 추출물', conf:'low', lib:'cosmetic', dir:'act',
+    inci:'Undaria Pinnatifida Extract', src:'해조류 (갈조류)', fn:'항산화·탄력·대사', reg:'전성분 등재',
+    s:{binding:40, stat:56, dimer:28, select:50, dev:72, novel:62},
+    mech:'갈조류 카로티노이드. UCP1/대사 및 렙틴 신호 조절 보고 — 대사 활성화 방향 가능성.',
+    target:'간접 — 대사/렙틴 축', readout:'STAT3 활성 가능성 (간접)',
+    dev:'추출물 표준화·광안정성(카로티노이드) 관리 필요. 신규성 확보.',
+    ev:[
+      ['pos','대사·지방세포 신호 조절 보고 — 대사 소구 신규성.'],
+      ['neu','광·산화 안정성 등 제형 과제.'],
+      ['neg','사람 피부 세포에서 LEPR–STAT3 직접 데이터 부족.'],
+    ],
+    verdict:'신규성 있는 대사 활성화 후보. 추출물 표준화 후 결합·방향 검증.'
+  },
+  {
+    id:'ghkcu', name:'GHK-Cu (구리 트리펩타이드-1)', mod:'펩타이드', conf:'med', lib:'cosmetic', dir:'mod',
+    inci:'Copper Tripeptide-1', src:'합성 펩타이드 (구리 복합체)', fn:'재생·두피·안티에이징', reg:'전성분 등재 · 범용',
+    s:{binding:40, stat:58, dimer:28, select:55, dev:78, novel:48},
+    mech:'재생·혈관신생·상처치유 신호를 조절하는 구리 결합 펩타이드. LEPR 직접 작용은 아니나 STAT3 포함 성장 신호망을 간접 자극.',
+    target:'간접 — 성장/재생 신호망', readout:'STAT3 간접 조절',
+    dev:'화장품/의료기기 광범위 사용, 안전성 확립. 제형 내 구리 안정성 관리 필요.',
+    ev:[
+      ['pos','피부 재생·모발 신호 활성 다수 보고.'],
+      ['pos','우수한 피부 전달·안전성.'],
+      ['neu','LEPR 직접 결합 아님 — 경로 조절제.'],
+    ],
+    verdict:'직접 작용제는 아님. 활성화 후보와의 병용(재생 신호 보강) 관점에서 가치.'
+  },
+  {
+    id:'ashwa', name:'위타페린 A (아슈와간다 뿌리 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'sens',
+    inci:'Withania Somnifera Root Extract', src:'식물 (아슈와간다)', fn:'진정·항노화·스트레스 완화', reg:'전성분 등재',
+    s:{binding:24, stat:54, dimer:18, select:35, dev:66, novel:44},
+    mech:'세포 ER 스트레스 완화를 통한 렙틴 감작으로 내인성 LEPR–STAT3 감수성을 증강. 직접 작용제는 아님.',
+    target:'간접 — ER 스트레스/감작', readout:'STAT3 감작 (간접)',
+    dev:'전성분 등재, 추출물 표준화·안전성 데이터 보강 필요.',
+    ev:[
+      ['pos','렙틴 감수성·대사 개선 보고 — 감작제로서 병용 가치.'],
+      ['neg','LEPR 직접 작용 근거 없음 — 간접 기전.'],
+      ['neu','다성분 추출물, 위타페린 A 함량 표준화 필요.'],
+    ],
+    verdict:'감작제 — 직접 결합 스크린 대상은 아니나 활성화 원료 병용 파트너.'
+  },
+  {
+    id:'berberine', name:'베르베린 (황련 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'sens',
+    inci:'Coptis Japonica Root Extract', src:'식물 (황련)', fn:'피지 조절·항균·대사', reg:'전성분 등재',
+    s:{binding:34, stat:52, dimer:24, select:46, dev:68, novel:48},
+    mech:'AMPK 활성화·렙틴 감작으로 대사 신호 감수성을 증강. 직접 작용제는 아님.',
+    target:'간접 — AMPK/렙틴 감작', readout:'STAT3 감작 (간접)',
+    dev:'착색·용해도 등 제형 과제. 안전 사용 농도 관리.',
+    ev:[
+      ['pos','렙틴 감작·대사 개선 보고.'],
+      ['neu','착색/안정성 등 제형 과제.'],
+      ['neg','직접 LEPR 작용 아님.'],
+    ],
+    verdict:'대사 감작제. 활성화 라인 병용 후보.'
+  },
+  {
+    id:'resveratrol', name:'레스베라트롤', mod:'저분자', conf:'med', lib:'cosmetic', dir:'sens',
+    inci:'Resveratrol', src:'식물 유래/합성 (스틸벤)', fn:'항노화·항산화', reg:'전성분 등재 · 범용',
+    s:{binding:32, stat:50, dimer:22, select:48, dev:70, novel:42},
+    mech:'SIRT1 활성화·대사 리프로그래밍으로 렙틴 신호 감수성을 조절. 직접 작용제는 아니며 맥락 의존적.',
+    target:'간접 — SIRT1/대사 축', readout:'STAT3 조절 (맥락 의존)',
+    dev:'광·산화 불안정 — 유도체/캡슐화 필요. 안전성 이력 풍부.',
+    ev:[
+      ['pos','대사·수명 관련 경로 조절 다수 보고.'],
+      ['neu','광/산화 안정성 과제 — 제형 기술 필요.'],
+      ['neu','활성/억제 방향이 농도·맥락에 의존.'],
+    ],
+    verdict:'대사 감작/조절 후보. 농도별 방향성 검증 필요.'
+  },
+  {
+    id:'genistein', name:'제니스테인 (대두 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'mod',
+    inci:'Glycine Soja (Soybean) Extract', src:'식물 (대두)', fn:'항노화·탄력·파이토에스트로겐', reg:'전성분 등재 · 범용',
+    s:{binding:36, stat:46, dimer:24, select:40, dev:82, novel:40},
+    mech:'이소플라본 파이토에스트로겐. 렙틴 발현/신호 및 티로신키나제를 조절 — 활성/억제가 혼재하는 맥락 의존 작용.',
+    target:'간접 — ER/티로신키나제 축', readout:'STAT3 조절 (맥락 의존)',
+    dev:'범용·안전성 우수. 이소플라본 표준화 필요.',
+    ev:[
+      ['pos','피부 탄력·항노화 효능 이력.'],
+      ['neu','티로신키나제 억제 성질 — STAT3 방향이 농도 의존.'],
+      ['neu','표준화·방향 검증 필요.'],
+    ],
+    verdict:'조절제. 방향·농도 의존성 검증이 선행되어야 함.'
+  },
+  {
+    id:'astragalus', name:'아스트라갈로사이드 IV (황기 추출물)', mod:'식물 추출물', conf:'low', lib:'cosmetic', dir:'mod',
+    inci:'Astragalus Membranaceus Root Extract', src:'식물 (황기)', fn:'항노화·재생·활력', reg:'전성분 등재',
+    s:{binding:42, stat:54, dimer:30, select:48, dev:70, novel:58},
+    mech:'사이클로아스트라게놀 관련 성분이 JAK/STAT 경로를 맥락 의존적으로 조절. 재생·항노화 소구.',
+    target:'간접 — JAK/STAT 조절', readout:'STAT3 조절 (맥락 의존)',
+    dev:'추출물 표준화 필요, 신규성 있음.',
+    ev:[
+      ['pos','세포 재생·수명 관련 경로 조절 보고.'],
+      ['neu','JAK/STAT 조절 방향이 맥락 의존.'],
+      ['neg','사람 피부 직접 데이터 부족.'],
+    ],
+    verdict:'조절제. 방향 확정 후 재생 라인 탐색 후보.'
+  },
+  {
+    id:'ursolic', name:'우르솔산/올레아놀산 (로즈마리 추출물)', mod:'저분자', conf:'low', lib:'cosmetic', dir:'mod',
+    inci:'Rosmarinus Officinalis Leaf Extract', src:'식물 (로즈마리)', fn:'항산화·탄력·두피', reg:'전성분 등재 · 범용',
+    s:{binding:44, stat:50, dimer:28, select:46, dev:74, novel:52},
+    mech:'펜타사이클릭 트리터페노이드. 근·대사 조직에서 STAT3·IGF 신호를 맥락 의존적으로 조절. 두피/탄력 소구.',
+    target:'간접 — STAT3/IGF 축', readout:'STAT3 조절 (맥락 의존)',
+    dev:'용해도 낮음 — 가용화 필요. 안전성 이력 풍부.',
+    ev:[
+      ['pos','근·대사에서 STAT3/IGF 신호 조절 보고.'],
+      ['neu','용해도 등 제형 과제.'],
+      ['neu','피부/두피 방향 검증 필요.'],
+    ],
+    verdict:'조절제. 두피 라인 탐색 후보로 결합·방향 검증.'
+  },
+  {
+    id:'caffeine', name:'카페인', mod:'저분자', conf:'high', lib:'cosmetic', dir:'mod',
+    inci:'Caffeine', src:'식물 유래/합성 (잔틴)', fn:'탄력·셀룰라이트·두피', reg:'전성분 등재 · 범용',
+    s:{binding:26, stat:38, dimer:16, select:44, dev:88, novel:20},
+    mech:'지방분해 촉진·아데노신 수용체 길항·미세순환 개선. LEPR 직접 작용은 아니며 지방세포 대사 측면에서 렙틴 축과 간접 교차.',
+    target:'간접 — 지방세포 대사', readout:'직접 작용 아님 (대사 보조)',
+    dev:'수용성·저가·안전성 최상. 범용 액티브.',
+    ev:[
+      ['pos','셀룰라이트/두피 라인 범용, 안전·안정성 우수.'],
+      ['neg','LEPR–STAT3 직접 활성화 근거 없음.'],
+    ],
+    verdict:'대사 소구 보조. 직접 활성화 후보는 아님.'
+  },
+  {
+    id:'niacinamide', name:'나이아신아마이드', mod:'저분자', conf:'high', lib:'cosmetic', dir:'mod',
+    inci:'Niacinamide', src:'합성 (비타민 B3)', fn:'미백·장벽·주름 (기능성)', reg:'식약처 기능성 고시 · 범용',
+    s:{binding:22, stat:34, dimer:14, select:50, dev:94, novel:15},
+    mech:'NAD+ 전구체로 에너지 대사·장벽 기능을 지원. LEPR 직접 작용은 아님.',
+    target:'간접 — NAD+/에너지 대사', readout:'직접 작용 아님 (베이스 액티브)',
+    dev:'안전·안정·저가의 범용 액티브. 포뮬라 베이스로 적합.',
+    ev:[
+      ['pos','미백·장벽·주름 기능성 입증, 최고의 개발성.'],
+      ['neg','LEPR–STAT3 직접 활성화 경로 아님.'],
+    ],
+    verdict:'범용 베이스 액티브. 직접 활성화 후보는 아니며 포뮬라 토대로 활용.'
+  },
+  {
+    id:'adenosine', name:'아데노신', mod:'저분자', conf:'high', lib:'cosmetic', dir:'mod',
+    inci:'Adenosine', src:'합성 (뉴클레오사이드)', fn:'주름 개선 (기능성 고시)', reg:'식약처 기능성 고시 성분',
+    s:{binding:28, stat:40, dimer:18, select:48, dev:90, novel:25},
+    mech:'아데노신 수용체를 경유해 세포 에너지·콜라겐 합성을 촉진. LEPR 직접 작용은 아니며 별도 신호 경로.',
+    target:'아데노신 수용체 (별도 경로)', readout:'직접 작용 아님 (주름 기능성)',
+    dev:'검증된 기능성 성분, 안정·안전.',
+    ev:[
+      ['pos','주름개선 기능성 고시 — 임상·규제 확립.'],
+      ['neg','LEPR 직접 활성화와는 별개 경로.'],
+    ],
+    verdict:'검증된 주름개선 성분이나 LEPR 직접 활성화와는 무관. 병용 베이스로 활용.'
+  },
+  {
+    id:'egcg', name:'EGCG (녹차잎 추출물)', mod:'식물 추출물', conf:'high', lib:'cosmetic', dir:'inh',
+    inci:'Camellia Sinensis Leaf Extract', src:'식물 (녹차)', fn:'항산화·진정·피지 조절', reg:'전성분 등재 · 범용',
+    s:{binding:30, stat:28, dimer:20, select:40, dev:84, novel:30},
+    mech:'강력한 항산화 폴리페놀. 다수 맥락에서 JAK2/STAT3 신호를 **억제** — 활성화 목표와 방향이 반대일 수 있어 주의.',
+    target:'STAT3 (억제 경향)', readout:'STAT3 억제 주의 ⚠',
+    dev:'범용·안전성 우수하나, 활성화 라인에서는 길항 작용이 리스크.',
+    ev:[
+      ['neg','여러 모델에서 STAT3 인산화 억제 — agonist 목표와 상충.'],
+      ['pos','항산화·피지 조절 효능·안전성은 우수.'],
+      ['neu','저농도·국소 맥락에서 효과 방향이 다를 가능성.'],
+    ],
+    verdict:'활성화 목표에는 역방향 리스크. STAT3 활성화 라인과 병용 금기 후보로 분류.'
+  },
+  {
+    id:'baicalin', name:'바이칼린 (황금 뿌리 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'inh',
+    inci:'Scutellaria Baicalensis Root Extract', src:'식물 (황금)', fn:'항염·진정', reg:'전성분 등재 · 범용',
+    s:{binding:28, stat:30, dimer:18, select:42, dev:80, novel:38},
+    mech:'항염 플라보노이드로 JAK/STAT 신호를 억제하는 경향 — 활성화 목표와 반대 방향 가능.',
+    target:'JAK/STAT (억제 경향)', readout:'STAT3 억제 주의 ⚠',
+    dev:'범용·안정하나 활성화 라인에서는 길항 리스크.',
+    ev:[
+      ['neg','JAK/STAT 억제 보고 — 활성화 목표와 상충.'],
+      ['pos','항염·진정 소구엔 유용.'],
+    ],
+    verdict:'억제 주의. 항염 라인엔 유용하나 STAT3 활성화 라인엔 부적합.'
+  },
+  {
+    id:'honokiol', name:'호노키올 (목련 껍질 추출물)', mod:'식물 추출물', conf:'med', lib:'cosmetic', dir:'inh',
+    inci:'Magnolia Officinalis Bark Extract', src:'식물 (후박/목련)', fn:'진정·항염·항노화', reg:'전성분 등재',
+    s:{binding:34, stat:32, dimer:22, select:45, dev:72, novel:50},
+    mech:'STAT3 신호 억제 보고가 많은 네오리그난 — 활성화 목표와 방향 상충 주의.',
+    target:'STAT3 (억제 경향)', readout:'STAT3 억제 주의 ⚠',
+    dev:'용해도·안정성 과제. 활성화 라인에서는 길항 리스크.',
+    ev:[
+      ['neg','STAT3 억제 보고 다수 — agonist 목표와 상충.'],
+      ['pos','진정·항노화 소구엔 가치.'],
+    ],
+    verdict:'억제 주의 분류. STAT3 활성화 라인과는 병용 신중.'
+  },
+];
+COSMETIC.forEach(c=>CANDS.push(c));
+
 /* ===================== state ===================== */
 let W = {...DEFAULT_W};
 let activeMods = new Set();
 let activeConf = new Set();
+let activeDir = new Set();
+let activeLib = 'all';
 let query = '';
 let sortKey = 'composite';
 
@@ -539,6 +795,19 @@ function renderFilters(){
   document.getElementById('confFilter').querySelectorAll('.chip').forEach(ch=>{
     ch.onclick=()=>{ toggle(activeConf, ch.dataset.c); ch.classList.toggle('on'); render(); };
   });
+  // 작용 방향 필터
+  document.getElementById('dirFilter').innerHTML = Object.entries(DIRS).map(([k,v])=>
+    `<span class="chip" data-d="${k}"><span style="color:${v.color}">${v.ic}</span> ${v.label}</span>`).join('');
+  document.getElementById('dirFilter').querySelectorAll('.chip').forEach(ch=>{
+    ch.onclick=()=>{ toggle(activeDir, ch.dataset.d); ch.classList.toggle('on'); render(); };
+  });
+  // 라이브러리 토글
+  const lt=document.getElementById('libToggle');
+  lt.innerHTML = Object.entries(LIBS).map(([k,v])=>
+    `<button data-l="${k}" class="${k==='all'?'on':''}">${v}${k==='all'?` · ${CANDS.length}`:` · ${CANDS.filter(c=>c.lib===k).length}`}</button>`).join('');
+  lt.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{ activeLib=b.dataset.l; lt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); render(); };
+  });
 }
 function toggle(set,v){ set.has(v)?set.delete(v):set.add(v); }
 
@@ -579,8 +848,10 @@ function ring(v,size=58){
 /* ===================== cards ===================== */
 function visible(){
   let list = CANDS.filter(c=>{
+    if(activeLib!=='all' && c.lib!==activeLib) return false;
     if(activeMods.size && !activeMods.has(c.mod)) return false;
     if(activeConf.size && !activeConf.has(c.conf)) return false;
+    if(activeDir.size && !activeDir.has(c.dir)) return false;
     if(query){
       const hay=(c.name+' '+c.mod+' '+c.mech+' '+c.target+' '+c.readout).toLowerCase();
       if(!hay.includes(query)) return false;
@@ -605,7 +876,8 @@ function render(){
   if(!list.length){ grid.innerHTML=`<div class="empty">조건에 맞는 후보가 없습니다. 필터를 완화하세요.</div>`; renderKPIs(list); return; }
   grid.innerHTML = list.map((c,i)=>{
     const comp=c._comp, col=rankColor(comp);
-    return `<div class="cand" data-id="${c.id}" style="--rank-c:${col}">
+    const d=DIRS[c.dir];
+    return `<div class="cand ${c.dir==='inh'?'warn':''}" data-id="${c.id}" style="--rank-c:${col}">
       <div class="rk">#${i+1}</div>
       <div class="chead">
         ${ring(comp)}
@@ -613,8 +885,9 @@ function render(){
           <div class="cn">${c.name}</div>
           <div class="cmod">
             <span class="pill" style="color:${MOD_COLORS[c.mod]};border-color:${MOD_COLORS[c.mod]}55;background:${MOD_COLORS[c.mod]}14">${c.mod}</span>
-            <span class="conf"><span class="cd" style="background:${CONF[c.conf].color}"></span>${CONF[c.conf].label.split(' ')[0]}</span>
+            <span class="dirbadge" style="color:${d.color};border-color:${d.color}55;background:${d.color}14">${d.ic} ${d.label}</span>
           </div>
+          ${c.lib==='cosmetic'?`<div class="inci">${c.inci}</div>`:''}
         </div>
       </div>
       <div class="cbody">
@@ -631,28 +904,42 @@ function render(){
   renderKPIs(list);
 }
 function renderKPIs(list){
-  const top = CANDS.map(c=>({...c,_c:composite(c)})).sort((a,b)=>b._c-a._c)[0];
-  const strong = CANDS.filter(c=>composite(c)>=65).length;
+  const pool = activeLib==='all' ? CANDS : CANDS.filter(c=>c.lib===activeLib);
+  const top = pool.map(c=>({...c,_c:composite(c)})).sort((a,b)=>b._c-a._c)[0];
+  const cosN = CANDS.filter(c=>c.lib==='cosmetic').length;
+  const actN = pool.filter(c=>c.dir==='act').length;
   document.getElementById('kpis').innerHTML = `
-    <div class="kpi"><div class="v">${CANDS.length}</div><div class="l">평가 후보</div></div>
-    <div class="kpi"><div class="v">${strong}</div><div class="l">우선순위 (≥65)</div></div>
-    <div class="kpi"><div class="v">${Math.round(composite(top))}<small>/100</small></div><div class="l">최고 점수</div></div>
-    <div class="kpi"><div class="v" style="font-size:13px;line-height:1.3;padding-top:4px">${top.name.split('(')[0].trim()}</div><div class="l">리드 후보</div></div>`;
+    <div class="kpi"><div class="v">${CANDS.length}<small> (화장품 ${cosN})</small></div><div class="l">전체 평가 후보</div></div>
+    <div class="kpi"><div class="v" style="color:var(--green)">${actN}</div><div class="l">활성화 방향</div></div>
+    <div class="kpi"><div class="v">${top?Math.round(composite(top)):0}<small>/100</small></div><div class="l">최고 점수${activeLib!=='all'?' ('+LIBS[activeLib]+')':''}</div></div>
+    <div class="kpi"><div class="v" style="font-size:13px;line-height:1.3;padding-top:4px">${top?top.name.split('(')[0].trim():'—'}</div><div class="l">리드 후보</div></div>`;
 }
 
 /* ===================== drawer ===================== */
 function openDrawer(id){
   const c=CANDS.find(x=>x.id===id); if(!c) return;
   document.getElementById('dTitle').textContent=c.name;
+  const dd=DIRS[c.dir];
   document.getElementById('dTags').innerHTML=`
     <span class="pill" style="color:${MOD_COLORS[c.mod]};border-color:${MOD_COLORS[c.mod]}55;background:${MOD_COLORS[c.mod]}14">${c.mod}</span>
-    <span class="pill" style="color:${CONF[c.conf].color};border-color:${CONF[c.conf].color}55;background:${CONF[c.conf].color}14">확신도 ${CONF[c.conf].label}</span>
+    <span class="pill" style="color:${dd.color};border-color:${dd.color}55;background:${dd.color}14">${dd.ic} ${dd.label}</span>
+    <span class="pill" style="color:${CONF[c.conf].color};border-color:${CONF[c.conf].color}55;background:${CONF[c.conf].color}14">확신도 ${CONF[c.conf].label.split(' ')[0]}</span>
     <span class="pill" style="color:${rankColor(composite(c))};border-color:${rankColor(composite(c))}55;background:${rankColor(composite(c))}14">종합 ${Math.round(composite(c))}</span>`;
   document.getElementById('dBody').innerHTML=`
     <div class="sec">
       <h5>작용 기전</h5>
       <p>${c.mech}</p>
     </div>
+    ${c.lib==='cosmetic'?`
+    <div class="sec">
+      <h5>화장품 전성분 정보</h5>
+      <div class="kv">
+        <div class="k"><b>INCI 명</b><span>${c.inci}</span></div>
+        <div class="k"><b>원료 유형</b><span>${c.src}</span></div>
+        <div class="k"><b>화장품 기능</b><span>${c.fn}</span></div>
+        <div class="k"><b>규제 / 등재</b><span>${c.reg}</span></div>
+      </div>
+    </div>`:''}
     <div class="sec">
       <h5>표적 · 판독</h5>
       <div class="kv">
