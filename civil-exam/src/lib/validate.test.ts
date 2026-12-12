@@ -136,6 +136,30 @@ describe('validate-questions', () => {
     expect(w).toEqual(expect.arrayContaining([expect.stringContaining('총칙 40문항'), expect.stringContaining('정답 번호 분포')]));
   });
 
+  it('rich explanation fields: importance, keywords, points, trap, more', () => {
+    const ok = q(0);
+    expect(errors(validateQuestion(ok, 'seed-001', 0))).toEqual([]);
+    const bad = q(0);
+    bad.importance = 4;
+    bad.keywords = 'x';
+    bad.explanation.points = [];
+    bad.explanation.trap = 3;
+    expect(errors(validateQuestion(bad, 'seed-001', 0))).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('importance'),
+        expect.stringContaining('keywords'),
+        expect.stringContaining('points'),
+        expect.stringContaining('explanation.trap'),
+      ]),
+    );
+    const bare = q(0);
+    delete bare.importance;
+    delete bare.keywords;
+    delete bare.explanation.points;
+    const infos = validateQuestion(bare, 'seed-001', 0).filter((i) => i.level === 'info').map((i) => i.message);
+    expect(infos).toEqual(expect.arrayContaining([expect.stringContaining('상세 해설 미작성')]));
+  });
+
   it('duplicate numbers and cross-set ids are errors', () => {
     const dup = [q(0), q(0)];
     expect(errors(validateSet(dup, 'seed-001'))).toEqual(

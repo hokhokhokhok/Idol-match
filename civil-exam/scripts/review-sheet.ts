@@ -88,6 +88,10 @@ for (const q of qs) {
   q.choices.forEach((c, i) => out.push(`${C[i]} ${plain(c)}  `));
   out.push('', `**정답 ${C[q.answer - 1]}** — ${q.explanation.summary}`, '');
   q.explanation.perChoice.forEach((p, i) => out.push(`- ${C[i]}${i + 1 === q.answer ? ' (정답)' : ''} ${p}`));
+  if (q.importance || q.keywords?.length) out.push('', `중요도 ${'★'.repeat(q.importance ?? 0)}${q.keywords?.length ? ' · ' + q.keywords.map((k) => '#' + k).join(' ') : ''}`);
+  if (q.explanation.points?.length) out.push('', '핵심 정리:', ...q.explanation.points.map((p) => `- ${p}`));
+  if (q.explanation.trap) out.push('', `함정 포인트: ${q.explanation.trap}`);
+  if (q.explanation.more) out.push('', `더 알아두기: ${q.explanation.more}`);
   if (q.subject === '경제학원론' || q.subject === '부동산학원론') {
     if (q.figure) out.push('', `그래프: ${q.figure.yLabel}-${q.figure.xLabel}, ${q.figure.series.map((x) => `${x.name} ${JSON.stringify(x.points)}`).join(' / ')}`);
     if (q.explanation.steps?.length) out.push('', '풀이:', ...q.explanation.steps.map((st, i) => `${i + 1}. ${st}`));
