@@ -30,10 +30,23 @@ export function ExplanationView({ question: q, chosen }: Props) {
           </span>
         </p>
       )}
+      <InfoRow q={q} />
       <p className="exp-summary">
         <span className="exp-key">핵심</span>
         <RichText text={ex.summary} />
       </p>
+      {ex.points?.length ? (
+        <div className="exp-points">
+          <h3 className="exp-h">핵심 정리</h3>
+          <ul>
+            {ex.points.map((t, i) => (
+              <li key={i}>
+                <RichText text={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {isQuant(q) && <Steps q={q} />}
 
@@ -63,8 +76,46 @@ export function ExplanationView({ question: q, chosen }: Props) {
         })}
       </ol>
 
+      {ex.trap && (
+        <div className="exp-note exp-trap">
+          <h3 className="exp-h">함정 포인트</h3>
+          <p>
+            <RichText text={ex.trap} />
+          </p>
+        </div>
+      )}
+      {ex.more && (
+        <div className="exp-note exp-more">
+          <h3 className="exp-h">더 알아두기</h3>
+          <p>
+            <RichText text={ex.more} />
+          </p>
+        </div>
+      )}
+
       {q.subject === '감관법' ? <LegalBasisList q={q} /> : q.subject === '민법' ? <CivilBasis q={q} /> : null}
     </section>
+  );
+}
+
+/** 문항 정보: 출제 중요도와 핵심 키워드 */
+function InfoRow({ q }: { q: Question }) {
+  if (!q.importance && !q.keywords?.length) return null;
+  return (
+    <p className="exp-info" aria-label="문항 정보">
+      {q.importance && (
+        <span className={`exp-importance imp-${q.importance}`} title="출제 중요도">
+          {'★'.repeat(q.importance)}
+          {'☆'.repeat(3 - q.importance)}
+          <span className="sr-only"> 중요도 {q.importance}/3</span>
+        </span>
+      )}
+      {q.keywords?.map((k) => (
+        <span key={k} className="exp-keyword">
+          #{k}
+        </span>
+      ))}
+    </p>
   );
 }
 
