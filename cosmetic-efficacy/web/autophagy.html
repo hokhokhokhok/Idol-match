@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오토파지 소재 탐색</title>
+<title>멜라노파지 미백 소재 탐색</title>
 <meta name="description" content="Autophagy · Selective autophagy · Melanophagy 축으로 화장품 성분의 PubMed 근거를 비교해 멜라노좀 분해 기반 미백 소재 후보를 고르는 화면">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -118,6 +118,19 @@ section.tab.active{display:block}
 .hero-cta button{background:transparent;color:#fff;border-color:rgb(255 255 255 / .3);border-radius:999px;font-weight:700}
 .hero-cta button:hover{background:rgb(255 255 255 / .12);border-color:rgb(255 255 255 / .45)}
 
+/* 클레임 */
+.claim3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cl{border-radius:16px;background:var(--surface-2);padding:16px 18px;font-size:13px;color:var(--text-2)}
+.cl .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.cl>b{display:block;color:var(--text);font-size:15.5px;margin:3px 0 8px;letter-spacing:-.02em}
+.cl ul{margin:0;padding-left:17px}.cl li{margin:4px 0;line-height:1.5}.cl li b{color:var(--text)}
+.keystrat{display:flex;gap:12px;align-items:flex-start;background:#0b0f2a;color:#fff;border-radius:16px;padding:14px 18px;margin-top:14px;font-size:13.5px;line-height:1.6}
+.keystrat .k{font-weight:800;color:#ff8fbf;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;padding-top:2px}
+.ready{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.ready div{border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:12px;color:var(--text-2)}
+.ready div b{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+.ready div.on{background:color-mix(in srgb, var(--ok) 12%, var(--surface))}
+.ready div.on b::before{content:"✓ ";color:var(--ok)}
 /* 3축 카드 */
 .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .axcard{border:1px solid var(--border);border-radius:16px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
@@ -256,6 +269,7 @@ textarea{width:100%;min-height:54px;resize:vertical}
 
 .ctl-toggle{display:none;width:100%;margin-bottom:10px}
 @media (max-width:1100px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.ctl-toggle{display:block}#controls.closed{display:none}.mapwrap{grid-template-columns:1fr}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.claim3{grid-template-columns:1fr}.ready{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.axes{grid-template-columns:1fr}.idrow{grid-template-columns:auto minmax(0,1fr)}.idrow .sbox{grid-column:1/-1}.vbars{grid-template-columns:repeat(3,1fr)}.plan{grid-template-columns:1fr}#map{height:440px}.hero{padding:22px 18px}}
 @media (max-width:640px){header.top{padding:10px 16px}.brand .logo{width:32px;height:32px;font-size:12px}header.top h1{font-size:16px}main{padding:12px}}
 </style>
@@ -265,8 +279,8 @@ textarea{width:100%;min-height:54px;resize:vertical}
   <div class="brand">
     <div class="logo">AP</div>
     <div>
-      <div class="eyebrow">SKIN AUTOPHAGY · MATERIAL SCOUTING</div>
-      <h1>오토파지·멜라노파지 소재 탐색</h1>
+      <div class="eyebrow">SELECTIVE MELANOPHAGY · WHITENING MATERIAL SCOUTING</div>
+      <h1>멜라노파지 미백 소재 탐색</h1>
       <div class="sub" id="sub">데이터를 불러오는 중…</div>
     </div>
   </div>
@@ -292,9 +306,9 @@ textarea{width:100%;min-height:54px;resize:vertical}
   <!-- 00 개요 -->
   <section class="tab" id="tab-ov">
     <div class="hero">
-      <div class="eyebrow">EXECUTIVE BRIEF · AUTOPHAGY → MELANOPHAGY</div>
-      <h1>멜라닌을 덜 만드는 것에서<br><em>멜라노좀을 치우는 것</em>으로.</h1>
-      <p>기존 미백 소재는 대부분 티로시나제·MITF를 눌러 <b>멜라닌 생성</b>을 줄입니다. 이 화면은 반대편 경로, 즉 오토파지가 이미 만들어진 <b>멜라노좀을 분해</b>하는 멜라노파지(melanophagy)에 근거가 있는 소재를 PubMed에서 찾아 <b>오토파지 → 선택적 오토파지 → 멜라노파지</b> 3단계로 걸러냅니다.</p>
+      <div class="eyebrow">EXECUTIVE BRIEF · CLAIM FIRST · SELECTIVE MELANOPHAGY</div>
+      <h1>새로 생기는 멜라닌을 막는 것에서<br><em>이미 생긴 멜라닌을 지우는 것</em>으로.</h1>
+      <p>출발점은 기전이 아니라 <b>고객이 거울에서 느끼는 미백</b>입니다. 기존 미백 소재는 대부분 티로시나제·MITF를 눌러 <b>새 멜라닌</b>을 줄이므로, 이미 자리 잡은 잡티·칙칙함은 피부가 바뀔 때까지 기다려야 합니다. 선택적 멜라노파지는 세포의 자가 청소(오토파지)가 <b>이미 만들어진 멜라노좀만 골라 분해</b>하는 경로입니다. 이 화면은 그 근거가 있는 소재를 PubMed에서 찾아 <b>오토파지 → 선택적 오토파지 → 멜라노파지</b> 순으로 거르고, 고객 체감 근거(인체 미백 연구·기능성 고시)와 함께 봅니다.</p>
       <div class="kpis" id="kpis"></div>
       <div class="hero-cta">
         <button data-go="rank">후보 랭킹 보기</button>
@@ -304,19 +318,42 @@ textarea{width:100%;min-height:54px;resize:vertical}
       </div>
     </div>
     <div class="card">
-      <div class="sec-no">01 · 탐색 축</div>
+      <div class="sec-no">01 · 효능 클레임이 먼저</div>
+      <h2>고객이 체감하는 미백 + 사람들이 궁금해할 기전</h2>
+      <p class="lead">클레임은 '무엇이 보이는가'로 정하고, 기전은 '왜 다른가'를 설명하는 데 씁니다. 기전이 아무리 새로워도 체감되지 않으면 클레임이 되지 않습니다.</p>
+      <div class="claim3">
+        <div class="cl"><span class="no">고객 체감</span><b>이미 생긴 잡티·칙칙함까지</b>
+          <ul><li>새 색소 억제가 아니라 <b>있는 색소의 분해</b> — '기존 잡티 톤 다운'으로 말할 수 있음</li>
+          <li>눈에 보이는 색은 대부분 각질형성세포로 넘어간 멜라노좀 — 여기서의 분해가 곧 피부 톤</li>
+          <li>측정: 피부 밝기 L*, ITA°, 멜라닌 지수, 잡티 면적(이미지 분석), 자가 평가</li></ul></div>
+        <div class="cl"><span class="no">기전의 화제성</span><b>선택적 멜라노파지가 끄는 이유</b>
+          <ul><li><b>노벨상 키워드</b>: 오토파지(2016 노벨 생리의학상) = '세포 자가 청소' — 소비자에게 설명이 쉬움</li>
+          <li><b>골라서 지운다</b>: 세포 전체를 건드리지 않고 멜라노좀만 — 멜라노사이트를 해치는 방식(예: 백반 부작용 사례)과 선을 그을 수 있는 순한 이미지</li>
+          <li><b>눈으로 보여 줄 수 있음</b>: 자가포식소체 안의 멜라노좀(전자현미경), LC3–멜라노좀 겹침 이미지</li>
+          <li><b>안티에이징과 연결</b>: 오토파지는 노화하면 떨어짐 — '나이 들수록 안 빠지는 색소'라는 스토리</li></ul></div>
+        <div class="cl"><span class="no">클레임 설계</span><b>기능성 + 기전 스토리의 결합</b>
+          <ul><li>'미백에 도움' 표시는 기능성 고시 원료(나이아신아마이드·알부틴 등) 또는 기능성 심사가 전제</li>
+          <li>고시 원료 중 멜라노파지 직접 논문이 있는 소재를 축으로, 공백 후보를 부스터로 더하는 구성이 현실적</li>
+          <li>'막고(생성 억제) + 지운다(멜라노파지)' 이중 미백 메시지</li></ul></div>
+      </div>
+      <div class="keystrat"><span class="k">CLAIM 예시</span><span>"이미 생긴 잡티까지, 피부 스스로 지우게 하다" · "멜라닌을 막는 미백에서, 지우는 미백으로" · "피부 자가 청소 기전(멜라노파지)으로 4주 피부 톤 개선" <span style="opacity:.7">— 문구는 인체 적용 시험 결과와 기능성 범위에 맞춰 조정 필요</span></span></div>
+      <h3 style="margin:18px 0 8px;font-size:14px">클레임 준비도 상위 — 체감 근거와 기전 근거가 함께 있는 소재</h3>
+      <div class="grid-cards" id="claimTop"></div>
+    </div>
+    <div class="card">
+      <div class="sec-no">02 · 탐색 축</div>
       <h2>세 개의 축으로 같은 성분을 다시 봅니다</h2>
       <p class="lead">축마다 PubMed 검색식이 다릅니다. 성분명(INCI·동의어·학명) AND 축 검색식 AND 피부·멜라노사이트 필터로 논문을 세고, 근거 수준·최신성·기전 키워드·제목 집중도를 점수로 바꿉니다.</p>
       <div class="axes" id="axcards"></div>
     </div>
     <div class="card">
-      <div class="sec-no">02 · 지금 상위 후보</div>
+      <div class="sec-no">03 · 지금 상위 후보</div>
       <h2>멜라노파지 적합도 상위 6</h2>
       <p class="lead">적합도 = 세 축과 미백 점수의 가중 평균. 가중치는 <b>01 후보 랭킹</b> 왼쪽에서 바꿀 수 있고 모든 탭에 바로 반영됩니다.</p>
       <div class="grid-cards" id="top6"></div>
     </div>
     <div class="card">
-      <div class="sec-no">03 · 읽는 법</div>
+      <div class="sec-no">04 · 읽는 법</div>
       <h2>점수는 '같은 논문에 함께 나온 정도'입니다</h2>
       <div class="plan" style="margin-top:10px">
         <div><span class="no">직접 근거</span><b>melanophagy 언급</b>초록·제목에 melanophagy 또는 melanosome degradation이 직접 나온 논문 수. 가장 강한 신호입니다.</div>
@@ -563,6 +600,12 @@ function recompute(){
     r.pA = pA(r.s.auto); r.pW = pW(r.s[WH]); r.pM = pM(r.s[MEL]); r.pF = pF(r.fit);
     r.gap = r.pA != null && r.pA <= GAP.a && r.pW != null && r.pW <= GAP.w && r.cM <= GAP.m;
     r.gapScore = Math.sqrt(r.s.auto * r.s[WH]);
+    const w = r.i.ctx[WH] || {};
+    r.whHuman = (w.hu || 0) + (w.rct || 0);
+    r.notiWh = !!(r.i.notified && /미백/.test(r.i.nEff));
+    // 클레임 준비도: 체감(미백 점수·인체 근거·기능성 고시) 60% + 기전(멜라노파지·오토파지) 40%
+    r.claim = Math.min(100, 0.35 * r.s[WH] + 0.25 * r.s[MEL] + 0.15 * r.s.auto
+      + (r.notiWh ? 12 : 0) + (r.whHuman > 0 ? 8 : 0) + (r.direct ? 8 : 0));
   });
   const ranked = ALL.slice().sort((a, b) => b.fit - a.fit);
   ranked.forEach((r, k) => r.rank = r.fit > 0 ? k + 1 : null);
@@ -593,6 +636,7 @@ function passes(r, ignoreStage){
 }
 const SORTS = {
   fit: ["멜라노파지 적합도", r => r.fit],
+  claim: ["클레임 준비도(체감+기전)", r => r.claim],
   [MEL]: ["멜라노파지 점수", r => r.s[MEL]],
   auto: ["오토파지 점수(일반·선택 중 큰 값)", r => r.s.auto],
   [AX[1]]: ["선택적 오토파지 점수", r => r.s[AX[1]]],
@@ -703,6 +747,8 @@ function renderOv(){
       <details class="q"><summary>PubMed 검색식</summary><code>${esc(a.query)}\nAND ${esc(D.filter)}</code></details>
       <div class="mchips">${a.mech.slice(0, 10).map(m => `<span class="mchip">${esc(m)}</span>`).join("")}</div></div>`;
   }).join("");
+  $("#claimTop").innerHTML = ALL.filter(r => passes(r, true) && r.s[WH] > 0 && (r.cM >= MIN_C || r.s.auto > 0)).sort((a, b) => b.claim - a.claim).slice(0, 4)
+    .map(r => cardHTML(r, `<div class="why">클레임 준비도 <b>${fmt(r.claim)}</b> · 미백 인체·RCT <b>${r.whHuman}편</b>${r.notiWh ? " · <b>기능성 고시</b>" : ""}${r.direct ? ` · 멜라노파지 직접 <b>${r.direct}편</b>` : ""}</div>`)).join("");
   $("#top6").innerHTML = ALL.filter(r => passes(r, true)).sort((a, b) => b.fit - a.fit).slice(0, 6).map(r => cardHTML(r)).join("");
 }
 
@@ -945,9 +991,9 @@ function renderCart(){
 }
 $("#cartClear").onclick = () => { if (cart.size && confirm("선택 목록을 비울까요?")) { cart.clear(); LS.set("cart", []); renderCart(); renderProc(); } };
 function rowCSV(r){
-  return [nm(r.i), r.i.inci, r.i.cas, ORIGIN_LABEL[r.i.origin || "seed"], r.rank || "", fmt(r.fit), ...[...AX, WH].map(k => fmt(r.s[k])), r.cA, r.cS, r.cM, r.direct, r.gap ? "Y" : "", r.i.restricted ? "Y" : "", r.i.notified ? r.i.nEff : "", notes[r.i.id] || ""];
+  return [nm(r.i), r.i.inci, r.i.cas, ORIGIN_LABEL[r.i.origin || "seed"], r.rank || "", fmt(r.fit), fmt(r.claim), r.whHuman, ...[...AX, WH].map(k => fmt(r.s[k])), r.cA, r.cS, r.cM, r.direct, r.gap ? "Y" : "", r.i.restricted ? "Y" : "", r.i.notified ? r.i.nEff : "", notes[r.i.id] || ""];
 }
-const CSV_HEAD = ["성분", "INCI", "CAS", "출처", "적합도 순위", "적합도", ...[...AX, WH].map(k => k + " 점수"), "오토파지 논문", "선택적 논문", "멜라노파지 논문", "직접 언급", "공백 기회", "사용제한", "고시", "메모"];
+const CSV_HEAD = ["성분", "INCI", "CAS", "출처", "적합도 순위", "적합도", "클레임 준비도", "미백 인체·RCT 논문", ...[...AX, WH].map(k => k + " 점수"), "오토파지 논문", "선택적 논문", "멜라노파지 논문", "직접 언급", "공백 기회", "사용제한", "고시", "메모"];
 $("#cartCsv").onclick = () => download("autophagy_shortlist.csv", [CSV_HEAD, ...[...cart].map(id => BYID[id]).filter(Boolean).sort((a, b) => b.fit - a.fit).map(rowCSV)]);
 $("#csvAll").onclick = () => download("autophagy_ranking.csv", [CSV_HEAD, ...ROWS.map(rowCSV)]);
 function download(name, rows){
@@ -989,8 +1035,14 @@ function openDetail(id){
         <div><div class="eyebrow">${esc(i.inci)}${i.cas ? " · CAS " + esc(i.cas) : ""}</div><h2>${esc(nm(i))}</h2>
           <div class="tags">${tagsHTML(r)}${i.fn ? `<span class="t">${esc(i.fn)}</span>` : ""}</div>
           <p class="thesis">${thesis}</p></div>
-        <div class="sbox"><div class="big"><b>${fmt(r.fit)}</b><small>멜라노파지 적합도${r.rank ? " · #" + r.rank : ""}</small></div>
+        <div class="sbox"><div class="big"><b>${fmt(r.fit)}</b><small>멜라노파지 적합도${r.rank ? " · #" + r.rank : ""}<br>클레임 준비도 ${fmt(r.claim)}</small></div>
           ${[AX[0], AX[1], MEL, WH].map(k => `<div class="pl" style="--c:${AXC[k]}"><span>${SHORT[k]}</span><i><u style="width:${Math.min(100, r.s[k])}%"></u></i><b>${fmt(r.s[k])}</b></div>`).join("")}</div>
+      </div>
+      <div class="ready">
+        <div class="${r.whHuman ? "on" : ""}"><b>고객 체감 근거</b>미백 인체·RCT 논문 ${r.whHuman}편</div>
+        <div class="${r.notiWh ? "on" : ""}"><b>기능성 표시</b>${r.notiWh ? "미백 고시 원료 — '미백에 도움' 표시 가능" : "고시 원료 아님 — 기능성 심사 또는 고시 원료와 병용 필요"}</div>
+        <div class="${r.direct ? "on" : ""}"><b>기전 특이성</b>${r.direct ? `멜라노파지 직접 언급 ${r.direct}편` : `멜라노파지 관련 ${r.cM}편 (직접 언급 없음)`}</div>
+        <div class="${r.cM <= 5 ? "on" : ""}"><b>선점 여지</b>${r.cM <= 5 ? "멜라노파지 논문이 적어 기전 선점 가능" : "이미 연구가 많아 차별화 필요"}</div>
       </div>
       ${r.gap ? `<div class="key"><b>공백 기회</b>오토파지 근거는 상위권인데 멜라노파지는 거의 연구되지 않았습니다. 04 탭의 4단계 검증 순서로 멜라노좀 분해 여부를 먼저 확인해 보세요.</div>` : ""}
       ${i.restricted ? `<div class="note" style="margin-top:12px">사용제한 원료입니다. 배합 한도를 먼저 확인하세요.</div>` : ""}
