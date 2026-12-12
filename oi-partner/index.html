@@ -554,6 +554,102 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{b
 select:hover,input:not([type=checkbox]):not([type=radio]):not([type=range]):hover{border-color:color-mix(in srgb, var(--accent) 35%, var(--border))}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 @media (max-width:640px){header.top{padding:10px 16px}.brand .logo{width:32px;height:32px;font-size:12px}header.top h1{font-size:16px}nav.tabs{padding:6px 8px}}
+/* ---- 교수 프로필 3단 줌 ---- */
+.pz-stage.zin{animation:pzIn .28s cubic-bezier(.2,.8,.2,1)}
+.pz-stage.zout{animation:pzOut .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pzIn{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+@keyframes pzOut{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pz-stage.zin,.pz-stage.zout{animation:none}}
+.pz-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:52px;z-index:5;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 0}
+.pz-crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;min-width:0;color:var(--text-2)}
+.pz-c{background:none;border:0;padding:4px 8px;border-radius:8px;font-weight:600;color:var(--text-2);font-size:14px}
+button.pz-c:hover{background:var(--surface-2);color:var(--text)}
+.pz-c.on{color:var(--text);font-weight:800}
+.pz-zoom{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
+.pz-zoom button{width:32px;height:32px;padding:0;font-size:18px;line-height:1;border:0;border-radius:9px;background:var(--surface-2)}
+.pz-zoom button:hover:not(:disabled){background:var(--rose-bg);color:var(--accent)}
+.pz-zoom button:disabled{opacity:.35;cursor:default}
+.pz-lv{display:flex;align-items:center;gap:4px;padding:0 6px;font-size:12px;font-weight:700;color:var(--text-2)}
+.pz-lv i{width:8px;height:8px;border-radius:50%;background:var(--border)}.pz-lv i.on{background:var(--accent)}
+.pz-lv span{margin-left:4px;min-width:62px}
+/* 0: 갤러리 */
+.pz-ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pz-ghead h2{margin:0;font-size:24px;letter-spacing:-.03em}.pz-ghead p{margin:4px 0 0;font-size:13px}
+.pz-ghead input{width:min(320px,100%)}
+.pz-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pz-chips button{border-radius:999px;padding:6px 12px;font-size:13px}
+.pz-chips button span{color:var(--text-2);font-weight:500;margin-left:2px}
+.pz-chips button[aria-pressed="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
+.pz-chips button[aria-pressed="true"] span{color:inherit;opacity:.7}
+.pz-net{padding:12px 16px}.pz-net summary{cursor:pointer}.pz-net[open] summary{margin-bottom:10px}
+.pz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pz-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);min-height:190px;font-weight:400}
+.pz-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));box-shadow:0 14px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent)}
+.pz-card.dim{opacity:.55}.pz-card.dim:hover{opacity:1}
+.pz-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.pz-rank{text-align:right;line-height:1}.pz-rank b{font-size:22px;letter-spacing:-.03em}.pz-rank small{font-size:11px;color:var(--text-2)}
+.pz-name{font-weight:800;font-size:14.5px;letter-spacing:-.02em;line-height:1.3}
+.pz-aff{font-size:12px;color:var(--text-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px;min-height:20px}
+.pz-t{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.pz-t.deep{background:#fff2cc;color:#7a5200}.pz-t.key{background:var(--rose-bg);color:var(--accent)}
+:root[data-theme="dark"] .pz-t.deep{background:#3a2f12;color:#f6d58b}
+.pz-p4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.pz-p4 b{display:block;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pz-p4 i{display:block;height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin:2px 0}.pz-p4 u{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.pz-p4 span{display:block;font-size:10px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-av{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;letter-spacing:-.02em;background:linear-gradient(135deg,#5b4cf5,#8b5cf6)}
+.pz-av.kr{background:linear-gradient(135deg,#0ea5a4,#10b981)}
+.pz-av.big{width:76px;height:76px;border-radius:22px;font-size:26px}
+/* 1: 도시에 */
+.pz-nav{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-6px 0 10px}
+.pz-hero{padding:24px}
+.pz-id{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,280px);gap:18px;align-items:start}
+.pz-id h2{margin:4px 0 2px;font-size:26px;letter-spacing:-.035em;line-height:1.2}
+.pz-badges{margin-top:8px}
+.pz-thesis{font-size:15px;line-height:1.65;margin:12px 0 0;color:var(--text)}
+.pz-score{background:var(--surface-2);border-radius:16px;padding:14px}
+.pz-big{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}.pz-big b{font-size:36px;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pz-big small{color:var(--text-2);font-size:12px}
+.pz-pin{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.pz-pl{display:grid;grid-template-columns:64px 1fr 26px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.pz-pl i{height:7px;border-radius:4px;background:var(--border);overflow:hidden}.pz-pl u{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.pz-pl b{text-align:right;font-variant-numeric:tabular-nums}
+.pz-key{margin-top:16px;background:var(--rose-bg);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}.pz-key>b{color:var(--accent);display:block;margin-bottom:2px}
+.pz-todo{margin-top:14px;font-size:12.5px;color:var(--warn-ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px}
+.pz-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pz-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);min-height:180px;font-weight:400;position:relative}
+.pz-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
+.pz-tile:hover .pz-go{color:var(--accent)}
+.pz-tn{font-size:11px;font-weight:800;color:var(--gray-mark);letter-spacing:.06em}
+.pz-tt{font-weight:800;font-size:14px;letter-spacing:-.02em}
+.pz-kpi{font-size:28px;letter-spacing:-.04em;line-height:1.15;margin-top:8px}
+.pz-tile small{font-size:12px;color:var(--text-2)}
+.pz-tile p{font-size:12.5px;line-height:1.5;margin:8px 0 0;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pz-go{margin-top:auto;padding-top:10px;font-size:12px;font-weight:700;color:var(--text-2)}
+.pz-tile.warn .pz-kpi{color:var(--danger)}
+.pz-tile.todo{background:transparent;border-style:dashed;box-shadow:none}.pz-tile.todo .pz-kpi{color:var(--gray-mark)}
+/* 2: 주제 상세 */
+.pz-deep{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.pz-rail{position:sticky;top:112px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.pz-id.compact{grid-template-columns:auto minmax(0,1fr);gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.pz-id.compact h2{font-size:15px}.pz-id.compact .eyebrow{font-size:9.5px}.pz-id.compact .muted{font-size:11.5px;line-height:1.4}
+.pz-rail nav{display:flex;flex-direction:column;gap:2px}
+.pz-rail nav button{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;text-align:left;border:0;background:none;padding:8px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text-2)}
+.pz-rail nav button span{font-size:10.5px;color:var(--gray-mark);font-weight:800}
+.pz-rail nav button em{font-style:normal;font-size:11px;color:var(--text-2);font-weight:600}
+.pz-rail nav button:hover{background:var(--surface-2);color:var(--text)}
+.pz-rail nav button.on{background:var(--rose-bg);color:var(--accent)}.pz-rail nav button.on span,.pz-rail nav button.on em{color:var(--accent)}
+.pz-rail nav button.todo{opacity:.55}
+.pz-article{padding:26px 28px}
+.pz-h{font-size:24px!important;letter-spacing:-.035em;margin:2px 0 12px!important}
+.pz-lead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 16px;border-radius:14px;background:var(--surface-2);margin-bottom:18px}
+.pz-lead b{font-size:30px;letter-spacing:-.04em}.pz-lead span{color:var(--text-2);font-size:13px}.pz-lead p{flex-basis:100%;margin:2px 0 0;font-size:13.5px;line-height:1.55}
+.pz-pn{display:flex;justify-content:space-between;gap:8px;margin-top:22px;padding-top:14px;border-top:1px solid var(--border)}
+.pz-pn button:disabled{visibility:hidden}
+.pz-jump{margin-left:6px;vertical-align:middle}
+@media (max-width:900px){.pz-id{grid-template-columns:auto minmax(0,1fr)}.pz-score{grid-column:1/-1}.pz-deep{grid-template-columns:minmax(0,1fr)}.pz-rail{position:static;min-width:0}.pz-rail nav{flex-direction:row;overflow-x:auto}.pz-rail nav button{grid-template-columns:auto auto;white-space:nowrap}.pz-rail nav button em{display:none}}
+@media (max-width:640px){.pz-bar{top:44px}.pz-lv span{display:none}.pz-av.big{width:56px;height:56px;font-size:20px;border-radius:16px}.pz-id h2{font-size:20px}.pz-article{padding:18px 16px}.pz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pz-card{min-height:170px;padding:12px}.pz-tiles{grid-template-columns:1fr 1fr;gap:8px}.pz-tile{min-height:150px;padding:12px}.pz-kpi{font-size:22px}}
 </style>
 </head>
 <body>
@@ -2591,6 +2687,7 @@ const PROFILES = {
       ['Animal Biosciences', '2017', '반려동물 노화', '2024년 보충제 논란의 당사자'],
       ['기타', '2006–2022', 'OvaScience · CohBar · Genocea · EdenRoc · Immetas · Fully Aligned 등', '공동 창업·자문']
     ],
+    fundKpi: '연 ~50만$', fundSub: 'NIH 최근 수주(FY2024)', fundSum: 'Life Biosciences 누적 약 2.4억$ · 2025년 NIH 과제 2건 중단',
     fundingNote: '연구실 운용 규모는 공개되지 않았습니다. 공개 NIH 수주액으로 보면 최근 연 50만 달러 안팎이고, 나머지는 Glenn 재단 기부와 민간 재단·기업 후원으로 충당하는 구조로 추정됩니다. 2025년 NIH 종료 통보로 정부 연구비 비중은 줄어드는 추세여서, 기업 후원(Gift/SRA)을 받아들일 여지는 커졌습니다.',
     risks: [
       ['평판', '레스베라트롤·STAC 재현성 논쟁(2000년대), 2024년 반려견 보충제 “노화 역전” 발언으로 학회장 사임, WSJ 등 언론 비판. 당사 브랜드에 “과장 광고” 이미지가 전이될 수 있음'],
@@ -2675,83 +2772,145 @@ function profileList() {
 }
 const pmA = (id, t) => `<a href="https://pubmed.ncbi.nlm.nih.gov/${h(id)}/" target="_blank" rel="noopener noreferrer">${h(t || 'PMID ' + id)}</a>`;
 const extA = (u, t) => safeUrl(u) ? `<a href="${h(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${h(t)}</a>` : h(t);
-function renderProfile() {
-  const list = profileList();
-  if (!state.ui.profileId || !list.some(e => e.id === state.ui.profileId)) state.ui.profileId = PROFILES['db-us-sinclair'] ? 'db-us-sinclair' : list[0].id;
-  const i = list.findIndex(e => e.id === state.ui.profileId), e = list[i], P = PROFILES[e.id];
-  const sel = `<div class="card prof-nav">
-    <button class="small" data-prof-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="이전 교수">◀</button>
-    <select id="profileSel" aria-label="교수 선택">${list.map(x => `<option value="${h(x.id)}" ${x.id === e.id ? 'selected' : ''}>${PROFILES[x.id] ? '★ ' : ''}${KEY_BY_DB.has(x.id) ? '◆ ' : ''}${h(x.name)}${KEY_BY_DB.has(x.id) ? ' [' + KEY_BY_DB.get(x.id).map(k => k.p.name).join('·') + ' 연결]' : ''}${scalpLowOn() && scalpFocus(x) ? ' (두피·탈모 후순위)' : ''} · ${h(x.affiliation.split(/[,/]/)[0].trim())}</option>`).join('')}</select>
-    <button class="small" data-prof-step="1" ${i >= list.length - 1 ? 'disabled' : ''} aria-label="다음 교수">▶</button>
-    <span class="muted">${i + 1} / ${list.length} · ★ 심층 조사 ${Object.keys(PROFILES).length}명 · ◆ 국내 핵심 4인 연결 ${KEY_BY_DB.size}명</span>
-  </div>`;
-  $('#profileBody').innerHTML = sel + key4Card(e.id) + (P ? profileDeep(e, P) : profileAuto(e));
-}
-function profHead(e, sub) {
-  return `<div class="card prof-head">
-    <div class="eyebrow">PROFESSOR PROFILE</div>
-    <h2 style="margin:2px 0 4px">${typeDot(e.type)}${h(sub.title || e.name)}</h2>
-    <div class="muted">${h(e.affiliation)} · ${h(e.country)}</div>
-    <div style="margin-top:6px">${kolBadges(e)}${coiBadge(e)}</div>
-    ${KEY_BY_DB.has(e.id) ? `<div class="key4-hl"><b>★ 국내 핵심 연구자 연결</b>${KEY_BY_DB.get(e.id).map(({ p, o }) => `<div>${h(p.name)} (${h(p.aff)}) — 공저 ${o.n}편 · ${h(o.rel)} ${o.pm.map(id => pmA(id, '↗' + id)).join(' ')}</div>`).join('')}</div>` : ''}
-    ${sub.html || ''}
-  </div>`;
-}
-function profileDeep(e, P) {
-  const max = Math.max(...P.perYear.map(x => x[1]));
-  const jmax = Math.max(...P.journals.map(x => x[1]));
-  const sec = (n, t, body) => `<div class="card prof-sec"><h3><span class="pn">${n}</span>${h(t)}</h3>${body}</div>`;
-  return profHead(e, { title: P.title, html: `
-    <p class="prof-one">${h(P.oneLine)}</p>
-    <dl class="kv"><dt>출생</dt><dd>${h(P.born)}</dd><dt>학력</dt><dd>${h(P.edu)}</dd><dt>현직</dt><dd><ul class="plain">${P.positions.map(x => `<li>${h(x)}</li>`).join('')}</ul></dd></dl>
-    <div class="prof-metrics">${P.metrics.map(m => `<div><b>${h(m[1])}</b><span>${h(m[0])}</span><small>${h(m[2])}</small></div>`).join('')}</div>
-    <div class="muted" style="font-size:11px">조사 기준일 ${h(P.asof)} · 수치는 공개 자료 기준이며 출처는 맨 아래에 있습니다.</div>` })
-  + sec(1, '연구 업적', `
-    <div class="grid2">
-      <div><div class="prof-lbl">연도별 PubMed 논문 수</div>
-        <div class="prof-bars" role="img" aria-label="연도별 논문 수, 최대 ${max}편">${P.perYear.map(([y, n]) => `<div title="${y}년 ${n}편"><i style="height:${Math.round(n / max * 100)}%"></i><span>${y % 5 === 0 ? String(y).slice(2) : ''}</span></div>`).join('')}</div>
-      </div>
-      <div><div class="prof-lbl">주요 게재 저널</div>
-        ${P.journals.map(([j, n]) => `<div class="prof-hbar"><span>${h(j)}</span><i style="width:${Math.round(n / jmax * 100)}%"></i><b>${n}</b></div>`).join('')}
-      </div>
-    </div>
-    <div class="prof-eras">${P.eras.map(r => `<div class="prof-era"><div class="prof-era-y">${h(r.y)}</div><div><b>${h(r.t)}</b><p>${h(r.d)}</p><ul class="plain">${r.p.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></div></div>`).join('')}</div>`)
-  + sec(2, '국내 연구자 공저 현황', `
-    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:22%"><col style="width:20%"><col style="width:21%"></colgroup><thead><tr><th>연구자</th><th>현 소속</th><th>관계</th><th>공저 논문</th><th>협력 경로</th></tr></thead><tbody>
-    ${P.kr.map(k => `<tr><td><b>${h(k.n)}</b><div class="prof-str">${'●'.repeat(k.strong)}${'○'.repeat(3 - k.strong)}</div></td><td>${h(k.now)}</td><td>${h(k.rel)}</td><td>${h(k.n2)}<ul class="plain">${k.papers.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></td><td>${h(k.path)}</td></tr>`).join('')}
-    </tbody></table></div><p class="hint">●●● 핵심 경로 · ●○○ 약한 연결. ${h(P.krNote)}</p>`)
-  + sec(3, '강연·미디어 (유튜브·팟캐스트)', `
-    <div class="grid2"><div><div class="prof-lbl">주요 강연·학회 연사</div><ul class="prof-list">${P.talks.map(t => `<li><span class="prof-tag">${h(t[0])}</span>${extA(t[2], t[1])}</li>`).join('')}</ul></div>
-    <div><div class="prof-lbl">출연 영상·팟캐스트</div><ul class="prof-list">${P.media.map(m => `<li><span class="prof-tag ${m[0] === '유튜브' ? 'yt' : ''}">${h(m[0])}</span>${extA(m[2], m[1])}${safeUrl(m[2]) ? ' <span aria-hidden="true">↗</span>' : ''}</li>`).join('')}</ul></div></div>`)
-  + sec(4, '학회·편집·직책 및 수상', `<dl class="kv">${P.roles.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>`)
-  + sec(5, '연구비·운용 자금', `
-    <div class="prof-lbl">정부 연구비 (NIH)</div>
-    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:20%"><col style="width:10%"><col style="width:35%"><col></colgroup><thead><tr><th>과제</th><th>기관</th><th>주제</th><th>기간·규모</th></tr></thead><tbody>${P.grants.map(g => `<tr${/종료/.test(g[0]) ? ' class="warn"' : ''}><td><b>${h(g[0])}</b></td><td>${h(g[1])}</td><td>${h(g[2])}</td><td>${h(g[3])}</td></tr>`).join('')}</tbody></table></div>
-    <div class="prof-lbl" style="margin-top:12px">창업 기업·투자 유치 (단위: 달러)</div>
-    <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:16%"><col style="width:9%"><col style="width:20%"><col></colgroup><thead><tr><th>기업</th><th>설립</th><th>분야</th><th>투자·현황</th></tr></thead><tbody>${P.companies.map(c => `<tr><td><b>${h(c[0])}</b></td><td>${h(c[1])}</td><td>${h(c[2])}</td><td>${h(c[3])}</td></tr>`).join('')}</tbody></table></div>
-    <p class="prof-note">${h(P.fundingNote)}</p>`)
-  + sec(6, '리스크·확인 사항', `<dl class="kv">${P.risks.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>`)
-  + sec(7, '당사 협력 시사점', `<ol class="prof-fit">${P.fit.map(x => `<li>${h(x)}</li>`).join('')}</ol>`)
-  + sec(8, '출처', `<ul class="prof-src">${P.src.map(s => `<li>${extA(s[1], s[0])}</li>`).join('')}</ul>`);
-}
-function profileAuto(e) {
-  const k = kolOf(e), g = coiGrade(e), tn = TEAM_NOTES[e.id];
+/* ---------- 교수 프로필: 3단 줌 (0 전체 갤러리 → 1 교수 도시에 → 2 주제 상세) ---------- */
+const PZ_LV = ['전체 교수', '교수 한 명', '주제 상세'];
+function pz() { const u = state.ui; if (u.profLv == null) u.profLv = 1; if (!u.pg) u.pg = { q: '', f: 'all' }; return u; }
+function candOfDb(id) { const c = state.candidates.find(x => x.dbId === id); return c && R && R.byId.get(c.id) ? R.byId.get(c.id) : null; }
+function initials(n) { const l = String(n).replace(/\(.*?\)/g, '').match(/[A-Z][a-zA-Z'-]*/g); const m = /\(([^)]*)\)/.exec(n); const w = l && l.length ? l : (m ? m[1].match(/[A-Z][a-zA-Z'-]*/g) : null); return w && w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() : String(n).slice(0, 2); }
+function avatar(e, big) { return `<div class="pz-av ${e.type === '국내교수' ? 'kr' : ''} ${big ? 'big' : ''}" aria-hidden="true">${h(initials(e.name))}</div>`; }
+function p4Mini(r) { if (!r) return ''; const ps = pillarScores(r); return `<div class="pz-p4">${PILLARS.map((p, i) => `<div title="${h(p.name)}"><b>${ps[i] == null ? '–' : Math.round(ps[i])}</b><i><u style="width:${ps[i] ?? 0}%"></u></i><span>${h(p.short.replace('·실현성', '').replace('·PR', ''))}</span></div>`).join('')}</div>`; }
+// 주제(섹션) 구성: k, n 제목, kpi 큰 숫자, sum 요약, full 상세, todo = 미조사
+function profSections(e) {
+  const P = PROFILES[e.id];
+  if (P) {
+    const max = Math.max(...P.perYear.map(x => x[1])), jmax = Math.max(...P.journals.map(x => x[1]));
+    const yt = P.media.filter(m => m[0] === '유튜브').length;
+    return [
+      { k: 'res', n: '연구 업적', kpi: P.metrics[0][1] + '편', sub: 'PubMed 논문', sum: P.eras.map(r => r.t).join(' → '), full: `
+        <div class="prof-metrics">${P.metrics.map(m => `<div><b>${h(m[1])}</b><span>${h(m[0])}</span><small>${h(m[2])}</small></div>`).join('')}</div>
+        <div class="grid2" style="margin-top:14px"><div><div class="prof-lbl">연도별 PubMed 논문 수</div>
+          <div class="prof-bars" role="img" aria-label="연도별 논문 수, 최대 ${max}편">${P.perYear.map(([y, n]) => `<div title="${y}년 ${n}편"><i style="height:${Math.round(n / max * 100)}%"></i><span>${y % 5 === 0 ? String(y).slice(2) : ''}</span></div>`).join('')}</div></div>
+          <div><div class="prof-lbl">주요 게재 저널</div>${P.journals.map(([j, n]) => `<div class="prof-hbar"><span>${h(j)}</span><i style="width:${Math.round(n / jmax * 100)}%"></i><b>${n}</b></div>`).join('')}</div></div>
+        <div class="prof-eras">${P.eras.map(r => `<div class="prof-era"><div class="prof-era-y">${h(r.y)}</div><div><b>${h(r.t)}</b><p>${h(r.d)}</p><ul class="plain">${r.p.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></div></div>`).join('')}</div>` },
+      { k: 'kr', n: '국내 공저', kpi: P.kr.length + '명', sub: '한국 소속 공저자', sum: P.kr.filter(k => k.strong >= 3).map(k => k.n.split(' (')[0]).join('·') + ' — 핵심 경로', full: `
+        <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:22%"><col style="width:20%"><col style="width:21%"></colgroup><thead><tr><th>연구자</th><th>현 소속</th><th>관계</th><th>공저 논문</th><th>협력 경로</th></tr></thead><tbody>
+        ${P.kr.map(k => `<tr><td><b>${h(k.n)}</b><div class="prof-str">${'●'.repeat(k.strong)}${'○'.repeat(3 - k.strong)}</div></td><td>${h(k.now)}</td><td>${h(k.rel)}</td><td>${h(k.n2)}<ul class="plain">${k.papers.map(([id, t]) => `<li>${pmA(id, t)}</li>`).join('')}</ul></td><td>${h(k.path)}</td></tr>`).join('')}
+        </tbody></table></div><p class="hint">●●● 핵심 경로 · ●○○ 약한 연결. ${h(P.krNote)}</p>` },
+      { k: 'media', n: '강연·미디어', kpi: P.media.length + P.talks.length + '건', sub: `유튜브 ${yt} · 강연 ${P.talks.length}`, sum: P.media.slice(0, 2).map(m => m[1].split(' (')[0].split(' —')[0]).join(' · '), full: `
+        <div class="grid2"><div><div class="prof-lbl">주요 강연·학회 연사</div><ul class="prof-list">${P.talks.map(t => `<li><span class="prof-tag">${h(t[0])}</span>${extA(t[2], t[1])}</li>`).join('')}</ul></div>
+        <div><div class="prof-lbl">출연 영상·팟캐스트</div><ul class="prof-list">${P.media.map(m => `<li><span class="prof-tag ${m[0] === '유튜브' ? 'yt' : ''}">${h(m[0])}</span>${extA(m[2], m[1])}${safeUrl(m[2]) ? ' <span aria-hidden="true">↗</span>' : ''}</li>`).join('')}</ul></div></div>` },
+      { k: 'roles', n: '학회·직책·수상', kpi: P.roles.length + '개', sub: '직책·수상 항목', sum: P.roles[0][1], full: `<dl class="kv">${P.roles.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>` },
+      { k: 'fund', n: '연구비·운용 자금', kpi: P.fundKpi || '–', sub: P.fundSub || '', sum: P.fundSum || '', full: `
+        <div class="prof-lbl">정부 연구비 (NIH)</div>
+        <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:20%"><col style="width:10%"><col style="width:35%"><col></colgroup><thead><tr><th>과제</th><th>기관</th><th>주제</th><th>기간·규모</th></tr></thead><tbody>${P.grants.map(g => `<tr${/종료/.test(g[0]) ? ' class="warn"' : ''}><td><b>${h(g[0])}</b></td><td>${h(g[1])}</td><td>${h(g[2])}</td><td>${h(g[3])}</td></tr>`).join('')}</tbody></table></div>
+        <div class="prof-lbl" style="margin-top:14px">창업 기업·투자 유치 (단위: 달러)</div>
+        <div class="table-wrap"><table class="prof-tbl"><colgroup><col style="width:16%"><col style="width:9%"><col style="width:20%"><col></colgroup><thead><tr><th>기업</th><th>설립</th><th>분야</th><th>투자·현황</th></tr></thead><tbody>${P.companies.map(c => `<tr><td><b>${h(c[0])}</b></td><td>${h(c[1])}</td><td>${h(c[2])}</td><td>${h(c[3])}</td></tr>`).join('')}</tbody></table></div>
+        <p class="prof-note">${h(P.fundingNote)}</p>` },
+      { k: 'risk', n: '리스크', kpi: P.risks.length + '건', sub: '확인 필요 항목', sum: P.risks.map(r => r[0]).join(' · '), warn: true, full: `<dl class="kv">${P.risks.map(r => `<dt>${h(r[0])}</dt><dd>${h(r[1])}</dd>`).join('')}</dl>` },
+      { k: 'fit', n: '당사 협력 시사점', kpi: P.fit.length + '개', sub: '실행 제안', sum: P.fit[0], full: `<ol class="prof-fit">${P.fit.map(x => `<li>${h(x)}</li>`).join('')}</ol>` },
+      { k: 'src', n: '출처', kpi: P.src.length + '건', sub: '공개 자료', sum: '조사 기준일 ' + P.asof, full: `<ul class="prof-src">${P.src.map(s => `<li>${extA(s[1], s[0])}</li>`).join('')}</ul>` }
+    ];
+  }
+  const k = kolOf(e), g = coiGrade(e), tn = TEAM_NOTES[e.id], kr = krOf(e);
   const li = (items, kinds) => items.map(i => `<li><span class="prof-tag">${h(kinds[i.k] || i.k)}</span>${h(i.t)}</li>`).join('');
-  return profHead(e, { html: e.note ? `<p class="prof-one">${h(e.note)}</p>` : '' })
-  + `<div class="card"><span class="badge hold">심층 조사 전</span> <span class="muted">DB에 있는 정보로 자동 구성한 화면입니다. 강연·유튜브·연구비 등은 아직 조사하지 않았습니다.</span></div>
-  <div class="grid2"><div>
-    <div class="card prof-sec"><h3><span class="pn">1</span>연구 업적</h3><dl class="kv">
+  const nInf = k ? k.acad.length + k.media.length + k.roles.length : 0;
+  const S = [
+    { k: 'res', n: '연구 업적', kpi: (e.mol || []).length ? (e.mol.length + '개') : (e.keywords || []).length + '개', sub: (e.mol || []).length ? '핵심 분자' : '키워드', sum: (e.keywords || []).slice(0, 3).join(' · '), full: `<dl class="kv">
       <dt>학위</dt><dd>${h((degOf(e) || {}).t || '–')}</dd>
       <dt>키워드</dt><dd>${(e.keywords || []).map(x => `<span class="chip">${h(x)}</span>`).join('') || '–'}</dd>
       ${e.mol ? `<dt>핵심 분자</dt><dd>${molChips(e)}</dd>` : ''}
-      <dt>대표 성과</dt><dd>${(e.links || []).map(u => `<div>${extA(u, u.replace(/^https?:\/\//, '').slice(0, 60))}</div>`).join('') || '–'}</dd>
-    </dl></div>
-    <div class="card prof-sec"><h3><span class="pn">2</span>국내 연구자 공저 현황</h3>${krBlock(e) || '<span class="muted">한국 소속 공저 논문이 확인되지 않았습니다.</span>'}</div>
-  </div><div>
-    <div class="card prof-sec"><h3><span class="pn">3</span>학회·미디어·기업 역할</h3>${k && (k.acad.length || k.media.length || k.roles.length) ? `<ul class="prof-list">${li(k.acad, ACAD_KIND)}${li(k.media, MEDIA_KIND)}${li(k.roles, ROLE_KIND)}</ul>` : '<span class="muted">공개 근거 미확인</span>'}</div>
-    <div class="card prof-sec"><h3><span class="pn">4</span>이해상충·리스크</h3><dl class="kv"><dt>COI 등급</dt><dd>${g ? h(g.g + (g.co ? ' · ' + g.co : '') + (g.why ? ' — ' + g.why : '')) : '–'}</dd>${e.check ? `<dt>확인 필요</dt><dd>${h(e.check)}</dd>` : ''}</dl></div>
-    ${tn ? `<div class="card prof-sec"><h3><span class="pn">5</span>팀 메모</h3><dl class="kv"><dt>분야</dt><dd>${h(tn.field)}</dd><dt>이유</dt><dd>${h(tn.why)}</dd><dt>방법</dt><dd>${h(tn.how)}</dd><dt>계약</dt><dd>${h(tn.contract)}</dd></dl></div>` : ''}
-  </div></div>`;
+      <dt>대표 성과</dt><dd>${(e.links || []).map(u => `<div>${extA(u, u.replace(/^https?:\/\//, '').slice(0, 70))}</div>`).join('') || '–'}</dd></dl>` },
+    { k: 'kr', n: '국내 공저', kpi: kr ? kr.total + '편' : '0편', sub: '한국 소속 공저 논문', sum: kr ? kr.co.slice(0, 2).map(c => c[0]).join(' · ') : '확인되지 않음', full: krBlock(e) || '<span class="muted">한국 소속 공저 논문이 확인되지 않았습니다.</span>' },
+    { k: 'media', n: '학회·미디어·기업', kpi: nInf + '건', sub: '공개 근거', sum: k && nInf ? [...k.acad, ...k.media, ...k.roles].slice(0, 2).map(i => i.t).join(' · ') : '공개 근거 미확인', full: k && nInf ? `<ul class="prof-list">${li(k.acad, ACAD_KIND)}${li(k.media, MEDIA_KIND)}${li(k.roles, ROLE_KIND)}</ul>` : '<span class="muted">공개 근거 미확인</span>' },
+    { k: 'risk', n: '이해상충·리스크', kpi: g ? 'COI ' + g.g : '–', sub: g && g.co ? g.co : '경쟁사 종속', sum: e.check || (g ? g.why : ''), warn: !!(e.check || (g && g.g === '상')), full: `<dl class="kv"><dt>COI 등급</dt><dd>${g ? h(g.g + (g.co ? ' · ' + g.co : '') + (g.why ? ' — ' + g.why : '')) : '–'}</dd>${e.check ? `<dt>확인 필요</dt><dd>${h(e.check)}</dd>` : ''}</dl>` }
+  ];
+  if (tn) S.push({ k: 'fit', n: '팀 메모·접근 전략', kpi: tn.contract ? '계약안' : '메모', sub: tn.contract || '', sum: tn.how, full: `<dl class="kv"><dt>분야</dt><dd>${h(tn.field)}</dd><dt>이유</dt><dd>${h(tn.why)}</dd><dt>방법</dt><dd>${h(tn.how)}</dd><dt>계약</dt><dd>${h(tn.contract)}</dd>${tn.check ? `<dt>확인</dt><dd>${h(tn.check)}</dd>` : ''}</dl>` });
+  ['강연·유튜브', '연구비·운용 자금'].forEach(n => S.push({ k: 'todo-' + n, n, kpi: '–', sub: '심층 조사 전', sum: '아직 조사하지 않았습니다', todo: true, full: '<div class="empty-state muted">이 교수는 아직 심층 조사를 하지 않았습니다. 요청하시면 싱클레어 교수와 같은 수준으로 조사해 채웁니다.</div>' }));
+  return S;
+}
+function pzCrumb(e, s) {
+  const u = pz(), lv = u.profLv;
+  return `<div class="pz-bar">
+    <nav class="pz-crumb" aria-label="위치">
+      <button class="pz-c ${lv === 0 ? 'on' : ''}" data-pz-lv="0">전체 교수</button>
+      ${e ? `<span aria-hidden="true">›</span><button class="pz-c ${lv === 1 ? 'on' : ''}" data-pz-lv="1">${h(e.name.replace(/\s*\(.*\)/, ''))}</button>` : ''}
+      ${s ? `<span aria-hidden="true">›</span><span class="pz-c on">${h(s.n)}</span>` : ''}
+    </nav>
+    <div class="pz-zoom" role="group" aria-label="줌">
+      <button data-pz-zoom="-1" ${lv === 0 ? 'disabled' : ''} title="줌아웃 (Esc)" aria-label="줌아웃">−</button>
+      <div class="pz-lv">${PZ_LV.map((n, i) => `<i class="${i <= lv ? 'on' : ''}" title="${n}"></i>`).join('')}<span>${PZ_LV[lv]}</span></div>
+      <button data-pz-zoom="1" ${lv === 2 || (lv === 0 && !u.profileId) ? 'disabled' : ''} title="줌인" aria-label="줌인">+</button>
+    </div>
+  </div>`;
+}
+function renderProfile(dir) {
+  const u = pz(), list = profileList();
+  if (!u.profileId || !list.some(e => e.id === u.profileId)) u.profileId = PROFILES['db-us-sinclair'] ? 'db-us-sinclair' : list[0].id;
+  const e = DB_BY_ID.get(u.profileId);
+  let html;
+  if (u.profLv === 0) html = pzGallery(list);
+  else {
+    const S = profSections(e); if (!S.some(s => s.k === u.profSec)) u.profSec = S[0].k;
+    html = u.profLv === 1 ? pzDossier(e, S, list) : pzDeep(e, S);
+  }
+  $('#profileBody').innerHTML = `<div class="pz-stage ${dir > 0 ? 'zin' : dir < 0 ? 'zout' : ''}">${html}</div>`;
+}
+function pzGallery(list) {
+  const u = pz(), f = u.pg.f, q = u.pg.q.trim().toLowerCase();
+  const F = { all: ['전체', () => true], deep: ['★ 심층 조사', e => !!PROFILES[e.id]], key: ['◆ 핵심 4인 연결', e => KEY_BY_DB.has(e.id)], ov: ['해외', e => e.type === '해외교수'], kr: ['국내', e => e.type === '국내교수'] };
+  const shown = list.filter(e => F[f][1](e) && (!q || [e.name, e.affiliation, ...(e.keywords || [])].join(' ').toLowerCase().includes(q)))
+    .map(e => ({ e, r: candOfDb(e.id) })).sort((a, b) => (PROFILES[b.e.id] ? 1 : 0) - (PROFILES[a.e.id] ? 1 : 0) || (a.r && a.r.rank || 1e9) - (b.r && b.r.rank || 1e9));
+  return pzCrumb(null, null) + `
+  <div class="pz-ghead"><div><h2>교수 전체 보기</h2><p class="muted">카드를 누르면 한 교수에게 줌인합니다. 순서 = 심층 조사 → 현재 순위.</p></div>
+    <input id="pgQ" type="search" placeholder="이름·소속·키워드 검색" value="${h(u.pg.q)}" aria-label="교수 검색"></div>
+  <div class="pz-chips" role="group" aria-label="필터">${Object.entries(F).map(([k, [n, fn]]) => `<button data-pg-f="${k}" aria-pressed="${k === f}">${n} <span>${list.filter(fn).length}</span></button>`).join('')}</div>
+  <details class="card pz-net"><summary><b>국내 핵심 4인 네트워크</b> <span class="muted">전옥희·양재현·류동렬·이주희와 공저한 해외 교수</span></summary>${key4Card(null).replace(/^<div class="card key4-card">/, '<div>')}</details>
+  <div class="pz-grid">${shown.map(({ e, r }) => `<button class="pz-card ${scalpLowOn() && scalpFocus(e) ? 'dim' : ''}" data-prof-go="${h(e.id)}">
+    <div class="pz-card-top">${avatar(e)}<div class="pz-rank">${r && r.rank ? `<b>${r.rank}</b><small>위</small>` : '<small>순위 –</small>'}</div></div>
+    <div class="pz-name">${h(e.name)}</div><div class="pz-aff">${h(e.affiliation)}</div>
+    <div class="pz-tags">${PROFILES[e.id] ? '<span class="pz-t deep">★ 심층</span>' : ''}${KEY_BY_DB.has(e.id) ? `<span class="pz-t key">◆ ${h(KEY_BY_DB.get(e.id).map(x => x.p.name).join('·'))}</span>` : ''}${scalpLowOn() && scalpFocus(e) ? '<span class="pz-t">두피·탈모</span>' : ''}</div>
+    ${p4Mini(r)}</button>`).join('') || '<div class="muted">조건에 맞는 교수가 없습니다.</div>'}</div>`;
+}
+function pzIdentity(e, r, compact) {
+  const P = PROFILES[e.id], ps = r ? pillarScores(r) : null;
+  return `<div class="pz-id ${compact ? 'compact' : ''}">
+    ${avatar(e, !compact)}
+    <div class="pz-id-main"><div class="eyebrow">${h(e.type)} · ${h(e.country)}${P ? ' · 심층 조사 ' + h(P.asof) : ''}</div>
+      <h2>${h(P ? P.title : e.name)}</h2><div class="muted">${h(e.affiliation)}</div>
+      ${compact ? '' : `<div class="pz-badges">${kolBadges(e)}${coiBadge(e)}</div><p class="pz-thesis">${h(P ? P.oneLine : e.note || '')}</p>`}</div>
+    ${!compact && r ? `<div class="pz-score">${(() => { const pin = state.pins[r.c.id]; return pin && pin.track ? `<div class="pz-pin">팀 우선순위 · ${h(pin.track)} ${pin.rank ? h(pin.rank) + '순위' : ''}</div>` : ''; })()}<div class="pz-big"><b>${r.rank ?? '–'}</b><small>위 (점수 순) · 총점 ${fmt(r.total)}</small></div>
+      ${PILLARS.map((p, i) => `<div class="pz-pl"><span>${h(p.short)}</span><i><u style="width:${ps[i] ?? 0}%"></u></i><b>${ps[i] == null ? '–' : Math.round(ps[i])}</b></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+function pzDossier(e, S, list) {
+  const r = candOfDb(e.id), i = list.findIndex(x => x.id === e.id);
+  const kl = KEY_BY_DB.get(e.id);
+  return pzCrumb(e, null) + `
+  <div class="pz-nav"><button data-prof-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="이전 교수">← 이전</button><span class="muted">${i + 1} / ${list.length}</span><button data-prof-step="1" ${i >= list.length - 1 ? 'disabled' : ''} aria-label="다음 교수">다음 →</button></div>
+  <div class="card pz-hero">${pzIdentity(e, r)}
+    ${kl ? `<div class="pz-key"><b>◆ 국내 핵심 연구자 연결</b>${kl.map(({ p, o }) => `<div><b>${h(p.name)}</b> <span class="muted">${h(p.aff)}</span> — 공저 ${o.n}편 · ${h(o.rel)}</div>`).join('')}</div>` : ''}
+    ${PROFILES[e.id] ? '' : '<div class="pz-todo">심층 조사 전 — DB 정보로 구성한 화면입니다. 강연·유튜브·연구비는 아직 비어 있습니다.</div>'}
+  </div>
+  <div class="pz-tiles">${S.map((s, j) => `<button class="pz-tile ${s.todo ? 'todo' : ''} ${s.warn ? 'warn' : ''}" data-pz-sec="${h(s.k)}">
+    <span class="pz-tn">${String(j + 1).padStart(2, '0')}</span><span class="pz-tt">${h(s.n)}</span>
+    <b class="pz-kpi">${h(s.kpi)}</b><small>${h(s.sub)}</small><p>${h(s.sum)}</p><span class="pz-go">자세히 보기 →</span></button>`).join('')}</div>
+  <p class="hint">타일을 누르면 한 단계 더 들어갑니다 · 키보드: ← → 다른 교수, Esc 줌아웃</p>`;
+}
+function pzDeep(e, S) {
+  const u = pz(), j = S.findIndex(s => s.k === u.profSec), s = S[j], r = candOfDb(e.id);
+  return pzCrumb(e, s) + `<div class="pz-deep">
+    <aside class="pz-rail">${pzIdentity(e, r, true)}<nav aria-label="주제">${S.map((x, k) => `<button class="${k === j ? 'on' : ''} ${x.todo ? 'todo' : ''}" data-pz-sec="${h(x.k)}"><span>${String(k + 1).padStart(2, '0')}</span>${h(x.n)}<em>${h(x.kpi)}</em></button>`).join('')}</nav></aside>
+    <article class="card pz-article"><div class="eyebrow">${String(j + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}</div><h2 class="pz-h">${h(s.n)}</h2>
+      <div class="pz-lead"><b>${h(s.kpi)}</b><span>${h(s.sub)}</span>${s.sum ? `<p>${h(s.sum)}</p>` : ''}</div>
+      ${s.full}
+      <div class="pz-pn"><button data-pz-sec="${h((S[j - 1] || {}).k || '')}" ${j <= 0 ? 'disabled' : ''}>← ${h((S[j - 1] || {}).n || '')}</button><button data-pz-sec="${h((S[j + 1] || {}).k || '')}" ${j >= S.length - 1 ? 'disabled' : ''}>${h((S[j + 1] || {}).n || '')} →</button></div>
+    </article></div>`;
+}
+function pzGo(lv, extra = {}) { const u = pz(), d = lv - u.profLv; Object.assign(u, extra); u.profLv = Math.max(0, Math.min(2, lv)); save(); renderProfile(d); window.scrollTo({ top: 0 }); }
+function pzStep(d) {
+  const u = pz();
+  if (u.profLv === 2) { const S = profSections(DB_BY_ID.get(u.profileId)), j = S.findIndex(s => s.k === u.profSec), n = S[j + d]; if (n) { u.profSec = n.k; save(); renderProfile(0); } return; }
+  const l = profileList(), i = l.findIndex(x => x.id === u.profileId), n = l[i + d]; if (n) { u.profileId = n.id; save(); renderProfile(0); window.scrollTo({ top: 0 }); }
 }
 function switchTab(t) {
   activeTab = t;
@@ -3252,7 +3411,7 @@ function renderDetail() {
   <div class="grid2">
     <div>
       <div class="card">
-        <h2>${typeDot(c.type)}${h(c.name)} ${r.gated ? '<span class="badge gate">필수 조건 탈락</span>' : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.scalpLow ? '<span class="badge scalp-low">두피·탈모 후순위</span>' : ''}</h2>
+        <h2>${typeDot(c.type)}${h(c.name)} ${c.dbId && /교수/.test((DB_BY_ID.get(c.dbId) || {}).type || '') ? `<button class="small pz-jump" data-prof-go="${h(c.dbId)}">🔍 프로필로 줌인</button>` : ''}${r.gated ? '<span class="badge gate">필수 조건 탈락</span>' : ''}${r.hold ? '<span class="badge hold">판단 보류</span>' : ''}${r.missing ? `<span class="badge miss">미채점 ${r.missing}개</span>` : ''}${r.scalpLow ? '<span class="badge scalp-low">두피·탈모 후순위</span>' : ''}</h2>
         <div class="stat">
           <div><small>순위</small><b>${r.rank ?? '–'}</b></div>
           <div><small>총점</small><b>${fmt(r.total)}</b></div>
@@ -3561,9 +3720,24 @@ function bind() {
   });
 
   // 탭5
-  document.addEventListener('change', e => { if (e.target.id === 'profileSel') { state.ui.profileId = e.target.value; save(); renderProfile(); } });
-  document.addEventListener('click', e => { const g = e.target.closest('[data-prof-go]'); if (g) { state.ui.profileId = g.dataset.profGo; save(); switchTab('profile'); } });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-prof-step]'); if (!b) return; const l = profileList(), i = l.findIndex(x => x.id === state.ui.profileId); const n = l[i + Number(b.dataset.profStep)]; if (n) { state.ui.profileId = n.id; save(); renderProfile(); window.scrollTo({ top: 0 }); } });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-prof-go],[data-prof-step],[data-pz-lv],[data-pz-zoom],[data-pz-sec],[data-pg-f]'); if (!t) return;
+    const d = t.dataset, u = pz();
+    if (d.profGo) { u.profileId = d.profGo; if (activeTab !== 'profile') { u.profLv = 1; save(); switchTab('profile'); } else pzGo(1); }
+    else if (d.profStep) pzStep(Number(d.profStep));
+    else if (d.pzLv) pzGo(Number(d.pzLv));
+    else if (d.pzZoom) pzGo(u.profLv + Number(d.pzZoom));
+    else if (d.pzSec) pzGo(2, { profSec: d.pzSec });
+    else if (d.pgF) { u.pg.f = d.pgF; save(); renderProfile(0); }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'pgQ') { pz().pg.q = e.target.value; const pos = e.target.selectionStart; renderProfile(0); const q = $('#pgQ'); q.focus(); q.setSelectionRange(pos, pos); } });
+  document.addEventListener('keydown', e => {
+    if (activeTab !== 'profile' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName) || document.querySelector('dialog[open]')) return;
+    const u = pz();
+    if (e.key === 'Escape' || e.key === '-') { if (u.profLv > 0) { e.preventDefault(); pzGo(u.profLv - 1); } }
+    else if ((e.key === '+' || e.key === '=') && u.profLv < 2) { e.preventDefault(); pzGo(u.profLv + 1); }
+    else if (u.profLv > 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); pzStep(e.key === 'ArrowLeft' ? -1 : 1); }
+  });
   $('#detailSel').addEventListener('change', e => { state.ui.selectedId = e.target.value; state.ui.phaseView = null; save(); renderDetail(); });
   $('#detailBody').addEventListener('submit', e => {
     if (e.target.id !== 'contactForm') return;
