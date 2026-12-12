@@ -1,0 +1,23 @@
+{
+  "오토파지": {
+    "en": "Autophagy",
+    "desc": "일반 오토파지 유도·조절 (LC3-II, Beclin-1, ATG, mTOR/AMPK/TFEB 축)",
+    "query": "(autophagy OR autophagic OR autophagosome* OR \"autophagic flux\" OR \"LC3-II\" OR LC3B OR \"Beclin-1\" OR Beclin1 OR ATG5 OR ATG7 OR TFEB OR \"lysosomal biogenesis\")",
+    "mech": ["LC3", "LC3-II", "Beclin-1", "ATG5", "ATG7", "ATG12", "ULK1", "mTOR", "mTORC1", "AMPK", "TFEB", "SIRT1", "lysosome", "lysosomal", "autophagic flux", "bafilomycin", "chloroquine", "3-MA", "p62"],
+    "cosing": []
+  },
+  "선택적 오토파지": {
+    "en": "Selective autophagy",
+    "desc": "표적 소기관·단백질을 골라 분해 (mitophagy, lipophagy, ER-phagy, p62/NBR1/OPTN 수용체)",
+    "query": "(\"selective autophagy\" OR mitophagy OR pexophagy OR lipophagy OR \"ER-phagy\" OR reticulophagy OR ribophagy OR aggrephagy OR ferritinophagy OR xenophagy OR nucleophagy OR SQSTM1 OR p62 OR NBR1 OR optineurin OR NDP52 OR PINK1 OR Parkin OR BNIP3 OR FUNDC1 OR \"LC3-interacting region\")",
+    "mech": ["mitophagy", "PINK1", "Parkin", "BNIP3", "NIX", "FUNDC1", "p62", "SQSTM1", "NBR1", "optineurin", "NDP52", "TAX1BP1", "FAM134B", "lipophagy", "pexophagy", "ER-phagy", "ferritinophagy", "NCOA4", "Keap1", "Nrf2", "ubiquitin"],
+    "cosing": []
+  },
+  "멜라노파지": {
+    "en": "Melanophagy",
+    "desc": "멜라노좀을 오토파지로 분해해 색소를 줄이는 경로 (직접 근거 + 오토파지×멜라닌 동시 언급)",
+    "query": "(melanophagy OR \"melanosome degradation\" OR \"melanosome autophagy\" OR \"melanosomal degradation\" OR ((autophagy OR autophagic OR autophagosome* OR LC3 OR \"LC3-II\" OR \"Beclin-1\" OR ATG7 OR lysosom*) AND (melanin OR melanosome* OR melanogenesis OR hyperpigmentation OR tyrosinase OR depigment* OR whitening OR pigmentation)))",
+    "mech": ["melanophagy", "melanosome", "melanosome degradation", "LC3", "ATG7", "Beclin-1", "lysosome", "lysosomal", "tyrosinase", "MITF", "PMEL", "gp100", "TYRP1", "WIPI1", "ERK", "mTOR", "AMPK", "melanin content"],
+    "cosing": ["BLEACHING", "SKIN LIGHTENING"]
+  }
+}

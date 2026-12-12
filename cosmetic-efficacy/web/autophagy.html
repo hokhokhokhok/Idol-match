@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오토파지 소재 탐색</title>
+<meta name="description" content="Autophagy · Selective autophagy · Melanophagy 축으로 화장품 성분의 PubMed 근거를 비교해 멜라노좀 분해 기반 미백 소재 후보를 고르는 화면">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f6fa; --surface:#ffffff; --surface-2:#f2f3f8; --border:#e4e7ef;
+  --text:#0e1220; --text-2:#5d6578; --accent:#5b4cf5; --accent-2:#8b5cf6;
+  --ink:#0e1220; --ink-text:#ffffff; --rose-bg:#efecff; --warn-bg:#fff4db; --warn-ink:#7a5200;
+  --danger:#e5484d; --ok:#12a150; --gray-mark:#b4bac8;
+  --a1:#5b4cf5; --a2:#0e9f9a; --a3:#e0457b; --a4:#e69500;
+  --radius:16px; --shadow:0 1px 2px rgb(16 24 64 / .04), 0 8px 24px -14px rgb(16 24 64 / .18);
+  --ring:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0a0c16; --surface:#121526; --surface-2:#1a1e33; --border:#262b45;
+    --text:#eef0f8; --text-2:#9aa2b8; --accent:#8b80ff; --accent-2:#b18cff;
+    --ink:#eef0f8; --ink-text:#0a0c16; --rose-bg:#221f47; --warn-bg:#33280f; --warn-ink:#f6d58b;
+    --danger:#ff6b70; --ok:#3ddc84; --gray-mark:#4b5270;
+    --a1:#8b80ff; --a2:#2cc7bf; --a3:#f472a6; --a4:#fbbf24;
+    --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -16px rgb(0 0 0 / .6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0a0c16; --surface:#121526; --surface-2:#1a1e33; --border:#262b45;
+  --text:#eef0f8; --text-2:#9aa2b8; --accent:#8b80ff; --accent-2:#b18cff;
+  --ink:#eef0f8; --ink-text:#0a0c16; --rose-bg:#221f47; --warn-bg:#33280f; --warn-ink:#f6d58b;
+  --danger:#ff6b70; --ok:#3ddc84; --gray-mark:#4b5270;
+  --a1:#8b80ff; --a2:#2cc7bf; --a3:#f472a6; --a4:#fbbf24;
+  --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -16px rgb(0 0 0 / .6);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.005em;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 12px;font-weight:600;cursor:pointer;line-height:1.3;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--surface-2);border-color:color-mix(in srgb, var(--accent) 35%, var(--border))}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent)}
+button.primary:hover{filter:brightness(1.06)}
+button.small{padding:3px 9px;font-size:12px}
+button:focus-visible,a:focus-visible{outline:none;box-shadow:var(--ring)}
+input,select,textarea{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 9px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+input[type=checkbox]{accent-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);padding:0}
+label{font-size:12px;color:var(--text-2);font-weight:600}
+.muted{color:var(--text-2)}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+
+/* 헤더 */
+header.top{background:var(--surface);border-bottom:1px solid var(--border);padding:12px max(16px,calc((100% - 1400px)/2 + 16px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .logo{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;letter-spacing:-.02em;background:linear-gradient(135deg,#5b4cf5,#8b5cf6 55%,#ec4899);box-shadow:0 6px 16px -6px rgb(91 76 245 / .6)}
+header.top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.025em}
+header.top .eyebrow{font-size:10px;color:var(--text-2)}
+header.top .sub{color:var(--text-2);font-size:12px;margin-top:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.toolbar button,.toolbar .btn{background:transparent;border-color:transparent;color:var(--text-2)}
+.toolbar button:hover,.toolbar .btn:hover{background:var(--surface-2);color:var(--text)}
+
+/* 탭 */
+nav.tabs{display:flex;gap:2px;overflow-x:auto;background:color-mix(in srgb, var(--surface) 86%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:8px max(12px,calc((100% - 1400px)/2 + 12px));position:sticky;top:0;z-index:20;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;border-radius:10px;background:transparent;padding:8px 14px;white-space:nowrap;color:var(--text-2);font-weight:600}
+nav.tabs button:hover{background:var(--surface-2);color:var(--text)}
+nav.tabs button .n{color:var(--gray-mark);font-size:11px;font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+nav.tabs button[aria-selected="true"]{background:var(--rose-bg);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent)}
+nav.tabs button[aria-selected="true"] .n{color:var(--accent)}
+
+/* 선별 깔때기 */
+.procwrap{border-bottom:1px solid var(--border);background:var(--bg)}
+.procbar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(16px,calc((100% - 1400px)/2 + 16px));scrollbar-width:none}
+.procbar::-webkit-scrollbar{display:none}
+.procbar .pb-l{font-size:11px;font-weight:800;color:var(--text-2);white-space:nowrap;margin-right:2px}
+.procbar .ph{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;background:transparent;border:1px solid transparent;white-space:nowrap;color:var(--text-2)}
+.procbar .ph:hover{background:var(--surface)}
+.procbar .ph .pid{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.procbar .ph b{font-variant-numeric:tabular-nums;color:var(--text)}
+.procbar .ph.cur{background:var(--ink);color:var(--ink-text)}
+.procbar .ph.cur b,.procbar .ph.cur .pid{color:var(--ink-text)}
+.procbar .arr{color:var(--gray-mark);font-size:11px}
+
+main{padding:16px;max-width:1400px;margin:0 auto}
+section.tab{display:none}
+section.tab.active{display:block}
+.banner{background:var(--warn-bg);color:var(--warn-ink);padding:10px 16px;font-size:13px;border-radius:12px;margin-bottom:12px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;min-width:0;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:800;letter-spacing:-.025em}
+.card .lead{margin:0 0 14px;color:var(--text-2);font-size:13px}
+.sec-no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:4px}
+
+/* 히어로 */
+.hero{background:radial-gradient(120% 140% at 100% 0%,rgb(236 72 153 / .32),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgb(91 76 245 / .5),transparent 60%),#0b0f2a;color:#fff;border-radius:22px;padding:28px 28px 24px;margin-bottom:16px;box-shadow:0 20px 50px -24px rgb(43 33 160 / .6)}
+.hero .eyebrow{color:#c4bbff}
+.hero h1{font-size:clamp(24px,3.4vw,40px);line-height:1.2;margin:10px 0 12px;font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:#a99dff}
+.hero h1 em.pink{color:#ff8fbf}
+.hero p{margin:0;max-width:820px;color:#d6d8ea;font-size:14.5px}
+.hero p b{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:22px}
+.kpi{background:rgb(255 255 255 / .07);border:1px solid rgb(255 255 255 / .12);border-radius:16px;padding:14px 16px;text-align:left;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kpi:hover{background:rgb(255 255 255 / .13);border-color:rgb(255 255 255 / .2)}
+.kpi b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.03em}
+.kpi small{color:#c9cce0;font-size:12px}
+.hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero-cta button{background:transparent;color:#fff;border-color:rgb(255 255 255 / .3);border-radius:999px;font-weight:700}
+.hero-cta button:hover{background:rgb(255 255 255 / .12);border-color:rgb(255 255 255 / .45)}
+
+/* 3축 카드 */
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.axcard{border:1px solid var(--border);border-radius:16px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.axcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.axcard .en{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
+.axcard h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.axcard p{margin:0;font-size:13px;color:var(--text-2)}
+.axcard .stat{display:flex;gap:14px;margin-top:6px;font-size:12px;color:var(--text-2)}
+.axcard .stat b{display:block;font-size:20px;color:var(--text);letter-spacing:-.03em}
+details.q summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:600;margin-top:4px}
+details.q code{display:block;font-size:11px;background:var(--surface-2);border-radius:8px;padding:8px;margin-top:6px;white-space:pre-wrap;word-break:break-word;color:var(--text-2)}
+
+/* 카드 갤러리 */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.pcard{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);min-height:200px;font-weight:400;cursor:pointer;position:relative}
+.pcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));box-shadow:0 14px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent);background:var(--surface)}
+.pcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px}
+.av{flex:none;min-width:40px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;letter-spacing:-.02em;background:linear-gradient(135deg,#5b4cf5,#8b5cf6)}
+.av.mela{background:linear-gradient(135deg,#e0457b,#8b5cf6)}
+.av.gap{background:linear-gradient(135deg,#e69500,#e0457b)}
+.av.big{min-width:64px;width:64px;height:64px;border-radius:20px;font-size:22px}
+.rank{text-align:right;line-height:1}
+.rank b{font-size:24px;letter-spacing:-.04em;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.rank small{display:block;font-size:10.5px;color:var(--text-2);margin-top:2px}
+.pname{font-weight:800;font-size:14.5px;letter-spacing:-.02em;line-height:1.3;padding-right:30px}
+.pinci{padding-right:30px}
+.pinci{font-size:12px;color:var(--text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;min-height:20px}
+.t{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.t.direct{background:color-mix(in srgb, var(--a3) 15%, var(--surface));color:var(--a3)}
+.t.gap{background:color-mix(in srgb, var(--a4) 18%, var(--surface));color:color-mix(in srgb, var(--a4) 70%, var(--text))}
+.t.noti{background:var(--rose-bg);color:var(--accent)}
+.t.restr{background:color-mix(in srgb, var(--danger) 12%, var(--surface));color:var(--danger)}
+.t.hu{background:color-mix(in srgb, var(--ok) 13%, var(--surface));color:var(--ok)}
+.p4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto;padding-top:9px;border-top:1px solid var(--border)}
+.p4 b{display:block;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.p4 i{display:block;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin:2px 0}
+.p4 u{display:block;height:100%;background:var(--c)}
+.p4 span{display:block;font-size:10px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartbtn{position:absolute;right:12px;top:62px;width:26px;height:26px;padding:0;border-radius:8px;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--text-2);background:var(--surface)}
+.cartbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 레이아웃 */
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.side .card{padding:16px 16px 12px}
+.side h3{font-size:12px;font-weight:800;margin:14px 0 6px;color:var(--text)}
+.side h3:first-child{margin-top:0}
+.srow{display:grid;grid-template-columns:86px minmax(0,1fr) 30px;gap:8px;align-items:center;padding:3px 0;font-size:12.5px}
+.srow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.srow output{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:var(--text-2)}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:3px 0;color:var(--text);font-weight:500;cursor:pointer}
+.side details summary{cursor:pointer;font-size:12px;font-weight:800;margin:14px 0 4px}
+.listhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.listhead h2{margin:0;font-size:22px;letter-spacing:-.03em}
+.listhead p{margin:3px 0 0;font-size:13px;color:var(--text-2)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:8px;font-size:12.5px;color:var(--text-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgb(0 0 0 / .1)}
+.more{display:block;margin:14px auto 0}
+
+/* 표 */
+.scroll{overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;white-space:nowrap}
+thead th{font-size:11.5px;font-weight:700;color:var(--text-2);background:var(--surface-2);position:sticky;top:0;z-index:2}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--text)}
+th.sort.on{color:var(--accent)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb, var(--accent) 4%, transparent)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.mini{display:inline-block;width:56px;height:6px;border-radius:3px;background:var(--surface-2);vertical-align:middle;margin-right:6px;overflow:hidden}
+.mini u{display:block;height:100%;background:var(--c)}
+table.mx td.nm,table.mx th.nm{position:sticky;left:0;background:var(--surface);z-index:1;min-width:170px;max-width:220px;white-space:normal}
+table.mx thead th.nm{background:var(--surface-2);z-index:3}
+table.mx th.g{text-align:center;font-size:11px;color:var(--text);border-left:2px solid var(--surface)}
+table.mx th.col{font-size:10.5px;font-weight:700;padding:6px 4px;text-align:center;min-width:44px;white-space:normal;line-height:1.2;vertical-align:bottom}
+table.mx td.c{text-align:center;font-size:12px;font-weight:700;min-width:44px;padding:5px 3px}
+table.mx td.c.z{color:var(--gray-mark);font-weight:400}
+
+/* 지도 */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.mapctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.mapctl label{display:flex;align-items:center;gap:6px}
+#map{width:100%;height:620px;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--border);cursor:crosshair;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-2);margin-top:8px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad div{border-radius:12px;padding:10px 12px;background:var(--surface-2);font-size:12px;color:var(--text-2)}
+.quad div b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.quad div.hl{background:color-mix(in srgb, var(--a4) 14%, var(--surface));}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--ink-text);font-size:12px;padding:8px 10px;border-radius:10px;z-index:60;max-width:280px;box-shadow:var(--shadow)}
+
+/* 공백 기회 */
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.plan>div{border-radius:14px;background:var(--surface-2);padding:12px 14px;font-size:12.5px;color:var(--text-2)}
+.plan .no{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.plan b{display:block;color:var(--text);font-size:13.5px;margin:2px 0 4px}
+.why{font-size:12px;color:var(--text-2);line-height:1.5;margin-top:4px}
+.why b{color:var(--text)}
+
+/* 상세 패널 */
+.drawer-bg{position:fixed;inset:0;background:rgb(10 12 22 / .38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-bg.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg);z-index:50;overflow:auto;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);visibility:hidden;box-shadow:-20px 0 50px -20px rgb(0 0 0 / .35)}
+.drawer.on{transform:none;visibility:visible}
+.dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.dbody{padding:16px}
+.idrow{display:grid;grid-template-columns:auto minmax(0,1fr) 230px;gap:16px;align-items:start}
+.idrow h2{margin:4px 0 2px;font-size:24px;letter-spacing:-.035em;line-height:1.2}
+.thesis{font-size:14px;line-height:1.65;margin:10px 0 0}
+.sbox{background:var(--surface-2);border-radius:16px;padding:14px}
+.big{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.big b{font-size:36px;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{color:var(--text-2);font-size:12px}
+.pl{display:grid;grid-template-columns:74px 1fr 28px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.pl i{height:7px;border-radius:4px;background:var(--border);overflow:hidden}
+.pl u{display:block;height:100%;background:var(--c)}
+.pl b{text-align:right;font-variant-numeric:tabular-nums}
+.axsec{border-left:4px solid var(--c)}
+.axsec h3{margin:0;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vbars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.vbars div{background:var(--surface-2);border-radius:10px;padding:6px 8px;font-size:10.5px;color:var(--text-2)}
+.vbars b{display:block;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.mchips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.mchip{font-size:11px;border-radius:999px;padding:2px 8px;background:color-mix(in srgb, var(--c) 12%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, var(--c) 35%, var(--border))}
+.mchip b{color:var(--c);margin-left:3px}
+ol.papers{margin:6px 0 0;padding-left:18px;font-size:13px}
+ol.papers li{margin:5px 0}
+ol.papers .meta{font-size:11.5px;color:var(--text-2)}
+.key{margin-top:14px;background:var(--rose-bg);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}
+.key>b{color:var(--accent);display:block;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--warn-ink);background:var(--warn-bg);border-radius:10px;padding:9px 12px}
+textarea{width:100%;min-height:54px;resize:vertical}
+
+.ctl-toggle{display:none;width:100%;margin-bottom:10px}
+@media (max-width:1100px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.ctl-toggle{display:block}#controls.closed{display:none}.mapwrap{grid-template-columns:1fr}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.axes{grid-template-columns:1fr}.idrow{grid-template-columns:auto minmax(0,1fr)}.idrow .sbox{grid-column:1/-1}.vbars{grid-template-columns:repeat(3,1fr)}.plan{grid-template-columns:1fr}#map{height:440px}.hero{padding:22px 18px}}
+@media (max-width:640px){header.top{padding:10px 16px}.brand .logo{width:32px;height:32px;font-size:12px}header.top h1{font-size:16px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">AP</div>
+    <div>
+      <div class="eyebrow">SKIN AUTOPHAGY · MATERIAL SCOUTING</div>
+      <h1>오토파지·멜라노파지 소재 탐색</h1>
+      <div class="sub" id="sub">데이터를 불러오는 중…</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <a class="btn" href="index.html">기본 효능 선별기</a>
+    <button id="csvAll">랭킹 CSV</button>
+    <button id="theme">테마</button>
+  </div>
+</header>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-tab="ov"><span class="n">00</span>개요</button>
+  <button role="tab" data-tab="rank"><span class="n">01</span>후보 랭킹</button>
+  <button role="tab" data-tab="mx"><span class="n">02</span>기전 매트릭스</button>
+  <button role="tab" data-tab="map"><span class="n">03</span>포지셔닝 맵</button>
+  <button role="tab" data-tab="gap"><span class="n">04</span>공백 기회</button>
+  <button role="tab" data-tab="disc"><span class="n">05</span>문헌 발굴</button>
+  <button role="tab" data-tab="cart"><span class="n">06</span>선택 목록 <b id="cartN" class="num">0</b></button>
+</nav>
+<div class="procwrap"><div class="procbar" id="proc"></div></div>
+<main>
+  <div class="banner" id="banner" hidden></div>
+
+  <!-- 00 개요 -->
+  <section class="tab" id="tab-ov">
+    <div class="hero">
+      <div class="eyebrow">EXECUTIVE BRIEF · AUTOPHAGY → MELANOPHAGY</div>
+      <h1>멜라닌을 덜 만드는 것에서<br><em>멜라노좀을 치우는 것</em>으로.</h1>
+      <p>기존 미백 소재는 대부분 티로시나제·MITF를 눌러 <b>멜라닌 생성</b>을 줄입니다. 이 화면은 반대편 경로, 즉 오토파지가 이미 만들어진 <b>멜라노좀을 분해</b>하는 멜라노파지(melanophagy)에 근거가 있는 소재를 PubMed에서 찾아 <b>오토파지 → 선택적 오토파지 → 멜라노파지</b> 3단계로 걸러냅니다.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="hero-cta">
+        <button data-go="rank">후보 랭킹 보기</button>
+        <button data-go="map">포지셔닝 맵</button>
+        <button data-go="gap">공백 기회</button>
+        <button data-go="disc">문헌에서 새로 찾은 물질</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-no">01 · 탐색 축</div>
+      <h2>세 개의 축으로 같은 성분을 다시 봅니다</h2>
+      <p class="lead">축마다 PubMed 검색식이 다릅니다. 성분명(INCI·동의어·학명) AND 축 검색식 AND 피부·멜라노사이트 필터로 논문을 세고, 근거 수준·최신성·기전 키워드·제목 집중도를 점수로 바꿉니다.</p>
+      <div class="axes" id="axcards"></div>
+    </div>
+    <div class="card">
+      <div class="sec-no">02 · 지금 상위 후보</div>
+      <h2>멜라노파지 적합도 상위 6</h2>
+      <p class="lead">적합도 = 세 축과 미백 점수의 가중 평균. 가중치는 <b>01 후보 랭킹</b> 왼쪽에서 바꿀 수 있고 모든 탭에 바로 반영됩니다.</p>
+      <div class="grid-cards" id="top6"></div>
+    </div>
+    <div class="card">
+      <div class="sec-no">03 · 읽는 법</div>
+      <h2>점수는 '같은 논문에 함께 나온 정도'입니다</h2>
+      <div class="plan" style="margin-top:10px">
+        <div><span class="no">직접 근거</span><b>melanophagy 언급</b>초록·제목에 melanophagy 또는 melanosome degradation이 직접 나온 논문 수. 가장 강한 신호입니다.</div>
+        <div><span class="no">간접 근거</span><b>오토파지 × 멜라닌</b>오토파지 표지(LC3, Beclin-1, ATG7, 리소좀)와 멜라닌·티로시나제가 함께 나온 논문. 기전이 멜라노파지인지는 확인이 필요합니다.</div>
+        <div><span class="no">공백 기회</span><b>아직 안 본 조합</b>오토파지 근거와 미백 근거는 모두 강한데 멜라노파지 논문은 거의 없는 성분. 선행 연구가 없어 차별화 여지가 큽니다.</div>
+        <div><span class="no">주의</span><b>효능 입증이 아님</b>논문 수와 키워드 동시 출현으로 만든 실험 후보 목록입니다. 억제(autophagy inhibition) 논문도 함께 잡히므로 대표 논문을 꼭 확인하세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 후보 랭킹 -->
+  <section class="tab" id="tab-rank">
+    <div class="layout">
+      <aside class="side" id="sideSlot">
+        <button class="ctl-toggle" id="ctlToggle">필터·가중치 열기</button>
+        <div class="card closed" id="controls">
+          <h3>축 중요도</h3>
+          <div id="axw"></div>
+          <h3>필터</h3>
+          <label class="chk"><input type="checkbox" id="fDirect"> 멜라노파지 직접 언급 있음</label>
+          <label class="chk"><input type="checkbox" id="fMela"> 멜라노파지 관련 논문 3편 이상</label>
+          <label class="chk"><input type="checkbox" id="fGap"> 공백 기회 후보만</label>
+          <label class="chk"><input type="checkbox" id="fNoRestr"> 사용제한 원료 제외</label>
+          <label class="chk"><input type="checkbox" id="fRecent"> 최근 5년 오토파지 논문 있음</label>
+          <label class="chk"><input type="checkbox" id="fHuman"> 인체·RCT 근거 있음(어느 축이든)</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <label for="q" style="white-space:nowrap">검색</label>
+            <input id="q" type="search" placeholder="성분명·INCI·CAS" style="flex:1;min-width:0">
+          </div>
+          <details>
+            <summary>점수 계산 가중치 (V·E·R·M·T·G)</summary>
+            <div id="wts"></div>
+            <p class="muted" style="font-size:11.5px;margin:6px 0 0">V 문헌량 · E 근거수준 · R 최신성 · M 기전 키워드 · T 제목 집중도 · G 규제. 논문 3편 미만인 축은 0점.</p>
+            <button class="small" id="wReset" style="margin-top:6px">기본값</button>
+          </details>
+          <details>
+            <summary>공백 기회 기준</summary>
+            <div class="srow"><span>오토파지 상위</span><input type="range" id="gA" min="5" max="60" step="5"><output id="gAo"></output></div>
+            <div class="srow"><span>미백 상위</span><input type="range" id="gW" min="5" max="60" step="5"><output id="gWo"></output></div>
+            <div class="srow"><span>멜라노 논문 ≤</span><input type="range" id="gM" min="0" max="10" step="1"><output id="gMo"></output></div>
+            <p class="muted" style="font-size:11.5px;margin:4px 0 0">상위 %는 근거가 있는 성분 중 순위입니다.</p>
+          </details>
+        </div>
+      </aside>
+      <div>
+        <div class="listhead">
+          <div><h2>후보 랭킹</h2><p id="rankInfo"></p></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label for="sortSel">정렬</label>
+            <select id="sortSel"></select>
+            <div class="seg" id="viewSeg"><button data-v="cards" aria-pressed="true">카드</button><button data-v="table" aria-pressed="false">표</button></div>
+          </div>
+        </div>
+        <div id="rankCards" class="grid-cards"></div>
+        <div id="rankTable" class="scroll" hidden style="max-height:72vh"></div>
+        <button class="more" id="more" hidden>더 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 기전 매트릭스 -->
+  <section class="tab" id="tab-mx">
+    <div class="card">
+      <div class="sec-no">02 · 기전 매트릭스</div>
+      <h2>어떤 표지자와 함께 보고됐나</h2>
+      <p class="lead">현재 필터·정렬 기준 상위 <select id="mxN"><option>30</option><option selected>50</option><option>100</option></select> 성분 × 기전 키워드. 숫자는 그 키워드가 초록·제목·MeSH에 나온 논문 수(세 축 중 최댓값), 색이 진할수록 많습니다. 이름을 누르면 상세가 열립니다.</p>
+      <div class="scroll" id="mx" style="max-height:74vh"></div>
+    </div>
+  </section>
+
+  <!-- 03 포지셔닝 맵 -->
+  <section class="tab" id="tab-map">
+    <div class="mapwrap">
+      <div class="card" style="margin:0">
+        <div class="mapctl">
+          <label>가로축 <select id="mx1"></select></label>
+          <label>세로축 <select id="my1"></select></label>
+          <label>색 <select id="mcol"><option value="tag">근거 유형</option><option value="wh">미백 점수</option></select></label>
+          <label class="chk"><input type="checkbox" id="mHide" checked> 두 축 모두 0인 성분 숨기기</label>
+          <button class="small" id="mReset">원래 크기</button>
+          <button class="small" id="mPng">PNG 저장</button>
+        </div>
+        <canvas id="map"></canvas>
+        <div class="legend" id="mleg"></div>
+      </div>
+      <div>
+        <div class="card">
+          <h2 style="font-size:15px">사분면 읽기</h2>
+          <p class="lead" style="margin-bottom:10px">기준선은 근거 있는 성분들의 중앙값입니다. 점 크기 = 세 축 논문 수 합.</p>
+          <div class="quad" id="quad"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:15px">조작</h2>
+          <p class="muted" style="font-size:12.5px;margin:0">휠로 확대, 끌어서 이동, 더블클릭으로 원래 크기. 점을 누르면 상세가 열립니다. 왼쪽 랭킹 필터·검색이 지도에도 적용됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 공백 기회 -->
+  <section class="tab" id="tab-gap">
+    <div class="card">
+      <div class="sec-no">04 · WHITE SPACE</div>
+      <h2>오토파지·미백은 강한데, 멜라노파지는 아직 아무도 안 본 소재</h2>
+      <p class="lead" id="gapLead"></p>
+      <div class="grid-cards" id="gapCards"></div>
+    </div>
+    <div class="card">
+      <div class="sec-no">검증 실험 제안</div>
+      <h2>멜라노파지인지 확인하는 4단계</h2>
+      <p class="lead">공백 후보가 '멜라닌 생성 억제'가 아니라 '멜라노좀 분해'로 작동하는지 가려내는 일반적인 순서입니다. 세포주·농도는 연구팀 프로토콜에 맞춰 조정하세요.</p>
+      <div class="plan">
+        <div><span class="no">STEP 1</span><b>오토파지 유도 확인</b>B16F10·MNT-1·정상 인체 멜라노사이트에서 LC3-II 증가, p62 감소(웨스턴). Bafilomycin A1 병용으로 flux 확인.</div>
+        <div><span class="no">STEP 2</span><b>멜라노좀 표적성</b>PMEL(gp100)·TYRP1과 LC3 공동 위치(면역형광), TEM으로 자가포식소체 안의 멜라노좀 관찰.</div>
+        <div><span class="no">STEP 3</span><b>의존성 증명</b>ATG7·Beclin-1 siRNA 또는 3-MA 처리 시 멜라닌 감소가 사라지는지 확인. 티로시나제 활성·mRNA 변화와 분리.</div>
+        <div><span class="no">STEP 4</span><b>피부 모델</b>색소 3D 인공피부·ex vivo 피부에서 멜라닌 함량(Fontana-Masson), 멜라노좀 수, 세포독성 동시 평가.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 문헌 발굴 -->
+  <section class="tab" id="tab-disc">
+    <div class="card">
+      <div class="sec-no">05 · LITERATURE DISCOVERY</div>
+      <h2>오토파지 문헌에서 자주 나오는 물질</h2>
+      <p class="lead" id="discLead"></p>
+      <div class="mapctl">
+        <label class="chk"><input type="checkbox" id="dNew" checked> DB 미등재만</label>
+        <label class="chk"><input type="checkbox" id="dTitle" checked> 제목에 이름이 나온 물질만</label>
+        <label class="chk"><input type="checkbox" id="dMela"> 멜라노파지 축 논문 있음</label>
+        <input id="dq" type="search" placeholder="물질명 검색">
+        <button class="small" id="dCsv">시드 추가용 CSV</button>
+      </div>
+      <div class="scroll" id="disc" style="max-height:70vh"></div>
+    </div>
+  </section>
+
+  <!-- 06 선택 목록 -->
+  <section class="tab" id="tab-cart">
+    <div class="card">
+      <div class="listhead" style="margin-bottom:8px">
+        <div><div class="sec-no">06 · SHORTLIST</div><h2 style="font-size:17px">선택 목록</h2><p>카드의 ＋ 또는 상세 화면에서 담습니다. 메모는 이 브라우저에만 저장됩니다.</p></div>
+        <div style="display:flex;gap:6px"><button id="cartCsv" class="primary">CSV 내보내기</button><button id="cartClear">비우기</button></div>
+      </div>
+      <div id="cartList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><b id="dTitleH" style="font-size:13px">성분 상세</b><div style="display:flex;gap:6px"><button class="small" id="dCart">＋ 선택 목록</button><button class="small" id="dClose">닫기 ✕</button></div></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+<div id="tip" hidden></div>
+
+<script src="autophagy.js"></script>
+<script>
+"use strict";
+const D = window.AP_DATA;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = x => x == null ? "–" : Math.round(x);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("ap_" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("ap_" + k, JSON.stringify(v)); }catch(e){} }
+};
+
+// ---------------------------------------------------------------- 테마
+(function(){
+  const modes = ["auto", "light", "dark"];
+  let m = LS.get("theme", "auto");
+  const apply = () => { if (m === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", m);
+    $("#theme").textContent = "테마: " + ({auto:"자동", light:"밝게", dark:"어둡게"})[m]; };
+  apply();
+  $("#theme").onclick = () => { m = modes[(modes.indexOf(m) + 1) % 3]; LS.set("theme", m); apply(); if (st.tab === "map") MAP.draw(); };
+})();
+
+const st = { tab: "ov", view: LS.get("view", "cards"), shown: 60, sort: "fit", sortDir: -1, stage: 0 };
+if (!D) {
+  $("#banner").hidden = false;
+  $("#banner").innerHTML = "<b>web/autophagy.js</b>가 없습니다. <code>python run_all.py</code>(또는 <code>--skip-fetch</code>)를 실행하면 만들어집니다.";
+  $("#sub").textContent = "데이터 없음";
+  throw new Error("AP_DATA missing");
+}
+
+const AX = D.axes.map(a => a.key);                  // [오토파지, 선택적 오토파지, 멜라노파지]
+const WH = "미백";
+const AXC = { [AX[0]]: "var(--a1)", [AX[1]]: "var(--a2)", [AX[2]]: "var(--a3)", [WH]: "var(--a4)" };
+const SHORT = { [AX[0]]: "오토파지", [AX[1]]: "선택적", [AX[2]]: "멜라노파지", [WH]: "미백", "항노화": "항노화", "항산화": "항산화", "항염": "항염", auto: "오토파지 종합", fit: "적합도" };
+const MEL = AX[2];
+const DEF_W = Object.assign({V:.25,E:.30,R:.15,M:.15,T:.10,G:.15}, D.weights || {});
+const DEF_AXW = { [AX[0]]: 1, [AX[1]]: 1, [AX[2]]: 2, [WH]: 1 };
+let W = Object.assign({}, DEF_W, LS.get("w", {}));
+let AXW = Object.assign({}, DEF_AXW, LS.get("axw", {}));
+let GAP = Object.assign({ a: 25, w: 30, m: 2 }, LS.get("gap", {}));
+let cart = new Set(LS.get("cart", []));
+let notes = LS.get("notes", {});
+const MIN_C = 3;
+
+function S(d){
+  if (!d || (d.c || 0) < MIN_C) return 0;
+  const ws = W.V + W.E + W.R + W.M + W.T + W.G || 1;
+  return 100 * (W.V*d.V + W.E*d.E + W.R*d.R + W.M*d.M + W.T*(d.T||0) + W.G*d.G) / ws;
+}
+const nm = i => i.ko || i.inci;
+const initials = i => { const s = (i.inci || i.ko || "?").replace(/[^A-Za-z0-9가-힣]/g, ""); return /[가-힣]/.test(s[0]) ? s.slice(0, 2) : s.slice(0, 2).toUpperCase(); };
+
+// ---------------------------------------------------------------- 계산
+let ALL = [], ROWS = [], BYID = {};
+function recompute(){
+  ALL = D.ingredients.map(i => {
+    const s = {};
+    AX.forEach(a => s[a] = S(i.ax[a]));
+    s[WH] = S(i.ctx[WH]);
+    ["항노화", "항산화", "항염"].forEach(e => s[e] = S(i.ctx[e]));
+    s.auto = Math.max(s[AX[0]], s[AX[1]]);
+    let num = 0, den = 0;
+    [...AX, WH].forEach(k => { num += (AXW[k] || 0) * s[k]; den += (AXW[k] || 0); });
+    const fit = den ? num / den : 0;
+    const c = k => (i.ax[k] || {}).c || 0;
+    const papers = AX.reduce((t, a) => t + c(a), 0);
+    const human = AX.some(a => ((i.ax[a] || {}).hu || 0) + ((i.ax[a] || {}).rct || 0) > 0);
+    return { i, s, fit, papers, cA: c(AX[0]), cS: c(AX[1]), cM: c(MEL), direct: i.direct || 0, human,
+             recent: !!((i.ax[AX[0]] || {}).rc || (i.ax[AX[1]] || {}).rc) };
+  });
+  // 백분위(근거 있는 성분 중 상위 몇 %)
+  const pct = (key) => {
+    const vals = ALL.map(r => key === "auto" ? r.s.auto : r.s[key]).filter(v => v > 0).sort((a, b) => b - a);
+    return v => v > 0 ? 100 * (vals.indexOf(v) + 1) / vals.length : null;
+  };
+  const pA = pct("auto"), pW = pct(WH), pM = pct(MEL), pF = (() => { const v = ALL.map(r => r.fit).filter(x => x > 0).sort((a, b) => b - a); return x => x > 0 ? 100 * (v.indexOf(x) + 1) / v.length : null; })();
+  ALL.forEach(r => {
+    r.pA = pA(r.s.auto); r.pW = pW(r.s[WH]); r.pM = pM(r.s[MEL]); r.pF = pF(r.fit);
+    r.gap = r.pA != null && r.pA <= GAP.a && r.pW != null && r.pW <= GAP.w && r.cM <= GAP.m;
+    r.gapScore = Math.sqrt(r.s.auto * r.s[WH]);
+  });
+  const ranked = ALL.slice().sort((a, b) => b.fit - a.fit);
+  ranked.forEach((r, k) => r.rank = r.fit > 0 ? k + 1 : null);
+  BYID = Object.fromEntries(ALL.map(r => [r.i.id, r]));
+  applyFilters();
+}
+
+const STAGES = [
+  { l: "전체", f: r => true },
+  { l: "오토파지 근거", f: r => r.cA >= MIN_C || r.cS >= MIN_C },
+  { l: "선택적 오토파지", f: r => r.cS >= MIN_C },
+  { l: "멜라노파지 관련", f: r => r.cM >= MIN_C },
+  { l: "직접 언급", f: r => r.direct > 0 },
+];
+function passes(r, ignoreStage){
+  const q = $("#q").value.trim().toLowerCase();
+  if (q && !(r.i.ko + " " + r.i.inci + " " + r.i.cas + " " + r.i.syn.join(" ")).toLowerCase().includes(q)) return false;
+  if ($("#fDirect").checked && !r.direct) return false;
+  if ($("#fMela").checked && r.cM < MIN_C) return false;
+  if ($("#fGap").checked && !r.gap) return false;
+  if ($("#fNoRestr").checked && r.i.restricted) return false;
+  if ($("#fRecent").checked && !r.recent) return false;
+  if ($("#fHuman").checked && !r.human) return false;
+  if (!ignoreStage && st.stage && !STAGES[st.stage].f(r)) return false;
+  return true;
+}
+const SORTS = {
+  fit: ["멜라노파지 적합도", r => r.fit],
+  [MEL]: ["멜라노파지 점수", r => r.s[MEL]],
+  auto: ["오토파지 점수(일반·선택 중 큰 값)", r => r.s.auto],
+  [AX[1]]: ["선택적 오토파지 점수", r => r.s[AX[1]]],
+  [WH]: ["미백 점수", r => r.s[WH]],
+  gap: ["공백 기회(√오토파지×미백)", r => r.gap ? r.gapScore : r.gapScore / 1000],
+  direct: ["직접 언급 논문 수", r => r.direct * 1000 + r.cM],
+  papers: ["세 축 논문 수 합", r => r.papers],
+};
+function applyFilters(){
+  const key = SORTS[st.sort] ? SORTS[st.sort][1] : SORTS.fit[1];
+  ROWS = ALL.filter(r => passes(r)).sort((a, b) => st.sortDir * (key(a) - key(b)) || b.fit - a.fit);
+  renderProc(); renderActive();
+}
+
+// ---------------------------------------------------------------- 공통 조각
+const tagsHTML = r => {
+  const t = [];
+  if (r.direct) t.push(`<span class="t direct">직접 ${r.direct}편</span>`);
+  else if (r.cM >= MIN_C) t.push(`<span class="t direct" style="opacity:.75">멜라노 관련 ${r.cM}</span>`);
+  if (r.gap) t.push(`<span class="t gap">공백 기회</span>`);
+  if (r.i.notified && /미백/.test(r.i.nEff)) t.push(`<span class="t noti">고시 미백</span>`);
+  else if (r.i.notified) t.push(`<span class="t noti">고시 ${esc(r.i.nEff)}</span>`);
+  if (r.i.restricted) t.push(`<span class="t restr">사용제한</span>`);
+  if (r.human) t.push(`<span class="t hu">인체·RCT</span>`);
+  return t.join("");
+};
+const p4HTML = r => [AX[0], AX[1], MEL, WH].map(k => `<div style="--c:${AXC[k]}"><b>${fmt(r.s[k])}</b><i><u style="width:${Math.min(100, r.s[k])}%"></u></i><span>${SHORT[k]}</span></div>`).join("");
+function cardHTML(r, extra){
+  const av = r.direct ? "mela" : r.gap ? "gap" : "";
+  return `<div class="pcard" data-id="${r.i.id}" role="button" tabindex="0">
+    <div class="top"><div class="av ${av}">${esc(initials(r.i))}</div>
+      <div class="rank"><b>${fmt(r.fit)}</b><small>${r.rank ? "#" + r.rank + " 적합도" : "근거 부족"}</small></div></div>
+    <div class="pname">${esc(nm(r.i))}</div>
+    <div class="pinci">${esc(r.i.inci)}${r.i.cas ? " · " + esc(r.i.cas) : ""}</div>
+    <div class="tags">${tagsHTML(r)}</div>
+    ${extra || ""}
+    <button class="cartbtn ${cart.has(r.i.id) ? "on" : ""}" data-cart="${r.i.id}" title="선택 목록">${cart.has(r.i.id) ? "✓" : "+"}</button>
+    <div class="p4">${p4HTML(r)}</div>
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const cb = e.target.closest("[data-cart]");
+  if (cb) { e.stopPropagation(); toggleCart(+cb.dataset.cart); return; }
+  const card = e.target.closest("[data-id]");
+  if (card) openDetail(+card.dataset.id);
+  const go = e.target.closest("[data-go]");
+  if (go) showTab(go.dataset.go);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeDetail();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".pcard")) { e.preventDefault(); openDetail(+e.target.dataset.id); }
+});
+function toggleCart(id){
+  cart.has(id) ? cart.delete(id) : cart.add(id);
+  LS.set("cart", [...cart]);
+  $("#cartN").textContent = cart.size;
+  $$(`[data-cart="${id}"]`).forEach(b => { b.classList.toggle("on", cart.has(id)); b.textContent = cart.has(id) ? "✓" : "+"; });
+  if (DET === id) $("#dCart").textContent = cart.has(id) ? "✓ 선택됨" : "＋ 선택 목록";
+  if (st.tab === "cart") renderCart();
+  renderProc();
+}
+
+// ---------------------------------------------------------------- 탭·깔때기
+function showTab(t){
+  st.tab = t;
+  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  $$("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + t));
+  LS.set("tab", t);
+  renderActive();
+  window.scrollTo({ top: 0 });
+}
+$$("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function renderProc(){
+  const base = ALL.filter(r => passes(r, true));
+  let h = `<span class="pb-l">선별 단계</span>`;
+  STAGES.forEach((s, k) => {
+    const n = base.filter(s.f).length;
+    h += (k ? `<span class="arr">›</span>` : "") + `<button class="ph ${st.stage === k ? "cur" : ""}" data-stage="${k}"><span class="pid">${k ? "S" + k : "—"}</span>${s.l} <b>${n}</b></button>`;
+  });
+  h += `<span class="arr">›</span><button class="ph" data-go="cart"><span class="pid">★</span>선택 <b>${cart.size}</b></button>`;
+  $("#proc").innerHTML = h;
+  $$("#proc [data-stage]").forEach(b => b.onclick = () => { st.stage = +b.dataset.stage; applyFilters(); if (st.tab === "ov") showTab("rank"); });
+}
+function renderActive(){
+  ({ ov: renderOv, rank: renderRank, mx: renderMx, map: () => MAP.draw(), gap: renderGap, disc: renderDisc, cart: renderCart })[st.tab]();
+}
+
+// ---------------------------------------------------------------- 00 개요
+function renderOv(){
+  const n = f => ALL.filter(f).length;
+  const kp = [
+    [n(r => r.direct > 0), "멜라노파지 직접 언급 성분", "rank", () => { $("#fDirect").checked = true; }],
+    [n(r => r.cM >= MIN_C), "멜라노파지 관련 논문 3편↑", "rank", () => { $("#fMela").checked = true; }],
+    [n(r => r.cA >= MIN_C || r.cS >= MIN_C), "오토파지 근거 성분", "rank", () => { st.stage = 1; }],
+    [n(r => r.gap), "공백 기회 후보", "gap", null],
+    [(D.candidates || []).filter(c => !c.ingredient_id).length, "문헌 발굴 · DB 미등재 물질", "disc", null],
+  ];
+  $("#kpis").innerHTML = kp.map((k, j) => `<button class="kpi" data-kpi="${j}"><b>${k[0].toLocaleString()}</b><small>${k[1]}</small></button>`).join("");
+  $$("#kpis .kpi").forEach(b => b.onclick = () => { const k = kp[+b.dataset.kpi]; if (k[3]) { k[3](); applyFilters(); } showTab(k[2]); });
+  $("#axcards").innerHTML = D.axes.map((a, k) => {
+    const withC = ALL.filter(r => ((r.i.ax[a.key] || {}).c || 0) >= MIN_C).length;
+    return `<div class="axcard" style="--c:${AXC[a.key]}">
+      <div class="en">Step ${k + 1} · ${esc(a.en)}</div><h3>${esc(a.key)}</h3><p>${esc(a.desc)}</p>
+      <div class="stat"><div><b>${a.total != null ? a.total.toLocaleString() : "–"}</b>피부 분야 전체 논문</div><div><b>${withC}</b>근거 3편↑ 성분</div></div>
+      <details class="q"><summary>PubMed 검색식</summary><code>${esc(a.query)}\nAND ${esc(D.filter)}</code></details>
+      <div class="mchips">${a.mech.slice(0, 10).map(m => `<span class="mchip">${esc(m)}</span>`).join("")}</div></div>`;
+  }).join("");
+  $("#top6").innerHTML = ALL.slice().sort((a, b) => b.fit - a.fit).slice(0, 6).map(r => cardHTML(r)).join("");
+}
+
+// ---------------------------------------------------------------- 01 랭킹
+function buildControls(){
+  $("#axw").innerHTML = [...AX, WH].map(k => `<div class="srow" style="--c:${AXC[k]}"><span><i class="dot"></i>${SHORT[k]}</span><input type="range" min="0" max="3" step="0.5" value="${AXW[k]}" data-axw="${esc(k)}"><output>${AXW[k]}</output></div>`).join("");
+  $$("[data-axw]").forEach(inp => inp.oninput = () => { AXW[inp.dataset.axw] = +inp.value; inp.nextElementSibling.textContent = inp.value; LS.set("axw", AXW); recompute(); });
+  const WL = { V: "V 문헌량", E: "E 근거", R: "R 최신성", M: "M 기전", T: "T 주제", G: "G 규제" };
+  const drawW = () => {
+    $("#wts").innerHTML = Object.keys(WL).map(k => `<div class="srow" style="--c:var(--accent)"><span>${WL[k]}</span><input type="range" min="0" max="0.6" step="0.05" value="${W[k]}" data-w="${k}"><output>${(+W[k]).toFixed(2)}</output></div>`).join("");
+    $$("[data-w]").forEach(inp => inp.oninput = () => { W[inp.dataset.w] = +inp.value; inp.nextElementSibling.textContent = (+inp.value).toFixed(2); LS.set("w", W); recompute(); });
+  };
+  drawW();
+  $("#wReset").onclick = () => { W = Object.assign({}, DEF_W); LS.set("w", W); drawW(); recompute(); };
+  const gs = [["gA", "a", v => "상위 " + v + "%"], ["gW", "w", v => "상위 " + v + "%"], ["gM", "m", v => v + "편"]];
+  gs.forEach(([id, k, f]) => { const el = $("#" + id); el.value = GAP[k]; $("#" + id + "o").textContent = f(GAP[k]);
+    el.oninput = () => { GAP[k] = +el.value; $("#" + id + "o").textContent = f(GAP[k]); LS.set("gap", GAP); recompute(); }; });
+  ["fDirect", "fMela", "fGap", "fNoRestr", "fRecent", "fHuman"].forEach(id => $("#" + id).onchange = () => { st.shown = 60; applyFilters(); });
+  let tmr; $("#q").oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { st.shown = 60; applyFilters(); }, 150); };
+  $("#sortSel").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${esc(k)}">${v[0]}</option>`).join("");
+  $("#sortSel").onchange = () => { st.sort = $("#sortSel").value; st.sortDir = -1; applyFilters(); };
+  $$("#viewSeg button").forEach(b => b.onclick = () => { st.view = b.dataset.v; LS.set("view", st.view); renderRank(); });
+  $("#more").onclick = () => { st.shown += 60; renderRank(); };
+  $("#ctlToggle").onclick = () => { const c = $("#controls").classList.toggle("closed"); $("#ctlToggle").textContent = c ? "필터·가중치 열기" : "필터·가중치 닫기"; };
+}
+function renderRank(){
+  $$("#viewSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.view));
+  $("#sortSel").value = st.sort;
+  const stageTxt = st.stage ? ` · 단계: ${STAGES[st.stage].l}` : "";
+  $("#rankInfo").textContent = `${ROWS.length.toLocaleString()}개 성분 · ${SORTS[st.sort][0]} 순${stageTxt}`;
+  const list = ROWS.slice(0, st.shown);
+  $("#rankCards").hidden = st.view !== "cards";
+  $("#rankTable").hidden = st.view !== "table";
+  if (st.view === "cards") $("#rankCards").innerHTML = list.map(r => cardHTML(r)).join("") || `<p class="muted">조건에 맞는 성분이 없습니다.</p>`;
+  else {
+    const cols = [["fit", "적합도"], [AX[0], "오토파지"], [AX[1], "선택적"], [MEL, "멜라노파지"], [WH, "미백"], ["direct", "직접"], ["papers", "논문 합"]];
+    const val = (r, k) => k === "fit" ? r.fit : k === "direct" ? r.direct : k === "papers" ? r.papers : r.s[k];
+    $("#rankTable").innerHTML = `<table><thead><tr><th class="r">#</th><th>성분</th>${cols.map(([k, l]) => `<th class="sort r ${st.sort === k ? "on" : ""}" data-sort="${esc(k)}">${l}${st.sort === k ? (st.sortDir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}<th>태그</th><th></th></tr></thead><tbody>${
+      list.map((r, j) => `<tr data-id="${r.i.id}"><td class="r muted">${j + 1}</td><td><b>${esc(nm(r.i))}</b><div class="muted" style="font-size:11.5px">${esc(r.i.inci)}</div></td>${
+        cols.map(([k]) => { const v = val(r, k); const c = AXC[k];
+          return `<td class="r">${c ? `<span class="mini" style="--c:${c}"><u style="width:${Math.min(100, v)}%"></u></span>` : ""}${k === "direct" || k === "papers" ? v : fmt(v)}</td>`; }).join("")
+      }<td><div class="tags" style="min-height:0">${tagsHTML(r)}</div></td><td><button class="small cartbtn ${cart.has(r.i.id) ? "on" : ""}" style="position:static" data-cart="${r.i.id}">${cart.has(r.i.id) ? "✓" : "+"}</button></td></tr>`).join("")
+    }</tbody></table>`;
+    $$("#rankTable th[data-sort]").forEach(th => th.onclick = () => {
+      const k = th.dataset.sort;
+      if (st.sort === k) st.sortDir *= -1; else { st.sort = k === "papers" || k === "direct" || SORTS[k] ? k : "fit"; st.sortDir = -1; }
+      if (!SORTS[st.sort]) st.sort = "fit";
+      applyFilters();
+    });
+  }
+  $("#more").hidden = ROWS.length <= st.shown;
+}
+SORTS[AX[0]] = ["오토파지(일반) 점수", r => r.s[AX[0]]];
+
+// ---------------------------------------------------------------- 02 기전 매트릭스
+const MX_GROUPS = [
+  ["오토파지 핵심", ["LC3", "LC3-II", "Beclin-1", "ATG5", "ATG7", "ATG12", "ULK1", "autophagic flux", "lysosome", "lysosomal"], "var(--a1)"],
+  ["상위 신호", ["mTOR", "mTORC1", "AMPK", "TFEB", "SIRT1"], "var(--a1)"],
+  ["선택적 오토파지", ["p62", "SQSTM1", "NBR1", "optineurin", "NDP52", "PINK1", "Parkin", "BNIP3", "FUNDC1", "mitophagy", "lipophagy", "ER-phagy", "ferritinophagy", "Keap1", "Nrf2"], "var(--a2)"],
+  ["멜라노좀·색소", ["melanophagy", "melanosome degradation", "melanosome", "WIPI1", "PMEL", "gp100", "TYRP1", "tyrosinase", "MITF", "ERK", "melanin content"], "var(--a3)"],
+];
+function mechOf(r){
+  const m = {};
+  AX.forEach(a => Object.entries((r.i.ax[a] || {}).mech || {}).forEach(([k, v]) => m[k] = Math.max(m[k] || 0, v)));
+  return m;
+}
+function renderMx(){
+  const N = +$("#mxN").value;
+  const rows = ROWS.slice(0, N).map(r => ({ r, m: mechOf(r) }));
+  const groups = MX_GROUPS.map(([g, cols, c]) => [g, cols.filter(k => rows.some(x => x.m[k])), c]).filter(g => g[1].length);
+  const max = Math.max(1, ...rows.flatMap(x => Object.values(x.m)));
+  let h = `<table class="mx"><thead><tr><th class="nm" rowspan="2">성분 (${SORTS[st.sort][0]})</th>${groups.map(([g, cols, c]) => `<th class="g" colspan="${cols.length}" style="color:${c}">${g}</th>`).join("")}</tr><tr>${groups.map(([, cols, c]) => cols.map(k => `<th class="col" style="color:${c}">${esc(k)}</th>`).join("")).join("")}</tr></thead><tbody>`;
+  rows.forEach(({ r, m }) => {
+    h += `<tr data-id="${r.i.id}"><td class="nm"><b>${esc(nm(r.i))}</b> <span class="muted num" style="font-size:11px">${fmt(r.fit)}</span></td>`;
+    groups.forEach(([, cols, c]) => cols.forEach(k => {
+      const v = m[k] || 0;
+      const a = v ? Math.round(12 + 70 * Math.sqrt(v / max)) : 0;
+      h += v ? `<td class="c" style="background:color-mix(in srgb, ${c} ${a}%, var(--surface));color:${a > 50 ? "#fff" : "var(--text)"}">${v}</td>` : `<td class="c z">·</td>`;
+    }));
+    h += `</tr>`;
+  });
+  $("#mx").innerHTML = rows.length ? h + `</tbody></table>` : `<p class="muted" style="padding:16px">조건에 맞는 성분이 없습니다.</p>`;
+}
+$("#mxN").onchange = renderMx;
+
+// ---------------------------------------------------------------- 03 포지셔닝 맵
+const MAP = (() => {
+  const cv = $("#map"), tip = $("#tip");
+  const opts = [["auto", "오토파지 종합(일반·선택 중 큰 값)"], [AX[0], "오토파지(일반)"], [AX[1], "선택적 오토파지"], [MEL, "멜라노파지"], [WH, "미백"], ["항노화", "항노화"], ["항산화", "항산화"], ["항염", "항염"], ["fit", "멜라노파지 적합도"]];
+  $("#mx1").innerHTML = $("#my1").innerHTML = opts.map(([k, l]) => `<option value="${esc(k)}">${l}</option>`).join("");
+  $("#mx1").value = LS.get("mx", "auto"); $("#my1").value = LS.get("my", MEL);
+  let view = { k: 1, x: 0, y: 0 }, pts = [], drag = null, hover = null;
+  const val = (r, k) => k === "auto" ? r.s.auto : k === "fit" ? r.fit : r.s[k];
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function draw(){
+    const W0 = cv.clientWidth, H0 = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = W0 * dpr; cv.height = H0 * dpr;
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W0, H0);
+    const kx = $("#mx1").value, ky = $("#my1").value, col = $("#mcol").value;
+    const rows = ROWS.filter(r => !$("#mHide").checked || val(r, kx) > 0 || val(r, ky) > 0);
+    const mx = Math.max(10, ...rows.map(r => val(r, kx))) * 1.06, my = Math.max(10, ...rows.map(r => val(r, ky))) * 1.06;
+    const P = { l: 52, r: 18, t: 18, b: 44 };
+    const X = v => P.l + (v / mx) * (W0 - P.l - P.r), Y = v => H0 - P.b - (v / my) * (H0 - P.t - P.b);
+    const T = (x, y) => [(x - W0 / 2) * view.k + W0 / 2 + view.x, (y - H0 / 2) * view.k + H0 / 2 + view.y];
+    const text = css("--text"), text2 = css("--text-2"), border = css("--border"), gray = css("--gray-mark");
+    // 격자
+    g.strokeStyle = border; g.lineWidth = 1; g.font = "11px Pretendard, system-ui, sans-serif"; g.fillStyle = text2;
+    for (let k = 0; k <= 4; k++) {
+      const vx = mx / 1.06 * k / 4, vy = my / 1.06 * k / 4;
+      let [x1, y1] = T(X(vx), Y(0)), [x2, y2] = T(X(vx), Y(my));
+      g.beginPath(); g.moveTo(x1, P.t); g.lineTo(x1, H0 - P.b); g.stroke();
+      g.textAlign = "center"; g.fillText(Math.round(vx), x1, H0 - P.b + 15);
+      [x1, y1] = T(X(0), Y(vy));
+      g.beginPath(); g.moveTo(P.l, y1); g.lineTo(W0 - P.r, y1); g.stroke();
+      g.textAlign = "right"; g.fillText(Math.round(vy), P.l - 6, y1 + 4);
+    }
+    g.fillStyle = text; g.font = "600 12px Pretendard, system-ui, sans-serif"; g.textAlign = "center";
+    g.fillText(opts.find(o => o[0] === kx)[1] + " →", W0 / 2, H0 - 10);
+    g.save(); g.translate(14, H0 / 2); g.rotate(-Math.PI / 2); g.fillText(opts.find(o => o[0] === ky)[1] + " →", 0, 0); g.restore();
+    // 중앙값 기준선
+    const med = a => { const v = a.filter(x => x > 0).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : 0; };
+    const mX = med(rows.map(r => val(r, kx))), mY = med(rows.map(r => val(r, ky)));
+    g.setLineDash([5, 5]); g.strokeStyle = gray;
+    let [qx] = T(X(mX), 0), [, qy] = T(0, Y(mY));
+    g.beginPath(); g.moveTo(qx, P.t); g.lineTo(qx, H0 - P.b); g.moveTo(P.l, qy); g.lineTo(W0 - P.r, qy); g.stroke(); g.setLineDash([]);
+    // 점
+    const a3 = css("--a3"), a4 = css("--a4"), a1 = css("--a1");
+    const colorOf = r => {
+      if (col === "wh") { const t = Math.min(1, r.s[WH] / 60); return `color-mix(in srgb, ${a1} ${Math.round(15 + 85 * t)}%, ${gray})`; }
+      return r.direct ? a3 : r.gap ? a4 : r.cM >= MIN_C ? `color-mix(in srgb, ${a3} 45%, ${gray})` : gray;
+    };
+    pts = rows.map(r => { const [x, y] = T(X(val(r, kx)), Y(val(r, ky))); return { r, x, y, rad: 3 + Math.sqrt(r.papers) * 0.9 }; });
+    g.save(); g.beginPath(); g.rect(P.l, P.t, W0 - P.l - P.r, H0 - P.t - P.b); g.clip();
+    const order = pts.slice().sort((p, q) => (p.r.direct || p.r.gap ? 1 : 0) - (q.r.direct || q.r.gap ? 1 : 0));
+    for (const p of order) {
+      g.beginPath(); g.arc(p.x, p.y, Math.min(p.rad, 16), 0, 6.283);
+      g.fillStyle = colorOf(p.r); g.globalAlpha = .82; g.fill(); g.globalAlpha = 1;
+      const q = $("#q").value.trim();
+      if (cart.has(p.r.i.id) || (q && ROWS.length < 40) || hover === p) { g.lineWidth = 2; g.strokeStyle = text; g.stroke(); }
+    }
+    // 라벨: 적합도 상위 14 + 선택 목록 + 검색 결과 + 직접 근거
+    const lab = new Set(pts.slice().sort((p, q) => q.r.fit - p.r.fit).slice(0, 14));
+    pts.forEach(p => { if (cart.has(p.r.i.id) || p.r.direct || ($("#q").value.trim() && ROWS.length <= 30)) lab.add(p); });
+    const boxes = [];
+    g.font = "600 11.5px Pretendard, system-ui, sans-serif"; g.textAlign = "left";
+    [...lab].sort((p, q) => q.r.fit - p.r.fit).forEach(p => {
+      const s = nm(p.r.i), w = g.measureText(s).width;
+      for (const [dx, dy] of [[8, 4], [8, -8], [-w - 8, 4], [-w - 8, -8], [8, 16], [-w / 2, -14], [-w / 2, 22]]) {
+        const b = { x: p.x + dx - 2, y: p.y + dy - 11, w: w + 4, h: 14 };
+        if (!boxes.some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y)) {
+          boxes.push(b);
+          g.fillStyle = css("--surface"); g.globalAlpha = .78; g.fillRect(b.x, b.y, b.w, b.h); g.globalAlpha = 1;
+          g.fillStyle = text; g.fillText(s, p.x + dx, p.y + dy); break;
+        }
+      }
+    });
+    g.restore();
+    // 사분면 패널
+    const lx = opts.find(o => o[0] === kx)[1], ly = opts.find(o => o[0] === ky)[1];
+    const cnt = (fx, fy) => rows.filter(r => fx(val(r, kx) >= mX) && fy(val(r, ky) >= mY)).length;
+    const id = b => b, nt = b => !b;
+    $("#quad").innerHTML = `<div><b>↖ ${esc(SHORT[ky] || ly)}만 높음 · ${cnt(nt, id)}</b>세로축 근거는 있으나 가로축은 약함</div>
+      <div class="${ky === MEL ? "hl" : ""}" style="${ky === MEL ? "" : ""}"><b>↗ 둘 다 높음 · ${cnt(id, id)}</b>${ky === MEL ? "검증된 핵심 후보 — 근거가 가장 두껍습니다" : "두 축 모두 근거가 두꺼움"}</div>
+      <div><b>↙ 둘 다 낮음 · ${cnt(nt, nt)}</b>근거가 적음</div>
+      <div class="${ky === MEL ? "hl" : ""}"><b>↘ ${esc(SHORT[kx] || lx)}만 높음 · ${cnt(id, nt)}</b>${ky === MEL ? "공백 기회 — 오토파지는 강한데 멜라노파지는 미검증" : "가로축 근거는 있으나 세로축은 약함"}</div>`;
+    $("#mleg").innerHTML = col === "wh"
+      ? `<span>미백 점수</span><span><i style="background:${gray}"></i>낮음</span><span><i style="background:color-mix(in srgb, ${a1} 55%, ${gray})"></i></span><span><i style="background:${a1}"></i>높음</span><span>· 점 크기 = 세 축 논문 수</span>`
+      : `<span><i style="background:${a3}"></i>멜라노파지 직접 언급</span><span><i style="background:color-mix(in srgb, ${a3} 45%, ${gray})"></i>멜라노파지 관련 3편↑</span><span><i style="background:${a4}"></i>공백 기회</span><span><i style="background:${gray}"></i>기타</span><span>· 점 크기 = 세 축 논문 수 · 굵은 테두리 = 선택 목록</span>`;
+  }
+  const hit = (ex, ey) => { let best = null, bd = 1e9; for (const p of pts) { const d = Math.hypot(p.x - ex, p.y - ey); if (d < Math.max(8, Math.min(p.rad, 16) + 3) && d < bd) { bd = d; best = p; } } return best; };
+  cv.addEventListener("mousemove", e => {
+    const b = cv.getBoundingClientRect(), ex = e.clientX - b.left, ey = e.clientY - b.top;
+    if (drag) { view.x = drag.vx + (e.clientX - drag.x); view.y = drag.vy + (e.clientY - drag.y); drag.moved = true; draw(); return; }
+    const p = hit(ex, ey);
+    if (p !== hover) { hover = p; draw(); }
+    if (p) { const r = p.r; tip.hidden = false; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 12) + "px";
+      tip.innerHTML = `<b>${esc(nm(r.i))}</b><br>${esc(r.i.inci)}<br>적합도 ${fmt(r.fit)} · 오토 ${fmt(r.s.auto)} · 멜라노 ${fmt(r.s[MEL])} · 미백 ${fmt(r.s[WH])}<br>논문: 오토 ${r.cA} · 선택 ${r.cS} · 멜라노 ${r.cM}${r.direct ? " · 직접 " + r.direct : ""}`; }
+    else tip.hidden = true;
+  });
+  cv.addEventListener("mouseleave", () => { tip.hidden = true; hover = null; drag = null; draw(); });
+  cv.addEventListener("mousedown", e => { drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false }; });
+  window.addEventListener("mouseup", e => {
+    if (!drag) return; const moved = drag.moved; drag = null;
+    if (!moved && e.target === cv) { const b = cv.getBoundingClientRect(); const p = hit(e.clientX - b.left, e.clientY - b.top); if (p) openDetail(p.r.i.id); }
+  });
+  cv.addEventListener("wheel", e => { e.preventDefault(); const b = cv.getBoundingClientRect(); const ex = e.clientX - b.left - cv.clientWidth / 2, ey = e.clientY - b.top - cv.clientHeight / 2;
+    const f = e.deltaY < 0 ? 1.18 : 1 / 1.18, k2 = Math.min(12, Math.max(1, view.k * f)), r = k2 / view.k;
+    view.x = ex - (ex - view.x) * r; view.y = ey - (ey - view.y) * r; view.k = k2; if (k2 === 1) view.x = view.y = 0; draw(); }, { passive: false });
+  cv.addEventListener("dblclick", () => { view = { k: 1, x: 0, y: 0 }; draw(); });
+  $("#mReset").onclick = () => { view = { k: 1, x: 0, y: 0 }; draw(); };
+  ["mx1", "my1", "mcol", "mHide"].forEach(id => $("#" + id).onchange = () => { LS.set("mx", $("#mx1").value); LS.set("my", $("#my1").value); view = { k: 1, x: 0, y: 0 }; draw(); });
+  $("#mPng").onclick = () => { const a = document.createElement("a"); a.download = "autophagy_map.png"; a.href = cv.toDataURL("image/png"); a.click(); };
+  window.addEventListener("resize", () => { if (st.tab === "map") draw(); });
+  return { draw };
+})();
+
+// ---------------------------------------------------------------- 04 공백 기회
+function renderGap(){
+  const list = ROWS.filter(r => r.gap).sort((a, b) => b.gapScore - a.gapScore);
+  $("#gapLead").innerHTML = `기준: 오토파지 점수 <b>상위 ${GAP.a}%</b> · 미백 점수 <b>상위 ${GAP.w}%</b> · 멜라노파지 관련 논문 <b>${GAP.m}편 이하</b>. 기준은 01 탭 왼쪽 '공백 기회 기준'에서 바꿀 수 있습니다. 현재 <b>${list.length}개</b> — √(오토파지×미백) 순.`;
+  $("#gapCards").innerHTML = list.map(r => {
+    const am = mechOf(r), topM = Object.entries(am).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(", ");
+    return cardHTML(r, `<div class="why">오토파지 <b>상위 ${Math.round(r.pA)}%</b>(${r.cA + r.cS}편) · 미백 <b>상위 ${Math.round(r.pW)}%</b> · 멜라노파지 논문 <b>${r.cM}편</b>${topM ? `<br>주요 표지: ${esc(topM)}` : ""}</div>`);
+  }).join("") || `<p class="muted">기준에 맞는 성분이 없습니다. 기준을 넓혀 보세요.</p>`;
+}
+
+// ---------------------------------------------------------------- 05 문헌 발굴
+let DISC = [];
+function renderDisc(){
+  const C = D.candidates || [];
+  $("#discLead").innerHTML = `세 축 검색식으로 찾은 피부·멜라노사이트 논문(축별 관련도 상위 최대 4,000편)의 <b>MeSH 화학물질 목록</b>을 세었습니다. 단백질·효소·실험용 시약·항암제 등은 걸렀고, 논문 2편 이상 물질 ${C.length}개 중 DB에 없는 것은 ${C.filter(c => !c.ingredient_id).length}개입니다. '제목 언급'이 많을수록 그 물질 자체를 연구한 논문입니다(유도제·대조군으로만 쓰인 경우는 적음).`;
+  const q = $("#dq").value.trim().toLowerCase();
+  DISC = C.filter(c => (!$("#dNew").checked || !c.ingredient_id) && (!$("#dTitle").checked || c.title_n > 0) && (!$("#dMela").checked || (c.axes[MEL] || 0) > 0) && (!q || c.name.toLowerCase().includes(q)));
+  $("#disc").innerHTML = `<table><thead><tr><th>물질 (MeSH)</th><th>CAS/UNII</th><th class="r">논문</th><th class="r">제목 언급</th><th class="r">최근 5년</th>${AX.map(a => `<th class="r" style="color:${AXC[a]}">${SHORT[a]}</th>`).join("")}<th>DB</th><th>최근 PMID</th></tr></thead><tbody>${
+    DISC.map(c => `<tr ${c.ingredient_id ? `data-id="${c.ingredient_id}"` : ""}><td><b>${esc(c.name)}</b></td><td class="muted">${esc(c.regno)}</td><td class="r">${c.n}</td><td class="r">${c.title_n || 0}</td><td class="r">${c.recent}</td>${
+      AX.map(a => `<td class="r">${c.axes[a] || ""}</td>`).join("")}<td>${c.ingredient_id ? `<span class="t noti">등재 · ${esc(c.db_name)}</span>` : `<span class="t">미등재</span>`}</td><td style="font-size:12px">${
+      c.pmids.slice(0, 3).map(p => `<a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener" title="${esc((D.papers[p] || {}).t || "")}" onclick="event.stopPropagation()">${p}</a>`).join(" ")}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+["dNew", "dTitle", "dMela"].forEach(id => $("#" + id).onchange = renderDisc);
+$("#dq").oninput = renderDisc;
+$("#dCsv").onclick = () => {
+  const rows = [["name_ko", "inci", "cas", "cosing_function", "restricted"]];
+  DISC.filter(c => !c.ingredient_id).forEach(c => rows.push(["", c.name, /^\d{2,7}-\d{2}-\d$/.test(c.regno) ? c.regno : "", "", "0"]));
+  download("seed_add_autophagy.csv", rows);
+};
+
+// ---------------------------------------------------------------- 06 선택 목록
+function renderCart(){
+  $("#cartN").textContent = cart.size;
+  const list = [...cart].map(id => BYID[id]).filter(Boolean).sort((a, b) => b.fit - a.fit);
+  $("#cartList").innerHTML = list.length ? `<div class="scroll"><table><thead><tr><th>성분</th><th class="r">적합도</th>${[...AX, WH].map(k => `<th class="r">${SHORT[k]}</th>`).join("")}<th class="r">직접</th><th>메모</th><th></th></tr></thead><tbody>${
+    list.map(r => `<tr data-id="${r.i.id}"><td><b>${esc(nm(r.i))}</b><div class="muted" style="font-size:11.5px">${esc(r.i.inci)}</div></td><td class="r"><b>${fmt(r.fit)}</b></td>${[...AX, WH].map(k => `<td class="r">${fmt(r.s[k])}</td>`).join("")}<td class="r">${r.direct}</td><td style="min-width:240px;white-space:normal" onclick="event.stopPropagation()"><textarea data-note="${r.i.id}" placeholder="실험 계획·담당자 등">${esc(notes[r.i.id] || "")}</textarea></td><td><button class="small" data-cart="${r.i.id}">빼기</button></td></tr>`).join("")
+  }</tbody></table></div>` : `<p class="muted">아직 담은 성분이 없습니다. 랭킹·공백 기회 카드의 ＋를 누르세요.</p>`;
+  $$("[data-note]").forEach(t => t.oninput = () => { notes[t.dataset.note] = t.value; LS.set("notes", notes); });
+}
+$("#cartClear").onclick = () => { if (cart.size && confirm("선택 목록을 비울까요?")) { cart.clear(); LS.set("cart", []); renderCart(); renderProc(); } };
+function rowCSV(r){
+  return [nm(r.i), r.i.inci, r.i.cas, r.rank || "", fmt(r.fit), ...[...AX, WH].map(k => fmt(r.s[k])), r.cA, r.cS, r.cM, r.direct, r.gap ? "Y" : "", r.i.restricted ? "Y" : "", r.i.notified ? r.i.nEff : "", notes[r.i.id] || ""];
+}
+const CSV_HEAD = ["성분", "INCI", "CAS", "적합도 순위", "적합도", ...[...AX, WH].map(k => k + " 점수"), "오토파지 논문", "선택적 논문", "멜라노파지 논문", "직접 언급", "공백 기회", "사용제한", "고시", "메모"];
+$("#cartCsv").onclick = () => download("autophagy_shortlist.csv", [CSV_HEAD, ...[...cart].map(id => BYID[id]).filter(Boolean).sort((a, b) => b.fit - a.fit).map(rowCSV)]);
+$("#csvAll").onclick = () => download("autophagy_ranking.csv", [CSV_HEAD, ...ROWS.map(rowCSV)]);
+function download(name, rows){
+  const csv = "﻿" + rows.map(r => r.map(v => { v = String(v ?? ""); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---------------------------------------------------------------- 상세
+let DET = null;
+function openDetail(id){
+  const r = BYID[id]; if (!r) return;
+  DET = id;
+  const i = r.i;
+  $("#dTitleH").textContent = nm(i);
+  $("#dCart").textContent = cart.has(id) ? "✓ 선택됨" : "＋ 선택 목록";
+  const pctTxt = p => p == null ? "근거 부족" : "상위 " + Math.max(1, Math.round(p)) + "%";
+  const thesis = r.direct
+    ? `멜라노파지를 <b>직접 언급한 논문이 ${r.direct}편</b> 있습니다. 오토파지 ${pctTxt(r.pA)}, 미백 ${pctTxt(r.pW)}.`
+    : r.gap ? `오토파지 ${pctTxt(r.pA)}·미백 ${pctTxt(r.pW)}로 둘 다 강하지만 멜라노파지 관련 논문은 ${r.cM}편뿐입니다. <b>선행 연구가 적은 공백 후보</b>입니다.`
+    : `오토파지 ${pctTxt(r.pA)} · 멜라노파지 ${pctTxt(r.pM)} · 미백 ${pctTxt(r.pW)}.`;
+  const axSec = k => {
+    const d = (k === WH ? i.ctx[WH] : i.ax[k]) || {};
+    const mech = Object.entries(d.mech || {}).sort((a, b) => b[1] - a[1]);
+    const papers = (d.top || []).map(p => { const P = D.papers[p] || {}; return `<li><a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener">${esc(P.t || "PMID " + p)}</a><div class="meta">${P.y || ""}${P.pt ? " · " + esc(P.pt) : ""} · PMID ${p}</div></li>`; }).join("");
+    const insuf = (d.c || 0) < MIN_C;
+    return `<div class="card axsec" style="--c:${AXC[k]}">
+      <h3><span>${esc(k)} <span class="muted" style="font-weight:600;font-size:12px">${esc((D.axes.find(a => a.key === k) || {}).en || "")}</span></span><span class="num" style="color:${AXC[k]}">${insuf ? "근거 부족" : fmt(r.s[k]) + "점"} · ${d.c || 0}편</span></h3>
+      ${insuf ? "" : `<div class="vbars">${["V", "E", "R", "M", "T", "G"].map(f => `<div><b>${d[f] == null ? "–" : (+d[f]).toFixed(2)}</b>${({V:"문헌량",E:"근거",R:"최신성",M:"기전",T:"주제",G:"규제"})[f]}</div>`).join("")}</div>`}
+      ${(d.rct || d.hu) ? `<div class="muted" style="font-size:12px">RCT ${d.rct || 0}편 · 인체 ${d.hu || 0}편 (상위 200편 기준)</div>` : ""}
+      ${mech.length ? `<div class="mchips">${mech.slice(0, 14).map(([m, n]) => `<span class="mchip">${esc(m)}<b>${n}</b></span>`).join("")}</div>` : ""}
+      ${papers ? `<ol class="papers">${papers}</ol>` : `<p class="muted" style="font-size:12.5px;margin:6px 0 0">대표 논문이 없습니다.</p>`}
+      ${d.q ? `<div style="margin-top:8px"><a class="btn small" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.q)}" target="_blank" rel="noopener">PubMed에서 이 검색식 열기 ↗</a></div>` : ""}
+    </div>`;
+  };
+  $("#dBody").innerHTML = `<div class="card">
+      <div class="idrow">
+        <div class="av big ${r.direct ? "mela" : r.gap ? "gap" : ""}">${esc(initials(i))}</div>
+        <div><div class="eyebrow">${esc(i.inci)}${i.cas ? " · CAS " + esc(i.cas) : ""}</div><h2>${esc(nm(i))}</h2>
+          <div class="tags">${tagsHTML(r)}${i.fn ? `<span class="t">${esc(i.fn)}</span>` : ""}</div>
+          <p class="thesis">${thesis}</p></div>
+        <div class="sbox"><div class="big"><b>${fmt(r.fit)}</b><small>멜라노파지 적합도${r.rank ? " · #" + r.rank : ""}</small></div>
+          ${[AX[0], AX[1], MEL, WH].map(k => `<div class="pl" style="--c:${AXC[k]}"><span>${SHORT[k]}</span><i><u style="width:${Math.min(100, r.s[k])}%"></u></i><b>${fmt(r.s[k])}</b></div>`).join("")}</div>
+      </div>
+      ${r.gap ? `<div class="key"><b>공백 기회</b>오토파지 근거는 상위권인데 멜라노파지는 거의 연구되지 않았습니다. 04 탭의 4단계 검증 순서로 멜라노좀 분해 여부를 먼저 확인해 보세요.</div>` : ""}
+      ${i.restricted ? `<div class="note" style="margin-top:12px">사용제한 원료입니다. 배합 한도를 먼저 확인하세요.</div>` : ""}
+    </div>
+    ${[MEL, AX[0], AX[1], WH].map(axSec).join("")}
+    ${i.syn.length ? `<div class="card"><h2 style="font-size:14px">검색에 쓴 이름(동의어 일부)</h2><div class="mchips" style="--c:var(--accent)">${[i.inci, ...i.syn].map(s => `<span class="mchip">${esc(s)}</span>`).join("")}</div></div>` : ""}
+    <p class="muted" style="font-size:12px">점수는 PubMed 논문에서 성분명과 축 키워드가 함께 나온 정도이며 효능 입증이 아닙니다. 억제(inhibition) 논문도 포함되므로 대표 논문의 방향을 확인하세요.</p>`;
+  $("#drawer").classList.add("on"); $("#dbg").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false");
+  $("#drawer").scrollTop = 0;
+}
+function closeDetail(){ DET = null; $("#drawer").classList.remove("on"); $("#dbg").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); }
+$("#dClose").onclick = closeDetail; $("#dbg").onclick = closeDetail;
+$("#dCart").onclick = () => DET && toggleCart(DET);
+
+// ---------------------------------------------------------------- 시작
+$("#sub").textContent = `성분 ${D.ingredients.length.toLocaleString()}개 · 문헌 발굴 ${(D.candidates || []).length}개 물질 · ${D.generated.replace("T", " ")} 생성`;
+$("#cartN").textContent = cart.size;
+buildControls();
+recompute();
+showTab(LS.get("tab", "ov"));
+</script>
+</body>
+</html>

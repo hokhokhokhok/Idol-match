@@ -8,6 +8,8 @@ data/scores_table.csv
 data/keywords.backup-*.json
 web/scores.json
 web/scores.js
+web/autophagy.js
+data/focus_candidates.csv
 # 원본 성분사전·CosIng 등은 올리지 않음 (내장 seed/고시 초안만 예외)
 data/raw/*
 !data/raw/seed_ingredients.csv

@@ -80,7 +80,7 @@ def main():
     extra = ["--pilot"] if "--pilot" in args else []
     t0 = time.time()
     try:
-        stages = ["01_build_master.py", "02_fetch_pubmed.py", "03_score.py", "04_export_json.py"]
+        stages = ["01_build_master.py", "02_fetch_pubmed.py", "05_focus_discovery.py", "03_score.py", "04_export_json.py"]
         if "--skip-fetch" in args:
             stages = ["03_score.py", "04_export_json.py"]
         for s in stages:
@@ -90,7 +90,8 @@ def main():
         print("\n중단했습니다. 다시 `python run_all.py" + (" --pilot" if extra else "") + "`를 실행하면 이어서 진행합니다.")
         sys.exit(130)
     print(f"\n완료 ({(time.time() - t0) / 60:.1f}분).")
-    page = ROOT / "web" / "index.html"
+    # --focus: 오토파지·멜라노파지 소재 탐색 화면을 연다
+    page = ROOT / "web" / ("autophagy.html" if "--focus" in args else "index.html")
     if "--no-open" not in args:
         print(f"화면을 엽니다: {page}")
         webbrowser.open(page.as_uri())

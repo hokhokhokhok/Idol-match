@@ -22,12 +22,16 @@ from urllib.error import HTTPError, URLError
 from Bio import Entrez
 
 from common import (DATA, PILOT_EFFECTS, Progress, RateLimiter, connect, fmt_duration, is_pilot,
-                    load_config, load_keywords, ncbi_rate, pilot_ingredient_ids, with_backoff)
+                    load_config, load_focus, load_keywords, ncbi_rate, pilot_ingredient_ids, with_backoff)
 
 RETMAX = 200
 MAX_NAMES = 11  # INCI + 동의어 10
 SKIN_FILTER = ('(skin OR keratinocyte* OR fibroblast* OR epidermis OR dermis OR cosmetic* '
                'OR topical OR scalp OR "hair follicle")')
+# 중점 축(오토파지·멜라노파지)은 멜라노사이트·B16 세포 연구가 핵심이라 필터를 넓힌다
+FOCUS_FILTER = ('(skin OR keratinocyte* OR fibroblast* OR epidermis OR dermis OR cosmetic* '
+                'OR topical OR scalp OR "hair follicle" OR melanocyte* OR B16* OR "MNT-1" OR sebocyte*) '
+                'NOT (retina* OR "retinal pigment epithelium" OR macular)')
 THIS_YEAR = dt.date.today().year
 RECENT_FROM = THIS_YEAR - 4  # 최근 5년 = 올해 포함 5개 연도
 ERROR_LOG = DATA / "fetch_errors.log"
@@ -67,6 +71,10 @@ def ingredient_block(names: list[str]) -> str | None:
 
 def effect_block(core: list[str]) -> str:
     return "(" + " OR ".join(_kw(k) for k in core) + ")"
+
+
+def effect_query(spec: dict) -> str:
+    return spec.get("query") or effect_block(spec["core"])
 
 
 # ---------------------------------------------------------------- E-utilities
@@ -140,7 +148,9 @@ def parse_article(art) -> dict | None:
         year = int(m.group(0)) if m else None
     pub_types = [_text(e) for e in art.findall(".//PublicationTypeList/PublicationType")]
     mesh = [_text(e) for e in art.findall(".//MeshHeadingList/MeshHeading/DescriptorName")]
-    return {"pmid": pmid, "year": year, "pub_types": "|".join(pub_types), "mesh": "|".join(mesh),
+    chems = [(_text(c.find("NameOfSubstance")), (c.findtext("RegistryNumber") or "").strip())
+             for c in art.findall(".//ChemicalList/Chemical")]
+    return {"chems": chems, "pmid": pmid, "year": year, "pub_types": "|".join(pub_types), "mesh": "|".join(mesh),
             "title": title, "abstract": " ".join(parts)}
 
 
@@ -174,12 +184,18 @@ def main():
     print("[2단계] PubMed 근거 수집")
     cfg = load_config()
     kw = load_keywords()
+    focus = load_focus()
     effects = list(kw)
+    if "--focus-only" in sys.argv:
+        effects = []
+    if "--no-focus" not in sys.argv:
+        effects += list(focus)
+    kw.update(focus)
     con = connect()
 
     ids = None
     if is_pilot():
-        effects = [e for e in PILOT_EFFECTS if e in kw]
+        effects = [e for e in PILOT_EFFECTS if e in kw] + list(focus)
         ids = set(pilot_ingredient_ids(con))
     rows = con.execute("SELECT id, inci FROM ingredients WHERE excluded=0 ORDER BY is_notified DESC, priority DESC, id").fetchall()
     if ids is not None:
@@ -197,7 +213,8 @@ def main():
             continue
         todo = []
         for e in effects:
-            q = f"{block} AND {effect_block(kw[e]['core'])} AND {SKIN_FILTER}"
+            flt = FOCUS_FILTER if e in focus else SKIN_FILTER
+            q = f"{block} AND {effect_query(kw[e])} AND {flt}"
             if existing.get((r["id"], e)) != q:
                 todo.append((e, q))
         plan.append((r, block, todo))
@@ -225,7 +242,8 @@ def main():
             iid, name = r["id"], r["inci"]
             now = dt.datetime.now().isoformat(timespec="seconds")
             try:
-                probe, _ = pm.esearch(f"{block} AND {SKIN_FILTER}", retmax=0)
+                flt = FOCUS_FILTER if any(e in focus for e, _ in todo) else SKIN_FILTER
+                probe, _ = pm.esearch(f"{block} AND {flt}", retmax=0)
             except Exception as e:
                 errors += 1
                 log_error(f"probe\t{name}\t{e}")

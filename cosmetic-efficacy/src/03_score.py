@@ -22,7 +22,7 @@ import math
 import re
 import sys
 
-from common import DATA, connect, load_config, load_keywords
+from common import DATA, connect, load_all_keywords, load_config
 
 THIS_YEAR = dt.date.today().year
 RECENT_FROM = THIS_YEAR - 4
@@ -103,7 +103,7 @@ def main():
     cfg = load_config(ask=False)
     w = cfg["weights"]
     wsum = sum(w.values()) or 1.0
-    kw = load_keywords()
+    kw = load_all_keywords()
     con = connect()
 
     ings = {r["id"]: r for r in con.execute("SELECT * FROM ingredients WHERE excluded=0")}
@@ -218,7 +218,7 @@ def report(rows, w):
     p = lines.append
     p(f"점수 리포트  ({dt.datetime.now():%Y-%m-%d %H:%M})   가중치 " + " ".join(f"{k}={v}" for k, v in w.items()))
     p("※ 점수는 '효능 키워드와 같은 논문에 함께 나온 정도'이지 효능 입증이 아닙니다. 실험 후보 선별용.")
-    effects = sorted({r["effect"] for r in rows}, key=lambda e: list(load_keywords()).index(e))
+    effects = sorted({r["effect"] for r in rows}, key=lambda e: list(load_all_keywords()).index(e))
     for e in effects:
         rs = [r for r in rows if r["effect"] == e]
         scored = sorted([r for r in rs if r["S"] is not None], key=lambda r: -r["S"])

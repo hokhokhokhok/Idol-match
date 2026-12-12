@@ -15,6 +15,7 @@ RAW = DATA / "raw"
 WEB = ROOT / "web"
 DB_PATH = DATA / "ingredients.db"
 KEYWORDS_PATH = DATA / "keywords.json"
+FOCUS_PATH = DATA / "focus_autophagy.json"   # 중점 탐색 축(오토파지·선택적 오토파지·멜라노파지)
 EXCLUDE_PATH = DATA / "exclude.txt"
 CONFIG_PATH = ROOT / "config.yaml"
 
@@ -74,6 +75,20 @@ def ncbi_rate(cfg: dict) -> float:
 # ---------------------------------------------------------------- keywords
 def load_keywords() -> dict:
     return json.loads(KEYWORDS_PATH.read_text(encoding="utf-8"))
+
+
+def load_focus() -> dict:
+    """중점 탐색 축. 각 축은 core 대신 완성된 PubMed 식(query)을 가질 수 있다."""
+    if not FOCUS_PATH.exists():
+        return {}
+    return {k: v for k, v in json.loads(FOCUS_PATH.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+
+def load_all_keywords() -> dict:
+    """기본 8개 효능 + 중점 탐색 축."""
+    kw = load_keywords()
+    kw.update(load_focus())
+    return kw
 
 
 def load_exclude() -> tuple[set[str], list[str]]:

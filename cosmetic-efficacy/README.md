@@ -9,7 +9,8 @@
 ```bash
 cd cosmetic-efficacy
 python run_all.py --pilot     # 파일럿: 성분 200개 × 효능 5개 (약 15~20분)
-python run_all.py             # 전체 성분 × 8개 효능 (내장 522종 기준, 키 없이 약 1시간)
+python run_all.py             # 전체 성분 × 8개 효능 + 오토파지 3축 (내장 561종 기준, 키 없이 약 1시간 30분)
+python run_all.py --skip-fetch --focus   # 수집 없이 다시 계산하고 오토파지 소재 탐색 화면 열기
 ```
 
 - 필요한 패키지(biopython, pandas 등)가 없으면 자동으로 설치합니다.
@@ -23,6 +24,7 @@ python run_all.py             # 전체 성분 × 8개 효능 (내장 522종 기�
 | `--pilot` | 성분 200개(고시 원료 먼저) × 미백·주름·장벽·항염·항산화 |
 | `--skip-fetch` | 수집 없이 점수 계산·내보내기만 (가중치나 mech/cosing 키워드를 바꿨을 때, 몇 초) |
 | `--no-open` | 끝나고 브라우저를 열지 않음 |
+| `--focus` | 끝나고 `web/autophagy.html`(오토파지·멜라노파지 소재 탐색)을 엶 |
 
 ## 데이터 넣기 (`data/raw/`)
 
@@ -34,7 +36,7 @@ python run_all.py             # 전체 성분 × 8개 효능 (내장 522종 기�
 | EU CosIng 내보내기 (csv/xlsx) | INCI name · CAS No · Function · Restriction (위쪽 안내문 줄은 자동으로 건너뜀) |
 | `notified_ingredients.csv` (식약처 기능성 고시 원료) | 성분명 · INCI · 효능 · 고시함량 — **수작업 초안이 들어 있으니 최신 고시와 대조하세요** |
 
-성분사전이 없으면 내장 목록 `seed_ingredients.csv`(522종)를 씁니다. 미백·주름 활성 성분, 식물 추출물·오일(학명 검색), 펩타이드, 비타민 유도체, 폴리페놀·트리테르펜, 아미노산, 세라마이드, 두피·탈모, 장수 관련(NMN·NR·우로리틴 A 등), 자외선 차단제, 보존제·향료 알레르겐, 대조군용 제형 성분이 들어 있습니다. seed의 CosIng 기능·사용제한 값은 예시라서, CosIng 파일을 넣으면 그 값으로 덮어씁니다.
+성분사전이 없으면 내장 목록 `seed_ingredients.csv`(561종)를 씁니다. 미백·주름 활성 성분, 식물 추출물·오일(학명 검색), 펩타이드, 비타민 유도체, 폴리페놀·트리테르펜, 아미노산, 세라마이드, 두피·탈모, 장수 관련(NMN·NR·우로리틴 A 등), 자외선 차단제, 보존제·향료 알레르겐, 대조군용 제형 성분이 들어 있습니다. seed의 CosIng 기능·사용제한 값은 예시라서, CosIng 파일을 넣으면 그 값으로 덮어씁니다.
 
 **성분사전 데이터는 사내 연구용입니다.** 이 저장소는 공개 저장소이므로 `data/raw/`의 원본, DB, 결과 파일, `config.yaml`(API 키)은 `.gitignore`로 커밋에서 빠집니다.
 
@@ -44,6 +46,7 @@ python run_all.py             # 전체 성분 × 8개 효능 (내장 522종 기�
 |---|---|---|
 | 1 | `src/01_build_master.py` | 성분사전 + CosIng + 고시 원료를 정규화 INCI → CAS 순으로 병합해 `ingredients` 테이블을 만듭니다. PubChem에서 CAS(없으면 INCI)로 동의어를 최대 10개 가져옵니다. 제품명·코드형 동의어는 걸러 냅니다(예: “Whitening serum”, “UNII-…”). 추출물은 학명·일반명으로 검색합니다(`Glycyrrhiza Glabra (Licorice) Root Extract` → `Glycyrrhiza glabra`, `licorice`). `data/exclude.txt`의 일반어 성분(water, alcohol, parfum, CI 색소 등)은 검색에서 뺍니다. |
 | 2 | `src/02_fetch_pubmed.py` | 성분 × 효능마다 `(성분명[tiab] OR 동의어[tiab]…) AND (core 키워드…) AND (피부 필터)`로 ESearch를 돌립니다. 건수와 PMID 최대 200개(usehistory=y)를 받고, 처음 보는 PMID만 EFetch(XML)로 받아 연도·PublicationType·MeSH·제목·초록을 저장합니다. 성분명+피부필터 결과가 0건인 성분은 효능별 검색을 생략합니다. |
+| 2b | `src/05_focus_discovery.py` | 오토파지 3축 검색식만으로(성분명 없이) 피부·멜라노사이트 논문을 축별 최대 4,000편 받아 MeSH 화학물질 목록을 셉니다. 단백질·효소·실험 시약·항암제를 거르고, DB에 없는 물질을 `data/focus_candidates.csv`와 화면 05 탭에 보여 줍니다. |
 | 3 | `src/03_score.py` | V/E/R/M/G와 종합 점수, 발굴 점수를 계산합니다. 결과는 `data/report.txt`(효능별 상위 15 + 고시 원료 검증)와 `data/scores_table.csv`로 저장합니다. |
 | 4 | `src/04_export_json.py` | `web/scores.json`과 `web/scores.js`를 만듭니다. 브라우저는 파일로 연 페이지에서 JSON을 직접 읽지 못하므로, 화면은 `scores.js`를 불러옵니다. |
 
@@ -97,6 +100,26 @@ DB(`data/ingredients.db`) 테이블: `ingredients`, `synonyms`, `hits`(ingredien
 - **장바구니**: 체크한 성분을 효능별 점수로 비교하는 히트맵입니다. 효능별 최고 점수와 기준 이상인 성분 수를 보여 주고, CSV로 내보낼 수 있습니다.
 - **키워드 사전**: core/mech/cosing을 편집해 `keywords.json`으로 다운로드합니다. 다음에 `run_all.py`를 실행하면 다운로드 폴더의 새 사전을 반영할지 묻습니다.
 - 선택 상태, 가중치, 장바구니는 브라우저에 저장됩니다. 차트는 Chart.js(CDN)를 쓰므로 인터넷이 없으면 표로만 보입니다.
+
+## 오토파지·멜라노파지 소재 탐색 (`web/autophagy.html`)
+
+멜라노좀을 오토파지로 분해해 색소를 줄이는 경로(melanophagy)에 가능성이 있는 소재를 고르는 별도 화면입니다. 기본 선별기 오른쪽 위 링크로도 들어갑니다.
+
+축 정의는 `data/focus_autophagy.json`에 있습니다(검색식·기전 키워드를 고치면 그 축만 다시 수집).
+
+| 축 | 검색식 요지 | 필터 |
+|---|---|---|
+| 오토파지 | autophagy, autophagic flux, LC3-II, Beclin-1, ATG5/7, TFEB | 피부 필터 + melanocyte, B16, MNT-1, sebocyte (망막·RPE 논문 제외) |
+| 선택적 오토파지 | selective autophagy, mitophagy, lipophagy, ER-phagy, ferritinophagy, p62/SQSTM1, NBR1, OPTN, PINK1/Parkin, BNIP3 | 위와 같음 |
+| 멜라노파지 | melanophagy, melanosome degradation/autophagy, 또는 (오토파지 표지 AND 멜라닌·멜라노좀·티로시나제·색소) | 위와 같음 |
+
+- **멜라노파지 적합도** = 세 축 + 미백 점수의 가중 평균(기본 1 : 1 : 2 : 1, 화면에서 조절).
+- **직접 언급** = 멜라노파지 축 논문 중 초록·제목에 melanophagy 또는 melanosome degradation이 나온 논문 수.
+- **공백 기회** = 오토파지 상위 25%·미백 상위 30%인데 멜라노파지 관련 논문이 2편 이하인 성분(기준 조절 가능).
+
+탭: 00 개요(요약·KPI·축 정의) · 01 후보 랭킹(카드/표, 축 중요도·필터) · 02 기전 매트릭스(성분 × LC3·p62·PINK1·PMEL 등 표지자) · 03 포지셔닝 맵(축을 골라 산점도, 사분면) · 04 공백 기회(+ 멜라노파지 검증 4단계) · 05 문헌 발굴(DB 미등재 물질, 시드 추가용 CSV) · 06 선택 목록(메모·CSV). 상세 패널에서 축별 대표 논문과 **실제 쓴 PubMed 검색식**을 바로 열 수 있습니다.
+
+> 억제(autophagy inhibition) 논문도 같은 키워드로 잡힙니다. 방향은 대표 논문으로 확인하세요.
 
 ## 키워드 사전 변경 이력
 - 주름 core에서 `collagen`을 뺐습니다. 히알루론산·키토산 같은 생체재료·상처치유 논문이 주름 상위로 섞였기 때문입니다. 대신 `collagen synthesis`, `skin elasticity`를 넣었고, `collagen`은 mech(M 점수)로 옮겼습니다.
