@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LEPR screening platform</title>
-<meta name="claude:search" content="LEPR(렙틴 수용체)에 결합해 JAK2–STAT3 신호를 활성화할 작용제 후보를 발굴·우선순위화하는 타깃 기반 스크리닝 대시보드. 신약 모달리티와 화장품 전성분(INCI) 라이브러리를 다차원 가중 스코어링·레이더로 평가하고, 각 물질의 오토파지/선택적 오토파지(미토파지·리포파지) 작용 방향과 실제 PubMed/PMC 문헌 근거를 연결한다. 드러그 스카우트, 성분 스크리너, 오픈이노베이션 후보 탐색 도구." />
+<meta name="claude:search" content="LEPR(렙틴 수용체)에 결합해 JAK2–STAT3 신호를 활성화할 작용제 후보를 발굴·우선순위화하는 타깃 기반 스크리닝 대시보드. 신약 모달리티와 화장품 전성분(INCI) 라이브러리를 다차원 가중 스코어링·레이더로 평가하고, 각 물질의 콜라겐 합성·진피 리모델링(제1형 콜라겐·MMP·TGF-β/SMAD)과 오토파지 작용 방향을 실제 PubMed/PMC 문헌 근거로 연결한다. 드러그 스카우트, 화장품 성분 스크리너, 항노화·진피밀도 소재 탐색 도구." />
 <style>
   :root{
     --bg:#0a0e14;
@@ -268,6 +268,14 @@
   .rtext{display:flex;flex-direction:column;gap:2px}
   .rt{font-size:12px;color:#c8d4e4;line-height:1.45}
   .rc{font-size:10.5px;color:var(--teal);font-weight:600}
+  .rnum.teal{background:rgba(45,212,191,.16);color:var(--teal)}
+
+  /* dermal (primary) section + line */
+  .dermline{margin-top:11px;padding-top:11px}
+  .dermsec{background:rgba(45,212,191,.055);border:1px solid rgba(45,212,191,.2);border-radius:12px;padding:15px 16px}
+  .dermsec h5{color:var(--teal)}
+  .leadtag{font-size:9px;font-weight:800;color:#04201c;background:var(--teal);border-radius:999px;padding:2px 8px;margin-left:8px;letter-spacing:.3px;vertical-align:middle}
+  .subtag{font-size:9px;font-weight:700;color:var(--mut);background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -298,14 +306,14 @@
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="node"><span class="step">4</span><div class="nt">STAT3 도킹 @ Y1138</div><div class="nd">pY1138 모티프에 STAT3 SH2 도메인 결합 → STAT3 Y705 인산화</div></div>
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node"><span class="step">5</span><div class="nt">pSTAT3 전사</div><div class="nd">이량체·핵 이동 → SOCS3·POMC 전사. <b style="color:var(--teal)">주 판독 지표</b></div></div>
+      <div class="node"><span class="step">5</span><div class="nt">pSTAT3 하류 출력</div><div class="nd"><b style="color:var(--teal)">콜라겐 합성·진피 리모델링</b>(주), 섬유아세포 증식, (+오토파지 등)</div></div>
     </div>
 
     <div class="crosstalk">
-      <div class="ctl">⇄ STAT3 ↔ 오토파지 크로스토크 <span>(문헌 근거 기반 평가 축)</span></div>
+      <div class="ctl">⇄ STAT3 하류 출력 — 콜라겐 합성 · 진피 리모델링 <span>(주 평가 축 · 문헌 근거)</span></div>
       <div class="ctbody">
-        <p><b style="color:var(--violet)">핵 STAT3</b>는 BNIP3·BECN1 등 오토파지 유전자를 <b>전사 조절</b>하고, <b style="color:var(--rose)">세포질 STAT3</b>는 PKR을 억제해 오토파지를 <b>억제</b>합니다 — STAT3는 양방향 조절자입니다. 렙틴은 시상하부 AgRP 뉴런의 <b style="color:var(--amber)">리포파지</b>로 섭식·에너지 균형과 직접 연결됩니다.</p>
-        <p class="ctwarn">⚠ 유의: EGCG·바이칼린·호노키올은 <b style="color:var(--green)">오토파지는 유도</b>하나 <b style="color:var(--rose)">STAT3는 억제</b> — 두 목표가 상충하는 사례로, 각 물질 상세에서 방향을 교차 확인하세요.</p>
+        <p>오토파지는 STAT3 하류의 <b>한 가지</b>일 뿐입니다. 피부·화장품 맥락의 핵심 출력은 <b style="color:var(--teal)">콜라겐 합성(COL1A1/COL1A2)</b>과 <b style="color:var(--teal)">진피 리모델링(MMP/TIMP 균형·ECM 턴오버)</b>입니다. <b style="color:var(--violet)">STAT3는 TGF-β/SMAD3 하류에서 섬유아세포 콜라겐 발현에 필수</b>이며, 렙틴은 섬유아세포 증식·콜라겐 합성·창상치유를 직접 촉진합니다.</p>
+        <p class="ctwarn">⚠ 유의: ① <b style="color:var(--rose)">우르솔산</b>은 섬유아세포에서 오히려 콜라겐↓·MMP-1↑(항섬유화) — 콜라겐 증강 목표와 역방향. ② <b>EGCG·바이칼린</b>은 MMP 억제로 콜라겐 분해를 막지만 <b style="color:var(--rose)">STAT3는 억제</b>. 각 물질 상세에서 방향을 교차 확인하세요.</p>
         <div class="ctrefs" id="axisRefs"></div>
       </div>
     </div>
@@ -329,6 +337,11 @@
       <div class="card">
         <h4>작용 방향 필터</h4>
         <div class="chips" id="dirFilter"></div>
+      </div>
+
+      <div class="card">
+        <h4>진피 타깃 필터 <span class="mini" style="color:var(--teal)">콜라겐/리모델링</span></h4>
+        <div class="chips" id="dermFilter"></div>
       </div>
 
       <div class="card">
@@ -364,6 +377,7 @@
             <option value="select">선택성</option>
             <option value="dev">개발성</option>
             <option value="novel">신규성/IP</option>
+            <option value="derm">콜라겐/진피 근거</option>
             <option value="autophagy">오토파지 근거</option>
           </select>
         </div>
@@ -373,8 +387,8 @@
   </div>
 
   <footer>
-    LEPR screening platform · 타깃 기반 작용제 스크리닝 프레임워크 · 오토파지 축 문헌 연동<br/>
-    LEPR/STAT3 점수는 기전 추론 기반 <b style="color:var(--mut)">우선순위화 추정치</b>입니다. <b style="color:var(--violet)">오토파지 축은 실제 PubMed/PMC 문헌에 링크</b>되어 있으나, 상당수가 전임상(세포·동물) 근거이며 방향이 맥락 의존적입니다. 의사결정 전 SPR/BLI 결합·pSTAT3 리포터·오토파지 플럭스(LC3-II, p62, mt-Keima) 검증이 선행되어야 합니다.
+    LEPR screening platform · 타깃 기반 작용제 스크리닝 프레임워크 · 콜라겐/진피 리모델링 + 오토파지 문헌 연동<br/>
+    LEPR/STAT3 점수는 기전 추론 기반 <b style="color:var(--mut)">우선순위화 추정치</b>입니다. <b style="color:var(--teal)">콜라겐/진피 및 오토파지 축은 실제 PubMed/PMC 문헌에 링크</b>되어 있으나, 상당수가 전임상(세포·동물) 근거이며 방향이 맥락 의존적입니다. 의사결정 전 결합(SPR/BLI)·pSTAT3 리포터·<b style="color:var(--teal)">프로콜라겐 I(ELISA)·MMP-1·진피 밀도</b> 검증이 선행되어야 합니다.
   </footer>
 </div>
 
@@ -435,6 +449,26 @@ const AUTOEFF = {
   inh :{label:'오토파지 억제', short:'억제', color:'#fb7185', ic:'▼'},
   dual:{label:'맥락 의존',     short:'맥락', color:'#f5b942', ic:'◆'},
   ind2:{label:'간접/추론',     short:'간접', color:'#60a5fa', ic:'●'},
+};
+
+// 진피 타깃 (콜라겐 / 리모델링)
+const DERMTARGETS = {
+  col1   :{label:'제1형 콜라겐', color:'#2dd4bf'},
+  col3   :{label:'제3형 콜라겐', color:'#34d399'},
+  elastin:{label:'엘라스틴',     color:'#a78bfa'},
+  mmp    :{label:'MMP 억제',     color:'#60a5fa'},
+  tgfb   :{label:'TGF-β/SMAD',  color:'#f5b942'},
+  fib    :{label:'섬유아세포 증식', color:'#f59e0b'},
+  ecm    :{label:'진피밀도/ECM', color:'#fb7185'},
+};
+// 콜라겐/진피 작용 방향
+const DERMEFF = {
+  both:{label:'합성↑ & MMP↓',   short:'합성·보호', color:'#4ade80', ic:'▲'},
+  syn :{label:'콜라겐 합성 촉진', short:'합성↑',    color:'#2dd4bf', ic:'▲'},
+  mmp :{label:'MMP 억제·광보호', short:'MMP↓',    color:'#60a5fa', ic:'●'},
+  mod :{label:'조절/맥락 의존',  short:'조절',     color:'#f5b942', ic:'◆'},
+  neg :{label:'콜라겐 감소 주의', short:'감소 주의', color:'#fb7185', ic:'▼'},
+  ind2:{label:'간접/추론',       short:'간접',     color:'#8ba0bd', ic:'●'},
 };
 
 const CANDS = [
@@ -978,12 +1012,161 @@ const AUTO = {
 };
 CANDS.forEach(c=>{ c.auto = AUTO[c.id] || {eff:'ind2', score:30, types:['macro'], pw:'데이터 미확보', sum:'오토파지 관련 직접 문헌 근거 미확보.', refs:[]}; });
 
+/* ===================== 콜라겐 합성 / 진피 리모델링 문헌 근거 (주 하류 축) ======= */
+const DERM_AXIS_REFS = [
+  {t:'STAT3는 TGF-β/SMAD3 하류에서 섬유아세포 COL1A2 발현에 필수 — STAT3 결손·억제 시 피부 섬유화 완화', c:'Chakraborty D et al., Nat Commun 2017', u:'https://www.nature.com/articles/s41467-017-01236-6'},
+  {t:'렙틴이 진피 섬유아세포 증식·콜라겐 합성을 촉진하고 창상치유를 가속 (STAT3 경유)', c:'Leptin in wound healing (review), Front Pharmacol 2022', u:PMC('PMC9512445')},
+];
+
+const DERM = {
+  /* ---- 신약 모달리티: LEPR–STAT3 → 섬유아세포·콜라겐 축 ---- */
+  leptin:{eff:'syn', score:62, tg:['col1','fib'],
+    pw:'LEPRb–JAK2–STAT3 → 섬유아세포 증식·콜라겐 합성',
+    sum:'렙틴은 진피 섬유아세포 증식과 콜라겐 합성을 촉진(랫 피부 섬유아세포, 프롤린 도입 측정)하고 창상치유를 가속. 각질세포·창상 가장자리에서 LEPRb·STAT3 활성화가 확인됨.',
+    refs:[{t:'렙틴이 섬유아세포 증식·콜라겐 합성을 촉진 (창상치유 리뷰)', c:'Front Pharmacol 2022', u:PMC('PMC9512445')}]},
+  metreleptin:{eff:'syn', score:56, tg:['col1','fib'],
+    pw:'LEPRb–JAK2–STAT3 (렙틴 동등)',
+    sum:'렙틴 유사체로 섬유아세포 콜라겐 합성·창상치유 프로파일은 네이티브 렙틴에 준함(직접 데이터는 렙틴 문헌 준용).',
+    refs:[{t:'렙틴의 섬유아세포 콜라겐 합성 (유사체 준용)', c:'Front Pharmacol 2022', u:PMC('PMC9512445')}]},
+  ob3:{eff:'ind2', score:44, tg:['col1','fib'],
+    pw:'LEPR 부분작용 → STAT3 → 섬유아세포 (추론)',
+    sum:'렙틴 작용 펩타이드로서 LEPR–STAT3–섬유아세포 축 경유 콜라겐 합성이 추론됨. 펩타이드 자체의 진피 직접 데이터는 미확보.',
+    refs:[]},
+  lmp:{eff:'ind2', score:42, tg:['col1'],
+    pw:'LEPR 결합 설계 → STAT3 → 콜라겐 (추론)',
+    sum:'설계 펩타이드로 진피 직접 데이터 없음. 활성 복합체 형성 시 STAT3 경유 콜라겐 합성이 기대됨.',
+    refs:[]},
+  vhh:{eff:'ind2', score:50, tg:['col1','fib','ecm'],
+    pw:'LEPR 강제 이량체화 → STAT3 → 섬유아세포·ECM (추론)',
+    sum:'이중파라토프 작용제는 STAT3를 정밀 활성화 → 섬유아세포 증식·콜라겐 합성·진피 리모델링 유도가 기전적으로 기대됨. 피부 세포 전임상 검증 필요.',
+    refs:[]},
+  minibinder:{eff:'ind2', score:44, tg:['col1','ecm'],
+    pw:'de novo LEPR 작용 → STAT3 (추론)',
+    sum:'설계 미니바인더로 진피 직접 데이터 없음. 결합·작용 검증 후 STAT3–콜라겐 축 평가 필요.',
+    refs:[]},
+  macrocycle:{eff:'ind2', score:36, tg:['col1'],
+    pw:'LEPR 핫스팟 결합 (추론)',
+    sum:'작용 방향 미정으로 콜라겐 영향도 미확정.',
+    refs:[]},
+  smallmol:{eff:'ind2', score:36, tg:['col1'],
+    pw:'알로스테릭 PAM 가설 (추론)',
+    sum:'가설적 히트로 진피 데이터 없음. PAM 활성 확인 후 하류 평가.',
+    refs:[]},
+  celastrol:{eff:'mod', score:40, tg:['mmp','tgfb'],
+    pw:'항염·항섬유화 (맥락 의존)',
+    sum:'셀라스트롤은 항염·항섬유화 맥락에서 콜라겐/TGF-β를 억제하는 경향 — 진피 콜라겐 증강 목표와는 방향이 맞지 않을 수 있음. 피부 미용 콜라겐 직접 근거는 제한적.',
+    refs:[]},
+  withaferin:{eff:'mod', score:38, tg:['mmp'],
+    pw:'항염/항섬유화 (맥락 의존)',
+    sum:'위타페린 A의 진피 콜라겐 작용은 맥락 의존적이며 미용 직접 근거 제한적.',
+    refs:[]},
+
+  /* ---- 화장품 전성분 ---- */
+  ghkcu:{eff:'both', score:84, tg:['col1','elastin','mmp','ecm'],
+    pw:'TIMP/MMP 균형 조절 → 콜라겐·엘라스틴 합성 · 진피 리모델링',
+    sum:'GHK-Cu가 사람 진피 섬유아세포에서 콜라겐·엘라스틴 생성을 증가시키며, 이는 TIMP/MMP mRNA 비율 상승과 연동. 합성과 분해 양쪽을 조절하는 대표적 "진피 리모델링" 원료 — 임상에서 주름·피부밀도·탄력 개선.',
+    refs:[
+      {t:'GHK-Cu가 사람 진피 섬유아세포 콜라겐·엘라스틴 생성을 증가 (TIMP/MMP 비율 연동)', c:'Badenhorst T et al., 2017', u:'https://pubmed.ncbi.nlm.nih.gov/28871849/'},
+      {t:'GHK가 MMP와 그 억제제(TIMP)를 함께 조절해 피부 재생을 유도 (리뷰)', c:'Pickart & Margolina, 2018', u:PM(26236730)},
+    ]},
+  centella:{eff:'both', score:82, tg:['col1','col3','tgfb'],
+    pw:'Asiaticoside → SMAD2/3 → 제1형 콜라겐↑ · Madecassoside → 제3형 프로콜라겐',
+    sum:'병풀 사포사이드가 사람 진피 섬유아세포 제1형 콜라겐 합성을 촉진(SMAD2/3 인산화, TGF-βRI 키나제 비의존). 마데카소사이드는 제3형 프로콜라겐·창상치유에서 우수. 광노화 임상(0.1% 마데카소사이드+비타민C).',
+    refs:[
+      {t:'아시아티코사이드가 SMAD2/3 인산화로 제1형 콜라겐 합성을 촉진 (TGF-βRI 비의존)', c:'Planta Med 2006', u:PM(16557473)},
+      {t:'아시아트산·마데카스산·아시아티코사이드가 사람 콜라겐 I 합성을 자극', c:'1994', u:PM(8202564)},
+      {t:'마데카소사이드가 제3형 프로콜라겐·창상치유에서 아시아티코사이드보다 우수', c:'2013', u:PM(23346217)},
+      {t:'광노화 피부 임상 (0.1% 마데카소사이드 + 비타민 C, 무작위 이중맹검)', c:'2008', u:PM(18503551)},
+    ]},
+  ginseng:{eff:'both', score:74, tg:['col1','mmp','elastin'],
+    pw:'procollagen↑ · MMP-1↓ (광노화 보호)',
+    sum:'진세노사이드 Rb1이 UVB 무모 마우스에서 주름·피부두께 증가를 억제하고 콜라겐 합성↑·MMP 발현↓. 대사체 compound K는 섬유아세포에서 MMP-1↓·제1형 콜라겐 회복.',
+    refs:[
+      {t:'적삼 사포닌(Rb1)이 UVB 무모 마우스 주름·피부두께를 억제, 콜라겐↑/MMP↓', c:'J Dermatol Sci 2009', u:PM(19041641)},
+    ]},
+  adenosine:{eff:'syn', score:66, tg:['col1','ecm'],
+    pw:'A2A 수용체 → 콜라겐 생성 · 진피 밀도↑',
+    sum:'아데노신이 A2A 수용체 경유로 진피 콜라겐 생성과 단백 합성을 촉진. 주름·진피밀도·탄력·보습 개선 임상(용해성 마이크로니들). 식약처 주름개선 기능성 고시 성분.',
+    refs:[
+      {t:'아데노신이 A2A 수용체 경유로 진피 콜라겐 생성을 촉진 (리뷰)', c:'2022', u:PMC('PMC9804842')},
+      {t:'아데노신 마이크로니들이 눈가 주름·진피밀도·탄력·보습을 개선 (임상 22명)', c:'2018', u:PM(29574973)},
+    ]},
+  astragalus:{eff:'both', score:70, tg:['col1','mmp','tgfb'],
+    pw:'TGF-β/Smad 회복 · MMP-1↓ (광노화)',
+    sum:'아스트라갈로사이드 IV가 광노화 사람 섬유아세포에서 TGF-β/Smad 억제를 회복하고 MMP-1↓로 제1형 콜라겐 감소를 되돌림. MAPK·NF-κB 억제 경유 MMP-1↓도 보고.',
+    refs:[
+      {t:'아스트라갈로사이드 IV가 TGF-β/Smad 회복·MMP-1 억제로 광노화 콜라겐 감소를 제어', c:'2015', u:PMC('PMC4368092')},
+      {t:'아스트라갈로사이드 IV가 MAPK·NF-κB 억제로 UV 유발 MMP-1을 감소', c:'2011', u:PM(20219323)},
+    ]},
+  baicalin:{eff:'both', score:70, tg:['col1','col3','mmp'],
+    pw:'UVB 광노화에서 콜라겐 I/III↑ · MMP-1/3↓',
+    sum:'바이칼린이 UVB 무모 마우스에서 표피 비후를 줄이고 콜라겐 I·III를 증가, MMP-1/3를 감소시켜 광노화를 보호. (정상 섬유아세포 자극 효과는 제한적 · STAT3는 억제).',
+    refs:[
+      {t:'바이칼린이 UVB 광노화에서 콜라겐 I/III↑, MMP-1/3↓ (in vitro·in vivo)', c:'2014', u:PMC('PMC4064963')},
+    ]},
+  egcg:{eff:'mmp', score:68, tg:['mmp'],
+    pw:'UV·TNF-α 유발 MMP-1↓ (MAPK·AP-1·NF-κB)  ⚠ STAT3는 억제',
+    sum:'EGCG가 사람 진피 섬유아세포에서 UV·TNF-α 유발 MMP-1(및 MMP-2/8/13)을 농도의존적으로 억제(MAPK/AP-1/NF-κB)해 콜라겐 분해를 막음 — 광보호. ⚠ 단 STAT3를 억제하므로 STAT3 활성화 목표와는 상충.',
+    refs:[
+      {t:'EGCG가 Hs68 섬유아세포에서 TNF-α 유발 MMP-1 발현·분비를 억제 (MAPK/ERK)', c:'Biol Pharm Bull 2021', u:'https://www.jstage.jst.go.jp/article/bpb/44/1/44_b20-00304/_article'},
+    ]},
+  resveratrol:{eff:'mmp', score:64, tg:['mmp'],
+    pw:'UVB 유발 MMP-1↓ (MAPK·Akt/mTOR 억제)',
+    sum:'레스베라트롤(및 옥시레스베라트롤)이 사람 진피 섬유아세포에서 UVB 유발 MMP-1을 억제(MAPK·Akt/mTOR 경유)해 콜라겐 분해를 막음. 단 일부 모델에서 콜라겐 합성 효과는 비일관적.',
+    refs:[
+      {t:'레스베라트롤·옥시레스베라트롤이 사람 진피 섬유아세포 UVB-MMP-1을 억제', c:'Antioxidants 2021', u:PMC('PMC8389240')},
+    ]},
+  fucoxanthin:{eff:'both', score:58, tg:['col1','mmp'],
+    pw:'프로콜라겐↑ · MMP-1/2↓ (효과 중등도)',
+    sum:'푸코잔틴이 사람 진피 섬유아세포에서 프로콜라겐을 유의하게 증가(12.5–25 µg/ml)시키고 MMP-1/2를 각각 약 12.7%/22.3% 감소(효과는 중등도).',
+    refs:[
+      {t:'푸코잔틴이 사람 진피 섬유아세포 프로콜라겐↑·MMP-1/2↓ (화장품 제형 연구)', c:'J Cosmet Sci', u:'https://library.scconline.org/v071n02/13'},
+    ]},
+  niacinamide:{eff:'syn', score:56, tg:['col1'],
+    pw:'제1형 콜라겐 발현↑ · 각질층 세라마이드/장벽',
+    sum:'나이아신아마이드(및 니아신 유도체)가 섬유아세포 제1형 콜라겐 발현을 자극(0.1~1%). 각질층 세라마이드 합성·장벽 개선은 사람 데이터로 확립되나, 사람 진피 콜라겐 합성 직접 임상은 제한적.',
+    refs:[
+      {t:'나이아신아마이드 중심 제형이 섬유아세포 콜라겐 생성·창상치유를 촉진 (in vitro)', c:'2012', u:PM(22892041)},
+      {t:'니코틴아마이드가 각질층 세라마이드 합성을 자극해 장벽을 개선', c:'2000', u:PM(10971324)},
+    ]},
+  genistein:{eff:'mmp', score:54, tg:['mmp','tgfb'],
+    pw:'ERβ · AP-1/NF-κB → MMP-1↓ (노화 섬유아세포)',
+    sum:'제니스테인(ERβ 선택적 SERM)이 노화 사람 섬유아세포에서 MMP-1 합성을 억제(젊은 세포에선 미미). 각질세포에서 AP-1/NF-κB 경유 MMP-1↓. 제1형 프로콜라겐 직접 유도 근거는 맥락 의존·제한적.',
+    refs:[
+      {t:'제니스테인이 노화 사람 섬유아세포에서 MMP-1 합성을 억제 (ERβ/광노화)', c:'J Dermatol Sci (Grossini 외 관련)', u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3312494/'},
+    ]},
+  ursolic:{eff:'neg', score:48, tg:['mmp','tgfb'],
+    pw:'⚠ 섬유아세포 콜라겐↓·MMP-1↑ (항섬유화) / 각질세포 MMP-2↓',
+    sum:'⚠ 주의 — 2025년 연구에서 우르솔산이 진피 섬유아세포 콜라겐 생성을 감소시키고 MMP-1 활성을 증가(항섬유화: TGF-β/SMAD 억제, MAPK/AP-1 활성). 각질세포에서는 UVA-MMP-2 억제 보고. 진피 콜라겐 증강 목표와는 방향이 상충할 수 있음.',
+    refs:[
+      {t:'우르솔산이 진피 섬유아세포 콜라겐을 감소·MMP-1을 증가 (항섬유화, TGF-β/Smad 억제)', c:'Biomolecules 2025', u:'https://doaj.org/article/2d5676ae604049abacebecbc7342c2c6'},
+    ]},
+  honokiol:{eff:'mod', score:40, tg:['mmp'],
+    pw:'항산화·항염 경유 (진피 직접 근거 제한)',
+    sum:'호노키올의 진피 콜라겐 직접 근거는 제한적. 항산화·항염 경유 간접 광보호 가능성은 있으나 섬유아세포 콜라겐/MMP 데이터 보강 필요. (STAT3는 억제).',
+    refs:[]},
+  berberine:{eff:'mod', score:40, tg:['mmp'],
+    pw:'항염·대사 (진피 직접 근거 제한)',
+    sum:'베르베린의 진피 콜라겐 직접 근거는 제한적. 피지·항균·대사 중심 원료로, 콜라겐/리모델링 평가는 추가 검증 필요.',
+    refs:[]},
+  caffeine:{eff:'mod', score:36, tg:['ecm'],
+    pw:'미세순환·지방분해 (콜라겐 직접 근거 약함)',
+    sum:'카페인의 진피 콜라겐 직접 근거는 약함 — 미세순환·지방분해(셀룰라이트) 중심이며, 일부 연구는 콜라겐 합성에 부정적. 진피 리모델링 라인의 주역은 아님.',
+    refs:[]},
+  ashwa:{eff:'mod', score:44, tg:['col1'],
+    pw:'위타노라이드 — 콜라겐 조절 (맥락 의존)',
+    sum:'아슈와간다 위타노라이드의 콜라겐 작용은 맥락 의존. 진정·항노화 소구 중심이며, 섬유아세포 콜라겐 직접 데이터 표준화·검증 필요.',
+    refs:[]},
+};
+CANDS.forEach(c=>{ c.derm = DERM[c.id] || {eff:'ind2', score:30, tg:['col1'], pw:'데이터 미확보', sum:'콜라겐/진피 직접 문헌 근거 미확보.', refs:[]}; });
+
 /* ===================== state ===================== */
 let W = {...DEFAULT_W};
 let activeMods = new Set();
 let activeConf = new Set();
 let activeDir = new Set();
 let activeAuto = new Set();   // 선택적 오토파지 유형 필터
+let activeDerm = new Set();   // 진피 타깃 필터
 let activeLib = 'all';
 let query = '';
 let sortKey = 'composite';
@@ -1046,14 +1229,20 @@ function renderFilters(){
   document.getElementById('dirFilter').querySelectorAll('.chip').forEach(ch=>{
     ch.onclick=()=>{ toggle(activeDir, ch.dataset.d); ch.classList.toggle('on'); render(); };
   });
+  // 진피 타깃 필터
+  document.getElementById('dermFilter').innerHTML = Object.entries(DERMTARGETS).map(([k,v])=>
+    `<span class="chip" data-t="${k}"><span style="color:${v.color}">●</span> ${v.label}</span>`).join('');
+  document.getElementById('dermFilter').querySelectorAll('.chip').forEach(ch=>{
+    ch.onclick=()=>{ toggle(activeDerm, ch.dataset.t); ch.classList.toggle('on'); render(); };
+  });
   // 선택적 오토파지 필터
   document.getElementById('autoFilter').innerHTML = Object.entries(AUTOTYPES).map(([k,v])=>
     `<span class="chip" data-a="${k}"><span style="color:${v.color}">●</span> ${v.label}</span>`).join('');
   document.getElementById('autoFilter').querySelectorAll('.chip').forEach(ch=>{
     ch.onclick=()=>{ toggle(activeAuto, ch.dataset.a); ch.classList.toggle('on'); render(); };
   });
-  // 축 레퍼런스 (크로스토크 배너)
-  document.getElementById('axisRefs').innerHTML = AXIS_REFS.map(r=>
+  // 축 레퍼런스 (크로스토크 배너) — 콜라겐/진피 우선
+  document.getElementById('axisRefs').innerHTML = DERM_AXIS_REFS.concat(AXIS_REFS).map(r=>
     `<a class="axisref" href="${r.u}" target="_blank" rel="noopener">📄 ${r.c} ↗</a>`).join('');
   // 라이브러리 토글
   const lt=document.getElementById('libToggle');
@@ -1107,6 +1296,7 @@ function visible(){
     if(activeConf.size && !activeConf.has(c.conf)) return false;
     if(activeDir.size && !activeDir.has(c.dir)) return false;
     if(activeAuto.size && !c.auto.types.some(t=>activeAuto.has(t))) return false;
+    if(activeDerm.size && !c.derm.tg.some(t=>activeDerm.has(t))) return false;
     if(query){
       const hay=(c.name+' '+c.mod+' '+c.mech+' '+c.target+' '+c.readout).toLowerCase();
       if(!hay.includes(query)) return false;
@@ -1117,6 +1307,7 @@ function visible(){
   list.sort((a,b)=>{
     if(sortKey==='composite') return b._comp-a._comp;
     if(sortKey==='autophagy') return b.auto.score-a.auto.score;
+    if(sortKey==='derm') return b.derm.score-a.derm.score;
     return b.s[sortKey]-a.s[sortKey];
   });
   return list;
@@ -1153,8 +1344,13 @@ function render(){
         <div class="radar">${radar(c)}</div>
         <div class="barset">${miniBars(c)}</div>
       </div>
+      <div class="autoline dermline">
+        <span class="autoeff" style="color:${DERMEFF[c.derm.eff].color}">🧬 ${DERMEFF[c.derm.eff].ic} ${DERMEFF[c.derm.eff].short}</span>
+        <span class="autotypes">${c.derm.tg.slice(0,3).map(t=>`<span class="atchip" style="color:${DERMTARGETS[t].color};border-color:${DERMTARGETS[t].color}44">${DERMTARGETS[t].label}</span>`).join('')}</span>
+        ${c.derm.refs.length?`<span class="refn">📄 ${c.derm.refs.length}</span>`:''}
+      </div>
       <div class="autoline">
-        <span class="autoeff" style="color:${AUTOEFF[c.auto.eff].color}">${AUTOEFF[c.auto.eff].ic} ${AUTOEFF[c.auto.eff].label}</span>
+        <span class="autoeff" style="color:${AUTOEFF[c.auto.eff].color}">♻ ${AUTOEFF[c.auto.eff].ic} ${AUTOEFF[c.auto.eff].short}</span>
         <span class="autotypes">${c.auto.types.map(t=>`<span class="atchip" style="color:${AUTOTYPES[t].color};border-color:${AUTOTYPES[t].color}44">${AUTOTYPES[t].label}</span>`).join('')}</span>
         ${c.auto.refs.length?`<span class="refn">📄 ${c.auto.refs.length}</span>`:''}
       </div>
@@ -1224,8 +1420,28 @@ function openDrawer(id){
         ${c.ev.map(([t,txt])=>`<li><span class="ic ${t}">${t==='pos'?'✓':t==='neg'?'!':'·'}</span><span>${txt}</span></li>`).join('')}
       </ul>
     </div>
+    <div class="sec dermsec">
+      <h5>🧬 콜라겐 합성 / 진피 리모델링 — 문헌 근거 <span class="leadtag">주 하류 축</span></h5>
+      <div class="autohdr">
+        <span class="autoeff big" style="color:${DERMEFF[c.derm.eff].color};border-color:${DERMEFF[c.derm.eff].color}55;background:${DERMEFF[c.derm.eff].color}14">${DERMEFF[c.derm.eff].ic} ${DERMEFF[c.derm.eff].label}</span>
+        ${c.derm.tg.map(t=>`<span class="atchip big" style="color:${DERMTARGETS[t].color};border-color:${DERMTARGETS[t].color}55;background:${DERMTARGETS[t].color}14">${DERMTARGETS[t].label}</span>`).join('')}
+        <span class="autoscore">근거강도 <b>${c.derm.score}</b>/100</span>
+      </div>
+      <div class="kv" style="margin:10px 0 12px">
+        <div class="k" style="flex:1"><b>주요 경로</b><span>${c.derm.pw}</span></div>
+      </div>
+      <p>${c.derm.sum}</p>
+      ${c.derm.refs.length?`
+      <div class="reflist">
+        <div class="reflab">인용 문헌 (${c.derm.refs.length})</div>
+        ${c.derm.refs.map((r,n)=>`<a class="refitem" href="${r.u}" target="_blank" rel="noopener">
+          <span class="rnum teal">${n+1}</span>
+          <span class="rtext"><span class="rt">${r.t}</span><span class="rc">${r.c} ↗</span></span>
+        </a>`).join('')}
+      </div>`:`<div class="reflist"><div class="reflab" style="color:var(--mut2)">직접 문헌 근거 미확보 — LEPR–STAT3–섬유아세포 축 수준에서 추론. 상단 축 레퍼런스 참조.</div></div>`}
+    </div>
     <div class="sec autosec">
-      <h5>🧬 오토파지 / 선택적 오토파지 — 문헌 근거</h5>
+      <h5>♻ 오토파지 / 선택적 오토파지 — 문헌 근거 <span class="subtag">하류 가지</span></h5>
       <div class="autohdr">
         <span class="autoeff big" style="color:${AUTOEFF[c.auto.eff].color};border-color:${AUTOEFF[c.auto.eff].color}55;background:${AUTOEFF[c.auto.eff].color}14">${AUTOEFF[c.auto.eff].ic} ${AUTOEFF[c.auto.eff].label}</span>
         ${c.auto.types.map(t=>`<span class="atchip big" style="color:${AUTOTYPES[t].color};border-color:${AUTOTYPES[t].color}55;background:${AUTOTYPES[t].color}14">${AUTOTYPES[t].label} · ${AUTOTYPES[t].en}</span>`).join('')}
