@@ -21,8 +21,8 @@
     <div class="controls">
       <div class="seg" role="group" aria-label="기간">
         <button type="button" data-period="1" aria-pressed="false">오늘</button>
-        <button type="button" data-period="7" aria-pressed="true">7일</button>
-        <button type="button" data-period="30" aria-pressed="false">30일</button>
+        <button type="button" data-period="7" aria-pressed="false">7일</button>
+        <button type="button" data-period="30" aria-pressed="true">30일</button>
         <button type="button" data-period="90" aria-pressed="false">90일</button>
         <button type="button" data-period="180" aria-pressed="false">180일</button>
       </div>
@@ -31,12 +31,13 @@
     </div>
   </div>
   <nav class="wrap views" id="views" role="tablist" aria-label="화면">
-    <button type="button" role="tab" data-view="brief" aria-selected="true">브리핑</button>
+    <button type="button" role="tab" data-view="brief" aria-selected="true">GLP-1 브리핑</button>
     <button type="button" role="tab" data-view="evidence" aria-selected="false">근거 지도</button>
     <button type="button" role="tab" data-view="conditions" aria-selected="false">실험 조건</button>
     <button type="button" role="tab" data-view="groups" aria-selected="false">연구 그룹</button>
     <button type="button" role="tab" data-view="actives" aria-selected="false">소재 워치</button>
     <button type="button" role="tab" data-view="trends" aria-selected="false">트렌드</button>
+    <button type="button" role="tab" data-view="background" aria-selected="false" class="tab-sub">배경 문헌</button>
     <button type="button" role="tab" data-view="method" aria-selected="false">방법론</button>
   </nav>
 </header>
@@ -47,17 +48,18 @@
 
   <!-- 브리핑 -->
   <section class="view" id="view-brief">
+    <div id="hero" class="hero"></div>
     <div id="kpis" class="kpis"></div>
 
     <div class="sec-head">
-      <h2>Top 5</h2>
+      <h2>GLP-1 Top 5</h2>
       <div class="sec-actions"><button type="button" id="printBtn">리포트 인쇄 · PDF</button></div>
     </div>
     <p class="hint" id="topHint"></p>
     <div id="top" class="cards"></div>
 
     <div class="sec-head">
-      <h2>전체 목록</h2>
+      <h2>GLP-1 관련 전체</h2>
       <div class="sec-actions">
         <button type="button" id="readAllBtn">모두 읽음</button>
         <button type="button" id="csvBtn">CSV 내보내기</button>
@@ -81,6 +83,20 @@
     </div>
     <p id="listCount" class="hint"></p>
     <div id="list" class="cards"></div>
+    <div id="bgTeaser" class="bg-teaser no-print"></div>
+  </section>
+
+  <!-- 배경 문헌 -->
+  <section class="view" id="view-background" hidden>
+    <h2>배경 문헌</h2>
+    <p class="hint">GLP-1 약물을 직접 다루지 않는 논문입니다 — 감량 수술·바디 컨투어링 비교군, 피부 노화·ECM 마커, 영양 제한 세포 모델, 경쟁 소재. 실험 설계와 비교 해석의 참고 자료로 따로 모았습니다. 메인 브리핑·메일에는 나오지 않습니다.</p>
+    <nav id="bgTabs" class="tabs" role="tablist" aria-label="배경 문헌 분류"></nav>
+    <div class="filters no-print">
+      <input id="bgSearch" type="search" placeholder="키워드 검색 (제목·요약·소재)" aria-label="배경 문헌 검색">
+      <select id="bgSort" aria-label="정렬"><option value="score">점수순</option><option value="date">최신순</option></select>
+    </div>
+    <p id="bgCount" class="hint"></p>
+    <div id="bgList" class="bg-list"></div>
   </section>
 
   <!-- 근거 지도 -->
@@ -132,7 +148,7 @@
   <!-- 소재 워치 -->
   <section class="view" id="view-actives" hidden>
     <h2>소재 워치</h2>
-    <p class="hint">기간 내 논문에서 GLP-1 약물 외에 시험된 성분·소재를 모았습니다. 경쟁 소재와 협업 후보를 찾는 용도입니다.</p>
+    <p class="hint">기간 내 GLP-1 관련 논문에서 GLP-1 약물 외에 시험된 성분·소재를 모았습니다. 경쟁 소재와 협업 후보를 찾는 용도입니다.</p>
     <div id="activesList" class="rank"></div>
     <h2>약물별 언급</h2>
     <div id="drugList" class="rank"></div>
@@ -141,7 +157,7 @@
   <!-- 트렌드 -->
   <section class="view" id="view-trends" hidden>
     <div class="sec-head">
-      <h2 id="trendTitle">최근 30일 신규 항목 (축별)</h2>
+      <h2 id="trendTitle">최근 30일 GLP-1 관련 신규 항목 (축별)</h2>
       <div class="sec-actions"><button type="button" id="trendTableBtn" aria-pressed="false">표로 보기</button></div>
     </div>
     <div id="trendLegend" class="legend"></div>

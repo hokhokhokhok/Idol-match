@@ -147,7 +147,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43143400",
@@ -234,7 +235,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43144255",
@@ -323,7 +325,8 @@
    ],
    "next_experiment": "대식세포 conditioned medium(PLLA 자극)을 영양 제한 NHDF에 처리해 COL1A1 유도를 후보 소재와 비교",
    "ai_relevance": 48,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

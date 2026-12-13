@@ -153,7 +153,8 @@
    ],
    "next_experiment": "당 제한 NHDF에 D-만노스 처리 후 SIRT1 단백질 수준과 COL1A1 회복 측정",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42728863",
@@ -239,7 +240,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 15,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42728528",
@@ -323,7 +325,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 60,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42730413",
@@ -402,7 +405,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

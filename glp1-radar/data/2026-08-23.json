@@ -146,7 +146,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 25,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

@@ -146,7 +146,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 22,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

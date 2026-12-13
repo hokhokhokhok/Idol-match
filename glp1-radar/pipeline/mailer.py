@@ -16,7 +16,8 @@ TYPE_LABEL = {"paper": "논문", "preprint": "프리프린트", "trial": "임상
 
 def top_items(day: dict, weights: dict) -> list[dict]:
     th = weights["briefing_threshold"]
-    items = [i for i in day.get("items", []) if i.get("score", 0) >= th]
+    # 메일은 GLP-1 관련 항목만 (glp1 표시가 없는 옛 데이터는 그대로 통과)
+    items = [i for i in day.get("items", []) if i.get("score", 0) >= th and i.get("glp1", True)]
     return sorted(items, key=lambda i: -i["score"])[: weights["top_n"]]
 
 
@@ -25,7 +26,7 @@ def render(day: dict, weights: dict, dashboard_url: str = "", recent: list[dict]
     # 오늘 기준점 이상이 top_n보다 적으면 최근 7일 상위 항목으로 채운다 ("이번 주 다시 보기")
     th = weights["briefing_threshold"]
     seen = {i["id"] for i in top}
-    extra = [i for i in sorted(recent or [], key=lambda x: -x.get("score", 0)) if i["id"] not in seen and i.get("score", 0) >= th][: max(0, weights["top_n"] - len(top))]
+    extra = [i for i in sorted(recent or [], key=lambda x: -x.get("score", 0)) if i["id"] not in seen and i.get("score", 0) >= th and i.get("glp1", True)][: max(0, weights["top_n"] - len(top))]
     c = day.get("counts", {})
     subject = f"[GLP-1×뷰티 레이더] {day['date']} Top {len(top)} · 신규 {sum(c.values())}건" + (f" · 이번 주 {len(extra)}건" if extra else "")
     counts = " · ".join(f"{TYPE_LABEL.get(k, k)} {v}" for k, v in c.items() if v)

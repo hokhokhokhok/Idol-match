@@ -140,7 +140,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 78,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42294256",
@@ -228,7 +229,8 @@
    ],
    "next_experiment": "당 제한 NHDF에 M6P 처리 후 NAD+·SIRT1·COL1A1 회복률 측정",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42289724",
@@ -316,7 +318,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42298090",
@@ -403,7 +406,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42291404",
@@ -488,7 +492,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42296165",
@@ -570,7 +575,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 12,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42293801",
@@ -649,7 +655,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42298152",
@@ -730,7 +737,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42295431",
@@ -811,7 +819,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42291462",
@@ -891,7 +900,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 3,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42295612",
@@ -972,7 +982,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 12,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42290223",
@@ -1049,7 +1060,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 3,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

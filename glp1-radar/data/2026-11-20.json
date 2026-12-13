@@ -138,7 +138,8 @@
    "actives": [],
    "next_experiment": "얕은 지방 수축 모사(지방세포 크기 감소 공배양)에서 NHDF의 COL1A1·ELN 변화 측정",
    "ai_relevance": 88,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:43061812",
@@ -223,7 +224,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "nct:NCT07842393:2026-11-20",
@@ -298,7 +300,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43062432",
@@ -381,7 +384,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

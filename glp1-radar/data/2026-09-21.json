@@ -152,7 +152,8 @@
    ],
    "next_experiment": "모유두세포·dWAT 지방세포 공배양에 liraglutide와 영양 제한 배지를 따로·함께 처리해 직접 효과와 감량 효과 분리",
    "ai_relevance": 88,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42765288",
@@ -242,7 +243,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42764426",
@@ -322,7 +324,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 12,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

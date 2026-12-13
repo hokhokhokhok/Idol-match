@@ -147,7 +147,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 35,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43119830",
@@ -224,7 +225,8 @@
    "actives": [],
    "next_experiment": "각질형성세포에 β-hydroxybutyrate(1~4 mM)를 처리해 염증 사이토카인(IL-8·CXCL1) 반응 확인, GLP-1RA 병용과 비교",
    "ai_relevance": 55,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43115415",
@@ -306,7 +308,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

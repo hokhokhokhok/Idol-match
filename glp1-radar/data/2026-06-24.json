@@ -144,7 +144,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42338185",
@@ -228,7 +229,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 35,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42339692",
@@ -315,7 +317,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 15,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42336773",
@@ -398,7 +401,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 2,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

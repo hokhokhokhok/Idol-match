@@ -147,7 +147,8 @@
    "actives": [],
    "next_experiment": "dWAT 유래 전지방세포에 semaglutide 처리 후 conditioned medium을 모유두세포에 처리해 증식·ALP·WNT 표적 측정",
    "ai_relevance": 92,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42795268",
@@ -237,7 +238,8 @@
    ],
    "next_experiment": "EX-527 노화 유사 NHDF와 당 제한 NHDF에서 후보 소재와 CaHA의 COL1A1·SIRT1 반응 비교",
    "ai_relevance": 48,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42796996",
@@ -323,7 +325,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 15,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42792198",
@@ -407,7 +410,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 10,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42797015",
@@ -489,7 +493,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 22,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

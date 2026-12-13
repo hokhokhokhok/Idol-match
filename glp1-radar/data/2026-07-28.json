@@ -152,7 +152,8 @@
    ],
    "next_experiment": "지방전구세포에 HA 분자량별 처리 후 PPARγ·Perilipin1 비교, 후보 소재와 대조",
    "ai_relevance": 60,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42511624",
@@ -242,7 +243,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 28,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42510902",
@@ -332,7 +334,8 @@
    ],
    "next_experiment": "당 제한 NHDF에 NAM 처리 후 NAD+/SIRT1/COL1A1 회복을 후보 소재와 비교",
    "ai_relevance": 40,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42510576",
@@ -420,7 +423,8 @@
    ],
    "next_experiment": "당 제한 NHDF에 AKG 처리 후 COL1A1·ELN과 산소소비율 측정",
    "ai_relevance": 35,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42508623",
@@ -504,7 +508,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42514946",
@@ -594,7 +599,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 15,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42511959",
@@ -677,7 +683,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42519401",
@@ -758,7 +765,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 10,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42511519",
@@ -840,7 +848,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 2,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42512116",
@@ -919,7 +928,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 35,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42513271",
@@ -998,7 +1008,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 10,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42516809",
@@ -1077,7 +1088,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

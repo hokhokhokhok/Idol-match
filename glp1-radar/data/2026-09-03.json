@@ -148,7 +148,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 72,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42692190",
@@ -232,7 +233,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 75,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42692277",
@@ -315,7 +317,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 40,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42688304",
@@ -398,7 +401,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 15,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42689125",
@@ -482,7 +486,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 18,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42691159",
@@ -560,7 +565,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

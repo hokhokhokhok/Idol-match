@@ -151,7 +151,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 80,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42863768",
@@ -241,7 +242,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 78,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42866752",
@@ -326,7 +328,8 @@
    "actives": [],
    "next_experiment": "당 제한 NHDF vs liraglutide 처리 NHDF에서 노화 관련 miRNA(miR-34a, miR-21 등) 비교",
    "ai_relevance": 72,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42866687",
@@ -417,7 +420,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42864634",
@@ -502,7 +506,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42865293",
@@ -588,7 +593,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 28,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42867352",
@@ -674,7 +680,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 18,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42869738",
@@ -752,7 +759,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 50,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42863769",
@@ -834,7 +842,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42866038",
@@ -915,7 +924,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 5,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42865881",
@@ -997,7 +1007,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   }
  ]
 }

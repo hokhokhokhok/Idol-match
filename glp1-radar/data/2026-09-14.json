@@ -147,7 +147,8 @@
    ],
    "next_experiment": "모유두세포에 아미노산·혈청 제한 배지 + 비오틴·비타민 D 처리 후 증식·ALP·VEGF 측정",
    "ai_relevance": 72,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:42734482",
@@ -231,7 +232,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 2,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

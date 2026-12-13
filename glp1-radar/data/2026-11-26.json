@@ -151,7 +151,8 @@
    "actives": [],
    "next_experiment": "같은 공융용매로 GLP-1 유사 펩타이드를 ex vivo 사람 피부에 적용해 진피 도달량과 COL1A1 변화 측정",
    "ai_relevance": 45,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:43090863",
@@ -235,7 +236,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 80,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:43093349",
@@ -318,7 +320,8 @@
    "actives": [],
    "next_experiment": "NHDF의 CD26(DPP4) 발현을 영양 제한·liraglutide 조건별로 측정하고 섬유화 마커와 상관 분석",
    "ai_relevance": 62,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": true
   },
   {
    "id": "pmid:43087256",
@@ -409,7 +412,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 40,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43088459",
@@ -498,7 +502,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 25,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43088512",
@@ -587,7 +592,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 40,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43088446",
@@ -673,7 +679,8 @@
    ],
    "next_experiment": "당·혈청 제한 NHDF에 아미노산·비타민 보충 시 회복 여부 확인",
    "ai_relevance": 35,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43096890",
@@ -760,7 +767,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 30,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43091400",
@@ -847,7 +855,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 10,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43089063",
@@ -934,7 +943,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 20,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43089030",
@@ -1019,7 +1029,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43089111",
@@ -1106,7 +1117,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43089092",
@@ -1192,7 +1204,8 @@
    ],
    "next_experiment": "",
    "ai_relevance": 8,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:43093307",
@@ -1274,7 +1287,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 12,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

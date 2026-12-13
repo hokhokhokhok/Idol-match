@@ -155,7 +155,8 @@
    ],
    "next_experiment": "당 제한 NHDF에 갈랑긴 처리 후 SIRT1 억제제(EX527) 병용으로 COL1A1 회복의 SIRT1 의존성 확인",
    "ai_relevance": 40,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   },
   {
    "id": "pmid:42537350",
@@ -242,7 +243,8 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 28,
-   "basis": "abstract_only"
+   "basis": "abstract_only",
+   "glp1": false
   }
  ]
 }

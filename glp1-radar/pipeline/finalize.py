@@ -1,9 +1,27 @@
 """수집 항목 + (있으면) AI 결과 → 저장용 항목. run.py와 scripts/annotate.py가 같이 쓴다."""
 from __future__ import annotations
 
+import re
+
 from . import storage
 from .score import score
 from .summarize import rule_based_summary
+
+
+# GLP-1 계열 약물·기전을 직접 다루는지. 메인 화면·메일은 이 항목만 보여 주고, 나머지는 '배경 문헌'으로 뺀다.
+GLP1_RE = re.compile(
+    r"glp-?1|glucagon-like peptide|incretin|semaglutide|tirzepatide|liraglutide|dulaglutide|exenatide|exendin|"
+    r"retatrutide|orforglipron|cagrilintide|cagrisema|survodutide|mazdutide|amycretin|ecnoglutide|pemvidutide|"
+    r"ozempic|wegovy|mounjaro|zepbound|saxenda|rybelsus|인크레틴|세마글루타이드|티르제파타이드|리라글루타이드|위고비|마운자로",
+    re.I,
+)
+
+
+def is_glp1(it: dict) -> bool:
+    if it.get("drugs"):
+        return True
+    text = " ".join(str(it.get(k) or "") for k in ("title", "abstract", "summary_ko", "abstract_ko"))
+    return bool(GLP1_RE.search(text))
 
 
 def finalize(it: dict, weights: dict, kw) -> dict:
@@ -39,4 +57,5 @@ def finalize(it: dict, weights: dict, kw) -> dict:
     if ai and ai.get("drugs") is not None:
         it["drugs"] = ai["drugs"]
     it.pop("ai", None)
+    it["glp1"] = is_glp1(it)
     return storage.public_item(it)

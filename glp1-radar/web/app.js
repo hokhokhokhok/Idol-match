@@ -17,9 +17,14 @@
     unclear: { label: "판단 불가", color: "var(--dir-unclear)", icon: "?" }
   };
   var NA = "명시 없음";
+  var DRUG_LABEL = { semaglutide: "세마글루타이드", tirzepatide: "티르제파타이드", liraglutide: "리라글루타이드", exenatide: "엑세나타이드", dulaglutide: "둘라글루타이드",
+    retatrutide: "레타트루타이드", orforglipron: "오포글리프론", survodutide: "서보두타이드", mazdutide: "마즈두타이드", "cagrilintide/CagriSema": "카그리세마", "GLP-1(일반)": "GLP-1 계열 (약물 미지정)" };
+  function drugLabel(d) { return DRUG_LABEL[d] || d; }
+  // glp1 표시가 없는 옛 데이터·데모는 GLP-1 관련으로 본다
+  function isGlp1(i) { return i.glp1 !== false; }
   var STORE_KEY = "glp1radar.v2";
 
-  var state = { base: null, index: [], site: {}, endDate: null, period: 7, view: "brief", axisTab: "ALL", days: [], items: [], cache: {} };
+  var state = { base: null, index: [], site: {}, endDate: null, period: 30, all: [], bg: [], bgTab: "ALL", view: "brief", axisTab: "ALL", days: [], items: [], cache: {} };
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- 저장소 (try/catch: 사생활 보호 모드 등에서도 동작) ----------
@@ -153,6 +158,7 @@
     if (it.trial_status) badges.appendChild(el("span", "badge", it.trial_status));
     if (it.head_to_head) badges.appendChild(el("span", "badge flag", "직접 비교"));
     if (it.weight_independent === "yes") badges.appendChild(el("span", "badge flag", "체중 독립"));
+    (it.drugs || []).forEach(function (d) { if (d !== "GLP-1(일반)") badges.appendChild(el("span", "badge drug", drugLabel(d))); });
     (it.models || []).forEach(function (m) { badges.appendChild(el("span", "badge", modelLabel(m))); });
     if (state.period > 1 && it._date) badges.appendChild(el("span", "badge", it._date.slice(5)));
 
@@ -247,7 +253,7 @@
     var coreItems = state.items.filter(function (i) { return !i.reference_only; });
     var noAi = coreItems.filter(function (i) { return i.basis !== "abstract_only"; }).length;
     if (coreItems.length && noAi === coreItems.length) msgs.push("이 기간 항목은 AI 요약 없이 규칙 기반 점수만 계산됐습니다.");
-    else if (noAi) msgs.push("핵심 항목 " + coreItems.length + "건 중 " + noAi + "건은 아직 AI 요약이 없습니다 (규칙 기반 점수).");
+    else if (noAi) msgs.push("GLP-1 관련 " + coreItems.length + "건 중 " + noAi + "건은 아직 AI 요약이 없습니다 (규칙 기반 점수).");
     var per = s.per_source || {};
     Object.keys(per).forEach(function (k) { if (String(per[k]).indexOf("error") === 0) msgs.push((SOURCE_LABEL[k] || k) + " 수집 실패 (" + per[k] + ")"); });
     $("banner").hidden = !msgs.length;
@@ -255,6 +261,42 @@
   }
 
   // ---------- 브리핑 ----------
+  function periodWord() { return state.period === 1 ? "오늘" : "최근 " + state.period + "일"; }
+  function renderHero() {
+    var box = $("hero"); box.textContent = "";
+    var items = state.items.filter(visible);
+    var left = el("div", "hero-main");
+    left.appendChild(el("div", "hero-eyebrow", periodWord() + " · GLP-1 × 피부·두피·지방"));
+    var big = el("div", "hero-num"); big.appendChild(el("b", null, String(items.length)));
+    big.appendChild(el("span", null, "건의 GLP-1 관련 연구"));
+    left.appendChild(big);
+    var drugs = {};
+    items.forEach(function (i) { (i.drugs || []).forEach(function (d) { drugs[d] = (drugs[d] || 0) + 1; }); });
+    var row = el("div", "drug-row");
+    var cur = $("fDrug").value;
+    var keys = Object.keys(drugs).sort(function (a, b) { return (a === "GLP-1(일반)") - (b === "GLP-1(일반)") || drugs[b] - drugs[a]; });
+    [["", "전체", items.length]].concat(keys.map(function (d) { return [d, drugLabel(d), drugs[d]]; })).forEach(function (d) {
+      var b = el("button", "drug-chip"); b.type = "button"; b.setAttribute("aria-pressed", cur === d[0]);
+      b.appendChild(document.createTextNode(d[1])); b.appendChild(el("span", "n", String(d[2])));
+      b.addEventListener("click", function () {
+        $("fDrug").value = d[0]; renderHero(); renderList();
+        var lst = $("axisTabs"); if (lst && d[0]) lst.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      row.appendChild(b);
+    });
+    left.appendChild(row);
+    box.appendChild(left);
+    var side = el("div", "hero-side");
+    var nb = state.bg.length;
+    side.appendChild(el("div", "hero-side-l", "메인에서 뺀 배경 문헌"));
+    var sv = el("div", "hero-side-v", nb + "건"); side.appendChild(sv);
+    side.appendChild(el("div", "hero-side-s", "감량 수술 비교군·피부 노화·소재 연구"));
+    var go = el("button", "linkish", "배경 문헌 보기 →"); go.type = "button";
+    go.addEventListener("click", function () { state.view = "background"; renderView(); saveHash(); window.scrollTo(0, 0); });
+    side.appendChild(go);
+    box.appendChild(side);
+  }
+
   function renderKPIs() {
     var box = $("kpis"); box.textContent = "";
     var items = state.items.filter(visible);
@@ -262,7 +304,7 @@
     var unread = items.filter(function (i) { return !store.read[i.id]; }).length;
     var c = { paper: 0, preprint: 0, trial: 0 };
     items.forEach(function (i) { c[i.type] = (c[i.type] || 0) + 1; });
-    box.appendChild(kpi(String(items.length), "신규 항목", "논문 " + c.paper + " · 프리프린트 " + c.preprint + " · 임상 " + c.trial));
+    box.appendChild(kpi(String(c.paper + c.preprint), "논문·프리프린트", "임상시험 " + c.trial + "건"));
     box.appendChild(kpi(String(brief), th() + "점 이상", "안 읽음 " + unread + "건"));
     box.appendChild(kpi(String(items.filter(function (i) { return i.head_to_head; }).length), "직접 비교 연구", "GLP-1 vs 다른 감량"));
     box.appendChild(kpi(String(items.filter(function (i) { return i.weight_independent === "yes"; }).length), "체중 독립 근거", "약물 직접 작용"));
@@ -274,8 +316,8 @@
     var top = state.items.filter(visible).filter(function (i) { return i.score >= th(); })
       .sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
     var box = $("top"); box.textContent = "";
-    $("topHint").textContent = (state.period === 1 ? "오늘" : "최근 " + state.period + "일") + " " + th() + "점 이상 상위 " + top.length + "건";
-    if (!top.length) box.appendChild(emptyBox(th() + "점 이상 항목이 없습니다. 아래 전체 목록을 확인하세요."));
+    $("topHint").textContent = periodWord() + " GLP-1 관련 " + th() + "점 이상 상위 " + top.length + "건";
+    if (!top.length) box.appendChild(emptyBox(periodWord() + " GLP-1 관련 " + th() + "점 이상 항목이 없습니다. 기간을 늘리거나 아래 목록을 확인하세요."));
     top.forEach(function (it) { box.appendChild(card(it)); });
   }
 
@@ -283,8 +325,11 @@
     var tabs = $("axisTabs"); tabs.textContent = "";
     var vis = state.items.filter(visible);
     var defs = [["ALL", "전체", vis.length]];
-    AXES.forEach(function (a) { if ((meta().axes || {})[a]) defs.push([a, a + " " + axisName(a), vis.filter(function (i) { return i.axis === a; }).length]); });
-    defs.push(["STAR", "★ 별표", state.items.filter(function (i) { return store.star[i.id]; }).length]);
+    AXES.forEach(function (a) {
+      var n = vis.filter(function (i) { return i.axis === a; }).length;
+      if ((meta().axes || {})[a] && (n || state.axisTab === a)) defs.push([a, a + " " + axisName(a), n]);
+    });
+    defs.push(["STAR", "★ 별표", state.all.filter(function (i) { return store.star[i.id]; }).length]);
     defs.forEach(function (t) {
       var b = el("button", "tab"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", state.axisTab === t[0]);
       if (AXES.indexOf(t[0]) >= 0) { var d = el("span", "axdot"); d.style.background = axisColor(t[0]); b.appendChild(d); }
@@ -311,7 +356,7 @@
       if (i.study_design) designs[i.study_design] = (designs[i.study_design] || 0) + 1;
     });
     fillSelect($("fModel"), models, modelLabel);
-    fillSelect($("fDrug"), drugs, function (v) { return v; });
+    fillSelect($("fDrug"), drugs, drugLabel);
     fillSelect($("fDesign"), designs, function (v) { return DESIGN_LABEL[v] || v; });
     fillSelect($("fMarker"), markers, function (v) { return MARKER_LABEL[v] || v; });
     fillSelect($("cModel"), models, modelLabel);
@@ -320,7 +365,7 @@
   function filteredList() {
     var f = { t: $("fType").value, m: $("fModel").value, dr: $("fDrug").value, mk: $("fMarker").value, ds: $("fDesign").value,
       q: $("fSearch").value.trim().toLowerCase(), h2h: $("fH2H").checked, wi: $("fWI").checked, unread: $("fUnread").checked, hidden: $("fHidden").checked, ko: $("fKo").value };
-    var out = state.items.filter(function (i) {
+    var out = (state.axisTab === "STAR" ? state.all : state.items).filter(function (i) {
       if (state.axisTab === "STAR") { if (!store.star[i.id]) return false; }
       else if (state.axisTab !== "ALL" && i.axis !== state.axisTab) return false;
       if (!f.hidden && store.hide[i.id]) return false;
@@ -346,13 +391,75 @@
     var box = $("list"); box.textContent = "";
     var items = filteredList();
     $("listCount").textContent = items.length + "건";
-    if (!items.length) box.appendChild(emptyBox(state.axisTab === "STAR" ? "이 기간에 별표한 항목이 없습니다." : "조건에 맞는 항목이 없습니다."));
+    if (!items.length) box.appendChild(emptyBox(state.axisTab === "STAR" ? "이 기간에 별표한 항목이 없습니다." : "조건에 맞는 GLP-1 관련 항목이 없습니다."));
     var frag = document.createDocumentFragment();
     items.slice(0, 200).forEach(function (it) { frag.appendChild(card(it)); });
     box.appendChild(frag);
   }
 
-  function renderBrief() { renderKPIs(); renderTop(); renderAxisTabs(); renderList(); }
+  function renderBgTeaser() {
+    var box = $("bgTeaser"); box.textContent = "";
+    if (!state.bg.length) return;
+    var parts = BG_GROUPS.filter(function (g) { return g[2]; }).map(function (g) {
+      var n = state.bg.filter(function (i) { return g[2].indexOf(i.axis) >= 0; }).length; return n ? g[1] + " " + n : "";
+    }).filter(Boolean);
+    var p = el("p", null, "GLP-1을 직접 다루지 않는 " + state.bg.length + "건(" + parts.join(" · ") + ")은 배경 문헌으로 분리했습니다. ");
+    var b = el("button", "linkish", "배경 문헌 보기 →"); b.type = "button";
+    b.addEventListener("click", function () { state.view = "background"; renderView(); saveHash(); window.scrollTo(0, 0); });
+    p.appendChild(b); box.appendChild(p);
+  }
+  function renderBrief() { renderHero(); renderKPIs(); renderTop(); renderAxisTabs(); renderList(); renderBgTeaser(); }
+
+  // ---------- 배경 문헌 (GLP-1 비관련) ----------
+  var BG_GROUPS = [
+    ["ALL", "전체", null],
+    ["B", "감량·수술 비교군", ["B"]],
+    ["D", "피부 노화·ECM", ["D"]],
+    ["ETC", "기타", ["A", "C", "E", "F"]]
+  ];
+  function bgItems() {
+    var g = BG_GROUPS.filter(function (x) { return x[0] === state.bgTab; })[0] || BG_GROUPS[0];
+    var q = $("bgSearch").value.trim().toLowerCase();
+    var out = state.bg.filter(function (i) { return (!g[2] || g[2].indexOf(i.axis) >= 0) && (!q || itemText(i).indexOf(q) >= 0); });
+    if ($("bgSort").value === "date") out.sort(function (a, b) { return (b._date || "").localeCompare(a._date || "") || b.score - a.score; });
+    else out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+  function renderBackground() {
+    var tabs = $("bgTabs"); tabs.textContent = "";
+    BG_GROUPS.forEach(function (g) {
+      var n = g[2] ? state.bg.filter(function (i) { return g[2].indexOf(i.axis) >= 0; }).length : state.bg.length;
+      if (g[2] && !n) return;
+      var b = el("button", "tab"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", state.bgTab === g[0]);
+      if (g[0] === "B" || g[0] === "D") { var d = el("span", "axdot"); d.style.background = axisColor(g[0]); b.appendChild(d); }
+      b.appendChild(document.createTextNode(g[1])); b.appendChild(el("span", "n", String(n)));
+      b.addEventListener("click", function () { state.bgTab = g[0]; renderBackground(); });
+      tabs.appendChild(b);
+    });
+    var items = bgItems();
+    $("bgCount").textContent = items.length + "건 · 제목을 누르면 한글 초록 요약이 펼쳐집니다";
+    var box = $("bgList"); box.textContent = "";
+    if (!items.length) { box.appendChild(emptyBox("이 기간·조건에 해당하는 배경 문헌이 없습니다.")); return; }
+    var frag = document.createDocumentFragment();
+    items.slice(0, 300).forEach(function (i) {
+      var row = el("details", "bg-row");
+      var sm = el("summary");
+      var sc = el("span", "bg-score", String(i.score)); sm.appendChild(sc);
+      var dot = el("span", "axdot"); dot.style.background = axisColor(i.axis); sm.appendChild(dot);
+      var tx = el("span", "bg-title", i.summary_ko || i.title); sm.appendChild(tx);
+      sm.appendChild(el("span", "bg-meta", [(i._date || "").slice(5), DESIGN_LABEL[i.study_design] || ""].filter(Boolean).join(" · ")));
+      row.appendChild(sm);
+      var body = el("div", "bg-body");
+      if (i.abstract_ko) body.appendChild(el("p", "bg-abs", i.abstract_ko));
+      if (i.implication) body.appendChild(el("p", "bg-imp", "→ " + i.implication));
+      var a = link(i.title, i.url); a.className = "bg-link"; body.appendChild(a);
+      body.appendChild(el("div", "src", [SOURCE_LABEL[i.source] || i.source, i.journal, i.published, i.last_author ? "책임 " + i.last_author : ""].filter(Boolean).join(" · ")));
+      row.appendChild(body);
+      row.addEventListener("toggle", function () { if (row.open) markRead(i); });
+      frag.appendChild(row);
+    });
+    box.appendChild(frag);
+  }
 
   function exportListCSV() {
     var rows = [["날짜", "점수", "축", "유형", "설계", "요약", "제목", "시사점", "다음 실험", "직접비교", "방향", "체중독립", "모델", "약물", "마커", "소재", "링크"]];
@@ -585,10 +692,13 @@
   function renderTrends() {
     var span = Math.max(30, state.period);
     var start = state.index.map(function (d) { return d.date; }).indexOf(state.endDate);
-    var raw = state.index.slice(Math.max(0, start), Math.max(0, start) + span).slice().reverse();
+    // GLP-1 관련 항목만 센다 (glp1_axes가 없는 옛 인덱스는 전체 축 집계로 대체)
+    var raw = state.index.slice(Math.max(0, start), Math.max(0, start) + span).slice().reverse().map(function (d) {
+      return d.glp1_axes ? { date: d.date, axes: d.glp1_axes, briefing: d.glp1_briefing || 0, top_score: d.top_score } : d;
+    });
     var isWeekly = span > 45;
     var days = isWeekly ? weekly(raw) : raw;
-    $("trendTitle").textContent = isWeekly ? "최근 " + span + "일 신규 항목 (축별, 주 단위)" : "최근 30일 신규 항목 (축별)";
+    $("trendTitle").textContent = isWeekly ? "최근 " + span + "일 GLP-1 관련 신규 항목 (축별, 주 단위)" : "최근 30일 GLP-1 관련 신규 항목 (축별)";
     var legend = $("trendLegend"); legend.textContent = "";
     var totals = {};
     AXES.forEach(function (a) { totals[a] = days.reduce(function (s, d) { return s + ((d.axes || {})[a] || 0); }, 0); });
@@ -660,10 +770,11 @@
     var total = days.reduce(function (s, d) { return s + AXES.reduce(function (t, a) { return t + ((d.axes || {})[a] || 0); }, 0); }, 0);
     var brief = days.reduce(function (s, d) { return s + (d.briefing || 0); }, 0);
     var topAxis = AXES.slice().sort(function (a, b) { return totals[b] - totals[a]; })[0];
-    tiles.appendChild(kpi(String(total), raw.length + "회 브리핑 신규 합계", "하루 평균 " + (total / Math.max(1, raw.length)).toFixed(1) + "건"));
+    tiles.appendChild(kpi(String(total), raw.length + "회 브리핑 GLP-1 신규", "하루 평균 " + (total / Math.max(1, raw.length)).toFixed(1) + "건"));
     tiles.appendChild(kpi(String(brief), th() + "점 이상 합계", null));
     tiles.appendChild(kpi(topAxis, "가장 활발한 축", axisName(topAxis) + " " + totals[topAxis] + "건", axisColor(topAxis)));
-    tiles.appendChild(kpi(String(Math.max.apply(null, days.map(function (d) { return d.top_score || 0; }))), "최고 점수", null));
+    var bgTotal = state.index.slice(Math.max(0, start), Math.max(0, start) + span).reduce(function (s, d) { return s + (d.glp1_axes ? AXES.reduce(function (t, a) { return t + ((d.axes || {})[a] || 0); }, 0) - (d.glp1 || 0) : 0); }, 0);
+    tiles.appendChild(kpi(String(bgTotal), "같은 기간 배경 문헌", "GLP-1 비관련, 별도 탭"));
   }
   function showTip(e, d) {
     var tip = $("tooltip"); tip.textContent = "";
@@ -689,6 +800,8 @@
     function p(t) { box.appendChild(el("p", null, t)); }
     h3("무엇을 하나요");
     p("매일 06:30(KST) PubMed, bioRxiv·medRxiv, ClinicalTrials.gov에서 최근 " + (site.lookback_days || 2) + "일 등록분을 모아 GLP-1 × 피부·두피·지방 연구를 거르고, 초록과 메타데이터만으로 AI가 요약·실험 조건 추출·근거 판정을 한 뒤 관련도 점수 순으로 정리합니다. 07:00에 Top 5를 메일로 보냅니다.");
+    h3("메인과 배경 문헌");
+    p("GLP-1 계열 약물(세마글루타이드·티르제파타이드·리라글루타이드 등)이나 GLP-1 수용체·인크레틴을 직접 다루는 연구만 메인 브리핑·근거 지도·실험 조건·연구 그룹·소재 워치·트렌드·메일에 나옵니다. 감량 수술 비교군, 일반 피부 노화·ECM, 경쟁 소재처럼 GLP-1을 다루지 않는 연구는 '배경 문헌' 탭에 따로 모읍니다.");
     h3("연구 축");
     var ul = el("ul");
     AXES.forEach(function (a) { var ax = (meta().axes || {})[a]; if (ax) ul.appendChild(el("li", null, a + ". " + ax.name + " — " + ax.question + (w.axis ? " (" + w.axis[a] + "점)" : ""))); });
@@ -734,7 +847,7 @@
     document.querySelectorAll("#views button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.view === state.view); });
     document.querySelectorAll(".view").forEach(function (s) { s.hidden = s.id !== "view-" + state.view; });
     if (!state.days.length) return;
-    ({ brief: renderBrief, evidence: renderEvidence, conditions: renderConditions, groups: renderGroups, actives: renderActives, trends: renderTrends, method: renderMethod })[state.view]();
+    ({ brief: renderBrief, evidence: renderEvidence, conditions: renderConditions, groups: renderGroups, actives: renderActives, trends: renderTrends, background: renderBackground, method: renderMethod })[state.view]();
   }
   function saveHash() {
     try { history.replaceState(null, "", "#" + [state.view, state.endDate, state.period].join("/")); } catch (e) { /* noop */ }
@@ -751,7 +864,9 @@
           seen[it.id] = 1; it._date = day.date; items.push(it);
         });
       });
-      state.items = items;
+      state.all = items;
+      state.items = items.filter(isGlp1);
+      state.bg = items.filter(function (i) { return !isGlp1(i); });
       fillFilters(); renderChrome(); renderView(); saveHash();
       document.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", Number(b.dataset.period) === state.period); });
     });
@@ -778,6 +893,9 @@
     $("csvBtn").addEventListener("click", exportListCSV);
     $("condCsvBtn").addEventListener("click", exportCondCSV);
     $("printBtn").addEventListener("click", function () { window.print(); });
+    $("bgSearch").addEventListener("input", renderBackground);
+    $("bgSort").addEventListener("change", renderBackground);
+    $("fDrug").addEventListener("change", renderHero);
     $("readAllBtn").addEventListener("click", function () { state.items.forEach(function (i) { store.read[i.id] = 1; }); saveStore(); renderBrief(); });
     $("exportBtn").addEventListener("click", exportFeedback);
     $("trendTableBtn").addEventListener("click", function () { trendShowTable = !trendShowTable; $("trendTableBtn").setAttribute("aria-pressed", trendShowTable); renderTrends(); });
@@ -805,8 +923,8 @@
       var h = (location.hash || "").slice(1).split("/");
       if (h[0] && $("view-" + h[0])) state.view = h[0];
       state.endDate = state.index.some(function (d) { return d.date === h[1]; }) ? h[1] : state.index[0].date;
-      var p = Number(h[2]) || store.prefs.period || 7;
-      state.period = [1, 7, 30, 90, 180].indexOf(p) >= 0 ? p : 7;
+      var p = Number(h[2]) || store.prefs.period || 30;
+      state.period = [1, 7, 30, 90, 180].indexOf(p) >= 0 ? p : 30;
       sel.value = state.endDate;
       return loadPeriod();
     }).catch(function (e) {

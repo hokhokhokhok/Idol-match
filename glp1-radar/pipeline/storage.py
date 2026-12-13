@@ -55,8 +55,11 @@ def update_index(data_dir: Path, site: dict | None = None) -> None:
             continue
         items = d.get("items", [])
         axes: dict[str, int] = {}
+        glp1_axes: dict[str, int] = {}
         for i in items:
             axes[i.get("axis", "")] = axes.get(i.get("axis", ""), 0) + 1
+            if i.get("glp1"):
+                glp1_axes[i.get("axis", "")] = glp1_axes.get(i.get("axis", ""), 0) + 1
         th = d.get("briefing_threshold", 60)
         days.append({
             "date": d.get("date", p.stem),
@@ -64,6 +67,9 @@ def update_index(data_dir: Path, site: dict | None = None) -> None:
             "axes": axes,
             "briefing": sum(1 for i in items if i.get("score", 0) >= th),
             "top_score": max((i.get("score", 0) for i in items), default=0),
+            "glp1": sum(glp1_axes.values()),
+            "glp1_axes": glp1_axes,
+            "glp1_briefing": sum(1 for i in items if i.get("glp1") and i.get("score", 0) >= th),
             "sample": bool(d.get("sample")),
         })
     out = {"days": days}

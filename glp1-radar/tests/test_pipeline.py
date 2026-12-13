@@ -261,3 +261,22 @@ def test_annotate_apply(tmp_path):
     annotate.main(["apply", "--data-dir", str(tmp_path / "data"), "--annotations", str(tmp_path / "ann.json"), "--label", "test"])
     it = next(i for i in json.loads((tmp_path / "data/2026-11-30.json").read_text())["items"] if i["id"] == target)
     assert it["abstract_ko"] == "한글 초록 요약입니다." and it["axis"] == "C" and it["actives"] == ["NMN"] and it["basis"] == "abstract_only"
+
+
+def test_glp1_flag_and_mail_scope(tmp_path):
+    from pipeline.finalize import is_glp1
+    from pipeline import mailer, storage
+    assert is_glp1({"title": "Semaglutide and facial fat", "drugs": []})
+    assert is_glp1({"title": "x", "drugs": ["tirzepatide"]})
+    assert is_glp1({"title": "Incretin therapy and skin", "drugs": []})
+    assert not is_glp1({"title": "PDRN reduces photoaging in fibroblasts", "drugs": [], "abstract_ko": "광노화"})
+    W = {"briefing_threshold": 60, "top_n": 5}
+    day = {"date": "2026-12-12", "counts": {"paper": 2}, "items": [
+        {"id": "a", "score": 80, "glp1": True, "type": "paper", "title": "GLP-1", "url": "u"},
+        {"id": "b", "score": 90, "glp1": False, "type": "paper", "title": "aging", "url": "u"}]}
+    assert [i["id"] for i in mailer.top_items(day, W)] == ["a"]
+    import json
+    (tmp_path / "2026-12-12.json").write_text(json.dumps(day), encoding="utf-8")
+    storage.update_index(tmp_path)
+    idx = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))["days"][0]
+    assert idx["glp1"] == 1 and idx["glp1_briefing"] == 1
