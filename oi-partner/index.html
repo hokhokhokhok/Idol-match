@@ -312,7 +312,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .xb-h dd{margin:0}
 .xb-h .gate{margin-top:auto;padding-top:10px;font-size:12px;color:var(--text-2);border-top:1px dashed var(--border)}
 .xb-h .gate b{color:var(--text)}
-.xb-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xb-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.xb-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xb-p{border:1px solid var(--border);border-radius:18px;padding:14px 15px;background:var(--surface);min-width:0;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .xb-p:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--border))}
 .xb-p .role{font-size:11.5px;font-weight:850;letter-spacing:.06em;color:var(--accent)}
@@ -365,6 +366,17 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .xb-star .box b.h{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
 .xb-star .box ul{margin:0;padding-left:16px}
 .xb-star .cta{align-self:flex-start;font-weight:800}
+.xb-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.xb-trio .xb-star{display:flex;flex-direction:column;gap:10px;margin:0;padding:18px}
+.xb-trio .xb-star h3{font-size:clamp(19px,2vw,23px);margin:8px 0 2px}
+.xb-trio .xb-star p{margin:4px 0 0;font-size:13px}
+.xb-trio .xb-star .facts{grid-template-columns:minmax(0,1fr);margin-top:4px;gap:6px}
+.xb-trio .xb-star .facts div{display:flex;gap:8px;align-items:baseline;padding:7px 10px}
+.xb-trio .xb-star .facts b{display:inline;font-size:13px;white-space:nowrap}
+.xb-trio .xb-star .cta{margin-top:auto}
+.xb-trio-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.xb-trio-h b{font-size:15px}
+.xb-trio-h small{color:var(--text-2);font-size:12.5px}
 .xb-hubtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .xb-hubtop div{background:var(--surface-2);border-radius:14px;padding:12px 14px}
 .xb-hubtop b{display:block;font-size:24px;font-weight:850;font-variant-numeric:tabular-nums}
@@ -389,7 +401,7 @@ button.xb-link:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--bo
 .xb-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .xb-gates .xb-hub{padding:13px}
 .xb-gates .xb-hub .nm{font-size:15px}
-@media (max-width:860px){.xb-star{grid-template-columns:minmax(0,1fr)}.xb-hubs,.xb-gates{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.xb-trio{grid-template-columns:minmax(0,1fr)}.xb-star{grid-template-columns:minmax(0,1fr)}.xb-hubs,.xb-gates{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.xb-star{padding:16px}.xb-star .facts,.xb-hubtop{grid-template-columns:minmax(0,1fr)}}
 .xb-guide{margin-bottom:16px}
 .xb-guide > summary{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;cursor:pointer;font-weight:850;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
@@ -2241,16 +2253,28 @@ const XB = {
     { k: 'H2', when: '12–24개월 · 근거 만들기', t: '공동연구·인체 검증', act: '기전 공동연구(SRA) 2건 + 인체적용 시험(CTA) 1건 + 피부 노화 시계 측정 도입', out: '원료 기전 데이터, 인체 결과, 논문·학회 발표', gate: '인체적용에서 유의한 결과 시 제품·캠페인 확대' },
     { k: 'H3', when: '24–36개월+ · 플랫폼화', t: 'Skin Longevity 생태계', act: '펠로우십·공동 연구 거점, 히어로 제품 출시, 피부 나이 측정 서비스', out: '카테고리 권위, 차기 연구 파이프라인', gate: '연 단위 성과 리뷰로 거점 규모 결정' }
   ],
-  star: { id: 'db-us-sinclair', role: '최우선 석학 · PRIORITY 1',
-    one: '“노화는 후성유전 정보의 상실”이라는 노화의 정보 이론(Cell 2023)과 OSK 부분 재프로그래밍 회춘(Nature 2020)을 이끈 Harvard 의대 유전학과 교수입니다. 『Lifespan』 저자로 노화 연구자 중 대중 영향력이 가장 큽니다.',
-    facts: [['Harvard 의대', '유전학과 교수'], ['Cell 2023', '노화의 정보 이론'], ['TIME 100', '『Lifespan』 저자']],
-    why: ['국내 연결 경로가 가장 확실 — 박사후 제자 양재현(KAIST)과 현재 방문교수 이준원(연세대) 두 갈래', '학술 권위와 대중 메시지를 한 사람이 동시에 줄 수 있는 유일한 석학', '후성유전 리셋 기전 → 피부 노화 시계로 원료 효능을 측정하는 공동연구로 연결'],
-    get: '피부 후성유전 리셋 공동연구 + 론칭 심포지엄 기조연설',
-    risk: '일부 주장에 대한 학계 비판·다수 창업(Tally Health 등) → 공동연구와 연사 계약을 분리하고, 제품 클레임은 인체 데이터로만. 독점·비경쟁 조항 사전 확인' },
+  stars: [
+    { id: 'db-us-sinclair', role: '핵심 ① · 후성유전 리셋', lead: 1,
+      one: '“노화는 후성유전 정보의 상실”이라는 노화의 정보 이론(Cell 2023)과 OSK 부분 재프로그래밍 회춘(Nature 2020)을 이끈 Harvard 의대 유전학과 교수. 『Lifespan』 저자로 노화 연구자 중 대중 영향력이 가장 큽니다.',
+      facts: [['Harvard 의대', '유전학과 교수'], ['Cell 2023', '노화의 정보 이론'], ['TIME 100', '『Lifespan』 저자']],
+      why: ['국내 경로 두 갈래 — 박사후 제자 양재현(KAIST), 현재 방문교수 이준원(연세대)', '학술 권위와 대중 메시지를 한 사람이 동시에'],
+      get: '피부 후성유전 리셋 공동연구 + 론칭 심포지엄 기조연설',
+      risk: '일부 주장에 대한 학계 비판·다수 창업 → 연구와 연사 계약 분리, 클레임은 인체 데이터로만' },
+    { id: 'db-us-conboy', role: '핵심 ② · 혈액 회춘',
+      one: '2005년 이종 개체 결합(Nature 1저자)으로 “젊은 피” 회춘 연구를 연 장본인. 지금은 늙은 혈장을 희석하면 회춘한다는 혈장 희석 연구를 이끌며, 2025년 말 Berkeley를 떠나 Generation Lab CSO로 활동합니다.',
+      facts: [['Nature 2005', '이종 개체 결합 1저자'], ['혈장 희석', '회춘 인체 연구'], ['GBF 2025', '서울 기조연설']],
+      why: ['국내 경로가 가장 활발 — 전옥희(고려대) 교수와 현재 진행형 공동연구(2025 교신 포함 3편)', '2025년 11월 서울 글로벌바이오포럼 기조연설로 국내 인지도·접촉 이력 확보'],
+      get: '전신·혈액 환경 회춘 기전 + 회춘 브랜드 스토리 연사',
+      risk: '기업 CSO 전업(대학 SRA 대신 기업 간 계약), Generation Lab 제품 비판 보도 → 자문 계약부터, 이해상충 확인' },
+    { id: 'db-us-horvath', role: '핵심 ③ · 노화 시계 측정',
+      one: 'DNA 메틸화로 생물학적 나이를 재는 “후성유전 시계”의 창시자(2013). 피부 세포용 Skin & Blood 시계, GrimAge 등 노화 측정의 표준을 만들었고, Altos Labs를 거쳐 2026년 UCLA 복귀를 발표했습니다.',
+      facts: [['2013', 'Horvath 시계 창시'], ['Skin & Blood', '피부용 노화 시계'], ['SAIHST 2025', '국내 심포지엄 기조연설']],
+      why: ['원료 효능을 “피부 나이”라는 숫자로 증명할 수 있는 지표', '국내 경로 — 양재현(KAIST, Nature 2020 공저), 성균관대 심포지엄 기조연설 이력'],
+      get: '피부 후성유전 나이 측정 + 측정 기반 효능 클레임',
+      risk: 'Altos 재직 이력(기밀·비경쟁 조항)·UCLA 복귀 시점 확인, “n살 젊어짐” 단정 문구 금지' }
+  ],
   team: [
     { id: 'db-us-rando', role: '발견 · 줄기세포 회춘', why: '줄기세포 노화·회춘 연구 30년. NIH 최상위 개인 연구상 2개 수상, UCLA 줄기세포센터장', get: '피부 줄기세포 보존 원료의 기전 근거' },
-    { id: 'db-us-conboy', role: '발견 · 회춘 스토리', why: '“젊은 피” 회춘 연구(Nature 2005) 1저자. 2025년 서울 글로벌바이오포럼 기조연설로 국내 인지도 확보', get: '회춘 메시지 + 혈장·전신 환경 기전' },
-    { id: 'db-us-horvath', role: '측정 · 노화 시계', why: '후성유전 노화 시계 창시자. 피부·혈액용 시계(Skin&Blood) 개발. 2025년 성균관대 국제심포지엄 기조연설', get: '“피부 나이 n년 젊어짐”을 측정하는 지표' },
     { id: 'db-us-quan', role: '검증 · 진피 노화', why: '노화 피부 섬유아세포가 쪼그라들어 콜라겐이 줄어드는 모델을 정립(미시간 광노화 그룹). 경쟁사 이해상충 공시 없음', get: '탄력·주름 원료의 가장 직접적인 기전 근거' },
     { id: 'db-us-alchang', role: '임상 · MD 검증', why: 'Stanford Skin Longevity Program 공동 디렉터. 동아시아인 레티놀 피부 노화 임상 등 원료 임상 경험', get: '아시아 피부 인체적용 시험 설계' },
     { id: 'db-us-dfisher', role: '임상 · 광노화·색소', why: '색소 생물학 세계적 권위자, MGH 피부과장. 세브란스 이주희 교수와 공동연구 이력', get: '광노화·톤 개선 원료의 기전·임상' }
@@ -2282,18 +2306,18 @@ function execBrief() {
   const warm = team.filter(t => KEY_BY_DB.has(t.id) || GATE_BY_DB.has(t.id)).length;
   const hubs = [...KEY_KR.map(p => ({ ...p, core: 1 })), ...GATE_KR], hubN = hubs.length;
   const reach = new Set(hubs.flatMap(p => p.o.filter(o => o.db).map(o => o.db))), reachN = reach.size;
-  const st = XB.star, se = DB_BY_ID.get(st.id);
+  const stars = XB.stars.map(x => ({ ...x, e: DB_BY_ID.get(x.id) })).filter(x => x.e), starIds = new Set(stars.map(x => x.id));
   const dots = lv => '●'.repeat(lv) + '○'.repeat(3 - lv);
-  const linkRow = o => { const top = o.db === st.id; const inner = `<span class="ar">→</span><span class="who"><b>${h(o.nm)}</b>${top ? ' <span class="badge" style="background:var(--accent);color:var(--accent-ink);border:0">최우선</span>' : ''}<small>${h(o.aff)} · ${h(o.rel)}</small></span><span class="lv" title="연결 강도">${dots(o.lv)} ${o.n}편</span>`; return o.db && DB_BY_ID.get(o.db) ? `<button class="xb-link${top ? ' top' : ''}" data-prof="${h(o.db)}">${inner}</button>` : `<div class="xb-link">${inner}</div>`; };
-  const hubCard = p => `<div class="xb-hub${p.core ? ' core' : ''}"><span class="tag">${p.core ? '핵심 허브' : (p.use === '자문' ? '자문 창구' : '연결 창구')}</span><div class="nm">${h(p.name)}<small>${h(p.en)}</small></div><div class="af">${h(p.aff)}</div><p class="bg">${h(p.bg)}</p><div class="xb-links">${[...p.o].sort((a, b) => (b.db === st.id) - (a.db === st.id) || (!!b.db) - (!!a.db) || b.lv - a.lv).slice(0, p.core ? 4 : 3).map(linkRow).join('')}</div></div>`;
+  const linkRow = o => { const top = starIds.has(o.db); const inner = `<span class="ar">→</span><span class="who"><b>${h(o.nm)}</b>${top ? ' <span class="badge" style="background:var(--accent);color:var(--accent-ink);border:0">핵심 3인</span>' : ''}<small>${h(o.aff)} · ${h(o.rel)}</small></span><span class="lv" title="연결 강도">${dots(o.lv)} ${o.n}편</span>`; return o.db && DB_BY_ID.get(o.db) ? `<button class="xb-link${top ? ' top' : ''}" data-prof="${h(o.db)}">${inner}</button>` : `<div class="xb-link">${inner}</div>`; };
+  const hubCard = p => `<div class="xb-hub${p.core ? ' core' : ''}"><span class="tag">${p.core ? '핵심 허브' : (p.use === '자문' ? '자문 창구' : '연결 창구')}</span><div class="nm">${h(p.name)}<small>${h(p.en)}</small></div><div class="af">${h(p.aff)}</div><p class="bg">${h(p.bg)}</p><div class="xb-links">${[...p.o].sort((a, b) => starIds.has(b.db) - starIds.has(a.db) || (!!b.db) - (!!a.db) || b.lv - a.lv).slice(0, p.core ? 4 : 3).map(linkRow).join('')}</div></div>`;
   const pathOf = id => { const k = (KEY_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])}, 핵심 4인)`), g = (GATE_BY_DB.get(id) || []).map(x => `<b>${h(x.p.name)}</b>(${h(x.p.aff.split(' ')[0])})`); const all = [...k, ...g]; return all.length ? '연결 경로: ' + all.join(' · ') : '연결 경로: 국내 창구 없음 — 학회·직접 컨택'; };
   return `
   <div class="xb-hero">
     <div class="xb-eyebrow">EXECUTIVE BRIEF · SKIN LONGEVITY 석학 파트너십</div>
     <h1>Anti-aging 다음은 <em>Skin Longevity</em>.<br>그 권위는 세계 석학에게서 나옵니다.</h1>
-    <p class="xb-lede">에스티로더·로레알·아모레퍼시픽·시세이도는 이미 해외 석학·대학과 피부 노화 연구를 묶고 있습니다. 당사는 국내 교수 연결 창구를 통해 검증된 해외 석학과 손잡고, <b>기전 발견 → 측정·검증 → 제품 → 브랜드 권위</b>를 3단계로 쌓습니다. 최우선 파트너는 <b>Harvard의 David Sinclair</b>, 연결 통로는 <b>국내 허브 교수 ${hubN}명</b>입니다.</p>
+    <p class="xb-lede">에스티로더·로레알·아모레퍼시픽·시세이도는 이미 해외 석학·대학과 피부 노화 연구를 묶고 있습니다. 당사는 국내 교수 연결 창구를 통해 검증된 해외 석학과 손잡고, <b>기전 발견 → 측정·검증 → 제품 → 브랜드 권위</b>를 3단계로 쌓습니다. 핵심 파트너는 <b>Sinclair(후성유전 리셋) · Conboy(혈액 회춘) · Horvath(노화 시계)</b>, 연결 통로는 <b>국내 허브 교수 ${hubN}명</b>입니다.</p>
     <div class="xb-ask">
-      <div><b>Sinclair + ${team.length}명</b><small>최우선 David Sinclair(Harvard) 외 1차 접촉 석학 — ${warm + 1}명이 국내 교수 연결 경로 확보</small></div>
+      <div><b>핵심 3인 + ${team.length}명</b><small>Sinclair · Conboy · Horvath 외 1차 접촉 석학 — ${warm + stars.filter(x => KEY_BY_DB.has(x.id) || GATE_BY_DB.has(x.id)).length}명이 국내 교수 연결 경로 확보</small></div>
       <div><b>${hubN}명</b><small>국내 허브 교수 — 해외 석학 ${reachN}명과 공저로 연결</small></div>
       <div><b>36개월</b><small>3단계 로드맵 · 단계마다 Go/No-go로 투자 통제</small></div>
     </div>
@@ -2328,13 +2352,18 @@ function execBrief() {
 
   <div class="card xb-sec" id="xb-team">
     <div class="xb-q">04 · 추천 석학 (1차 접촉안)</div>
-    <div class="sec-h"><h2>최우선 Sinclair + 역할별 ${team.length}인 — 발견 · 측정 · 검증</h2></div>
+    <div class="sec-h"><h2>핵심 3인 + 역할별 ${team.length}인 — 리셋 · 회춘 · 측정 · 검증</h2></div>
     <p class="sec-sub">후보 ${CANDIDATE_DB.length}명(해외 교수 ${ov}명) 중 심층 검증 ${deep}명에서 골랐습니다. 기준: 연구 적합성, 국내 연결 경로, 경쟁사 이해상충(COI). 카드를 누르면 교수 프로필로 이동합니다.</p>
-    ${se ? `<div class="xb-star">
-      <div><span class="pri">★ ${h(st.role)}</span><h3>${h(se.name)}</h3><div class="af">${h(se.affiliation)}</div><div class="bd" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${degBadge(se)}${coiBadge(se)}${keyBadge(se)}${gateBadge(se)}</div><p>${h(st.one)}</p>
-        <div class="facts">${st.facts.map(f => `<div><b>${h(f[0])}</b>${h(f[1])}</div>`).join('')}</div></div>
-      <div class="side"><div class="box"><b class="h">왜 1순위인가</b><ul>${st.why.map(x => `<li>${h(x)}</li>`).join('')}</ul></div><div class="box"><b class="h">당사가 얻는 것</b>${h(st.get)}</div><div class="box"><b class="h">리스크와 대응</b>${h(st.risk)}</div><button class="cta" data-prof="${h(st.id)}">Sinclair 프로필 보기 →</button></div>
-    </div>` : ''}
+    <div class="xb-trio-h"><b>★ 핵심 3인</b><small>노화를 되돌리는 원리(Sinclair) · 회춘을 일으키는 환경(Conboy) · 회춘을 재는 잣대(Horvath) — 세 사람이 하나의 Skin Longevity 스토리를 완성합니다.</small></div>
+    <div class="xb-trio">${stars.map(x => `<div class="xb-star">
+      <div><span class="pri">★ ${h(x.role)}</span><h3>${h(x.e.name)}</h3><div class="af">${h(x.e.affiliation)}</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${degBadge(x.e)}${coiBadge(x.e)}${keyBadge(x.e)}${gateBadge(x.e)}</div><p>${h(x.one)}</p></div>
+      <div class="facts">${x.facts.map(f => `<div><b>${h(f[0])}</b>${h(f[1])}</div>`).join('')}</div>
+      <div class="box"><b class="h">왜 핵심인가</b><ul>${x.why.map(w => `<li>${h(w)}</li>`).join('')}</ul></div>
+      <div class="box"><b class="h">당사가 얻는 것</b>${h(x.get)}</div>
+      <div class="box"><b class="h">리스크와 대응</b>${h(x.risk)}</div>
+      <button class="cta" data-prof="${h(x.id)}">${h(x.e.name.split(' ').pop())} 프로필 보기 →</button>
+    </div>`).join('')}</div>
+    <div class="xb-trio-h" style="margin-top:6px"><b>역할별 ${team.length}인</b><small>기전·검증·임상을 보강하는 1차 접촉 후보</small></div>
     <div class="xb-team">${team.map(t => `<button class="xb-p" data-prof="${h(t.id)}"><span class="role">${h(t.role)}</span><span class="nm">${h(t.e.name)}</span><span class="af">${h(t.e.affiliation)}</span><span class="bd">${degBadge(t.e)}${coiBadge(t.e)}</span><span class="why">${h(t.why)}</span><span class="path">${pathOf(t.id)}</span><span class="why"><b>당사가 얻는 것</b> · ${h(t.get)}</span><span class="more">프로필 보기 →</span></button>`).join('')}</div>
     <p class="xb-legend">COI 하 = 경쟁사 관계 확인 안 됨 · 중 = 경쟁 뷰티·더마 기업 자문·연구 이력(비독점) · 상 = 독점·핵심 자문(이번 1차안에서 제외). 상 등급인 Rahman(에스티로더)·Maier(로레알)는 비독점 강연 후보로만 둡니다.</p>
   </div>
@@ -2374,7 +2403,7 @@ function execBrief() {
     <h2>1단계(12개월) 착수 승인</h2>
     <ol>
       <li><b>1단계 투자 항목</b> — 국내 창구 교수 자문, 연구 기부 2건, 자문단, 서울 심포지엄</li>
-      <li><b>1차 접촉: Sinclair 최우선 + ${team.length}인</b> — 국내 허브 교수(양재현·이준원 등) 소개로 순서대로</li>
+      <li><b>1차 접촉: 핵심 3인(Sinclair·Conboy·Horvath) + ${team.length}인</b> — 국내 허브 교수(양재현·이준원·전옥희 등) 소개로 순서대로</li>
       <li><b>전담 TF</b> — R&D·브랜드 담당 각 1명, 법무(계약·COI) 지원</li>
       <li><b>12개월 뒤 재보고</b> — 공동연구 합의 2건 이상이면 2단계 상정</li>
     </ol>
