@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LEPR screening platform</title>
-<meta name="claude:search" content="LEPR(렙틴 수용체)에 결합해 JAK2–STAT3 신호를 활성화할 작용제 후보를 발굴·우선순위화하는 타깃 기반 스크리닝 대시보드. 신약 모달리티와 화장품 전성분(INCI) 라이브러리를 다차원 가중 스코어링·레이더로 평가하고, 각 물질의 콜라겐 합성·진피 리모델링(제1형 콜라겐·MMP·TGF-β/SMAD)과 오토파지 작용 방향을 실제 PubMed/PMC 문헌 근거로 연결한다. 드러그 스카우트, 화장품 성분 스크리너, 항노화·진피밀도 소재 탐색 도구." />
+<title>LEPR signaling platform</title>
+<meta name="claude:search" content="GLP-1 투약으로 지방이 줄어 렙틴이 감소하면 LEPR–JAK2–STAT3 신호가 약해져 피부 진피 ECM 구조노화가 가속된다는 가설에서 출발해, LEPR을 경유해 진피 콜라겐·ECM을 회복할 작용제·화장품 소재를 발굴·우선순위화하는 플랫폼. 신약 모달리티와 화장품 전성분(INCI)을 다차원 스코어링·레이더로 평가하고, 콜라겐 합성·진피 리모델링과 오토파지 작용 방향을 실제 PubMed/PMC 문헌 근거로 연결한다. Ozempic face, 항노화, 진피밀도 소재 스크리너." />
 <style>
   :root{
     --bg:#0a0e14;
@@ -276,6 +276,24 @@
   .dermsec h5{color:var(--teal)}
   .leadtag{font-size:9px;font-weight:800;color:#04201c;background:var(--teal);border-radius:999px;padding:2px 8px;margin-left:8px;letter-spacing:.3px;vertical-align:middle}
   .subtag{font-size:9px;font-weight:700;color:var(--mut);background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+  /* rationale banner */
+  .rationale{background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(167,139,250,.06));border:1px solid var(--line2);border-radius:16px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .rhead{display:flex;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+  .rbadge{font-size:10.5px;font-weight:800;color:#04201c;background:var(--teal);border-radius:999px;padding:4px 11px;letter-spacing:.4px;white-space:nowrap}
+  .rtitle{font-size:14.5px;font-weight:750;letter-spacing:-.2px}
+  .rchain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-bottom:12px}
+  .rn{flex:1 1 130px;min-width:130px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+  .rn .ri{font-size:17px;margin-bottom:5px}
+  .rn .rt{font-size:12px;font-weight:700;color:var(--txt);line-height:1.3}
+  .rn .rd{font-size:10.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+  .rn.warn{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
+  .rn.warn .rt{color:var(--rose)}
+  .rn.goal{border-color:var(--teal-d);background:rgba(45,212,191,.1)}
+  .rn.goal .rt{color:var(--teal)}
+  .rar{display:flex;align-items:center;justify-content:center;flex:0 0 22px;color:var(--mut2);font-size:15px;font-weight:700}
+  .rar.goal{color:var(--teal);font-size:18px}
+  .rnote{font-size:12px;color:#c4d0e0;line-height:1.6;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -287,12 +305,35 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="#04201c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg>
       </div>
       <div>
-        <h1>LEPR screening platform <span class="tag">● 타깃 기반 스크리닝</span></h1>
-        <div class="sub">Leptin Receptor (LEPRb)에 결합하여 JAK2–STAT3 신호를 활성화할 수 있는 작용제 후보를 <b style="color:var(--teal)">신약 모달리티 + 화장품 전성분(INCI)</b> 라이브러리 전반에서 발굴·우선순위화하는 다차원 평가 시스템.</div>
+        <h1>LEPR signaling platform <span class="tag">● 타깃 기반 스크리닝</span></h1>
+        <div class="sub"><b style="color:var(--teal)">GLP-1 유발 지방 감소 → 렙틴 감소 → 피부 구조노화</b>를 LEPR–JAK2–STAT3 경유로 되돌려 진피 ECM을 회복하기 위한 작용제·소재 발굴 플랫폼. 신약 모달리티 + 화장품 전성분(INCI)을 다차원·문헌 근거로 우선순위화.</div>
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
   </header>
+
+  <!-- rationale / purpose -->
+  <div class="rationale">
+    <div class="rhead">
+      <span class="rbadge">배경 · 목적</span>
+      <span class="rtitle">GLP-1 유발 지방 감소가 촉발하는 피부 구조노화를 LEPR 경유로 되돌린다</span>
+    </div>
+    <div class="rchain">
+      <div class="rn"><div class="ri">💉</div><div class="rt">GLP-1 작용제 투약</div><div class="rd">세마글루타이드·터제파타이드 등 급속 체중·지방 감소</div></div>
+      <div class="rar">→</div>
+      <div class="rn"><div class="ri">📉</div><div class="rt">지방량 ↓</div><div class="rd">STEP 1: 체지방 −19.3%, 내장지방 −27%</div></div>
+      <div class="rar">→</div>
+      <div class="rn"><div class="ri">🩸</div><div class="rt">렙틴 ↓</div><div class="rd">렙틴은 지방량 비례 분비 · STEP 1: 베이스라인比 0.52</div></div>
+      <div class="rar">→</div>
+      <div class="rn"><div class="ri">📡</div><div class="rt">LEPR–STAT3 신호 ↓</div><div class="rd">진피 섬유아세포 콜라겐·ECM 유지 신호 약화</div></div>
+      <div class="rar">→</div>
+      <div class="rn warn"><div class="ri">🧓</div><div class="rt">진피 구조노화 가속</div><div class="rd">콜라겐·ECM 소실·탄력 저하 ("Ozempic face")</div></div>
+      <div class="rar goal">⇒</div>
+      <div class="rn goal"><div class="ri">🎯</div><div class="rt">목표: LEPR 경유 ECM 회복</div><div class="rd">LEPR 작용제/소재로 STAT3 재활성화 → 진피 콜라겐·ECM 재건</div></div>
+    </div>
+    <p class="rnote">렙틴은 지방조직이 주 분비원이므로 급속 지방 감소 시 전신·국소 렙틴이 감소하고, 피부에서 LEPR–JAK2–STAT3를 통한 섬유아세포·콜라겐·ECM 유지 신호가 약화됩니다. 본 플랫폼은 이 축을 <b>국소적으로 재활성화</b>해 진피 ECM(제1형·제3형 콜라겐·엘라스틴)을 회복할 후보를 발굴합니다.</p>
+    <div class="ctrefs" id="rationaleRefs"></div>
+  </div>
 
   <!-- pathway -->
   <div class="pathway">
@@ -387,7 +428,7 @@
   </div>
 
   <footer>
-    LEPR screening platform · 타깃 기반 작용제 스크리닝 프레임워크 · 콜라겐/진피 리모델링 + 오토파지 문헌 연동<br/>
+    LEPR signaling platform · GLP-1 유발 지방·렙틴 감소에 따른 피부 구조노화 → LEPR 경유 진피 ECM 회복 · 콜라겐/진피 + 오토파지 문헌 연동<br/>
     LEPR/STAT3 점수는 기전 추론 기반 <b style="color:var(--mut)">우선순위화 추정치</b>입니다. <b style="color:var(--teal)">콜라겐/진피 및 오토파지 축은 실제 PubMed/PMC 문헌에 링크</b>되어 있으나, 상당수가 전임상(세포·동물) 근거이며 방향이 맥락 의존적입니다. 의사결정 전 결합(SPR/BLI)·pSTAT3 리포터·<b style="color:var(--teal)">프로콜라겐 I(ELISA)·MMP-1·진피 밀도</b> 검증이 선행되어야 합니다.
   </footer>
 </div>
@@ -1017,6 +1058,12 @@ const DERM_AXIS_REFS = [
   {t:'STAT3는 TGF-β/SMAD3 하류에서 섬유아세포 COL1A2 발현에 필수 — STAT3 결손·억제 시 피부 섬유화 완화', c:'Chakraborty D et al., Nat Commun 2017', u:'https://www.nature.com/articles/s41467-017-01236-6'},
   {t:'렙틴이 진피 섬유아세포 증식·콜라겐 합성을 촉진하고 창상치유를 가속 (STAT3 경유)', c:'Leptin in wound healing (review), Front Pharmacol 2022', u:PMC('PMC9512445')},
 ];
+// 배경·목적 (GLP-1 → 렙틴 → 피부) 레퍼런스
+const RATIONALE_REFS = [
+  {t:'세마글루타이드 2.4mg가 체지방 −19.3%·내장지방 −27%, 렙틴 베이스라인比 0.52로 감소 (STEP 1 하위연구)', c:'Wilding JPH et al., STEP 1 body-composition substudy', u:PMC('PMC8089287')},
+  {t:'GLP-1RA 관련 가속 안면노화는 진피·피하지방 소실 등 다인성 ("Ozempic face")', c:'Accelerated facial aging with GLP-1RA (review), Aesthet Surg J 2024', u:'https://academic.oup.com/asj/article/44/11/NP809/7687729'},
+  {t:'렙틴이 진피 섬유아세포 증식·콜라겐 합성·창상치유를 촉진 (STAT3 경유)', c:'Leptin in wound healing (review), Front Pharmacol 2022', u:PMC('PMC9512445')},
+];
 
 const DERM = {
   /* ---- 신약 모달리티: LEPR–STAT3 → 섬유아세포·콜라겐 축 ---- */
@@ -1243,6 +1290,9 @@ function renderFilters(){
   });
   // 축 레퍼런스 (크로스토크 배너) — 콜라겐/진피 우선
   document.getElementById('axisRefs').innerHTML = DERM_AXIS_REFS.concat(AXIS_REFS).map(r=>
+    `<a class="axisref" href="${r.u}" target="_blank" rel="noopener">📄 ${r.c} ↗</a>`).join('');
+  // 배경·목적 레퍼런스
+  document.getElementById('rationaleRefs').innerHTML = RATIONALE_REFS.map(r=>
     `<a class="axisref" href="${r.u}" target="_blank" rel="noopener">📄 ${r.c} ↗</a>`).join('');
   // 라이브러리 토글
   const lt=document.getElementById('libToggle');
