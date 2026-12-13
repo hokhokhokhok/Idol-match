@@ -280,3 +280,17 @@ def test_glp1_flag_and_mail_scope(tmp_path):
     storage.update_index(tmp_path)
     idx = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))["days"][0]
     assert idx["glp1"] == 1 and idx["glp1_briefing"] == 1
+
+
+def test_ozempic_face_flags_and_bonus():
+    from pipeline.finalize import face_flags, apply_face_bonus
+    W = {"briefing_threshold": 60, "bonus": {"ozempic_face": 8}}
+    assert face_flags({"title": "Midface volume loss after semaglutide"}) == (True, False)
+    assert face_flags({"title": "CaHA filler for facial volume after GLP-1 weight loss"}) == (True, True)
+    assert face_flags({"title": "PDRN in fibroblasts"}) == (False, False)
+    it = {"glp1": True, "face": True, "score": 55, "score_breakdown": {}}
+    apply_face_bonus(it, W); apply_face_bonus(it, W)  # 두 번 불러도 한 번만
+    assert it["score"] == 63 and it["score_breakdown"]["ozempic_face"] == 8
+    gated = {"glp1": True, "face": True, "score": 58, "ai_gated": True, "score_breakdown": {}}
+    apply_face_bonus(gated, W)
+    assert gated["score"] == 59

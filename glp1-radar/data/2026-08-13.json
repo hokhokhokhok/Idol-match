@@ -160,7 +160,9 @@
    "next_experiment": "같은 농도(22.5·45 pg/mL)의 liraglutide를 당 제한 NHDF에 처리해 고당 조건 결과와 방향 비교",
    "ai_relevance": 90,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42587761",
@@ -247,7 +249,9 @@
    "next_experiment": "",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42590128",
@@ -289,7 +293,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 54,
+   "score": 62,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -298,7 +302,8 @@
     "novelty": 6,
     "bonus": 0,
     "rule_total": 47,
-    "ai_relevance": 65
+    "ai_relevance": 65,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -330,7 +335,9 @@
    "next_experiment": "",
    "ai_relevance": 65,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42589356",
@@ -413,7 +420,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42590998",
@@ -496,7 +505,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

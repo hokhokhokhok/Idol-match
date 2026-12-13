@@ -142,7 +142,9 @@
    "next_experiment": "에스트로겐 결핍(무에스트로겐·저혈청) 조건 NHDF에 당 제한을 겹쳐 COL1A1·COL3A1 감소폭 비교",
    "ai_relevance": 70,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43000445",
@@ -227,7 +229,9 @@
    "next_experiment": "",
    "ai_relevance": 2,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

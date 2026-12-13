@@ -153,7 +153,9 @@
    "next_experiment": "NHDF 노화 모델에서 DPP4 억제제와 liraglutide 병용 시 노화 마커(p21·SA-β-gal) 비교",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42314933",
@@ -242,7 +244,9 @@
    "next_experiment": "장력 해제(감량 모사) 조건에서 NHDF YAP 활성과 COL1A1 동시 측정",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42319880",
@@ -326,7 +330,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42315527",
@@ -412,7 +418,9 @@
    "next_experiment": "",
    "ai_relevance": 8,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

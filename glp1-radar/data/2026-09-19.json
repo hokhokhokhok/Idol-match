@@ -108,7 +108,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 83,
+   "score": 91,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -117,7 +117,8 @@
     "novelty": 10,
     "bonus": 10,
     "rule_total": 79,
-    "ai_relevance": 88
+    "ai_relevance": 88,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -160,7 +161,9 @@
    "next_experiment": "당 제한 조건에서 지방세포 conditioned medium을 NHDF에 처리하고 COL1A1·ELN·HAS2 변화 측정",
    "ai_relevance": 88,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   }
  ]
 }

@@ -24,6 +24,39 @@ def is_glp1(it: dict) -> bool:
     return bool(GLP1_RE.search(text))
 
 
+# 오젬픽 페이스: 얼굴(볼륨·지방·처짐)을 다루는지, 그리고 개선 수단(시술·소재)을 다루는지
+FACE_RE = re.compile(
+    r"ozempic face|facial|\bfaces?\b|midface|\bcheeks?\b|jowl|nasolabial|\btemples?\b|periorbital|tear trough|"
+    r"lipoatroph|오젬픽 페이스|얼굴|안면|중안면|볼살|팔자|지방위축",
+    re.I,
+)
+FACE_SOLUTION_RE = re.compile(
+    r"filler|필러|fat graft|지방 ?이식|lipofilling|biostimul|바이오스티뮬|\bPLLA\b|\bPDLLA\b|\bCaHA\b|hydroxyapatite|polycaprolactone|"
+    r"\bPCL\b|polynucleotide|\bPDRN\b|\bPN\b|exosome|엑소좀|radiofrequency|고주파|\bHIFU\b|ultrasound lift|microneedl|"
+    r"thread lift|실리프팅|adipogen|지방생성|\bADSC|지방유래|dWAT|skin booster|스킨부스터|collagen stimul|콜라겐 생성|SofWave",
+    re.I,
+)
+
+
+def face_flags(it: dict) -> tuple[bool, bool]:
+    text = " ".join(str(it.get(k) or "") for k in ("title", "abstract", "summary_ko", "abstract_ko"))
+    face = bool(FACE_RE.search(text))
+    return face, face and bool(FACE_SOLUTION_RE.search(text))
+
+
+def apply_face_bonus(it: dict, weights: dict) -> None:
+    """GLP-1 관련 얼굴 연구에 가산점 (한 번만). 게이트·참고용 상한은 그대로 지킨다."""
+    b = weights.get("bonus", {}).get("ozempic_face", 0)
+    bd = it.setdefault("score_breakdown", {})
+    if not b or not (it.get("glp1") and it.get("face")) or "ozempic_face" in bd:
+        return
+    total = min(100, int(it.get("score", 0)) + b)
+    if it.get("ai_gated") or it.get("reference_only"):
+        total = min(total, weights["briefing_threshold"] - 1)
+    bd["ozempic_face"] = total - int(it.get("score", 0))
+    it["score"] = total
+
+
 def finalize(it: dict, weights: dict, kw) -> dict:
     ai = it.get("ai")
     if isinstance(it.get("marker_groups"), list):  # 저장본을 다시 처리할 때
@@ -58,4 +91,6 @@ def finalize(it: dict, weights: dict, kw) -> dict:
         it["drugs"] = ai["drugs"]
     it.pop("ai", None)
     it["glp1"] = is_glp1(it)
+    it["face"], it["face_solution"] = face_flags(it)
+    apply_face_bonus(it, weights)
     return storage.public_item(it)

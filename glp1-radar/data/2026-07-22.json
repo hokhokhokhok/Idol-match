@@ -138,7 +138,9 @@
    "next_experiment": "",
    "ai_relevance": 1,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

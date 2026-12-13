@@ -157,7 +157,9 @@
    "next_experiment": "각질형성세포-섬유아세포 공배양에 후보 소재 처리 후 Wnt5b·BMP4 발현과 섬유아세포 지방분화(PPARG·ADIPOQ·Oil Red O) 측정",
    "ai_relevance": 86,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42978591",
@@ -245,7 +247,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42986385",
@@ -333,7 +337,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42987629",
@@ -422,7 +428,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

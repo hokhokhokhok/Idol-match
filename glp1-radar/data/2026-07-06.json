@@ -148,7 +148,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42405306",
@@ -231,7 +233,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

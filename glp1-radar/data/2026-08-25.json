@@ -151,7 +151,9 @@
    "next_experiment": "",
    "ai_relevance": 82,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42639574",
@@ -240,7 +242,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42639533",
@@ -322,7 +326,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42641691",
@@ -403,7 +409,9 @@
    "next_experiment": "",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42640108",
@@ -483,7 +491,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

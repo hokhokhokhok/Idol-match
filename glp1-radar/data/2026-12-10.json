@@ -154,7 +154,9 @@
    "next_experiment": "ADSC·NHDF·모유두세포 각각에 liraglutide 단독, 영양 제한 단독, 병용의 2×2 설계로 cAMP·COL1A1·증식 측정",
    "ai_relevance": 93,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43162806",
@@ -242,7 +244,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

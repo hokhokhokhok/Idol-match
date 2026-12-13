@@ -279,3 +279,30 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .hero-side-s { display: none; }
   .hero-side .linkish { margin-left: auto; }
 }
+
+/* ---- 오젬픽 페이스 포커스 ---- */
+:root { --face: #8a3ffc; --face-soft: #f1e8ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --face: #be95ff; --face-soft: #2b2140; } }
+:root[data-theme="dark"] { --face: #be95ff; --face-soft: #2b2140; }
+.focus { margin-top: 8px; }
+.focus h2 { display: flex; align-items: center; gap: 8px; }
+.focus h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--face); }
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.lane-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lane-title { font-weight: 700; font-size: 14.5px; }
+.lane-n { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lane-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; min-height: 2.6em; }
+.lane .bg-row > summary { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 9px 12px; }
+.lane .bg-meta { grid-column: 2; white-space: normal; }
+.lane .bg-title { font-size: 13.5px; }
+.lane .bg-body { padding: 0 12px 12px 12px; font-size: 13px; }
+.lane .empty { border: 0; padding: 14px; }
+.lane-more { margin-top: 8px; font-size: 13px; }
+.bg-score.high { color: var(--s-high); font-weight: 700; }
+.bg-score.mid { color: var(--s-mid); font-weight: 600; }
+.bg-find { margin: 0 0 4px; }
+.bg-next { margin: 0 0 6px; font-size: 12.5px; background: var(--face-soft); padding: 6px 9px; border-radius: 8px; }
+.unread-row .bg-title { font-weight: 600; }
+.badge.face { background: var(--face-soft); border-color: transparent; color: var(--face); font-weight: 700; }
+@media (max-width: 900px) { .lanes { grid-template-columns: 1fr; } .lane-sub { min-height: 0; } }
+@media print { .lane .bg-row { break-inside: avoid; } }

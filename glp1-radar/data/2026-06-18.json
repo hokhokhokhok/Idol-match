@@ -109,7 +109,7 @@
    "head_to_head": false,
    "study_design": "other",
    "axis": "A",
-   "score": 86,
+   "score": 94,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
@@ -118,7 +118,8 @@
     "novelty": 12,
     "bonus": 10,
     "rule_total": 94,
-    "ai_relevance": 75
+    "ai_relevance": 75,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -150,7 +151,9 @@
    "next_experiment": "강성 기질(2 vs 20 kPa)에서 당 제한·liraglutide 조건별 NHDF YAP 핵이동과 COL1A1 비교",
    "ai_relevance": 75,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42310082",
@@ -195,7 +198,7 @@
    "head_to_head": true,
    "study_design": "observational",
    "axis": "B",
-   "score": 79,
+   "score": 87,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
@@ -204,7 +207,8 @@
     "novelty": 9,
     "bonus": 16,
     "rule_total": 85,
-    "ai_relevance": 70
+    "ai_relevance": 70,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -239,7 +243,9 @@
    "next_experiment": "",
    "ai_relevance": 70,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   }
  ]
 }

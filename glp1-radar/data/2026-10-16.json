@@ -148,7 +148,9 @@
    "next_experiment": "재구성 피부의 영양 제한 전후 강성을 측정해 탄성 소재 처리 효과를 역학 지표로 정량",
    "ai_relevance": 55,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42883222",
@@ -232,7 +234,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42884647",
@@ -319,7 +323,9 @@
    "next_experiment": "",
    "ai_relevance": 22,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42885644",
@@ -404,7 +410,9 @@
    "next_experiment": "",
    "ai_relevance": 2,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42884704",
@@ -483,7 +491,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

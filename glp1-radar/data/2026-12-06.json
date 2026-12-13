@@ -148,7 +148,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43143400",
@@ -236,7 +238,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43144255",
@@ -283,7 +287,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "F",
-   "score": 44,
+   "score": 52,
    "score_breakdown": {
     "axis": 15,
     "model": 0,
@@ -292,7 +296,8 @@
     "novelty": 5,
     "bonus": 0,
     "rule_total": 41,
-    "ai_relevance": 48
+    "ai_relevance": 48,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -326,7 +331,9 @@
    "next_experiment": "대식세포 conditioned medium(PLLA 자극)을 영양 제한 NHDF에 처리해 COL1A1 유도를 후보 소재와 비교",
    "ai_relevance": 48,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   }
  ]
 }

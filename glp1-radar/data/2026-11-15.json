@@ -146,7 +146,9 @@
    "next_experiment": "liraglutide 전처리 NHDF에 TGF-β1 자극 후 α-SMA·COL1A1/COL3A1 비율·수축력(collagen gel contraction) 측정",
    "ai_relevance": 80,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43031983",
@@ -236,7 +238,9 @@
    "next_experiment": "",
    "ai_relevance": 28,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

@@ -152,7 +152,9 @@
    "next_experiment": "당 제한 NHDF에 α-휴물렌 처리 후 NAMPT·NAD+·SIRT1·COL1A1 측정, FK866로 의존성 확인",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43071885",
@@ -239,7 +241,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43069406",
@@ -324,7 +328,9 @@
    "next_experiment": "",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43069962",
@@ -407,7 +413,9 @@
    "next_experiment": "",
    "ai_relevance": 3,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

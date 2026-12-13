@@ -145,7 +145,9 @@
    "next_experiment": "",
    "ai_relevance": 82,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43000218",
@@ -240,7 +242,9 @@
    "next_experiment": "지방세포 conditioned medium(영양 제한 vs 정상)을 모유두세포·대식세포 공배양에 처리해 MCP-1 수준과 ALP 비교",
    "ai_relevance": 75,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

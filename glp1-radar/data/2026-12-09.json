@@ -151,7 +151,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:43158757",
@@ -237,7 +239,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "nct:NCT07984600:2026-12-09",
@@ -317,7 +321,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

@@ -107,7 +107,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 70,
+   "score": 78,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -116,7 +116,8 @@
     "novelty": 7,
     "bonus": 10,
     "rule_total": 62,
-    "ai_relevance": 82
+    "ai_relevance": 82,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -148,7 +149,9 @@
    "next_experiment": "재구성 피부에 dWAT 지방세포 층을 추가한 모델에서 영양 제한 시 지방세포 크기와 콜라겐 밀도 동시 측정",
    "ai_relevance": 82,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42860232",
@@ -238,7 +241,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42856761",
@@ -326,7 +331,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

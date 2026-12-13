@@ -141,7 +141,9 @@
    "next_experiment": "",
    "ai_relevance": 78,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42294256",
@@ -230,7 +232,9 @@
    "next_experiment": "당 제한 NHDF에 M6P 처리 후 NAD+·SIRT1·COL1A1 회복률 측정",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42289724",
@@ -319,7 +323,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42298090",
@@ -407,7 +413,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42291404",
@@ -493,7 +501,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42296165",
@@ -576,7 +586,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42293801",
@@ -656,7 +668,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42298152",
@@ -738,7 +752,9 @@
    "next_experiment": "",
    "ai_relevance": 8,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42295431",
@@ -820,7 +836,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42291462",
@@ -901,7 +919,9 @@
    "next_experiment": "",
    "ai_relevance": 3,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42295612",
@@ -983,7 +1003,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42290223",
@@ -1061,7 +1083,9 @@
    "next_experiment": "",
    "ai_relevance": 3,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

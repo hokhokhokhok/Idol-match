@@ -148,7 +148,9 @@
    "next_experiment": "모유두세포·지방전구세포에 오메가-3 vs 오메가-6 지방산 처리 후 증식·지방분화 비교",
    "ai_relevance": 55,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42425350",
@@ -236,7 +238,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42426654",
@@ -319,7 +323,9 @@
    "next_experiment": "",
    "ai_relevance": 2,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

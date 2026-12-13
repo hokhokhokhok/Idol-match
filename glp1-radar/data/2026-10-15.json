@@ -141,7 +141,9 @@
    "next_experiment": "liraglutide 처리 NHDF에서 TGF-β1 자극 시 α-SMA·COL1A1·COL3A1 비율로 흉터성 섬유화 경향 확인",
    "ai_relevance": 85,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42875610",
@@ -218,7 +220,9 @@
    "next_experiment": "",
    "ai_relevance": 3,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

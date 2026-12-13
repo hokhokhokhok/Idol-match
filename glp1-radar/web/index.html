@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="GLP-1 × 피부·두피 연구 문헌·임상 데일리 인텔리전스">
+<meta name="description" content="GLP-1 시대 오젬픽 페이스 개선을 위한 피부·두피 연구 문헌·임상 데일리 인텔리전스">
 <title>GLP-1 뷰티 레이더</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -49,6 +49,14 @@
   <!-- 브리핑 -->
   <section class="view" id="view-brief">
     <div id="hero" class="hero"></div>
+    <section id="focus" class="focus" aria-labelledby="focusTitle">
+      <div class="sec-head">
+        <h2 id="focusTitle">오젬픽 페이스 포커스</h2>
+        <span id="focusSpan" class="hint"></span>
+      </div>
+      <p class="hint">GLP-1 감량 뒤의 얼굴 볼륨 감소·처짐·탄력 저하를 개선하기 위한 근거를 세 갈래로 모았습니다. 기간 선택과 관계없이 최근 180일 누적입니다. 줄을 누르면 한글 초록 요약이 펼쳐집니다.</p>
+      <div id="focusLanes" class="lanes"></div>
+    </section>
     <div id="kpis" class="kpis"></div>
 
     <div class="sec-head">
@@ -75,6 +83,7 @@
       <select id="fDrug" aria-label="약물"><option value="">약물 전체</option></select>
       <select id="fMarker" aria-label="마커"><option value="">마커 전체</option></select>
       <select id="fSort" aria-label="정렬"><option value="score">점수순</option><option value="date">최신순</option></select>
+      <label class="check"><input type="checkbox" id="fFace"> 오젬픽 페이스</label>
       <label class="check"><input type="checkbox" id="fH2H"> 직접 비교</label>
       <label class="check"><input type="checkbox" id="fWI"> 체중 독립</label>
       <label class="check"><input type="checkbox" id="fUnread"> 안 읽음</label>

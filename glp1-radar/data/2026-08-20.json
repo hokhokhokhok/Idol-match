@@ -144,7 +144,9 @@
    "next_experiment": "원문의 약물별 위험비를 확인해 티르제파타이드/세마글루타이드 사용자 우선순위 정하기",
    "ai_relevance": 88,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42620155",
@@ -230,7 +232,9 @@
    "next_experiment": "",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42619511",
@@ -308,7 +312,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42620743",
@@ -388,7 +394,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

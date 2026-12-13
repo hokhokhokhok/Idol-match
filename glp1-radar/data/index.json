@@ -461,7 +461,7 @@
     "A": 2
    },
    "briefing": 1,
-   "top_score": 68,
+   "top_score": 76,
    "glp1": 2,
    "glp1_axes": {
     "B": 1,
@@ -509,7 +509,7 @@
     "D": 10
    },
    "briefing": 5,
-   "top_score": 75,
+   "top_score": 76,
    "glp1": 5,
    "glp1_axes": {
     "B": 3,
@@ -1122,7 +1122,7 @@
     "D": 2
    },
    "briefing": 0,
-   "top_score": 51,
+   "top_score": 59,
    "glp1": 1,
    "glp1_axes": {
     "B": 1
@@ -1167,7 +1167,7 @@
     "C": 1
    },
    "briefing": 1,
-   "top_score": 72,
+   "top_score": 80,
    "glp1": 2,
    "glp1_axes": {
     "B": 1,
@@ -1279,7 +1279,7 @@
     "A": 3
    },
    "briefing": 3,
-   "top_score": 67,
+   "top_score": 75,
    "glp1": 6,
    "glp1_axes": {
     "B": 3,
@@ -1321,7 +1321,7 @@
     "D": 1
    },
    "briefing": 1,
-   "top_score": 70,
+   "top_score": 78,
    "glp1": 2,
    "glp1_axes": {
     "B": 2
@@ -1444,7 +1444,7 @@
     "F": 1
    },
    "briefing": 1,
-   "top_score": 69,
+   "top_score": 77,
    "glp1": 3,
    "glp1_axes": {
     "B": 2,
@@ -1503,7 +1503,7 @@
     "D": 1
    },
    "briefing": 1,
-   "top_score": 69,
+   "top_score": 77,
    "glp1": 1,
    "glp1_axes": {
     "B": 1
@@ -1717,14 +1717,14 @@
     "D": 2,
     "A": 1
    },
-   "briefing": 0,
-   "top_score": 59,
+   "briefing": 1,
+   "top_score": 67,
    "glp1": 2,
    "glp1_axes": {
     "B": 1,
     "A": 1
    },
-   "glp1_briefing": 0,
+   "glp1_briefing": 1,
    "sample": false
   },
   {
@@ -1783,7 +1783,7 @@
     "B": 1
    },
    "briefing": 1,
-   "top_score": 83,
+   "top_score": 91,
    "glp1": 1,
    "glp1_axes": {
     "B": 1
@@ -1990,7 +1990,7 @@
     "A": 1
    },
    "briefing": 1,
-   "top_score": 83,
+   "top_score": 91,
    "glp1": 2,
    "glp1_axes": {
     "B": 1,
@@ -2013,14 +2013,14 @@
     "B": 1,
     "F": 1
    },
-   "briefing": 0,
-   "top_score": 57,
+   "briefing": 1,
+   "top_score": 65,
    "glp1": 3,
    "glp1_axes": {
     "A": 2,
     "F": 1
    },
-   "glp1_briefing": 0,
+   "glp1_briefing": 1,
    "sample": false
   },
   {
@@ -2542,7 +2542,7 @@
     "B": 1
    },
    "briefing": 0,
-   "top_score": 45,
+   "top_score": 53,
    "glp1": 2,
    "glp1_axes": {
     "A": 2
@@ -2564,13 +2564,13 @@
     "E": 1,
     "D": 1
    },
-   "briefing": 1,
+   "briefing": 2,
    "top_score": 94,
    "glp1": 3,
    "glp1_axes": {
     "A": 3
    },
-   "glp1_briefing": 1,
+   "glp1_briefing": 2,
    "sample": false
   },
   {
@@ -2587,7 +2587,7 @@
     "D": 1
    },
    "briefing": 1,
-   "top_score": 74,
+   "top_score": 82,
    "glp1": 1,
    "glp1_axes": {
     "B": 1
@@ -2609,7 +2609,7 @@
     "C": 1
    },
    "briefing": 1,
-   "top_score": 83,
+   "top_score": 91,
    "glp1": 1,
    "glp1_axes": {
     "B": 1
@@ -3302,7 +3302,7 @@
     "D": 2
    },
    "briefing": 2,
-   "top_score": 74,
+   "top_score": 82,
    "glp1": 2,
    "glp1_axes": {
     "B": 2
@@ -3613,7 +3613,7 @@
     "A": 1
    },
    "briefing": 0,
-   "top_score": 30,
+   "top_score": 38,
    "glp1": 1,
    "glp1_axes": {
     "A": 1
@@ -3636,7 +3636,7 @@
     "D": 1
    },
    "briefing": 1,
-   "top_score": 75,
+   "top_score": 83,
    "glp1": 3,
    "glp1_axes": {
     "B": 1,
@@ -3714,7 +3714,7 @@
     "B": 1
    },
    "briefing": 2,
-   "top_score": 86,
+   "top_score": 94,
    "glp1": 2,
    "glp1_axes": {
     "A": 1,
@@ -3775,7 +3775,7 @@
    "_comment": "화이트라벨: 고객별 배포 시 이것만 바꾼다",
    "product_name": "GLP-1 × 뷰티 리서치 레이더",
    "client_name": "",
-   "tagline": "GLP-1 시대 피부·두피 연구 인텔리전스",
+   "tagline": "GLP-1 시대 오젬픽 페이스 개선을 위한 연구 인텔리전스",
    "contact": ""
   },
   "weights": {

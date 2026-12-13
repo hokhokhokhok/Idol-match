@@ -108,7 +108,7 @@
    "head_to_head": false,
    "study_design": "other",
    "axis": "A",
-   "score": 57,
+   "score": 65,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
@@ -117,7 +117,8 @@
     "novelty": 5,
     "bonus": 0,
     "rule_total": 65,
-    "ai_relevance": 45
+    "ai_relevance": 45,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -149,7 +150,9 @@
    "next_experiment": "",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42708080",
@@ -233,7 +236,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42709474",
@@ -312,7 +317,9 @@
    "next_experiment": "",
    "ai_relevance": 20,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42710719",
@@ -391,7 +398,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

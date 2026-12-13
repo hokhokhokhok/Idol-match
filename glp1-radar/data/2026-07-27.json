@@ -146,7 +146,9 @@
    "next_experiment": "",
    "ai_relevance": 22,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42505292",
@@ -230,7 +232,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

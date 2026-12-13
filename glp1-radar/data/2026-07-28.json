@@ -153,7 +153,9 @@
    "next_experiment": "지방전구세포에 HA 분자량별 처리 후 PPARγ·Perilipin1 비교, 후보 소재와 대조",
    "ai_relevance": 60,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42511624",
@@ -244,7 +246,9 @@
    "next_experiment": "",
    "ai_relevance": 28,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42510902",
@@ -335,7 +339,9 @@
    "next_experiment": "당 제한 NHDF에 NAM 처리 후 NAD+/SIRT1/COL1A1 회복을 후보 소재와 비교",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42510576",
@@ -424,7 +430,9 @@
    "next_experiment": "당 제한 NHDF에 AKG 처리 후 COL1A1·ELN과 산소소비율 측정",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42508623",
@@ -509,7 +517,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42514946",
@@ -600,7 +610,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42511959",
@@ -684,7 +696,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42519401",
@@ -766,7 +780,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42511519",
@@ -849,7 +865,9 @@
    "next_experiment": "",
    "ai_relevance": 2,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42512116",
@@ -889,7 +907,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 41,
+   "score": 49,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -898,7 +916,8 @@
     "novelty": 4,
     "bonus": 0,
     "rule_total": 45,
-    "ai_relevance": 35
+    "ai_relevance": 35,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": true,
@@ -929,7 +948,9 @@
    "next_experiment": "",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42513271",
@@ -969,7 +990,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 30,
+   "score": 38,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -978,7 +999,8 @@
     "novelty": 3,
     "bonus": 0,
     "rule_total": 44,
-    "ai_relevance": 10
+    "ai_relevance": 10,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": true,
@@ -1009,7 +1031,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42516809",
@@ -1089,7 +1113,9 @@
    "next_experiment": "",
    "ai_relevance": 8,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

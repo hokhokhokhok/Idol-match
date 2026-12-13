@@ -100,7 +100,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 69,
+   "score": 77,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -109,7 +109,8 @@
     "novelty": 10,
     "bonus": 10,
     "rule_total": 61,
-    "ai_relevance": 82
+    "ai_relevance": 82,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -141,7 +142,9 @@
    "next_experiment": "아미노산 제한 배지(필수아미노산 50%)에서 NHDF COL1A1·COL3A1·LOX 측정, 류신 보충 회복률 비교",
    "ai_relevance": 82,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42826145",
@@ -229,7 +232,9 @@
    "next_experiment": "",
    "ai_relevance": 38,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

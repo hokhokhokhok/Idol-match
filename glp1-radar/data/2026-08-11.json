@@ -111,7 +111,7 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "B",
-   "score": 83,
+   "score": 91,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
@@ -120,7 +120,8 @@
     "novelty": 10,
     "bonus": 10,
     "rule_total": 80,
-    "ai_relevance": 88
+    "ai_relevance": 88,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -154,7 +155,9 @@
    "next_experiment": "영양 제한 강도(당 1/5/25 mM, FBS 0.5/2/10%)별 NHDF COL1A1·MMP1 용량반응 곡선 작성",
    "ai_relevance": 88,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42578070",
@@ -238,7 +241,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42579245",
@@ -320,7 +325,9 @@
    "next_experiment": "",
    "ai_relevance": 1,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

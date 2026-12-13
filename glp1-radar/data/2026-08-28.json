@@ -150,7 +150,9 @@
    "next_experiment": "당 제한 NHDF에 MK-7 처리 후 ATP·NAD+/NADH와 COL1A1 동시 측정",
    "ai_relevance": 35,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42664583",
@@ -238,7 +240,9 @@
    "next_experiment": "",
    "ai_relevance": 25,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42661567",
@@ -280,7 +284,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 50,
+   "score": 58,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -289,7 +293,8 @@
     "novelty": 6,
     "bonus": 10,
     "rule_total": 57,
-    "ai_relevance": 40
+    "ai_relevance": 40,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -321,7 +326,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42663556",
@@ -405,7 +412,9 @@
    "next_experiment": "",
    "ai_relevance": 8,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

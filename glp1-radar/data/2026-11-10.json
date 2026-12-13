@@ -153,7 +153,9 @@
    "next_experiment": "당 제한 NHDF·ex vivo 피부에 PDRN을 양성 대조로 넣고 후보 소재와 COL1A1·노화 마커 비교",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43005265",
@@ -238,7 +240,9 @@
    "next_experiment": "",
    "ai_relevance": 22,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

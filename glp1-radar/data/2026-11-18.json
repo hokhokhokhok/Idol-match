@@ -150,7 +150,9 @@
    "next_experiment": "",
    "ai_relevance": 85,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047236",
@@ -195,7 +197,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 68,
+   "score": 76,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -204,7 +206,8 @@
     "novelty": 8,
     "bonus": 10,
     "rule_total": 66,
-    "ai_relevance": 70
+    "ai_relevance": 70,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -242,7 +245,9 @@
    "next_experiment": "강성이 다른 기질 위에서 영양 제한 NHDF의 YAP 핵 이동과 COL1A1 반응 비교",
    "ai_relevance": 70,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "nct:NCT07946536:2026-11-18",
@@ -330,7 +335,9 @@
    "next_experiment": "",
    "ai_relevance": 72,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047049",
@@ -421,7 +428,9 @@
    "next_experiment": "",
    "ai_relevance": 65,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047235",
@@ -463,7 +472,7 @@
    "head_to_head": false,
    "study_design": "commentary",
    "axis": "B",
-   "score": 60,
+   "score": 68,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -472,7 +481,8 @@
     "novelty": 9,
     "bonus": 10,
     "rule_total": 54,
-    "ai_relevance": 70
+    "ai_relevance": 70,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -503,7 +513,9 @@
    "next_experiment": "",
    "ai_relevance": 70,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:43047278",
@@ -591,7 +603,9 @@
    "next_experiment": "",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:43047358",
@@ -675,7 +689,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047167",
@@ -768,7 +784,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047233",
@@ -856,7 +874,9 @@
    "next_experiment": "",
    "ai_relevance": 22,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047014",
@@ -944,7 +964,9 @@
    "next_experiment": "",
    "ai_relevance": 15,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047057",
@@ -1028,7 +1050,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047211",
@@ -1113,7 +1137,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43046983",
@@ -1199,7 +1225,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:43047031",
@@ -1281,7 +1309,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:43047072",
@@ -1358,7 +1388,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

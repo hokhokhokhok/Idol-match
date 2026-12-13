@@ -43,7 +43,7 @@ def render(day: dict, weights: dict, dashboard_url: str = "", recent: list[dict]
             section("이번 주 다시 보기")
         summ = it.get("summary_ko") or it.get("title", "")
         imp = it.get("implication") or ""
-        flags = " · ".join(x for x in ["직접 비교" if it.get("head_to_head") else "", "체중 독립" if it.get("weight_independent") == "yes" else ""] if x)
+        flags = " · ".join(x for x in ["오젬픽 페이스" if it.get("face") else "", "직접 비교" if it.get("head_to_head") else "", "체중 독립" if it.get("weight_independent") == "yes" else ""] if x)
         rows_html.append(
             f"""<tr><td style="padding:12px 0;border-bottom:1px solid #e5e5e5">
 <div style="font-size:12px;color:#666">{n}. {it['score']}점 · 축 {html.escape(it.get('axis', ''))} · {TYPE_LABEL.get(it['type'], it['type'])} · {html.escape(it.get('journal', ''))}{(' · <b style="color:#0d6e57">' + flags + '</b>') if flags else ''}</div>

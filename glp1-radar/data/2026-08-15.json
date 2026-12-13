@@ -143,7 +143,9 @@
    "next_experiment": "지방줄기세포에 후보 소재 처리 후 CD34·CD166과 지방분화 지표 측정",
    "ai_relevance": 72,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42602601",
@@ -225,7 +227,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42603099",
@@ -305,7 +309,9 @@
    "next_experiment": "",
    "ai_relevance": 12,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

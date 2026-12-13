@@ -107,7 +107,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 72,
+   "score": 80,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -116,7 +116,8 @@
     "novelty": 9,
     "bonus": 10,
     "rule_total": 67,
-    "ai_relevance": 80
+    "ai_relevance": 80,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -152,7 +153,9 @@
    "next_experiment": "ADSC와 NHDF 공배양에 영양 제한 + 후보 소재를 처리해 ADSC 생존·지방분화와 NHDF 콜라겐 동시 측정",
    "ai_relevance": 80,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42893959",
@@ -231,7 +234,9 @@
    "next_experiment": "",
    "ai_relevance": 2,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42893199",
@@ -315,7 +320,9 @@
    "next_experiment": "",
    "ai_relevance": 10,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

@@ -141,7 +141,9 @@
    "next_experiment": "NHDF·HaCaT·모유두세포에서 GLP1R mRNA·단백질과 liraglutide 처리 시 cAMP 증가로 기능 확인",
    "ai_relevance": 92,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42551612",
@@ -230,7 +232,9 @@
    "next_experiment": "당 제한 NHDF의 젖산 생산·ATP와 콜라겐 분비를 동시에 측정해 에너지-콜라겐 연관 확인",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42571699",
@@ -317,7 +321,9 @@
    "next_experiment": "",
    "ai_relevance": 22,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42551589",
@@ -404,7 +410,9 @@
    "next_experiment": "",
    "ai_relevance": 18,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42571454",
@@ -483,7 +491,9 @@
    "next_experiment": "",
    "ai_relevance": 40,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42551124",
@@ -569,7 +579,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   }
  ]
 }

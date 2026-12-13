@@ -106,7 +106,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 67,
+   "score": 75,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -115,7 +115,8 @@
     "novelty": 8,
     "bonus": 10,
     "rule_total": 59,
-    "ai_relevance": 80
+    "ai_relevance": 80,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -152,7 +153,9 @@
    "next_experiment": "",
    "ai_relevance": 80,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42863768",
@@ -199,7 +202,7 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 65,
+   "score": 73,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -208,7 +211,8 @@
     "novelty": 6,
     "bonus": 10,
     "rule_total": 57,
-    "ai_relevance": 78
+    "ai_relevance": 78,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -243,7 +247,9 @@
    "next_experiment": "",
    "ai_relevance": 78,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": true
   },
   {
    "id": "pmid:42866752",
@@ -289,7 +295,7 @@
    "head_to_head": false,
    "study_design": "commentary",
    "axis": "B",
-   "score": 65,
+   "score": 73,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
@@ -298,7 +304,8 @@
     "novelty": 11,
     "bonus": 10,
     "rule_total": 60,
-    "ai_relevance": 72
+    "ai_relevance": 72,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": false,
@@ -329,7 +336,9 @@
    "next_experiment": "당 제한 NHDF vs liraglutide 처리 NHDF에서 노화 관련 miRNA(miR-34a, miR-21 등) 비교",
    "ai_relevance": 72,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42866687",
@@ -421,7 +430,9 @@
    "next_experiment": "",
    "ai_relevance": 45,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42864634",
@@ -507,7 +518,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42865293",
@@ -594,7 +607,9 @@
    "next_experiment": "",
    "ai_relevance": 28,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42867352",
@@ -640,7 +655,7 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "A",
-   "score": 48,
+   "score": 56,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
@@ -649,7 +664,8 @@
     "novelty": 4,
     "bonus": 4,
     "rule_total": 68,
-    "ai_relevance": 18
+    "ai_relevance": 18,
+    "ozempic_face": 8
    },
    "reference_only": false,
    "ai_gated": true,
@@ -681,7 +697,9 @@
    "next_experiment": "",
    "ai_relevance": 18,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42869738",
@@ -760,7 +778,9 @@
    "next_experiment": "",
    "ai_relevance": 50,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": true,
+   "face_solution": false
   },
   {
    "id": "pmid:42863769",
@@ -843,7 +863,9 @@
    "next_experiment": "",
    "ai_relevance": 30,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42866038",
@@ -925,7 +947,9 @@
    "next_experiment": "",
    "ai_relevance": 5,
    "basis": "abstract_only",
-   "glp1": false
+   "glp1": false,
+   "face": false,
+   "face_solution": false
   },
   {
    "id": "pmid:42865881",
@@ -1008,7 +1032,9 @@
    "next_experiment": "",
    "ai_relevance": 8,
    "basis": "abstract_only",
-   "glp1": true
+   "glp1": true,
+   "face": false,
+   "face_solution": false
   }
  ]
 }
