@@ -12,7 +12,7 @@ import datetime as dt
 import json
 import sys
 
-from common import WEB, connect, load_config, load_focus, load_keywords
+from common import DATA, WEB, connect, load_config, load_focus, load_keywords
 
 
 def r3(x):
@@ -72,7 +72,10 @@ def main():
         for p in con.execute("SELECT pmid, year, pub_types, title FROM papers WHERE pmid IN (%s)"
                              % ",".join("?" * len(chunk)), chunk):
             types = [t for t in (p["pub_types"] or "").split("|") if t and t != "Journal Article"]
-            papers[p["pmid"]] = {"y": p["year"], "t": p["title"] or "", "pt": ", ".join(types[:2])}
+            rt = "Retracted Publication" in types
+            types = [t for t in types if t != "Retracted Publication"]
+            papers[p["pmid"]] = {"y": p["year"], "t": p["title"] or "", "pt": ", ".join(types[:2]),
+                                 **({"rt": 1} if rt else {})}
 
     data = {
         "generated": dt.datetime.now().isoformat(timespec="minutes"),
@@ -163,12 +166,20 @@ def export_focus(con, cfg, syn, scores):
         for p in con.execute("SELECT pmid, year, pub_types, title FROM papers WHERE pmid IN (%s)"
                              % ",".join("?" * len(chunk)), chunk):
             types = [t for t in (p["pub_types"] or "").split("|") if t and t != "Journal Article"]
-            papers[p["pmid"]] = {"y": p["year"], "t": p["title"] or "", "pt": ", ".join(types[:2])}
+            rt = "Retracted Publication" in types
+            types = [t for t in types if t != "Retracted Publication"]
+            papers[p["pmid"]] = {"y": p["year"], "t": p["title"] or "", "pt": ", ".join(types[:2]),
+                                 **({"rt": 1} if rt else {})}
 
+    xcheck = None
+    xp = DATA / "xcheck.json"   # tools/xcheck_refs.py 결과(있으면 화면에 검증 요약 표시)
+    if xp.exists():
+        xcheck = json.loads(xp.read_text(encoding="utf-8"))
     data = {"generated": dt.datetime.now().isoformat(timespec="minutes"), "axes": axis_meta,
             "context": CONTEXT_EFFECTS, "weights": cfg["weights"], "recent_from": dt.date.today().year - 4,
             "filter": fetch.FOCUS_FILTER, "skin_filter": fetch.SKIN_FILTER,
-            "ctx_query": {e: fetch.effect_query(kw_main[e]) for e in CONTEXT_EFFECTS if e in kw_main}, "ingredients": ings, "papers": papers, "candidates": cands[:300]}
+            "ctx_query": {e: fetch.effect_query(kw_main[e]) for e in CONTEXT_EFFECTS if e in kw_main}, "ingredients": ings, "papers": papers, "candidates": cands[:300],
+            "xcheck": xcheck}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (WEB / "autophagy.js").write_text("window.AP_DATA=" + text + ";\n", encoding="utf-8")
     print(f"  - web/autophagy.js: 성분 {len(ings):,}개, 문헌 발굴 후보 {len(cands):,}개 ({len(text) / 1e6:.1f} MB)")

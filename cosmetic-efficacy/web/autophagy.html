@@ -359,6 +359,7 @@ textarea{width:100%;min-height:54px;resize:vertical}
         <div><span class="no">직접 근거</span><b>melanophagy 언급</b>초록·제목에 melanophagy 또는 melanosome degradation이 직접 나온 논문 수. 가장 강한 신호입니다.</div>
         <div><span class="no">간접 근거</span><b>오토파지 × 멜라닌</b>오토파지 표지(LC3, Beclin-1, ATG7, 리소좀)와 멜라닌·티로시나제가 함께 나온 논문. 기전이 멜라노파지인지는 확인이 필요합니다.</div>
         <div><span class="no">공백 기회</span><b>아직 안 본 조합</b>오토파지 근거와 미백 근거는 모두 강한데 멜라노파지 논문은 거의 없는 성분. 선행 연구가 없어 차별화 여지가 큽니다.</div>
+        <div id="xcheckBox" style="display:none"><span class="no">검증</span><b>참고문헌 교차 검증</b><span id="xcheckTxt"></span></div>
         <div><span class="no">주의</span><b>효능 입증이 아님</b>논문 수와 키워드 동시 출현으로 만든 실험 후보 목록입니다. 억제(autophagy inhibition) 논문도 함께 잡히므로 대표 논문을 꼭 확인하세요.</div>
       </div>
     </div>
@@ -542,7 +543,7 @@ const st = { tab: "ov", view: LS.get("view", "cards"), shown: 60, sort: "fit", s
 if (!D) {
   $("#banner").hidden = false;
   $("#banner").innerHTML = "<b>web/autophagy.js</b>가 없습니다. <code>python run_all.py</code>(또는 <code>--skip-fetch</code>)를 실행하면 만들어집니다.";
-  $("#sub").textContent = "데이터 없음";
+$("#sub").textContent = "데이터 없음";
   throw new Error("AP_DATA missing");
 }
 
@@ -969,7 +970,7 @@ function renderDisc(){
   $("#disc").innerHTML = `<table><thead><tr><th>물질 (MeSH)</th><th>CAS/UNII</th><th class="r">논문</th><th class="r">제목 언급</th><th class="r">최근 5년</th>${AX.map(a => `<th class="r" style="color:${AXC[a]}">${SHORT[a]}</th>`).join("")}<th>DB</th><th>최근 PMID</th></tr></thead><tbody>${
     DISC.map(c => `<tr ${c.ingredient_id ? `data-id="${c.ingredient_id}"` : ""}><td><b>${esc(c.name)}</b></td><td class="muted">${esc(c.regno)}</td><td class="r">${c.n}</td><td class="r">${c.title_n || 0}</td><td class="r">${c.recent}</td>${
       AX.map(a => `<td class="r">${c.axes[a] || ""}</td>`).join("")}<td>${c.ingredient_id ? `<span class="t noti">등재 · ${esc(c.db_name)}</span>` : `<span class="t">미등재</span>`}</td><td style="font-size:12px">${
-      c.pmids.slice(0, 3).map(p => `<a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener" title="${esc((D.papers[p] || {}).t || "")}" onclick="event.stopPropagation()">${p}</a>`).join(" ")}</td></tr>`).join("")
+      c.pmids.slice(0, 3).map(p => `<a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener" title="${esc((D.papers[p] || {}).t || "")}" onclick="event.stopPropagation()"${(D.papers[p] || {}).rt ? ' style="text-decoration:line-through"' : ""}>${p}${(D.papers[p] || {}).rt ? "(철회)" : ""}</a>`).join(" ")}</td></tr>`).join("")
   }</tbody></table>`;
 }
 ["dNew", "dTitle", "dMela"].forEach(id => $("#" + id).onchange = renderDisc);
@@ -1018,7 +1019,7 @@ function openDetail(id){
   const axSec = k => {
     const d = (k === WH ? i.ctx[WH] : i.ax[k]) || {};
     const mech = Object.entries(d.mech || {}).sort((a, b) => b[1] - a[1]);
-    const papers = (d.top || []).map(p => { const P = D.papers[p] || {}; return `<li><a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener">${esc(P.t || "PMID " + p)}</a><div class="meta">${P.y || ""}${P.pt ? " · " + esc(P.pt) : ""} · PMID ${p}</div></li>`; }).join("");
+    const papers = (d.top || []).map(p => { const P = D.papers[p] || {}; return `<li><a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener"${P.rt ? ' style="text-decoration:line-through"' : ""}>${esc(P.t || "PMID " + p)}</a><div class="meta">${P.rt ? '<b style="color:var(--warn-ink)">철회 논문 · 근거에서 제외하세요</b> · ' : ""}${P.y || ""}${P.pt ? " · " + esc(P.pt) : ""} · PMID ${p}</div></li>`; }).join("");
     const insuf = (d.c || 0) < MIN_C;
     return `<div class="card axsec" style="--c:${AXC[k]}">
       <h3><span>${esc(k)} <span class="muted" style="font-weight:600;font-size:12px">${esc((D.axes.find(a => a.key === k) || {}).en || "")}</span></span><span class="num" style="color:${AXC[k]}">${insuf ? "근거 부족" : fmt(r.s[k]) + "점"} · ${d.c || 0}편</span></h3>
@@ -1066,6 +1067,11 @@ $("#dCart").onclick = () => DET && toggleCart(DET);
 
 // ---------------------------------------------------------------- 시작
 const byO = o => D.ingredients.filter(i => (i.origin || "seed") === o).length;
+if (D.xcheck) {
+  const x = D.xcheck;
+  $("#xcheckBox").style.display = "";
+  $("#xcheckTxt").textContent = `${x.date} PubMed 원문과 대조: 인용 ${x.total.toLocaleString()}건 중 제목·PMID 일치 ${(x.total - x.missing - x.title).toLocaleString()}건, 연도 차이 ${x.year}건(전자·인쇄 출판 연도 차이), 철회 논문 ${x.retracted}건은 줄을 긋고 '철회'로 표시했습니다.`;
+}
 $("#sub").textContent = `성분 ${D.ingredients.length.toLocaleString()}개 (기본 ${byO("seed")} · 오토파지 추가 ${byO("autophagy")} · 라이브러리 ${byO("library").toLocaleString()}) · 문헌 발굴 ${(D.candidates || []).length}개 물질 · ${D.generated.replace("T", " ")} 생성`;
 $("#cartN").textContent = cart.size;
 buildControls();

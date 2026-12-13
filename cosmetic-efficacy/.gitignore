@@ -15,3 +15,5 @@ data/raw/*
 !data/raw/seed_ingredients.csv
 !data/raw/notified_ingredients.csv
 __pycache__/
+data/xcheck.json
+data/xcheck_detail.json
