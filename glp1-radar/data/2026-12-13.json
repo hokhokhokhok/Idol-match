@@ -1,0 +1,592 @@
+{
+ "date": "2026-12-13",
+ "generated_at": "2026-12-13T18:12:58+09:00",
+ "window": {
+  "start": "2026-12-11",
+  "end": "2026-12-13"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 7,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 425,
+  "per_source": {
+   "pubmed": 8,
+   "biorxiv": 406,
+   "ctgov": 11
+  },
+  "passed_filter": 7,
+  "no_axis": 417,
+  "excluded": 1,
+  "duplicate_of_past": 0,
+  "final": 7,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43170089",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Case of Impending Erosion of a Subcutaneous Implantable Cardioverter-defibrillator Following Voluntary Weight Loss.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43170089/",
+   "doi": "10.19102/icrm.2026.17115",
+   "pmid": "43170089",
+   "journal": "The Journal of innovations in cardiac rhythm management",
+   "published": "2026 Nov",
+   "authors": [
+    "Golzarian H",
+    "Kanjwal MK",
+    "Hakim F"
+   ],
+   "affiliation": "Department of Cardiovascular Disease, HCA Houston/University of Houston College of Medicine, Houston, TX, USA.",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43174205",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Biofunctional Dacron-Coated Porous Titanium Implants Promote Osteogenic and Soft-Tissue Integration Through Controlled Extracellular Matrix Remodeling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43174205/",
+   "doi": "10.3390/nano16231508",
+   "pmid": "43174205",
+   "journal": "Nanomaterials (Basel, Switzerland)",
+   "published": "2026 Nov 21",
+   "authors": [
+    "Shevtsov M",
+    "Elkhoury K",
+    "Pitkin E",
+    "Van Der Meulen G",
+    "Akkaoui M",
+    "Villani M"
+   ],
+   "affiliation": "Department of Radiation Oncology, Technische Universität München (TUM), Klinikum rechts der Isar, Ismaninger Str. 22, 81675 Munich, Germany.",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "MMP-1",
+     "MMP-3",
+     "MMP-9",
+     "TIMP-1",
+     "collagen I",
+     "matrix metalloproteinase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43171792",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Ginsenoside Rh4 alleviates skin fibrosis by targeting SIRT1 to activate the PGC-1α/Nrf2/HO-1 pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43171792/",
+   "doi": "10.1016/j.bioorg.2026.110890",
+   "pmid": "43171792",
+   "journal": "Bioorganic chemistry",
+   "published": "2026 Dec 10",
+   "authors": [
+    "Shi L",
+    "Liu Y",
+    "Zhao P",
+    "Jiang J",
+    "Duan Z",
+    "Fu R"
+   ],
+   "affiliation": "Engineering Research Center of Western Resource Innovation Medicine Green Manufacturing, Ministry of Education, School of Chemical Engineering, Northwest University, Xi'an 710127, China; Biotech. & Bi",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43176632",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Has2 Haploinsufficiency Aggravates Alveolar Airspace Enlargement and Airway Eosinophilia in a Papain-Induced Mouse Model of Asthma-COPD Overlap.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43176632/",
+   "doi": "10.3390/cells15232203",
+   "pmid": "43176632",
+   "journal": "Cells",
+   "published": "2026 Dec 02",
+   "authors": [
+    "Wei Z",
+    "Kiwamoto T",
+    "Matsuyama M",
+    "Nishino K",
+    "Kawashima K",
+    "Ueda K"
+   ],
+   "affiliation": "Department of Pulmonary Medicine, Institute of Medicine, University of Tsukuba, Tsukuba 305-8575, Ibaraki, Japan.",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "HA",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포, 동물",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "HAS2",
+     "MMP9",
+     "hyaluronan",
+     "hyaluronan synthase*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43172448",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "NDNF Modulates the TGFB2/Smad Axis to Attenuate Senescence in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43172448/",
+   "doi": "10.1016/j.mad.2026.112284",
+   "pmid": "43172448",
+   "journal": "Mechanisms of ageing and development",
+   "published": "2026 Dec 11",
+   "authors": [
+    "Zhao H",
+    "Tang J",
+    "Xiao X",
+    "Cai Y",
+    "Chen M",
+    "Fan Z"
+   ],
+   "affiliation": "Department of Dermatology, Xiangya Hospital, Central South University, Changsha, 410008, China; Hunan key laboratory of aging biology, Xiangya Hospital, Central South University, Changsha, 410008, Chi",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "senescen*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43176267",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "PRSS23 Upregulation in Psoriatic Dermal Fibroblasts: Insights from Single-Cell and Spatial Transcriptomic Analyses.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43176267/",
+   "doi": "10.3390/ijms272310829",
+   "pmid": "43176267",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Nov 29",
+   "authors": [
+    "Morita A",
+    "Ouchida M",
+    "Morizane S"
+   ],
+   "affiliation": "Department of Dermatology, Okayama University Graduate School of Medicine, Dentistry, and Pharmaceutical Sciences, 2-5-1 Shikata-cho, Kita-ku, Okayama 700-8558, Japan.",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "COL1A1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43176355",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Polydeoxyribonucleotide and Skin Photoaging: Mechanisms, Clinical Evidence, and Therapeutic Applications.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43176355/",
+   "doi": "10.3390/ijms272310917",
+   "pmid": "43176355",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Dec 02",
+   "authors": [
+    "Lin TJ",
+    "Wu PY",
+    "Xu LD",
+    "Chen PY",
+    "Chang YH",
+    "Chen Chi SS"
+   ],
+   "affiliation": "School of Pharmacy, China Medical University, Taichung 404, Taiwan.",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 15,
+    "marker": 15,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "SIRT1",
+     "collagen synthesis",
+     "senescen*",
+     "sirtuin*"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}
