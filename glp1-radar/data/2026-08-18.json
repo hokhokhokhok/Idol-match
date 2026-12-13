@@ -5,8 +5,8 @@
   "start": "2026-08-16",
   "end": "2026-08-18"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 2,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -105,7 +105,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -113,40 +113,43 @@
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 10,
+    "bonus": 0,
+    "rule_total": 82,
+    "ai_relevance": 35
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "혈소판 나노소포-LNP 하이브리드로 3형 콜라겐 mRNA 전달",
+   "abstract_ko": "혈소판 유래 나노소포와 지질나노입자를 결합해 COL3A1 mRNA를 손상 섬유아세포에 전달했다. 피부 잔류가 3.1배 늘고 단백질 발현이 36시간 유지됐으며, 간으로 새지 않았고 UVB 광노화 생쥐의 피부를 회복시켰다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1",
-     "MMP-9"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "COL3A1 mRNA 피부 국소 전달, 잔류 3.1배",
+    "광노화 생쥐 진피 회복"
+   ],
+   "implication": "콜라겐 mRNA 직접 전달이라는 차세대 소재 방향 — 장기 기술 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "COL3A1 mRNA platelet-nanovesicle LNP"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 35,
+   "basis": "abstract_only"
   }
  ]
 }

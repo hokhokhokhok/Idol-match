@@ -5,8 +5,8 @@
   "start": "2026-06-24",
   "end": "2026-06-26"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 9,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 8,
   "final": 9,
-  "ai_summarized": 0
+  "ai_summarized": 9
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,323 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42356128",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Safety and Metabolic Outcomes of Three-Port Laparoscopic Sleeve Gastrectomy Without Liver Retractor: A 2000-Patient Retrospective Study.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42356128/",
-   "doi": "10.3390/medicina62061118",
-   "pmid": "42356128",
-   "journal": "Medicina (Kaunas, Lithuania)",
-   "published": "2026 Jun 08",
-   "authors": [
-    "Öner Muzaffer Önder",
-    "Aslan Fırat",
-    "Binici Serhat",
-    "Beger Burhan",
-    "Beger Orhan"
-   ],
-   "author_count": 5,
-   "last_author": "Beger Orhan",
-   "affiliation": "General Surgery Department, Faculty of Medicine, Nişantaşı University, 34398 Istanbul, Türkiye.",
-   "last_affiliation": "Department of Anatomy, Faculty of Medicine, Gaziantep University, 27410 Gaziantep, Türkiye.",
-   "institutions": [
-    "Gaziantep University",
-    "Nişantaşı University"
-   ],
-   "country": "",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42358477",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "The open book abdominoplasty: a vertical scar technique for abdominal wall reconstruction in massive weight loss patients.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42358477/",
-   "doi": "10.1016/j.jpra.2026.05.044",
-   "pmid": "42358477",
-   "journal": "JPRAS open",
-   "published": "2026 Jul",
-   "authors": [
-    "Dona Eddy"
-   ],
-   "author_count": 1,
-   "last_author": "Dona Eddy",
-   "affiliation": "Bella Plastic Surgery, Sydney, Australia.",
-   "last_affiliation": "Bella Plastic Surgery, Sydney, Australia.",
-   "institutions": [
-    "Bella Plastic Surgery"
-   ],
-   "country": "Australia",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42352906",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Blood-Based Epigenetic Aging Signatures in D3GHR Carriers: An Exploratory Pilot Study of Metabolic Adaptation and Aging-Related Pathways.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42352906/",
-   "doi": "10.3390/ijms27125181",
-   "pmid": "42352906",
-   "journal": "International journal of molecular sciences",
-   "published": "2026 Jun 08",
-   "authors": [
-    "Berger Ori",
-    "Insler Maayan",
-    "Falah Ghadeer",
-    "Ben David Gil",
-    "Sharvit Lital",
-    "Atzmon Gil"
-   ],
-   "author_count": 8,
-   "last_author": "Atzmon Gil",
-   "affiliation": "Plastic Surgery Department, Barzilai University Medical Center, Ashkelon 7830604, Israel.",
-   "last_affiliation": "Department of Human Biology, Faculty of Natural Sciences, Medical School, University of Haifa, Haifa 3498838, Israel.",
-   "institutions": [
-    "University of Haifa",
-    "Barzilai University Medical Center"
-   ],
-   "country": "Israel",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 15,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42353215",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Gestodene Accelerates Cutaneous Wound Healing via PAR1-Selective Positive Allosteric Modulation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42353215/",
-   "doi": "10.3390/ijms27125502",
-   "pmid": "42353215",
-   "journal": "International journal of molecular sciences",
-   "published": "2026 Jun 18",
-   "authors": [
-    "Jeon Hyejin",
-    "Heo Yunkyung",
-    "Lee Yechan",
-    "Park So-Hyeon",
-    "Kang Mincheol",
-    "Namkung Wan"
-   ],
-   "author_count": 6,
-   "last_author": "Namkung Wan",
-   "affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
-   "last_affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
-   "institutions": [
-    "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 12,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP-1",
-     "matrix metalloproteinase*",
-     "type I collagen"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42353332",
    "source": "pubmed",
@@ -429,34 +112,118 @@
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "효모(Komagataella phaffii)에서 재조합 17형 사람 유사 콜라겐 고수율 분비 발현",
+   "abstract_ko": "사람 COL17 일부를 효모에서 분비 발현해 5 L 발효로 4.7 g/L를 얻었다. 재조합 COL17은 섬유아세포·각질형성세포 증식을 높이고 COL1A1, COL3A1, TIMP1과 장벽 유전자 발현을 올렸으며, UVB 광노화 모델에서 ROS와 MMP3 활성을 줄였다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HFF, HaCaT",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1",
-     "MMP3",
-     "TIMP1",
-     "collagen type I",
-     "matrix metalloproteinase*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "4.7 g/L 고수율 재조합 COL17",
+    "COL1A1·COL3A1·TIMP1 증가, MMP3 활성 감소"
+   ],
+   "implication": "재조합 콜라겐 원료 경쟁 동향 — 영양 제한 NHDF 모델 비교 대상 후보",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "recombinant type XVII collagen"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42353215",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Gestodene Accelerates Cutaneous Wound Healing via PAR1-Selective Positive Allosteric Modulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42353215/",
+   "doi": "10.3390/ijms27125502",
+   "pmid": "42353215",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 18",
+   "authors": [
+    "Jeon Hyejin",
+    "Heo Yunkyung",
+    "Lee Yechan",
+    "Park So-Hyeon",
+    "Kang Mincheol",
+    "Namkung Wan"
+   ],
+   "author_count": 6,
+   "last_author": "Namkung Wan",
+   "affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
+   "last_affiliation": "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences, Yonsei University, 85 Songdogwahak-ro, Yeonsu-gu, Incheon 21983, Republic of Korea.",
+   "institutions": [
+    "College of Pharmacy and Yonsei Institute of Pharmaceutical Sciences"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "게스토덴이 PAR1 양성 알로스테릭 조절로 피부 상처 치유 촉진",
+   "abstract_ko": "3세대 프로게스틴인 게스토덴이 PAR1을 선택적으로 증강해 세포 증식, 이동, ERK1/2 활성을 높이고 피부 상처 치유를 촉진했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "PAR1 선택적 증강으로 상처 치유 촉진"
+   ],
+   "implication": "상처 치유 표적 참고 — 관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -465,8 +232,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42352881",
@@ -511,44 +278,49 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 51,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 7,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "프로베네시드의 Pannexin-1 억제가 βFGF 재생 반응을 유지",
+   "abstract_ko": "신생아 진피 섬유아세포에 βFGF(10 ng/mL)와 Pannexin-1 억제제 프로베네시드(200 μM)를 함께 처리해 이동, 증식, ECM 유전자, 세포외 ATP, 칼슘 신호를 평가했다. Panx1 억제가 βFGF의 재생 반응을 방해하지 않았다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDFn",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "Panx1 억제와 βFGF 재생 반응 양립"
+   ],
+   "implication": "만성 상처 섬유아세포 연구 — 관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "probenecid",
+    "bFGF"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42352039",
@@ -594,47 +366,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 50,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "마 껍질 추출물의 피부 보호 활성",
+   "abstract_ko": "버려지는 마(Dioscorea batatas) 껍질을 용매별로 추출해 티로시나제·MMP-1 억제, 멜라닌 생성 억제, UVB 손상 HaCaT 보호 효과를 평가했다. 페난트렌 함량에 따라 활성이 달랐다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP-1",
-     "collagen type I",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "MMP-1·티로시나제 억제"
+   ],
+   "implication": "업사이클 식물 소재 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Dioscorea batatas peel extract"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42356493",
@@ -679,25 +452,27 @@
    ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "pharmacovigilance",
    "axis": "E",
-   "score": 50,
+   "score": 48,
    "score_breakdown": {
     "axis": 15,
     "model": 15,
     "marker": 0,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 45
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "비만 인크레틴 약물 이상반응 보고 비교: EudraVigilance",
+   "abstract_ko": "유럽 EudraVigilance 자료로 세마글루타이드, 리라글루타이드, 티르제파타이드의 이상반응 보고를 계층적으로 분석하고, 제품설명서에 없는 신호를 찾았다. 탈모 등 피부·모발 보고도 분석 대상에 포함됐다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide, liraglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -705,8 +480,11 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세 약물의 공통·약물 특이 이상반응 보고 양상",
+    "제품설명서에 없는 신호 탐색"
+   ],
+   "implication": "유럽 자료 기반 약물별 이상반응 — 탈모 신호 비교에 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -715,8 +493,249 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42358477",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "The open book abdominoplasty: a vertical scar technique for abdominal wall reconstruction in massive weight loss patients.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42358477/",
+   "doi": "10.1016/j.jpra.2026.05.044",
+   "pmid": "42358477",
+   "journal": "JPRAS open",
+   "published": "2026 Jul",
+   "authors": [
+    "Dona Eddy"
+   ],
+   "author_count": 1,
+   "last_author": "Dona Eddy",
+   "affiliation": "Bella Plastic Surgery, Sydney, Australia.",
+   "last_affiliation": "Bella Plastic Surgery, Sydney, Australia.",
+   "institutions": [
+    "Bella Plastic Surgery"
+   ],
+   "country": "Australia",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 43,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 12
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "대량 감량 환자의 수직 흉터 복부성형(Open Book)",
+   "abstract_ko": "대량 감량 환자 53명(평균 43.5 kg 감량, 39명이 비만대사수술)에게 시행한 수직형 복부성형의 결과와 합병증을 보고했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "평균 43.5 kg 감량 환자 복부성형 결과"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42352906",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Blood-Based Epigenetic Aging Signatures in D3GHR Carriers: An Exploratory Pilot Study of Metabolic Adaptation and Aging-Related Pathways.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42352906/",
+   "doi": "10.3390/ijms27125181",
+   "pmid": "42352906",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jun 08",
+   "authors": [
+    "Berger Ori",
+    "Insler Maayan",
+    "Falah Ghadeer",
+    "Ben David Gil",
+    "Sharvit Lital",
+    "Atzmon Gil"
+   ],
+   "author_count": 8,
+   "last_author": "Atzmon Gil",
+   "affiliation": "Plastic Surgery Department, Barzilai University Medical Center, Ashkelon 7830604, Israel.",
+   "last_affiliation": "Department of Human Biology, Faculty of Natural Sciences, Medical School, University of Haifa, Haifa 3498838, Israel.",
+   "institutions": [
+    "University of Haifa",
+    "Barzilai University Medical Center"
+   ],
+   "country": "Israel",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 41,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 15,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 8
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "d3GHR 보유자의 혈액 후성유전 노화 지표 파일럿",
+   "abstract_ko": "성장호르몬 수용체 d3GHR 다형성 보유자 21명의 혈액 DNA 메틸화를 피부 노화 관련 CpG 중심으로 분석했다. 개별 CpG 차이는 없었고 CYP1A1·ACAT2 근처에서 차이 영역이 발견됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 노화 관련 CpG 개별 차이 없음"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42356128",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Safety and Metabolic Outcomes of Three-Port Laparoscopic Sleeve Gastrectomy Without Liver Retractor: A 2000-Patient Retrospective Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42356128/",
+   "doi": "10.3390/medicina62061118",
+   "pmid": "42356128",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "published": "2026 Jun 08",
+   "authors": [
+    "Öner Muzaffer Önder",
+    "Aslan Fırat",
+    "Binici Serhat",
+    "Beger Burhan",
+    "Beger Orhan"
+   ],
+   "author_count": 5,
+   "last_author": "Beger Orhan",
+   "affiliation": "General Surgery Department, Faculty of Medicine, Nişantaşı University, 34398 Istanbul, Türkiye.",
+   "last_affiliation": "Department of Anatomy, Faculty of Medicine, Gaziantep University, 27410 Gaziantep, Türkiye.",
+   "institutions": [
+    "Gaziantep University",
+    "Nişantaşı University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 38,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 2
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "간 견인기 없는 3포트 복강경 소매위절제술 2,000명",
+   "abstract_ko": "간 견인기 없이 시행한 3포트 소매위절제술 2,000례의 안전성과 대사 결과를 보고했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "수술 기법 안전성"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42356579",
@@ -753,19 +772,21 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 32,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 46,
+    "ai_relevance": 12
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "양서류 피부 유래 펩타이드의 대사이상 지방간 치료 가능성",
+   "abstract_ko": "양서류 피부 분비 펩타이드 중 일부는 포도당 의존 인슐린 분비와 GLP-1 분비를 높이고, 일부는 LPS 염증 신호를 억제한다. 대사이상 지방간 치료 후보로 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
@@ -777,18 +798,22 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 분비 촉진 펩타이드 존재"
+   ],
+   "implication": "'GLP-1 분비 촉진 펩타이드' 소재 아이디어 — 피부 직접 근거 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "amphibian skin secretion peptides"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   }
  ]
 }

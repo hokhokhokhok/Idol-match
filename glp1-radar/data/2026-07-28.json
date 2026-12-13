@@ -5,8 +5,8 @@
   "start": "2026-07-26",
   "end": "2026-07-28"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 12,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 3,
   "final": 12,
-  "ai_summarized": 0
+  "ai_summarized": 12
  },
  "briefing_threshold": 60,
  "axes": {
@@ -108,103 +108,25 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "B",
-   "score": 87,
+   "score": 78,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 8,
+    "bonus": 10,
+    "rule_total": 90,
+    "ai_relevance": 60
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "HA 하이브리드 복합체(Profhilo Structura)의 진피 지방 리모델링 효과",
+   "abstract_ko": "고·저분자 HA 하이브리드 복합체(45 mg/mL)를 생쥐에 2회 피하 주사하고 2개월 뒤 진피 백색지방(dWAT) 지방세포의 크기 분포와 PPARγ, Caveolin1, Perilipin1, 6형 콜라겐 발현을 평가했다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "PPARγ",
-     "hyaluronic acid"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42519401",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Factors associated with resection weight and complications after massive-weight-loss abdominoplasty: A retrospective 10-year single-center study.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42519401/",
-   "doi": "10.1016/j.jpra.2026.06.010",
-   "pmid": "42519401",
-   "journal": "JPRAS open",
-   "published": "2026 Sep",
-   "authors": [
-    "Luettschwager Sabrina",
-    "Mandal Patrick",
-    "Kamolz Lars-Peter",
-    "Luze Hanna",
-    "Moshammer Maximilian",
-    "Kohlhauser Michael"
-   ],
-   "author_count": 7,
-   "last_author": "Kohlhauser Michael",
-   "affiliation": "Division of Plastic, Aesthetic and Reconstructive Surgery, Department of Surgery, Medical University of Graz, Graz, Austria.",
-   "last_affiliation": "Division of Plastic, Aesthetic and Reconstructive Surgery, Department of Surgery, Medical University of Graz, Graz, Austria.",
-   "institutions": [
-    "Medical University of Graz"
-   ],
-   "country": "Austria",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -214,187 +136,23 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "HA 복합체가 dWAT 지방세포 크기·안정성에 영향",
+    "PPARγ·Perilipin1·6형 콜라겐 변화"
+   ],
+   "implication": "필러 기업이 dWAT를 효능 표적으로 삼기 시작 — 우리 dWAT 소재의 직접 경쟁 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42514946",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Codonopsis pilosula Lipophilic Extract-Loaded Thermosensitive Nanogel Attenuates Skin Photoaging by Inhibiting the FGFR/PI3K/AKT/mTOR Pathway.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42514946/",
-   "doi": "10.3390/pharmaceutics18070869",
-   "pmid": "42514946",
-   "journal": "Pharmaceutics",
-   "published": "2026 Jul 16",
-   "authors": [
-    "Zhou Jiangtao",
-    "Ge Yuhui",
-    "Li Ran",
-    "Cheng Zhuoyang",
-    "Gao Jianping",
-    "Zheng Bin"
+   "actives": [
+    "Profhilo Structura (hybrid HA)"
    ],
-   "author_count": 6,
-   "last_author": "Zheng Bin",
-   "affiliation": "School of Pharmacy, Shanxi Medical University, Taiyuan 030001, China.",
-   "last_affiliation": "School of Pharmacy, Shanxi Medical University, Taiyuan 030001, China.",
-   "institutions": [
-    "Shanxi Medical University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [
-    "D"
-   ],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "mTOR"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42511959",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "HDDF2-A Novel Patient-Derived Fibroblast Line from Huntington's Disease with Prominent Cellular Senescence and polyQ Pathology.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42511959/",
-   "doi": "10.3390/biomedicines14071484",
-   "pmid": "42511959",
-   "journal": "Biomedicines",
-   "published": "2026 Jun 30",
-   "authors": [
-    "Parfenova Polina",
-    "Kraskovskaya Nina",
-    "Koltsova Anna",
-    "Shatrova Alla",
-    "Yartseva Natalia",
-    "Mikhailova Natalia"
-   ],
-   "author_count": 6,
-   "last_author": "Mikhailova Natalia",
-   "affiliation": "Institute of Cytology Russian Academy of Science, 194064 Saint-Petersburg, Russia.",
-   "last_affiliation": "Institute of Cytology Russian Academy of Science, 194064 Saint-Petersburg, Russia.",
-   "institutions": [
-    "Institute of Cytology Russian Academy of Science"
-   ],
-   "country": "",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "p16",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "지방전구세포에 HA 분자량별 처리 후 PPARγ·Perilipin1 비교, 후보 소재와 대조",
+   "ai_relevance": 60,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42511624",
@@ -435,6 +193,7 @@
    ],
    "marker_groups": [
     "COL",
+    "ENERGY",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -446,41 +205,44 @@
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 11,
+    "marker": 14,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 81,
+    "ai_relevance": 28
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "백혈구 풍부 PRP가 CCL1-CCR8·PKM2로 노화 섬유아세포 회춘",
+   "abstract_ko": "백혈구가 많은 PRP는 CCL1 농도가 높았고, 노화 진피 섬유아세포에서 CCL1-CCR8 상호작용과 PKM2 이량체 핵 이동, JAK/STAT3 활성을 높여 ECM 재생을 촉진했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen synthesis",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "CCL1-CCR8-PKM2 축으로 노화 섬유아세포 회춘"
+   ],
+   "implication": "PKM2(해당과정 효소)가 섬유아세포 재생에 관여 — 당 조건 연구와 연결",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "leukocyte-rich PRP"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 28,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42510902",
@@ -528,128 +290,137 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 58,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 14,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "니코틴아마이드가 세포 노화·SASP를 억제해 광노화 개선 (생쥐)",
+   "abstract_ko": "다중 오믹스로 피부 노화 시 니코틴아마이드 대사 부족이 NAD+ 합성 감소와 연관됨을 보였다. 니코틴아마이드를 보충하자 회수 경로 효소와 NAD+ 소비효소 발현이 회복되고, 장벽 단백질과 1형 콜라겐이 늘며, γ-H2AX, p53, p21과 SASP가 줄었다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "SASP",
-     "collagen I",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "피부 노화 시 NAD+ 합성 감소",
+    "NAM 보충으로 콜라겐↑ 노화 마커↓"
+   ],
+   "implication": "NAD+ 전구체는 당 제한 NHDF SIRT1 실험의 양성 대조 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "actives": [
+    "nicotinamide"
+   ],
+   "next_experiment": "당 제한 NHDF에 NAM 처리 후 NAD+/SIRT1/COL1A1 회복을 후보 소재와 비교",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42511519",
+   "id": "pmid:42510576",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "Senescent Alveolospheres: A Preliminary 3D Model for Exploring Epithelial Senescence and Pro-Fibrotic Signaling.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42511519/",
-   "doi": "10.3390/ijms27146171",
-   "pmid": "42511519",
-   "journal": "International journal of molecular sciences",
-   "published": "2026 Jul 10",
+   "title": "Alpha-Ketoglutarate Attenuates UVB-Induced Skin Photoaging by Restoring Mitochondrial Redox Homeostasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42510576/",
+   "doi": "10.3390/antiox15070845",
+   "pmid": "42510576",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Jul 04",
    "authors": [
-    "Longhin Aurora",
-    "Gatta Valentina",
-    "Teti Gabriella",
-    "Falconi Mirella"
+    "Zhang Wenrui",
+    "Zhang Yijia",
+    "Wang Xinyuan",
+    "Chen Yujuan",
+    "Li Yixuan",
+    "Sun Yanan"
    ],
-   "author_count": 4,
-   "last_author": "Falconi Mirella",
-   "affiliation": "Department of Biomedical and Neuromotor Sciences (DIBINEM), University of Bologna, 40126 Bologna, Italy.",
-   "last_affiliation": "Department of Medical and Surgical Sciences (DIMEC), University of Bologna, 40126 Bologna, Italy.",
+   "author_count": 6,
+   "last_author": "Sun Yanan",
+   "affiliation": "Department of Nutrition and Health, China Agricultural University, Beijing 100193, China.",
+   "last_affiliation": "Department of Nutrition and Health, China Agricultural University, Beijing 100193, China.",
    "institutions": [
-    "University of Bologna"
+    "China Agricultural University"
    ],
-   "country": "Italy",
+   "country": "China",
    "axes_matched": [
     "D"
    ],
    "title_axes": [],
    "models": [
-    "cell",
-    "organoid"
+    "animal"
    ],
    "marker_groups": [
-    "SENESCENCE"
+    "COL",
+    "ELASTIC",
+    "ENERGY"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 56,
    "score_breakdown": {
     "axis": 25,
-    "model": 20,
-    "marker": 4,
+    "model": 10,
+    "marker": 14,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 35
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "알파-케토글루타르산이 미토콘드리아 산화환원 항상성 회복으로 UVB 광노화 완화",
+   "abstract_ko": "10주 만성 UVB 무모 생쥐에 마이크로니들로 알파-케토글루타르산(AKG)을 전달하자 홍반, 각질, 장벽 기능, 진피 탄력이 용량 의존적으로 개선되고 콜라겐·탄력섬유가 보존됐다. 효과는 트레티노인과 비슷했다.",
    "conditions": {
-    "model": "세포, 오가노이드·재구성피부",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "AKG가 미토콘드리아 산화환원 회복",
+    "콜라겐·탄력섬유 보존, 트레티노인과 비슷"
+   ],
+   "implication": "TCA 회로 중간체 소재 — 영양 제한 섬유아세포 에너지 보충 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "actives": [
+    "alpha-ketoglutarate"
+   ],
+   "next_experiment": "당 제한 NHDF에 AKG 처리 후 COL1A1·ELN과 산소소비율 측정",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42508623",
@@ -692,117 +463,211 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 50,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "비타민 D 결핍 쥐에서 혈청 비타민 D와 SIRT1-VDR-miR-124",
+   "abstract_ko": "비타민 D 결핍 수컷 쥐 모델에서 비타민 D를 보충하며 혈중 miR-124, SIRT1, 비타민 D 수용체 발현의 관계를 평가했다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "SIRT1",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "비타민 D 상태가 SIRT1·miR-124 발현과 연관"
+   ],
+   "implication": "GLP-1 사용자 비타민 D 결핍(약 14%)과 SIRT1 연결 — 영양 결핍 모델 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "vitamin D"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42510576",
+   "id": "pmid:42514946",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "Alpha-Ketoglutarate Attenuates UVB-Induced Skin Photoaging by Restoring Mitochondrial Redox Homeostasis.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42510576/",
-   "doi": "10.3390/antiox15070845",
-   "pmid": "42510576",
-   "journal": "Antioxidants (Basel, Switzerland)",
-   "published": "2026 Jul 04",
+   "title": "Codonopsis pilosula Lipophilic Extract-Loaded Thermosensitive Nanogel Attenuates Skin Photoaging by Inhibiting the FGFR/PI3K/AKT/mTOR Pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42514946/",
+   "doi": "10.3390/pharmaceutics18070869",
+   "pmid": "42514946",
+   "journal": "Pharmaceutics",
+   "published": "2026 Jul 16",
    "authors": [
-    "Zhang Wenrui",
-    "Zhang Yijia",
-    "Wang Xinyuan",
-    "Chen Yujuan",
-    "Li Yixuan",
-    "Sun Yanan"
+    "Zhou Jiangtao",
+    "Ge Yuhui",
+    "Li Ran",
+    "Cheng Zhuoyang",
+    "Gao Jianping",
+    "Zheng Bin"
    ],
    "author_count": 6,
-   "last_author": "Sun Yanan",
-   "affiliation": "Department of Nutrition and Health, China Agricultural University, Beijing 100193, China.",
-   "last_affiliation": "Department of Nutrition and Health, China Agricultural University, Beijing 100193, China.",
+   "last_author": "Zheng Bin",
+   "affiliation": "School of Pharmacy, Shanxi Medical University, Taiyuan 030001, China.",
+   "last_affiliation": "School of Pharmacy, Shanxi Medical University, Taiyuan 030001, China.",
    "institutions": [
-    "China Agricultural University"
+    "Shanxi Medical University"
    ],
    "country": "China",
    "axes_matched": [
     "D"
    ],
-   "title_axes": [],
+   "title_axes": [
+    "D"
+   ],
    "models": [
-    "animal"
+    "animal",
+    "cell"
    ],
    "marker_groups": [
-    "ENERGY"
+    "ENERGY",
+    "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 58,
+   "score": 49,
    "score_breakdown": {
     "axis": 25,
-    "model": 10,
-    "marker": 3,
+    "model": 20,
+    "marker": 7,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "당삼 지용성 추출물 나노젤의 광노화 억제",
+   "abstract_ko": "당삼 지용성 성분을 트랜스퍼좀·온도감응 나노젤에 담아 바르자 UV 광노화 생쥐의 주름과 표피 비후가 줄었다. FGFR/PI3K/AKT/mTOR 경로 억제가 기전이었다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "AMPK"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "주름·표피 비후 감소",
+    "mTOR 경로 억제"
+   ],
+   "implication": "광노화 소재 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Codonopsis pilosula lipophilic extract"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42511959",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "HDDF2-A Novel Patient-Derived Fibroblast Line from Huntington's Disease with Prominent Cellular Senescence and polyQ Pathology.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42511959/",
+   "doi": "10.3390/biomedicines14071484",
+   "pmid": "42511959",
+   "journal": "Biomedicines",
+   "published": "2026 Jun 30",
+   "authors": [
+    "Parfenova Polina",
+    "Kraskovskaya Nina",
+    "Koltsova Anna",
+    "Shatrova Alla",
+    "Yartseva Natalia",
+    "Mikhailova Natalia"
+   ],
+   "author_count": 6,
+   "last_author": "Mikhailova Natalia",
+   "affiliation": "Institute of Cytology Russian Academy of Science, 194064 Saint-Petersburg, Russia.",
+   "last_affiliation": "Institute of Cytology Russian Academy of Science, 194064 Saint-Petersburg, Russia.",
+   "institutions": [
+    "Institute of Cytology Russian Academy of Science"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 43,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 5
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "헌팅턴병 환자 유래 섬유아세포주 HDDF2",
+   "abstract_ko": "CAG 반복 46회를 가진 44세 헌팅턴병 환자의 진피 섬유아세포주를 만들었고, p16 증가, lamin B1 감소 등 뚜렷한 노화 표현형을 확인했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "환자 유래 노화 섬유아세포주"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -811,60 +676,64 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42516809",
+   "id": "pmid:42519401",
    "source": "pubmed",
    "type": "paper",
-   "evidence": "review",
-   "title": "An Updated Review on Iron Deficiency Anemia: From Epidemiology to Diagnosis, Etiology, Prevention and Treatment.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42516809/",
-   "doi": "10.2147/jbm.s612806",
-   "pmid": "42516809",
-   "journal": "Journal of blood medicine",
-   "published": "2026",
+   "evidence": "peer_reviewed",
+   "title": "Factors associated with resection weight and complications after massive-weight-loss abdominoplasty: A retrospective 10-year single-center study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42519401/",
+   "doi": "10.1016/j.jpra.2026.06.010",
+   "pmid": "42519401",
+   "journal": "JPRAS open",
+   "published": "2026 Sep",
    "authors": [
-    "Ahmad Abdul Momin Rizwan",
-    "Ashraf Zainab",
-    "Awan Maira Ahsan",
-    "Shah Syed Hassan Bin Usman",
-    "Mohammadi Nilab"
+    "Luettschwager Sabrina",
+    "Mandal Patrick",
+    "Kamolz Lars-Peter",
+    "Luze Hanna",
+    "Moshammer Maximilian",
+    "Kohlhauser Michael"
    ],
-   "author_count": 5,
-   "last_author": "Mohammadi Nilab",
-   "affiliation": "Department of Human Nutrition and Dietetics, NUST School of Health Sciences, National University of Sciences & Technology (NUST), Islamabad, Pakistan.",
-   "last_affiliation": "Department of Curative Medicine, Ghalib University, Herat, Afghanistan.",
+   "author_count": 7,
+   "last_author": "Kohlhauser Michael",
+   "affiliation": "Division of Plastic, Aesthetic and Reconstructive Surgery, Department of Surgery, Medical University of Graz, Graz, Austria.",
+   "last_affiliation": "Division of Plastic, Aesthetic and Reconstructive Surgery, Department of Surgery, Medical University of Graz, Graz, Austria.",
    "institutions": [
-    "Ghalib University",
-    "National University of Sciences & Technology (NUST)"
+    "Medical University of Graz"
    ],
-   "country": "Pakistan",
+   "country": "Austria",
    "axes_matched": [
     "B"
    ],
    "title_axes": [],
-   "models": [],
+   "models": [
+    "human"
+   ],
    "marker_groups": [],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "review",
+   "study_design": "observational",
    "axis": "B",
-   "score": 46,
+   "score": 42,
    "score_breakdown": {
     "axis": 30,
-    "model": 0,
+    "model": 15,
     "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 10
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "대량 감량 후 복부성형의 절제 무게와 합병증",
+   "abstract_ko": "그라츠 의대에서 초과체중의 50% 이상을 감량한 뒤 복부성형을 받은 217명을 분석해 절제 무게 관련 요인과 합병증의 관계를 평가했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
@@ -876,8 +745,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "절제 무게와 합병증 관계"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -886,64 +757,69 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42513271",
+   "id": "pmid:42511519",
    "source": "pubmed",
    "type": "paper",
-   "evidence": "review",
-   "title": "Oral Health Implications of GLP-1 Receptor Agonists and Other Incretin-Based Therapies.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42513271/",
-   "doi": "10.3390/jcm15145358",
-   "pmid": "42513271",
-   "journal": "Journal of clinical medicine",
-   "published": "2026 Jul 09",
+   "evidence": "peer_reviewed",
+   "title": "Senescent Alveolospheres: A Preliminary 3D Model for Exploring Epithelial Senescence and Pro-Fibrotic Signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42511519/",
+   "doi": "10.3390/ijms27146171",
+   "pmid": "42511519",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Jul 10",
    "authors": [
-    "Bijoch Julia"
+    "Longhin Aurora",
+    "Gatta Valentina",
+    "Teti Gabriella",
+    "Falconi Mirella"
    ],
-   "author_count": 1,
-   "last_author": "Bijoch Julia",
-   "affiliation": "Collegium Medicum-Faculty of Medicine, WSB University, 41-300 Dabrowa Gornicza, Poland.",
-   "last_affiliation": "Collegium Medicum-Faculty of Medicine, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "author_count": 4,
+   "last_author": "Falconi Mirella",
+   "affiliation": "Department of Biomedical and Neuromotor Sciences (DIBINEM), University of Bologna, 40126 Bologna, Italy.",
+   "last_affiliation": "Department of Medical and Surgical Sciences (DIMEC), University of Bologna, 40126 Bologna, Italy.",
    "institutions": [
-    "WSB University"
+    "University of Bologna"
    ],
-   "country": "Poland",
+   "country": "Italy",
    "axes_matched": [
-    "A",
-    "B"
+    "D"
    ],
    "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide",
-    "tirzepatide",
-    "liraglutide"
+   "models": [
+    "cell",
+    "organoid"
    ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 46,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 41,
    "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 67,
+    "ai_relevance": 2
    },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "노화 폐포구 3D 모델",
+   "abstract_ko": "폐 상피 노화와 섬유화 신호를 연구하는 3D 폐포구 모델을 만들었다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide, liraglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -951,8 +827,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "폐 상피 노화 모델"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -961,8 +839,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42512116",
@@ -1002,23 +880,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 41,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 35
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "세마글루타이드·티르제파타이드의 비전형 적용: 종양에서 생식까지",
+   "abstract_ko": "두 약물의 종양학, 정신의학·중독, 정형외과, 미용의학, 생식 분야 적용 근거를 정리했다. 미용의학 영역에서 얼굴 변화와 관련 근거도 다룬다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -1026,8 +906,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "미용의학 포함 5개 영역 비전형 적용"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -1036,8 +918,166 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42513271",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Oral Health Implications of GLP-1 Receptor Agonists and Other Incretin-Based Therapies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42513271/",
+   "doi": "10.3390/jcm15145358",
+   "pmid": "42513271",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Jul 09",
+   "authors": [
+    "Bijoch Julia"
+   ],
+   "author_count": 1,
+   "last_author": "Bijoch Julia",
+   "affiliation": "Collegium Medicum-Faculty of Medicine, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "last_affiliation": "Collegium Medicum-Faculty of Medicine, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "institutions": [
+    "WSB University"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 30,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 10
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "GLP-1RA 등 인크레틴 치료의 구강 건강 영향",
+   "abstract_ko": "구강·두개안면 조직에 GLP-1 수용체가 있어 인크레틴 약물이 구강 건강에 영향을 줄 수 있다는 근거를 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "구강 조직 GLP-1R 발현"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42516809",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "An Updated Review on Iron Deficiency Anemia: From Epidemiology to Diagnosis, Etiology, Prevention and Treatment.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42516809/",
+   "doi": "10.2147/jbm.s612806",
+   "pmid": "42516809",
+   "journal": "Journal of blood medicine",
+   "published": "2026",
+   "authors": [
+    "Ahmad Abdul Momin Rizwan",
+    "Ashraf Zainab",
+    "Awan Maira Ahsan",
+    "Shah Syed Hassan Bin Usman",
+    "Mohammadi Nilab"
+   ],
+   "author_count": 5,
+   "last_author": "Mohammadi Nilab",
+   "affiliation": "Department of Human Nutrition and Dietetics, NUST School of Health Sciences, National University of Sciences & Technology (NUST), Islamabad, Pakistan.",
+   "last_affiliation": "Department of Curative Medicine, Ghalib University, Herat, Afghanistan.",
+   "institutions": [
+    "Ghalib University",
+    "National University of Sciences & Technology (NUST)"
+   ],
+   "country": "Pakistan",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "B",
+   "score": 29,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "철결핍 빈혈 최신 종설",
+   "abstract_ko": "철결핍 빈혈의 역학, 진단, 원인, 예방, 치료를 정리했고, 비만대사수술을 합병 원인으로 언급했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "비만대사수술 후 철결핍 위험"
+   ],
+   "implication": "영양 결핍 배경 — 관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

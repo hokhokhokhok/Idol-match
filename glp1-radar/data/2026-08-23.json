@@ -5,8 +5,8 @@
   "start": "2026-08-21",
   "end": "2026-08-23"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 1,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -105,21 +105,23 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "B",
-   "score": 70,
+   "score": 53,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 71,
+    "ai_relevance": 25
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "열 재구성 PRP 농축 바이오필러(ExoFiller)",
+   "abstract_ko": "PRP를 기계 활성, 농축, 여과, 열 재구성해 만든 바이오필러를 기존 PRP 젤과 비교하고, 얼굴 볼륨 소실·흉터 환자 20명에게 시범 적용했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -129,18 +131,22 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "자가 혈장 기반 필러의 구조 지속성 개선"
+   ],
+   "implication": "자가 재생 필러 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "PRP-based biofiller (ExoFiller)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   }
  ]
 }

@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 6,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,173 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42899556",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Marine-Derived Injectable Hydroxybutyl Chitosan with Tunable Thermoresponsive Properties and Potential Anti-aging Applications.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42899556/",
-   "doi": "10.1021/acsabm.6c01206",
-   "pmid": "42899556",
-   "journal": "ACS applied bio materials",
-   "published": "2026 Nov 02",
-   "authors": [
-    "Du Shuanglan",
-    "Navarrete-Segado Pedro",
-    "Sevostianova Viktoriia",
-    "Patterson Jennifer"
-   ],
-   "author_count": 4,
-   "last_author": "Patterson Jennifer",
-   "affiliation": "IMDEA Materials Institute , Getafe, Madrid28906, Spain.",
-   "last_affiliation": "IMDEA Materials Institute , Getafe, Madrid28906, Spain.",
-   "institutions": [
-    "IMDEA Materials Institute"
-   ],
-   "country": "Spain",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 11,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "collagen I",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42897972",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Skin-Whitening and Anti-Photoaging Activities of Limosilactobacillus reuteri DS0333 Culture Supernatant Produced in Unripe Rubus occidentalis L. Extract-Supplemented Medium.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42897972/",
-   "doi": "10.4014/jmb.2606.06047",
-   "pmid": "42897972",
-   "journal": "Journal of microbiology and biotechnology",
-   "published": "2026 Oct 08",
-   "authors": [
-    "Song Nu Ri",
-    "Shin Seo Yeon",
-    "Byun Jae Hee",
-    "Kim Seon Ju",
-    "Kim Hye Young",
-    "Park Kyung Mok"
-   ],
-   "author_count": 7,
-   "last_author": "Park Kyung Mok",
-   "affiliation": "Department of Biocosmetics, Dongshin University, 185, Gunjae-ro, Naju 58245, Jeonnam, Republic of Korea.",
-   "last_affiliation": "Department of Biocosmetics, Dongshin University, 185, Gunjae-ro, Naju 58245, Jeonnam, Republic of Korea.",
-   "institutions": [
-    "Dongshin University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 12,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-3",
-     "procollagen"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42898660",
    "source": "pubmed",
@@ -311,6 +144,176 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 58,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42897972",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Skin-Whitening and Anti-Photoaging Activities of Limosilactobacillus reuteri DS0333 Culture Supernatant Produced in Unripe Rubus occidentalis L. Extract-Supplemented Medium.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42897972/",
+   "doi": "10.4014/jmb.2606.06047",
+   "pmid": "42897972",
+   "journal": "Journal of microbiology and biotechnology",
+   "published": "2026 Oct 08",
+   "authors": [
+    "Song Nu Ri",
+    "Shin Seo Yeon",
+    "Byun Jae Hee",
+    "Kim Seon Ju",
+    "Kim Hye Young",
+    "Park Kyung Mok"
+   ],
+   "author_count": 7,
+   "last_author": "Park Kyung Mok",
+   "affiliation": "Department of Biocosmetics, Dongshin University, 185, Gunjae-ro, Naju 58245, Jeonnam, Republic of Korea.",
+   "last_affiliation": "Department of Biocosmetics, Dongshin University, 185, Gunjae-ro, Naju 58245, Jeonnam, Republic of Korea.",
+   "institutions": [
+    "Dongshin University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 51,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "Limosilactobacillus reuteri DS0333 배양 상등액의 미백·항광노화 활성",
+   "abstract_ko": "덜 익은 복분자 추출물을 넣은 배지에서 키운 L. reuteri DS0333 상등액이 멜라닌을 줄이고, UVB 섬유아세포의 1형 프로콜라겐을 높이며 MMP-1·MMP-3를 억제했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "프로콜라겐↑ MMP-1·3↓"
+   ],
+   "implication": "발효 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "L. reuteri DS0333 culture supernatant"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42899556",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Marine-Derived Injectable Hydroxybutyl Chitosan with Tunable Thermoresponsive Properties and Potential Anti-aging Applications.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42899556/",
+   "doi": "10.1021/acsabm.6c01206",
+   "pmid": "42899556",
+   "journal": "ACS applied bio materials",
+   "published": "2026 Nov 02",
+   "authors": [
+    "Du Shuanglan",
+    "Navarrete-Segado Pedro",
+    "Sevostianova Viktoriia",
+    "Patterson Jennifer"
+   ],
+   "author_count": 4,
+   "last_author": "Patterson Jennifer",
+   "affiliation": "IMDEA Materials Institute , Getafe, Madrid28906, Spain.",
+   "last_affiliation": "IMDEA Materials Institute , Getafe, Madrid28906, Spain.",
+   "institutions": [
+    "IMDEA Materials Institute"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 10
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "해양 유래 주입형 하이드록시부틸 키토산 하이드로젤의 항노화 가능성",
+   "abstract_ko": "하이드록시부틸 키토산이 37°C에서 40~60초 안에 젤이 되고 하이드록실 라디칼을 80% 제거해, 주입형 항노화 재료로 가능성을 보였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "온도감응 주입형 항산화 하이드로젤"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 10,
    "basis": "abstract_only"
   }
  ]

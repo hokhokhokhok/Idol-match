@@ -5,8 +5,8 @@
   "start": "2026-06-15",
   "end": "2026-06-17"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 12,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,84 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42305902",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Improvement in chronic lymphedema in a gynecologic cancer survivor after starting GLP-1 receptor agonist therapy: A case report.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42305902/",
-   "doi": "10.1016/j.gore.2026.102132",
-   "pmid": "42305902",
-   "journal": "Gynecologic oncology reports",
-   "published": "2026 Jun",
-   "authors": [
-    "Fromson Andrea",
-    "David Christelle",
-    "Andrews Cody C",
-    "Hanif Subha"
-   ],
-   "author_count": 4,
-   "last_author": "Hanif Subha",
-   "affiliation": "Mary Free Bed Rehabilitation Hospital, 235 Wealthy St SE, Grand Rapids, MI 49503, United States.",
-   "last_affiliation": "Mayo Clinic, 200 First St. SW, Rochester, MN 55905, United States of America.",
-   "institutions": [
-    "Mayo Clinic",
-    "Mary Free Bed Rehabilitation Hospital"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "case_report",
-   "axis": "A",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42302941",
    "source": "pubmed",
@@ -196,34 +118,113 @@
     "marker": 19,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 84,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "쌍봉낙타 태반 펩타이드의 항노화 효과: MMP-1 억제 중심",
+   "abstract_ko": "쌍봉낙타 태반 효소 가수분해물 11종을 항산화·ECM 분해효소 억제로 선별하고, 활성 펩타이드를 찾아 네트워크 약리학과 세포 실험으로 MMP-1 억제를 검증했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP-1",
-     "SA-β-gal",
-     "collagen type I",
-     "hyaluronic acid",
-     "matrix metalloproteinase*",
-     "senescen*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "태반 유래 펩타이드의 MMP-1 억제"
+   ],
+   "implication": "펩타이드 소재 경쟁 동향 (광노화 중심)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Camelus bactrianus placenta peptides"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42305902",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Improvement in chronic lymphedema in a gynecologic cancer survivor after starting GLP-1 receptor agonist therapy: A case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42305902/",
+   "doi": "10.1016/j.gore.2026.102132",
+   "pmid": "42305902",
+   "journal": "Gynecologic oncology reports",
+   "published": "2026 Jun",
+   "authors": [
+    "Fromson Andrea",
+    "David Christelle",
+    "Andrews Cody C",
+    "Hanif Subha"
+   ],
+   "author_count": 4,
+   "last_author": "Hanif Subha",
+   "affiliation": "Mary Free Bed Rehabilitation Hospital, 235 Wealthy St SE, Grand Rapids, MI 49503, United States.",
+   "last_affiliation": "Mayo Clinic, 200 First St. SW, Rochester, MN 55905, United States of America.",
+   "institutions": [
+    "Mayo Clinic",
+    "Mary Free Bed Rehabilitation Hospital"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 65,
+    "ai_relevance": 25
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "부인암 생존자의 만성 림프부종이 GLP-1RA 시작 후 개선된 증례",
+   "abstract_ko": "부인암 치료 후 하지·골반 림프부종이 심했던 환자가 GLP-1RA 시작 후 부종이 개선된 증례다. 그동안 보고는 주로 상지 림프부종이었다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA 시작 후 하지 림프부종 개선"
+   ],
+   "implication": "GLP-1 림프관 직접 작용 가설의 임상 사례",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -232,8 +233,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   }
  ]
 }

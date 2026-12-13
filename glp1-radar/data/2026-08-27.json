@@ -5,8 +5,8 @@
   "start": "2026-08-25",
   "end": "2026-08-27"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 12,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 12,
   "final": 13,
-  "ai_summarized": 0
+  "ai_summarized": 13
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,495 +64,93 @@
  },
  "items": [
   {
-   "id": "pmid:42650207",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A Purified Lycii Fructus Polysaccharide Fraction Extends Healthspan in Caenorhabditis elegans with an ATFS-1/UBL-5-Associated Mitochondrial Unfolded Protein Response.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42650207/",
-   "doi": "10.3390/antiox15080944",
-   "pmid": "42650207",
-   "journal": "Antioxidants (Basel, Switzerland)",
-   "published": "2026 Jul 29",
+   "id": "nct:NCT07783113:2026-08-27",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Dietary Supplement for Telogen Effluvium Associated With GLP-1 Receptor Agonist Use",
+   "url": "https://clinicaltrials.gov/study/NCT07783113",
+   "nct": "NCT07783113",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · NOT_YET_RECRUITING · NA",
+   "published": "2026-08-27",
    "authors": [
-    "Hu Yanting",
-    "Zhang Xuhan",
-    "Xu Yihang",
-    "Fan Wenhao",
-    "Xue Zhouyuan",
-    "Qiu Zheng"
+    "Ana Lúcia T Tabarini Alves Pinheiro, MD"
    ],
-   "author_count": 10,
-   "last_author": "Qiu Zheng",
-   "affiliation": "School of Life Science and Technology, China Pharmaceutical University, 639 Longmian Avenue, Nanjing 211198, China.",
-   "last_affiliation": "School of Life Science and Technology, China Pharmaceutical University, 639 Longmian Avenue, Nanjing 211198, China.",
+   "last_author": "Ana Lúcia T Tabarini Alves Pinheiro, MD",
+   "affiliation": "Kosmoscience Ciência e Tecnologia Cosmética Ltda",
    "institutions": [
-    "China Pharmaceutical University"
+    "Kosmoscience Ciência e Tecnologia Cosmética Ltda",
+    "Farmoquimica S.A.",
+    "Kosmoscience Ciência e Tecnologia Cosmética Ltda"
    ],
-   "country": "China",
+   "sponsor": "Farmoquimica S.A.",
+   "sponsor_class": "INDUSTRY",
+   "country": "Brazil",
+   "trial_status": "업데이트",
    "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42650270",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A Pyrazole-Based Small Molecule, KB3409, Restores Mitochondrial Function via VCP Activation and RCN2-Dependent Ca2+ Regulation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42650270/",
-   "doi": "10.3390/antiox15081006",
-   "pmid": "42650270",
-   "journal": "Antioxidants (Basel, Switzerland)",
-   "published": "2026 Aug 13",
-   "authors": [
-    "Lee Yoo Jin",
-    "Yoon Jee Hee",
-    "Lim Hyunwoong",
-    "Song Eun Seon",
-    "Park Ji Ho",
-    "Park Joon Tae"
-   ],
-   "author_count": 14,
-   "last_author": "Park Joon Tae",
-   "affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon 22012, Republic of Korea.",
-   "last_affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon 22012, Republic of Korea.",
-   "institutions": [
-    "Incheon National University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42653828",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Artemisia annua and A. afra Teas, Artemisinin, and Dihydroartemisinin Differentially Regulate ROS and Fibrosis-Associated Phenotypes in Human Dermal Fibroblasts.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42653828/",
-   "doi": "10.3390/molecules31162745",
-   "pmid": "42653828",
-   "journal": "Molecules (Basel, Switzerland)",
-   "published": "2026 Aug 07",
-   "authors": [
-    "Isife Samuel",
-    "Bush Trevor",
-    "Medasani Isha",
-    "Towler Melissa",
-    "Weathers Pamela"
-   ],
-   "author_count": 5,
-   "last_author": "Weathers Pamela",
-   "affiliation": "Department of Biology and Biotechnology, Worcester Polytechnic Institute, 100 Institute Rd., Worcester, MA 01609, USA.",
-   "last_affiliation": "Department of Biology and Biotechnology, Worcester Polytechnic Institute, 100 Institute Rd., Worcester, MA 01609, USA.",
-   "institutions": [
-    "Worcester Polytechnic Institute"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "COL"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42657390",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Changes in dermoscopic photoaging and serum MMP-1 following 12 weeks of 5% lady finger banana peel extract nanoparticle serum: a single-arm proof-of-concept study.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42657390/",
-   "doi": "10.3389/fmed.2026.1886006",
-   "pmid": "42657390",
-   "journal": "Frontiers in medicine",
-   "published": "2026",
-   "authors": [
-    "Nasution Khairina",
-    "Jusuf Nelva Karmila",
-    "Putra Imam Budi",
-    "Harahap Juliandi",
-    "Djawad Khairuddin",
-    "Sukatendel Khairani"
-   ],
-   "author_count": 8,
-   "last_author": "Sukatendel Khairani",
-   "affiliation": "Department of Dermatology and Venereology, Faculty of Medicine, Universitas Sumatera Utara, Medan, Indonesia.",
-   "last_affiliation": "Department of Obstetrics and Gynaecology, Faculty of Medicine, Universitas Sumatera Utara, Medan, Indonesia.",
-   "institutions": [
-    "Universitas Sumatera Utara"
-   ],
-   "country": "",
-   "axes_matched": [
-    "D"
+    "E"
    ],
    "title_axes": [
-    "D"
+    "E"
    ],
    "models": [
     "human"
    ],
-   "marker_groups": [
-    "MMP"
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
    ],
-   "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
-   "axis": "D",
-   "score": 59,
+   "study_design": "trial_registration",
+   "axis": "E",
+   "score": 69,
    "score_breakdown": {
-    "axis": 25,
+    "axis": 15,
     "model": 15,
-    "marker": 5,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 10,
+    "bonus": 10,
+    "rule_total": 59,
+    "ai_relevance": 85
    },
-   "reference_only": true,
+   "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1RA 관련 휴지기 탈모 여성에게 건기식 120일 공개 임상",
+   "abstract_ko": "GLP-1 관련 휴지기 탈모가 있는 여성 48명에게 비타민, 미네랄, 아미노산, 규소를 담은 건기식을 120일간 복용시키고, 성장기/휴지기 모발 비율(트리코그램), 모발 밀도, 설문을 평가하는 단일군 공개 임상이다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "GLP-1 관련 휴지기 탈모 여성 48명",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
-    "duration": "명시 없음",
+    "duration": "120일",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "트리코그램",
+     "VAS 설문"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 관련 휴지기 탈모를 대상으로 한 건기식 임상",
+    "1차 지표: 성장기/휴지기 모발 비율"
+   ],
+   "implication": "경쟁 제품 — 'GLP-1 탈모 전용 건기식'이 임상 근거 경쟁 중, 트리코그램이 업계 표준 지표로 자리잡는 중",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "hair supplement (vitamins, minerals, amino acids, silicon)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42650184",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Comparative Phytochemical Profiling and Phenotypic Senolytic Screening of Botanical Extracts for Oxidative-Stress-Induced Skin-Cell Senescence.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42650184/",
-   "doi": "10.3390/antiox15080920",
-   "pmid": "42650184",
-   "journal": "Antioxidants (Basel, Switzerland)",
-   "published": "2026 Jul 24",
-   "authors": [
-    "Park Somi",
-    "Lee Ji Eun",
-    "Kang Hyeontae",
-    "Choi Kyoung-Min",
-    "Kang Hee Cheol",
-    "Min Jin Woo"
-   ],
-   "author_count": 6,
-   "last_author": "Min Jin Woo",
-   "affiliation": "Green & Biome Customizing Laboratory, GFC Life Science Co., Ltd., Hwaseong 18471, Republic of Korea.",
-   "last_affiliation": "Green & Biome Customizing Laboratory, GFC Life Science Co., Ltd., Hwaseong 18471, Republic of Korea.",
-   "institutions": [
-    "Ltd"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42656474",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Dihydromyricetin attenuates fibrosis-associated features of hypertrophic scar with accompanying changes in PI3K/AKT/mTOR-related signaling.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42656474/",
-   "doi": "10.3389/fphar.2026.1862651",
-   "pmid": "42656474",
-   "journal": "Frontiers in pharmacology",
-   "published": "2026",
-   "authors": [
-    "Cao Peng",
-    "Shi Ao",
-    "Wang Yunwei",
-    "Hui Shuoyi",
-    "Lyu Guozhong"
-   ],
-   "author_count": 5,
-   "last_author": "Lyu Guozhong",
-   "affiliation": "Burn & Trauma Treatment Center, Affiliated Hospital of Jiangnan University, Wuxi, China.",
-   "last_affiliation": "Burn & Trauma Treatment Center, Affiliated Hospital of Jiangnan University, Wuxi, China.",
-   "institutions": [
-    "Affiliated Hospital of Jiangnan University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "ENERGY"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 10,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "collagen I",
-     "mTOR"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 85,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42650518",
@@ -590,171 +188,9 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
     "ENERGY",
     "HA",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 10,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "AMPK",
-     "hyaluronic acid",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42651756",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Mangiferin Protects Human Dermal Fibroblasts Against UVB-Induced Photoaging by Regulating RAGE/NF-κB/p38 MAPK Signaling, Cellular Senescence, and ECM Homeostasis.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42651756/",
-   "doi": "10.3390/cimb48080757",
-   "pmid": "42651756",
-   "journal": "Current issues in molecular biology",
-   "published": "2026 Jul 25",
-   "authors": [
-    "Kurt-Celep İnci"
-   ],
-   "author_count": 1,
-   "last_author": "Kurt-Celep İnci",
-   "affiliation": "Department of Biotechnology, Faculty of Pharmacy, Istanbul Okan University, Tuzla, Istanbul 34959, Turkey.",
-   "last_affiliation": "Department of Biotechnology, Faculty of Pharmacy, Istanbul Okan University, Tuzla, Istanbul 34959, Turkey.",
-   "institutions": [
-    "Istanbul Okan University"
-   ],
-   "country": "Türkiye",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [
-    "D"
-   ],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 9,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-9",
-     "p16",
-     "p21",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42653811",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Mechanistic and Preliminary Safety Profiling of a Multicomponent Natural Product-Based Injectable Formulation Targeting Skin Aging-Related Pathways: A Network Pharmacology and Single-Dose Toxicity Study.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42653811/",
-   "doi": "10.3390/ph19081317",
-   "pmid": "42653811",
-   "journal": "Pharmaceuticals (Basel, Switzerland)",
-   "published": "2026 Aug 20",
-   "authors": [
-    "Hwang Ji Hye",
-    "Jung Chul"
-   ],
-   "author_count": 2,
-   "last_author": "Jung Chul",
-   "affiliation": "Department of Acupuncture & Moxibustion Medicine, College of Korean Medicine, Gachon University, Seongnam 13120, Republic of Korea.",
-   "last_affiliation": "Namsangcheon Korean Medicine Clinic, Seoul 06656, Republic of Korea.",
-   "institutions": [
-    "Namsangcheon Korean Medicine Clinic",
-    "Gachon University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal"
-   ],
-   "marker_groups": [
-    "ADIPO",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -765,126 +201,46 @@
    "score": 59,
    "score_breakdown": {
     "axis": 25,
-    "model": 10,
-    "marker": 8,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "IL6",
-     "PPARG",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42650313",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Rice Bran Proteins Extracted by Different Methods: Structural Properties and Antioxidant and Anti-Photoaging Activities of Their Hydrolysates.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42650313/",
-   "doi": "10.3390/antiox15081049",
-   "pmid": "42650313",
-   "journal": "Antioxidants (Basel, Switzerland)",
-   "published": "2026 Aug 21",
-   "authors": [
-    "Wang Xiao",
-    "Liu Hongru",
-    "Tian Wenhui",
-    "Chen Bingjie",
-    "Wang Rongshang",
-    "Xu Jucai"
-   ],
-   "author_count": 13,
-   "last_author": "Xu Jucai",
-   "affiliation": "Crop Breeding and Cultivation Research Institution, Research Center for Agricultural Products Preservation and Processing, Shanghai Academy of Agricultural Sciences, Shanghai 201403, China.",
-   "last_affiliation": "School of Pharmacy and Food Engineering, Wuyi University, Jiangmen 529020, China.",
-   "institutions": [
-    "Wuyi University",
-    "Crop Breeding and Cultivation Research Institution"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
     "model": 20,
-    "marker": 5,
+    "marker": 17,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 83,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "경옥고가 장내 미생물과 미토콘드리아 에너지 대사를 회복시켜 광노화 완화",
+   "abstract_ko": "약식동원 처방 경옥고(지황·인삼·복령)를 먹인 노화+UV 생쥐에서 주름, 표피 비후, ECM 분해, HA 손실이 줄었고, 장내 미생물 재구성과 미토콘드리아 에너지 대사 회복이 동반됐다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-3"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "경구 섭취로 광노화 완화",
+    "장-피부 축·미토콘드리아 대사 관여"
+   ],
+   "implication": "먹는 항노화(건기식) 소재 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Qiongyu Gao (Rehmanniae Radix, Panax ginseng, Poria cocos)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42653901",
@@ -937,104 +293,19 @@
     "model": 20,
     "marker": 20,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 86,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "실크 피브로인 펩타이드가 ITGB1/FAK-TGF-β/Smad 축으로 광노화 ECM 항상성 회복",
+   "abstract_ko": "실크 피브로인 펩타이드가 UVA 손상 진피 섬유아세포의 산화 스트레스, 노화, ECM 붕괴를 용량 의존적으로 회복시켰다. 피브로넥틴과 FAK 인산화가 회복돼 ITGB1-FAK 기계신호전달 축이 관여했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDF",
     "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1",
-     "ELN",
-     "MMP1",
-     "MMP3",
-     "MMP9",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "nct:NCT07783113:2026-08-27",
-   "source": "clinicaltrials",
-   "type": "trial",
-   "evidence": "clinical_trial",
-   "title": "Dietary Supplement for Telogen Effluvium Associated With GLP-1 Receptor Agonist Use",
-   "url": "https://clinicaltrials.gov/study/NCT07783113",
-   "nct": "NCT07783113",
-   "doi": "",
-   "journal": "ClinicalTrials.gov · NOT_YET_RECRUITING · NA",
-   "published": "2026-08-27",
-   "authors": [
-    "Ana Lúcia T Tabarini Alves Pinheiro, MD"
-   ],
-   "last_author": "Ana Lúcia T Tabarini Alves Pinheiro, MD",
-   "affiliation": "Kosmoscience Ciência e Tecnologia Cosmética Ltda",
-   "institutions": [
-    "Kosmoscience Ciência e Tecnologia Cosmética Ltda",
-    "Farmoquimica S.A.",
-    "Kosmoscience Ciência e Tecnologia Cosmética Ltda"
-   ],
-   "sponsor": "Farmoquimica S.A.",
-   "sponsor_class": "INDUSTRY",
-   "country": "Brazil",
-   "trial_status": "업데이트",
-   "axes_matched": [
-    "E"
-   ],
-   "title_axes": [
-    "E"
-   ],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "trial_registration",
-   "axis": "E",
-   "score": 54,
-   "score_breakdown": {
-    "axis": 15,
-    "model": 15,
-    "marker": 0,
-    "evidence": 9,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -1042,8 +313,182 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "FAK 기계신호 회복으로 ECM 항상성 회복"
+   ],
+   "implication": "기계신호 표적 펩타이드 소재 — 감량 후 장력 변화 대응 아이디어",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "silk fibroin peptide"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42656474",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Dihydromyricetin attenuates fibrosis-associated features of hypertrophic scar with accompanying changes in PI3K/AKT/mTOR-related signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42656474/",
+   "doi": "10.3389/fphar.2026.1862651",
+   "pmid": "42656474",
+   "journal": "Frontiers in pharmacology",
+   "published": "2026",
+   "authors": [
+    "Cao Peng",
+    "Shi Ao",
+    "Wang Yunwei",
+    "Hui Shuoyi",
+    "Lyu Guozhong"
+   ],
+   "author_count": 5,
+   "last_author": "Lyu Guozhong",
+   "affiliation": "Burn & Trauma Treatment Center, Affiliated Hospital of Jiangnan University, Wuxi, China.",
+   "last_affiliation": "Burn & Trauma Treatment Center, Affiliated Hospital of Jiangnan University, Wuxi, China.",
+   "institutions": [
+    "Affiliated Hospital of Jiangnan University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 10,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 30
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "디하이드로미리세틴이 PI3K/AKT/mTOR 변화와 함께 비후성 반흔 섬유화 완화",
+   "abstract_ko": "비후성 반흔 조직과 섬유아세포는 정상보다 1·3형 콜라겐과 α-SMA가 높았고, 디하이드로미리세틴 처리로 섬유화 지표가 줄며 PI3K/AKT/mTOR 신호가 변했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "비후성 반흔 섬유아세포 섬유화 지표 감소"
+   ],
+   "implication": "흉터 억제 소재 — GLP-1 노출 비후성 반흔 대응 아이디어",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "dihydromyricetin"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42650270",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Pyrazole-Based Small Molecule, KB3409, Restores Mitochondrial Function via VCP Activation and RCN2-Dependent Ca2+ Regulation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42650270/",
+   "doi": "10.3390/antiox15081006",
+   "pmid": "42650270",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Aug 13",
+   "authors": [
+    "Lee Yoo Jin",
+    "Yoon Jee Hee",
+    "Lim Hyunwoong",
+    "Song Eun Seon",
+    "Park Ji Ho",
+    "Park Joon Tae"
+   ],
+   "author_count": 14,
+   "last_author": "Park Joon Tae",
+   "affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon 22012, Republic of Korea.",
+   "last_affiliation": "Division of Life Sciences, College of Life Sciences and Bioengineering, Incheon National University, Incheon 22012, Republic of Korea.",
+   "institutions": [
+    "Incheon National University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 22
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "피라졸계 소분자 KB3409가 VCP 활성화와 RCN2 칼슘 조절로 미토콘드리아 기능 회복",
+   "abstract_ko": "항산화 스크리닝으로 찾은 KB3409가 VCP를 알로스테릭 활성화해 자가포식 흐름과 손상 미토콘드리아 제거를 높이고, RCN2 의존 칼슘 항상성을 조절해 노화 섬유아세포의 ROS를 줄였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "VCP 활성화로 미토콘드리아 품질 관리 개선"
+   ],
+   "implication": "노화 섬유아세포 ROS 표적 소분자 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -1052,8 +497,524 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42653828",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Artemisia annua and A. afra Teas, Artemisinin, and Dihydroartemisinin Differentially Regulate ROS and Fibrosis-Associated Phenotypes in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42653828/",
+   "doi": "10.3390/molecules31162745",
+   "pmid": "42653828",
+   "journal": "Molecules (Basel, Switzerland)",
+   "published": "2026 Aug 07",
+   "authors": [
+    "Isife Samuel",
+    "Bush Trevor",
+    "Medasani Isha",
+    "Towler Melissa",
+    "Weathers Pamela"
+   ],
+   "author_count": 5,
+   "last_author": "Weathers Pamela",
+   "affiliation": "Department of Biology and Biotechnology, Worcester Polytechnic Institute, 100 Institute Rd., Worcester, MA 01609, USA.",
+   "last_affiliation": "Department of Biology and Biotechnology, Worcester Polytechnic Institute, 100 Institute Rd., Worcester, MA 01609, USA.",
+   "institutions": [
+    "Worcester Polytechnic Institute"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 25
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "개똥쑥 차·아르테미시닌의 진피 섬유아세포 ROS·섬유화 조절",
+   "abstract_ko": "신생아·성인 진피 섬유아세포를 TGF-β/아스코르브산 섬유화 조건에서 배양하고 개똥쑥 차, A. afra 차, 아르테미시닌, 디하이드로아르테미시닌의 ROS, 상처 폐쇄, 콜라겐 젤 수축, α-SMA를 비교했다. 차가 정제 성분보다 ROS 감소가 컸다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "차 추출물이 정제 성분보다 ROS 감소 큼",
+    "DHA가 섬유화 지표 억제"
+   ],
+   "implication": "섬유화(흉터) 억제 소재 후보 — GLP-1 노출 후 비후성 반흔 대응 아이디어",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Artemisia annua tea",
+    "dihydroartemisinin"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42650184",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Comparative Phytochemical Profiling and Phenotypic Senolytic Screening of Botanical Extracts for Oxidative-Stress-Induced Skin-Cell Senescence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42650184/",
+   "doi": "10.3390/antiox15080920",
+   "pmid": "42650184",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Jul 24",
+   "authors": [
+    "Park Somi",
+    "Lee Ji Eun",
+    "Kang Hyeontae",
+    "Choi Kyoung-Min",
+    "Kang Hee Cheol",
+    "Min Jin Woo"
+   ],
+   "author_count": 6,
+   "last_author": "Min Jin Woo",
+   "affiliation": "Green & Biome Customizing Laboratory, GFC Life Science Co., Ltd., Hwaseong 18471, Republic of Korea.",
+   "last_affiliation": "Green & Biome Customizing Laboratory, GFC Life Science Co., Ltd., Hwaseong 18471, Republic of Korea.",
+   "institutions": [
+    "Ltd"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 28
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "산화 스트레스 노화 피부세포에서 식물 추출물 20종의 세놀리틱 스크리닝",
+   "abstract_ko": "식물 추출물 20종을 플라보노이드 정량, UPLC-MS, 항산화, 세포독성, 세놀리틱 표현형 스크리닝으로 비교했다. 클로렐라, 수련, 녹차, 로즈마리가 가장 뚜렷한 세놀리틱 활성을 보였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HFF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "4종 추출물에서 세놀리틱 활성"
+   ],
+   "implication": "세놀리틱 원료 비교 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "chlorella",
+    "water lily",
+    "green tea",
+    "rosemary"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 28,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42651756",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Mangiferin Protects Human Dermal Fibroblasts Against UVB-Induced Photoaging by Regulating RAGE/NF-κB/p38 MAPK Signaling, Cellular Senescence, and ECM Homeostasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42651756/",
+   "doi": "10.3390/cimb48080757",
+   "pmid": "42651756",
+   "journal": "Current issues in molecular biology",
+   "published": "2026 Jul 25",
+   "authors": [
+    "Kurt-Celep İnci"
+   ],
+   "author_count": 1,
+   "last_author": "Kurt-Celep İnci",
+   "affiliation": "Department of Biotechnology, Faculty of Pharmacy, Istanbul Okan University, Tuzla, Istanbul 34959, Turkey.",
+   "last_affiliation": "Department of Biotechnology, Faculty of Pharmacy, Istanbul Okan University, Tuzla, Istanbul 34959, Turkey.",
+   "institutions": [
+    "Istanbul Okan University"
+   ],
+   "country": "Türkiye",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 22
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "망기페린이 RAGE/NF-κB/p38 경로 조절로 UVB 광노화로부터 섬유아세포 보호",
+   "abstract_ko": "망기페린이 UVB에 노출된 진피 섬유아세포의 ROS, RAGE/NF-κB/MAPK 활성, DNA 손상, 노화, ECM 분해를 억제했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "RAGE 경로 억제로 광노화 보호"
+   ],
+   "implication": "RAGE(당화 수용체) 경로 소재 — 당 관련 실험과 연결 가능",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "mangiferin"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42650207",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Purified Lycii Fructus Polysaccharide Fraction Extends Healthspan in Caenorhabditis elegans with an ATFS-1/UBL-5-Associated Mitochondrial Unfolded Protein Response.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42650207/",
+   "doi": "10.3390/antiox15080944",
+   "pmid": "42650207",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Jul 29",
+   "authors": [
+    "Hu Yanting",
+    "Zhang Xuhan",
+    "Xu Yihang",
+    "Fan Wenhao",
+    "Xue Zhouyuan",
+    "Qiu Zheng"
+   ],
+   "author_count": 10,
+   "last_author": "Qiu Zheng",
+   "affiliation": "School of Life Science and Technology, China Pharmaceutical University, 639 Longmian Avenue, Nanjing 211198, China.",
+   "last_affiliation": "School of Life Science and Technology, China Pharmaceutical University, 639 Longmian Avenue, Nanjing 211198, China.",
+   "institutions": [
+    "China Pharmaceutical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 10
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "구기자 다당류 분획이 미토콘드리아 UPR로 예쁜꼬마선충 건강수명 연장",
+   "abstract_ko": "정제한 구기자 다당류가 예쁜꼬마선충의 수명과 스트레스 저항성을 높이고, ATFS-1/UBL-5 관련 미토콘드리아 비접힘 단백질 반응을 강화했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "미토콘드리아 UPR 강화로 수명 연장"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Lycii Fructus polysaccharide"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42650313",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Rice Bran Proteins Extracted by Different Methods: Structural Properties and Antioxidant and Anti-Photoaging Activities of Their Hydrolysates.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42650313/",
+   "doi": "10.3390/antiox15081049",
+   "pmid": "42650313",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "published": "2026 Aug 21",
+   "authors": [
+    "Wang Xiao",
+    "Liu Hongru",
+    "Tian Wenhui",
+    "Chen Bingjie",
+    "Wang Rongshang",
+    "Xu Jucai"
+   ],
+   "author_count": 13,
+   "last_author": "Xu Jucai",
+   "affiliation": "Crop Breeding and Cultivation Research Institution, Research Center for Agricultural Products Preservation and Processing, Shanghai Academy of Agricultural Sciences, Shanghai 201403, China.",
+   "last_affiliation": "School of Pharmacy and Food Engineering, Wuyi University, Jiangmen 529020, China.",
+   "institutions": [
+    "Wuyi University",
+    "Crop Breeding and Cultivation Research Institution"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 10
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "추출법별 쌀겨 단백질 가수분해물의 항산화·항광노화 활성",
+   "abstract_ko": "네 가지 방법으로 추출한 쌀겨 단백질의 구조와 가수분해 특성을 비교했고, 초음파 전처리 추출물의 펩타이드가 높은 항산화·항광노화 활성을 보였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "추출법에 따른 펩타이드 활성 차이"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "rice bran protein peptides"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42657390",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Changes in dermoscopic photoaging and serum MMP-1 following 12 weeks of 5% lady finger banana peel extract nanoparticle serum: a single-arm proof-of-concept study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42657390/",
+   "doi": "10.3389/fmed.2026.1886006",
+   "pmid": "42657390",
+   "journal": "Frontiers in medicine",
+   "published": "2026",
+   "authors": [
+    "Nasution Khairina",
+    "Jusuf Nelva Karmila",
+    "Putra Imam Budi",
+    "Harahap Juliandi",
+    "Djawad Khairuddin",
+    "Sukatendel Khairani"
+   ],
+   "author_count": 8,
+   "last_author": "Sukatendel Khairani",
+   "affiliation": "Department of Dermatology and Venereology, Faculty of Medicine, Universitas Sumatera Utara, Medan, Indonesia.",
+   "last_affiliation": "Department of Obstetrics and Gynaecology, Faculty of Medicine, Universitas Sumatera Utara, Medan, Indonesia.",
+   "institutions": [
+    "Universitas Sumatera Utara"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 42,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 15,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 10
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "5% 바나나 껍질 추출물 나노 세럼 12주 단일군 연구",
+   "abstract_ko": "25~50세 여성이 5% 바나나 껍질 추출물 나노 세럼을 12주간 매일 밤 바른 뒤 피부경 광노화 소견과 혈청 MMP-1 변화를 측정했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "12주 사용 전후 비교"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "banana peel extract nanoparticle serum"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42650863",
@@ -1083,6 +1044,7 @@
    "title_axes": [],
    "models": [],
    "marker_groups": [
+    "ENERGY",
     "MMP",
     "SENESCENCE"
    ],
@@ -1091,35 +1053,119 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 50,
+   "score": 42,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
-    "marker": 9,
+    "marker": 12,
     "evidence": 11,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 53,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "PQQ: 미용 피부과의 미토콘드리아 회춘 전략",
+   "abstract_ko": "산화환원 활성 퀴논인 PQQ가 미토콘드리아를 보호하고 생합성 신호를 활성화한다는 기전, 피부 근거, 시술 후 회복 등 응용 가능성과 불확실성을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "matrix metalloproteinase*",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "미토콘드리아 생합성 활성 소재"
+   ],
+   "implication": "에너지 결핍 섬유아세포 보충 소재 후보",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "pyrroloquinoline quinone"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42653811",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Mechanistic and Preliminary Safety Profiling of a Multicomponent Natural Product-Based Injectable Formulation Targeting Skin Aging-Related Pathways: A Network Pharmacology and Single-Dose Toxicity Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42653811/",
+   "doi": "10.3390/ph19081317",
+   "pmid": "42653811",
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "published": "2026 Aug 20",
+   "authors": [
+    "Hwang Ji Hye",
+    "Jung Chul"
+   ],
+   "author_count": 2,
+   "last_author": "Jung Chul",
+   "affiliation": "Department of Acupuncture & Moxibustion Medicine, College of Korean Medicine, Gachon University, Seongnam 13120, Republic of Korea.",
+   "last_affiliation": "Namsangcheon Korean Medicine Clinic, Seoul 06656, Republic of Korea.",
+   "institutions": [
+    "Namsangcheon Korean Medicine Clinic",
+    "Gachon University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "ADIPO",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "D",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 8
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "동안약침의 피부 노화 경로 네트워크 약리학과 단회 독성",
+   "abstract_ko": "한의 약침 제형(동안약침)의 활성 성분 62종과 표적 70개를 네트워크 약리학으로 분석하고 단회 투여 독성을 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "다성분 약침의 피부 노화 표적 예측"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -1128,8 +1174,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

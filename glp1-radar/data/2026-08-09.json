@@ -5,8 +5,8 @@
   "start": "2026-08-07",
   "end": "2026-08-09"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 6,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 2,
   "final": 6,
-  "ai_summarized": 0
+  "ai_summarized": 6
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,173 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42570708",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Mechanism of action: Glucagon-like peptide-1 receptors in skin biology.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42570708/",
+   "doi": "10.1016/j.clindermatol.2026.08.004",
+   "pmid": "42570708",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Mehta Shilpa"
+   ],
+   "author_count": 1,
+   "last_author": "Mehta Shilpa",
+   "affiliation": "Division of Dermatology, Department of Medicine, John H Stroger Jr Hospital of Cook County, Chicago, Illinois, USA. Electronic address: shilpaderm@gmail.com.",
+   "last_affiliation": "Division of Dermatology, Department of Medicine, John H Stroger Jr Hospital of Cook County, Chicago, Illinois, USA. Electronic address: shilpaderm@gmail.com.",
+   "institutions": [
+    "John H Stroger Jr Hospital of Cook County"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 76,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 10,
+    "bonus": 14,
+    "rule_total": 65,
+    "ai_relevance": 92
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "작용 기전: 피부 생물학의 GLP-1 수용체",
+   "abstract_ko": "각질형성세포, 진피 섬유아세포, 피부 미세혈관 내피의 GLP-1 수용체 존재, 분포, 생리 역할 근거를 정리했다. 종, 실험 모델, 검출 방법(유전자 발현·단백질·기능)별로 근거 강도를 평가했고, 동물·배양세포·사람 조직 결과의 차이를 짚었다. 직접 수용체 작용과 감량·대사 개선에 따른 간접 효과를 구분했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 세포별 GLP-1R 근거를 검출 방법별로 등급화",
+    "직접 수용체 작용과 감량 간접 효과 구분"
+   ],
+   "implication": "NHDF에 GLP-1R이 실제로 있는지가 실험 전제 — 우리 세포에서 GLP-1R 발현 확인을 먼저 해야 함",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "NHDF·HaCaT·모유두세포에서 GLP1R mRNA·단백질과 liraglutide 처리 시 cAMP 증가로 기능 확인",
+   "ai_relevance": 92,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42551612",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "FGF21-modified adipose stem cell-derived exosomes promote wound healing by activating fibroblast glycolysis through AMPK/mTOR signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42551612/",
+   "doi": "10.1016/j.cellsig.2026.112742",
+   "pmid": "42551612",
+   "journal": "Cellular signalling",
+   "published": "2026 Dec",
+   "authors": [
+    "Chen Kewei",
+    "Chen Xiaoyu",
+    "Wen Chenyi",
+    "Chen Wanying",
+    "Liao Zijin",
+    "Li Liqun"
+   ],
+   "author_count": 7,
+   "last_author": "Li Liqun",
+   "affiliation": "Department of Plastic Surgery, The First Affiliated Hospital of Wenzhou Medical University, Wenzhou, Zhejiang 325000, China.",
+   "last_affiliation": "Department of Plastic Surgery, The First Affiliated Hospital of Wenzhou Medical University, Wenzhou, Zhejiang 325000, China. Electronic address: wz.llq@wmu.edu.cn.",
+   "institutions": [
+    "The First Affiliated Hospital of Wenzhou Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 10,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 45
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "FGF21 수식 지방줄기세포 엑소좀이 AMPK/mTOR로 섬유아세포 해당과정을 높여 상처 치유 촉진",
+   "abstract_ko": "FGF21을 과발현한 지방유래줄기세포의 엑소좀이 피부 섬유아세포의 증식, 이동, 포도당 소비, 젖산·ATP 생산을 높였고, AMPK/mTOR 신호를 통해 상처 치유를 촉진했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HSF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "섬유아세포 해당과정 활성화로 상처 치유",
+    "AMPK/mTOR 경로 관여"
+   ],
+   "implication": "섬유아세포 에너지 대사(해당과정)가 회복의 열쇠 — 당 제한 시 반대 방향 가설 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "FGF21-modified ADSC exosomes"
+   ],
+   "next_experiment": "당 제한 NHDF의 젖산 생산·ATP와 콜라겐 분비를 동시에 측정해 에너지-콜라겐 연관 확인",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42571699",
    "source": "pubmed",
@@ -105,38 +272,203 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 57,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Salvia cadmica 추출물의 MMP1/MMP3·콜라겐 조절 항노화 효과",
+   "abstract_ko": "아나톨리아 고유종 Salvia cadmica 추출물(로즈마린산 등)이 H2O2로 노화시킨 진피 섬유아세포에서 SA-β-gal 양성률을 97%에서 49%로 줄이고 MMP1·MMP3와 콜라겐을 조절했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDFa",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP1",
-     "MMP3",
-     "matrix metalloproteinase*",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "SA-β-gal 97% → 49%",
+    "MMP1·MMP3 조절"
+   ],
+   "implication": "식물 소재 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Salvia cadmica extract (rosmarinic acid)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42551589",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Study on the mechanism of UV-induced skin photodamage repair regulated by Naematelia aurantialba fermentation broth through SIRT signaling pathway.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42551589/",
+   "doi": "10.1016/j.mimet.2026.107657",
+   "pmid": "42551589",
+   "journal": "Journal of microbiological methods",
+   "published": "2026 Oct",
+   "authors": [
+    "Yuan Qinxuan",
+    "Chen Yan",
+    "Shi Doudou",
+    "You Shiquan",
+    "Cui Mimi",
+    "Li Meng"
+   ],
+   "author_count": 8,
+   "last_author": "Li Meng",
+   "affiliation": "Institute of Cosmetic Regulatory Science, Beijing Technology and Business University, Beijing, PR China.",
+   "last_affiliation": "Institute of Cosmetic Regulatory Science, Beijing Technology and Business University, Beijing, PR China. Electronic address: limeng@btbu.edu.cn.",
+   "institutions": [
+    "Institute of Cosmetic Regulatory Science"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 18
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "Naematelia aurantialba 발효액이 SIRT 경로로 UV 광손상 회복",
+   "abstract_ko": "유산균으로 발효한 금이버섯 발효액이 UV 손상 피부세포에서 SIRT 신호를 통해 광노화와 장벽 손상을 회복시켰다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "SIRT 경로 활성으로 광손상 회복"
+   ],
+   "implication": "발효 소재 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Naematelia aurantialba fermentation broth"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 18,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42571454",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Introduction to virtual special issue on glucagon-like peptide-1 agonists and the skin.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42571454/",
+   "doi": "10.1016/j.jdcr.2026.07.005",
+   "pmid": "42571454",
+   "journal": "JAAD case reports",
+   "published": "2026 Sep",
+   "authors": [
+    "Levin Nikki A"
+   ],
+   "author_count": 1,
+   "last_author": "Levin Nikki A",
+   "affiliation": "Department of Dermatology, University of Massachusetts Chan School of Medicine, Worcester, Massachusetts.",
+   "last_affiliation": "Department of Dermatology, University of Massachusetts Chan School of Medicine, Worcester, Massachusetts.",
+   "institutions": [
+    "University of Massachusetts Chan School of Medicine"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "A",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 5,
+    "novelty": 4,
+    "bonus": 10,
+    "rule_total": 49,
+    "ai_relevance": 40
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1 작용제와 피부 가상 특집호 소개",
+   "abstract_ko": "초록 없음. 학술지 'GLP-1 작용제와 피부' 특집호의 소개 글이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1과 피부 특집호 발간"
+   ],
+   "implication": "특집호 수록 논문 목록 확인 권장 (Clinics in Dermatology로 보임)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -145,8 +477,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42551124",
@@ -192,272 +524,25 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 43,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 5
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42551612",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "FGF21-modified adipose stem cell-derived exosomes promote wound healing by activating fibroblast glycolysis through AMPK/mTOR signaling.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42551612/",
-   "doi": "10.1016/j.cellsig.2026.112742",
-   "pmid": "42551612",
-   "journal": "Cellular signalling",
-   "published": "2026 Dec",
-   "authors": [
-    "Chen Kewei",
-    "Chen Xiaoyu",
-    "Wen Chenyi",
-    "Chen Wanying",
-    "Liao Zijin",
-    "Li Liqun"
-   ],
-   "author_count": 7,
-   "last_author": "Li Liqun",
-   "affiliation": "Department of Plastic Surgery, The First Affiliated Hospital of Wenzhou Medical University, Wenzhou, Zhejiang 325000, China.",
-   "last_affiliation": "Department of Plastic Surgery, The First Affiliated Hospital of Wenzhou Medical University, Wenzhou, Zhejiang 325000, China. Electronic address: wz.llq@wmu.edu.cn.",
-   "institutions": [
-    "The First Affiliated Hospital of Wenzhou Medical University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "ENERGY"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 10,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "AMPK",
-     "COL1A1",
-     "COL3A1",
-     "collagen synthesis",
-     "mTOR"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42551589",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Study on the mechanism of UV-induced skin photodamage repair regulated by Naematelia aurantialba fermentation broth through SIRT signaling pathway.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42551589/",
-   "doi": "10.1016/j.mimet.2026.107657",
-   "pmid": "42551589",
-   "journal": "Journal of microbiological methods",
-   "published": "2026 Oct",
-   "authors": [
-    "Yuan Qinxuan",
-    "Chen Yan",
-    "Shi Doudou",
-    "You Shiquan",
-    "Cui Mimi",
-    "Li Meng"
-   ],
-   "author_count": 8,
-   "last_author": "Li Meng",
-   "affiliation": "Institute of Cosmetic Regulatory Science, Beijing Technology and Business University, Beijing, PR China.",
-   "last_affiliation": "Institute of Cosmetic Regulatory Science, Beijing Technology and Business University, Beijing, PR China. Electronic address: limeng@btbu.edu.cn.",
-   "institutions": [
-    "Institute of Cosmetic Regulatory Science"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP",
-    "SIRT1"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 9,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "SIRT1",
-     "matrix metalloproteinase*",
-     "sirtuin*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42570708",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Mechanism of action: Glucagon-like peptide-1 receptors in skin biology.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42570708/",
-   "doi": "10.1016/j.clindermatol.2026.08.004",
-   "pmid": "42570708",
-   "journal": "Clinics in dermatology",
-   "published": "2026",
-   "authors": [
-    "Mehta Shilpa"
-   ],
-   "author_count": 1,
-   "last_author": "Mehta Shilpa",
-   "affiliation": "Division of Dermatology, Department of Medicine, John H Stroger Jr Hospital of Cook County, Chicago, Illinois, USA. Electronic address: shilpaderm@gmail.com.",
-   "last_affiliation": "Division of Dermatology, Department of Medicine, John H Stroger Jr Hospital of Cook County, Chicago, Illinois, USA. Electronic address: shilpaderm@gmail.com.",
-   "institutions": [
-    "John H Stroger Jr Hospital of Cook County"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [
-    "A"
-   ],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 56,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "FABP5가 FASN/UCP2 축으로 실리카 유발 근섬유아세포 노화·폐섬유화를 유도",
+   "abstract_ko": "FABP5가 지방산 합성효소(FASN)를 안정화해 지질 항상성을 무너뜨리고 UCP2 의존 미토콘드리아 기능 장애로 노화를 일으키며, 분비된 FABP5가 주변 섬유아세포를 활성화하는 고리를 만든다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -465,8 +550,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "지질 대사가 섬유아세포 노화를 유도"
+   ],
+   "implication": "관련 낮음 (폐)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -475,82 +562,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42571454",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "commentary",
-   "title": "Introduction to virtual special issue on glucagon-like peptide-1 agonists and the skin.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42571454/",
-   "doi": "10.1016/j.jdcr.2026.07.005",
-   "pmid": "42571454",
-   "journal": "JAAD case reports",
-   "published": "2026 Sep",
-   "authors": [
-    "Levin Nikki A"
-   ],
-   "author_count": 1,
-   "last_author": "Levin Nikki A",
-   "affiliation": "Department of Dermatology, University of Massachusetts Chan School of Medicine, Worcester, Massachusetts.",
-   "last_affiliation": "Department of Dermatology, University of Massachusetts Chan School of Medicine, Worcester, Massachusetts.",
-   "institutions": [
-    "University of Massachusetts Chan School of Medicine"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [
-    "A"
-   ],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "commentary",
-   "axis": "A",
-   "score": 50,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 5,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   }
  ]
 }

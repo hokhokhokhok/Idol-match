@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 2,
   "final": 2,
-  "ai_summarized": 1
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,89 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:43000445",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "JUND-DNAJB1-p21 axis drives fibroblast senescence to recruit CD4⁺ T cells in salivary gland pathogenesis of Sjögren's disease.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43000445/",
-   "doi": "10.1186/s12979-026-00590-8",
-   "pmid": "43000445",
-   "journal": "Immunity & ageing : I & A",
-   "published": "2026 Aug 11",
-   "authors": [
-    "Shi Yingliang",
-    "Guo Yi",
-    "Tu Hanlin",
-    "Yue Jiaqi",
-    "Zou Zhongyang",
-    "Sa Guoliang"
-   ],
-   "author_count": 10,
-   "last_author": "Sa Guoliang",
-   "affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
-   "last_affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
-   "institutions": [
-    "School & Hospital of Stomat"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "p21",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:43002621",
    "source": "pubmed",
@@ -224,6 +141,90 @@
    "actives": [],
    "next_experiment": "에스트로겐 결핍(무에스트로겐·저혈청) 조건 NHDF에 당 제한을 겹쳐 COL1A1·COL3A1 감소폭 비교",
    "ai_relevance": 70,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43000445",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "JUND-DNAJB1-p21 axis drives fibroblast senescence to recruit CD4⁺ T cells in salivary gland pathogenesis of Sjögren's disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43000445/",
+   "doi": "10.1186/s12979-026-00590-8",
+   "pmid": "43000445",
+   "journal": "Immunity & ageing : I & A",
+   "published": "2026 Aug 11",
+   "authors": [
+    "Shi Yingliang",
+    "Guo Yi",
+    "Tu Hanlin",
+    "Yue Jiaqi",
+    "Zou Zhongyang",
+    "Sa Guoliang"
+   ],
+   "author_count": 10,
+   "last_author": "Sa Guoliang",
+   "affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
+   "last_affiliation": "State Key Laboratory of Oral & Maxillofacial Reconstruction and Regeneration, Key Laboratory of Oral Biomedicine Ministry of Education, Hubei Key Laboratory of Stomatology, School & Hospital of Stomat",
+   "institutions": [
+    "School & Hospital of Stomat"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 42,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 2
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "JUND-DNAJB1-p21 축이 섬유아세포 노화를 일으켜 쇼그렌병 침샘에 CD4 T세포 동원",
+   "abstract_ko": "쇼그렌병 침샘에서 IFN-γ가 섬유아세포 노화를 유도하고 CD4 T세포를 끌어들이는 JUND-DNAJB1-p21 축을 밝혔다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "침샘 섬유아세포 노화 기전"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 2,
    "basis": "abstract_only"
   }
  ]

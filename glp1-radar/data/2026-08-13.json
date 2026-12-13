@@ -5,8 +5,8 @@
   "start": "2026-08-11",
   "end": "2026-08-13"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 5,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 5,
   "final": 5,
-  "ai_summarized": 0
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -99,41 +99,57 @@
    "models": [
     "cell"
    ],
-   "marker_groups": [],
+   "marker_groups": [
+    "COL"
+   ],
    "drugs": [
     "semaglutide",
     "liraglutide"
    ],
-   "weight_independent": "unclear",
+   "weight_independent": "yes",
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "A",
-   "score": 80,
+   "score": 94,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
-    "marker": 0,
+    "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 10,
+    "bonus": 14,
+    "rule_total": 96,
+    "ai_relevance": 90
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "세마글루타이드·리라글루타이드가 당뇨 유사 환경의 정상 피부세포에서 산화 스트레스·상처 회복을 조절",
+   "abstract_ko": "정상 인간 진피 섬유아세포(NHDF)와 각질형성세포(NHEK)를 고포도당과 과산화수소로 당뇨 유사 환경에 노출한 뒤, 세마글루타이드나 리라글루타이드(22.5·45 pg/mL)를 48시간 처리했다. 생존, 세포사멸, ROS, Ki-67, AGEs/RAGE, 스크래치 상처 회복, 항산화·사이토카인·기질 유전자 발현을 평가했고, 두 약물이 산화 스트레스를 줄이고 상처 회복을 개선했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, liraglutide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
+    "model": "NHDF·NHEK 2D",
+    "cell_line": "NHDF, NHEK",
+    "drug_dose": "semaglutide·liraglutide 22.5·45 pg/mL",
+    "duration": "48 h",
+    "media": "고포도당 + H2O2",
+    "markers": [
+     "ROS",
+     "Ki-67",
+     "AGEs",
+     "RAGE"
+    ],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "스크래치 분석",
+     "ELISA",
+     "qPCR"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NHDF·NHEK에서 GLP-1RA가 ROS·AGEs 감소, 상처 회복 개선",
+    "pg/mL 수준 저농도에서 효과"
+   ],
+   "implication": "우리와 같은 NHDF 모델에서 GLP-1RA 직접 효과 근거 — 단 '고포도당' 조건이라 우리의 '당 제한' 조건과 반대, 농도 설정 벤치마크로 유용",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -141,9 +157,9 @@
     "direction": "not_applicable"
    },
    "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "같은 농도(22.5·45 pg/mL)의 liraglutide를 당 제한 NHDF에 처리해 고당 조건 결과와 방향 비교",
+   "ai_relevance": 90,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42587761",
@@ -181,27 +197,32 @@
     "cell",
     "human"
    ],
-   "marker_groups": [],
+   "marker_groups": [
+    "ADIPO",
+    "COL"
+   ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "B",
-   "score": 70,
+   "axis": "E",
+   "score": 55,
    "score_breakdown": {
-    "axis": 30,
+    "axis": 15,
     "model": 20,
-    "marker": 0,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 35
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "6형 콜라겐 근육병 탈모 환자의 모낭 미세환경 변화",
+   "abstract_ko": "6형 콜라겐 관련 근육병 환자 6명의 두피 생검에서 모낭 ECM 구조, 특히 모낭을 둘러싼 내섬유초가 변했고, 모낭 주변 지방조직과 유래 세포의 지방방울에도 변화가 있었다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -211,8 +232,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "6형 콜라겐 결함 → 모낭 ECM·주변 지방 변화 → 탈모"
+   ],
+   "implication": "모낭 주변 ECM·지방이 모발 유지에 필수 — dWAT 가설의 유전질환 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -221,8 +244,90 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42590128",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Anti-Obesity Medications in Longevity and Aesthetic Medicine.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42590128/",
+   "doi": "10.3390/jcm15156026",
+   "pmid": "42590128",
+   "journal": "Journal of clinical medicine",
+   "published": "2026 Aug 03",
+   "authors": [
+    "Bijoch Julia"
+   ],
+   "author_count": 1,
+   "last_author": "Bijoch Julia",
+   "affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "last_affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
+   "institutions": [
+    "WSB University"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "retatrutide",
+    "survodutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 47,
+    "ai_relevance": 65
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "장수·미용 의학에서 비만 치료제",
+   "abstract_ko": "GLP-1RA와 티르제파타이드 등 비만 치료제가 심혈관·신장·간 질환 진행을 늦추고 사망을 줄인다는 근거와 함께, 노화 바이오마커, 체성분, 얼굴 변화 같은 미용 측면을 통합해 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 생물학과 미용 영향을 함께 정리",
+    "체성분·얼굴 변화 포함"
+   ],
+   "implication": "'GLP-1 = 장수 약' 관점과 '피부 노화 가속' 관점의 충돌 지점 정리 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 65,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42589356",
@@ -263,102 +368,25 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 45,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 5,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 10
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42590128",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Anti-Obesity Medications in Longevity and Aesthetic Medicine.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42590128/",
-   "doi": "10.3390/jcm15156026",
-   "pmid": "42590128",
-   "journal": "Journal of clinical medicine",
-   "published": "2026 Aug 03",
-   "authors": [
-    "Bijoch Julia"
-   ],
-   "author_count": 1,
-   "last_author": "Bijoch Julia",
-   "affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
-   "last_affiliation": "Faculty of Medicine, Collegium Medicum, WSB University, 41-300 Dabrowa Gornicza, Poland.",
-   "institutions": [
-    "WSB University"
-   ],
-   "country": "Poland",
-   "axes_matched": [
-    "A",
-    "B"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide",
-    "tirzepatide",
-    "liraglutide",
-    "retatrutide",
-    "survodutide"
-   ],
-   "weight_independent": "yes",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 50,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 4
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "멜라토닌과 유도체의 상처 치유 구조-활성 관계",
+   "abstract_ko": "멜라토닌과 유도체 6종의 상처 치유 표적을 네트워크 약리학과 도킹으로 예측하고 세포 실험으로 검증했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide, liraglutide, retatrutide, survodutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -366,18 +394,22 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "멜라토닌 유도체 상처 치유 표적 예측"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "melatonin derivatives"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42590998",
@@ -420,23 +452,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 34,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 20
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부과의 대사 혁명: 비만·인슐린 저항·초가공식품과 피부 염증",
+   "abstract_ko": "비만과 인슐린 저항이 아디포카인, Th1/Th17, IGF-1을 통해 여러 염증성 피부질환을 유발하고, 초가공식품이 장-피부 축에 영향을 준다고 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -444,8 +478,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "대사 이상이 피부 염증을 유발"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -454,8 +490,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   }
  ]
 }

@@ -5,8 +5,8 @@
   "start": "2026-08-05",
   "end": "2026-08-07"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 4,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -104,23 +104,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 52,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 47,
+    "ai_relevance": 60
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "피부과 진료에 GLP-1RA 통합: 안전성과 모니터링",
+   "abstract_ko": "경구 세마글루타이드, 비펩타이드 경구약 오포글리프론, 체중 최대 24.2% 감소와 지방 위주 감량을 보인 삼중작용제 레타트루타이드 등 차세대 약물까지 포함해, 피부과의가 알아야 할 전신·피부 이상반응과 모니터링 전략을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, retatrutide, orforglipron",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -128,8 +130,11 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "레타트루타이드는 제지방보다 지방 위주 감량",
+    "차세대 약물별 피부 이상반응 모니터링"
+   ],
+   "implication": "약물 세대별 체성분 차이 — 신약일수록 피부 영향이 달라질 수 있다는 관점",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -138,8 +143,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 60,
+   "basis": "abstract_only"
   }
  ]
 }

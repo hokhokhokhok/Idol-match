@@ -5,8 +5,8 @@
   "start": "2026-06-30",
   "end": "2026-07-02"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 5,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 2,
   "final": 5,
-  "ai_summarized": 0
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,90 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42390659",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Effects of low-level laser therapy on the aging process of human dermal fibroblast cells.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42390659/",
-   "doi": "10.1007/s10103-026-04912-6",
-   "pmid": "42390659",
-   "journal": "Lasers in medical science",
-   "published": "2026 Jul 02",
-   "authors": [
-    "Dehkordi Elham Mardanian",
-    "Fereidounian Mohammad Amin",
-    "BourBour Shahriar",
-    "Shirkavand Afshan",
-    "Yahoo Qaem",
-    "Farivar Shirin"
-   ],
-   "author_count": 6,
-   "last_author": "Farivar Shirin",
-   "affiliation": "Department of Biology, Faculty of Basic Sciences, Islamic Azad University, Science and Research Branch, Tehran, Islamic Republic of Iran.",
-   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Life Sciences and Biotechnology, Shahid Beheshti Universit, Tehran, Islamic Republic of Iran. s_farivar@sbu.ac.ir.",
-   "institutions": [
-    "Shahid Beheshti Universit",
-    "Islamic Azad University"
-   ],
-   "country": "Iran",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "COL"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "collagen synthesis",
-     "collagen type I"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42387605",
    "source": "pubmed",
@@ -190,48 +106,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 55,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 18
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "방사선 내성 미생물에서 머신러닝으로 항광노화 펩타이드 발굴",
+   "abstract_ko": "방사선 내성 미생물 전사체로 펩타이드 후보를 만들고 머신러닝과 KEAP1-NRF2 도킹으로 선별해 21종을 합성·검증했다. 7종이 광노화 보호 활성을 보였다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP1",
-     "MMP9",
-     "collagen type I",
-     "procollagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "AI 기반 펩타이드 발굴로 7종 활성 확인"
+   ],
+   "implication": "AI 소재 발굴 방법론 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "microbial-derived peptides"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 18,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42390711",
@@ -277,101 +193,25 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42389771",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Clinical and mechanistic effects of GLP-1 receptor agonists in hidradenitis suppurativa and comorbidities.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42389771/",
-   "doi": "10.1177/00368504261464855",
-   "pmid": "42389771",
-   "journal": "Science progress",
-   "published": "2026",
-   "authors": [
-    "Brogaard Emma",
-    "Nielsen Valdemar Wendelboe",
-    "Pedersen Nadja Højgaard",
-    "Holgersen Nikolaj",
-    "Thomsen Simon Francis"
-   ],
-   "author_count": 5,
-   "last_author": "Thomsen Simon Francis",
-   "affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
-   "last_affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
-   "institutions": [
-    "Copenhagen University Hospital - Bispebjerg and Frederiksberg"
-   ],
-   "country": "Denmark",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 46,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "MSC 유래 세포외소포가 노화 섬유아세포의 상처 치유를 촉진",
+   "abstract_ko": "중간엽줄기세포 유래 세포외소포가 젊은 세포가 아닌 노화 폐 섬유아세포에서만 체외 상처 치유를 촉진했고, 항염 분극 MSC 유래 소포의 효과가 더 컸다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -379,8 +219,96 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 세포에서만 상처 치유 촉진 효과"
+   ],
+   "implication": "엑소좀 소재는 '노화·결핍 상태'에서 효과가 드러남 — 영양 제한 모델에서 평가할 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "MSC-derived EVs"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42390659",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Effects of low-level laser therapy on the aging process of human dermal fibroblast cells.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42390659/",
+   "doi": "10.1007/s10103-026-04912-6",
+   "pmid": "42390659",
+   "journal": "Lasers in medical science",
+   "published": "2026 Jul 02",
+   "authors": [
+    "Dehkordi Elham Mardanian",
+    "Fereidounian Mohammad Amin",
+    "BourBour Shahriar",
+    "Shirkavand Afshan",
+    "Yahoo Qaem",
+    "Farivar Shirin"
+   ],
+   "author_count": 6,
+   "last_author": "Farivar Shirin",
+   "affiliation": "Department of Biology, Faculty of Basic Sciences, Islamic Azad University, Science and Research Branch, Tehran, Islamic Republic of Iran.",
+   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Life Sciences and Biotechnology, Shahid Beheshti Universit, Tehran, Islamic Republic of Iran. s_farivar@sbu.ac.ir.",
+   "institutions": [
+    "Shahid Beheshti Universit",
+    "Islamic Azad University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 71,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "저출력 레이저가 진피 섬유아세포 노화에 미치는 영향",
+   "abstract_ko": "UV-A(365 nm)로 손상된 진피 섬유아세포에 적색광(650 nm)을 순차 조사하자 생존과 증식이 일부 회복됐다. COL1A1, 세포사멸, DNA 메틸화 유전자를 qPCR로 분석했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "UV 후 적색광으로 생존 일부 회복"
+   ],
+   "implication": "광치료 — 관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -389,8 +317,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42389732",
@@ -433,34 +361,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 33,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 18
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "생활습관의학 6대 요소와 피부 노화 생물학",
+   "abstract_ko": "영양, 운동, 스트레스, 수면, 독성 노출 회피, 사회적 연결이 미토콘드리아 기능, 산화 스트레스, 염증, 노화, ECM 리모델링 같은 피부 노화 경로를 조절한다는 근거를 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "생활습관 요인이 피부 노화 경로를 조절"
+   ],
+   "implication": "배경 자료 (영양 관점)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -469,8 +399,88 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 18,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42389771",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Clinical and mechanistic effects of GLP-1 receptor agonists in hidradenitis suppurativa and comorbidities.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42389771/",
+   "doi": "10.1177/00368504261464855",
+   "pmid": "42389771",
+   "journal": "Science progress",
+   "published": "2026",
+   "authors": [
+    "Brogaard Emma",
+    "Nielsen Valdemar Wendelboe",
+    "Pedersen Nadja Højgaard",
+    "Holgersen Nikolaj",
+    "Thomsen Simon Francis"
+   ],
+   "author_count": 5,
+   "last_author": "Thomsen Simon Francis",
+   "affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
+   "last_affiliation": "Department of Dermato-Venereology & Wound Healing Centre, Copenhagen University Hospital - Bispebjerg and Frederiksberg, Copenhagen, Denmark.",
+   "institutions": [
+    "Copenhagen University Hospital - Bispebjerg and Frederiksberg"
+   ],
+   "country": "Denmark",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 30,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 10
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "화농성 한선염에서 GLP-1RA의 임상·기전 효과",
+   "abstract_ko": "코호트 12편과 증례 4편을 종합해 GLP-1RA가 HS의 BMI, 질환 활성, 통증, 삶의 질을 개선한다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "HS 활성·통증·삶의 질 개선"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   }
  ]
 }

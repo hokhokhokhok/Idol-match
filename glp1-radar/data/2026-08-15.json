@@ -5,8 +5,8 @@
   "start": "2026-08-13",
   "end": "2026-08-15"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 3,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 8,
   "final": 3,
-  "ai_summarized": 0
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,87 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42602736",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Adipogenesis and Stem Cell Activation in Facial Fat After Repeated Low-energy Continuous Monopolar Radiofrequency: Ultrasound, 3D Imaging, and Histological Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42602736/",
+   "doi": "10.1097/gox.0000000000007972",
+   "pmid": "42602736",
+   "journal": "Plastic and reconstructive surgery. Global open",
+   "published": "2026 Aug",
+   "authors": [
+    "Kim Jong Seo"
+   ],
+   "author_count": 1,
+   "last_author": "Kim Jong Seo",
+   "affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
+   "last_affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
+   "institutions": [
+    "From the Kim-Jongseo Plastic Surgery Clinic"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 74,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 11,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 72
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "저에너지 연속 단극 고주파가 얼굴 지방생성·줄기세포 활성화",
+   "abstract_ko": "BMI 21 미만 마른 여성 25명에게 저에너지 연속 단극 고주파를 3주 간격 5회 시술했더니 체중 변화 없이 18주 후 3D 영상과 초음파상 얼굴 볼륨과 연부조직 두께가 늘었다. 생검에서 줄기세포 표지(CD166·CD34)와 혈관 표지(CD31)가 증가했다.",
+   "conditions": {
+    "model": "마른 여성 25명",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "체중 변화 없이 얼굴 볼륨·연부조직 두께 증가",
+    "생검에서 지방 줄기세포·혈관 표지 증가"
+   ],
+   "implication": "얼굴 지방생성을 '자극'으로 늘릴 수 있다는 사람 근거 — GLP-1 얼굴 지방 소실 회복 전략의 비교 기준",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "low-energy monopolar radiofrequency"
+   ],
+   "next_experiment": "지방줄기세포에 후보 소재 처리 후 CD34·CD166과 지방분화 지표 측정",
+   "ai_relevance": 72,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42602601",
    "source": "pubmed",
@@ -103,111 +184,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 47,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 5
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "collagen synthesis",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42602736",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Adipogenesis and Stem Cell Activation in Facial Fat After Repeated Low-energy Continuous Monopolar Radiofrequency: Ultrasound, 3D Imaging, and Histological Study.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42602736/",
-   "doi": "10.1097/gox.0000000000007972",
-   "pmid": "42602736",
-   "journal": "Plastic and reconstructive surgery. Global open",
-   "published": "2026 Aug",
-   "authors": [
-    "Kim Jong Seo"
-   ],
-   "author_count": 1,
-   "last_author": "Kim Jong Seo",
-   "affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
-   "last_affiliation": "From the Kim-Jongseo Plastic Surgery Clinic, Seoul, Korea.",
-   "institutions": [
-    "From the Kim-Jongseo Plastic Surgery Clinic"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "ADIPO"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "B",
-   "score": 54,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "폴리인산 가교 하이드로젤 조직공학 지지체",
+   "abstract_ko": "아연 이온으로 폴리인산과 알지네이트를 가교한 하이드로젤에 암피실린과 TGF-β1을 실어 감염 만성 상처용 지지체를 만들었다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "adipogenesis",
-     "adipogenic"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "항균·재생 이중 기능 하이드로젤"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -216,8 +222,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42603099",
@@ -257,34 +263,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 31,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "사람 피부 노화와 마이크로바이옴",
+   "abstract_ko": "유전체 불안정, 단백질 항상성 상실, 후성유전 변화, 세포 간 소통 변화 같은 피부 노화 특징이 마이크로바이옴에 의해 조절되며, 산화 스트레스와 대사가 핵심 연결고리라고 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "마이크로바이옴이 피부 노화 특징을 조절"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -293,8 +301,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   }
  ]
 }

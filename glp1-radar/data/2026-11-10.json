@@ -5,8 +5,8 @@
   "start": "2026-11-08",
   "end": "2026-11-10"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,87 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:43005265",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Inducing Collagen Synthesis by a Combination of an Integrin Receptor-Stimulating Collagen-Based Peptide and Chlorella Vulgaris Extract.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43005265/",
-   "doi": "10.34172/apb.46552",
-   "pmid": "43005265",
-   "journal": "Advanced pharmaceutical bulletin",
-   "published": "2026 Sep",
-   "authors": [
-    "Gholami Marjan",
-    "Arab Seyed Shahriar",
-    "Behmanesh Mehrdad"
-   ],
-   "author_count": 3,
-   "last_author": "Behmanesh Mehrdad",
-   "affiliation": "Department of Genetics, Faculty of Biological Sciences, Tarbiat Modares University, Tehran, Iran.",
-   "last_affiliation": "Department of Genetics, Faculty of Biological Sciences, Tarbiat Modares University, Tehran, Iran.",
-   "institutions": [
-    "Tarbiat Modares University"
-   ],
-   "country": "Iran",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "collagen synthesis",
-     "collagen type I"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:43004568",
    "source": "pubmed",
@@ -198,45 +117,126 @@
     "model": 20,
     "marker": 18,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 84,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "PDRN이 진피 섬유아세포 노화를 줄이고 ECM 단백질 발현을 보존",
+   "abstract_ko": "복제 노화와 UVA 스트레스 섬유아세포, UVA/UVB 조사 ex vivo 사람 피부 explant에서 폴리데옥시리보뉴클레오타이드(PDRN)가 SA-β-gal 등 노화 특징을 줄이고 ECM 관련 단백질 발현을 유지했다.",
    "conditions": {
-    "model": "세포, ex vivo 피부조직",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "LOX",
-     "NAD+",
-     "SA-β-gal",
-     "SASP",
-     "collagen I",
-     "p16",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세포+ex vivo 피부에서 노화 감소·ECM 보존"
+   ],
+   "implication": "PDRN은 한국 시장 핵심 경쟁 원료 — GLP-1 피부 모델에서 비교 대조로 쓸 가치",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "polydeoxyribonucleotide (PDRN)"
+   ],
+   "next_experiment": "당 제한 NHDF·ex vivo 피부에 PDRN을 양성 대조로 넣고 후보 소재와 COL1A1·노화 마커 비교",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43005265",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Inducing Collagen Synthesis by a Combination of an Integrin Receptor-Stimulating Collagen-Based Peptide and Chlorella Vulgaris Extract.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43005265/",
+   "doi": "10.34172/apb.46552",
+   "pmid": "43005265",
+   "journal": "Advanced pharmaceutical bulletin",
+   "published": "2026 Sep",
+   "authors": [
+    "Gholami Marjan",
+    "Arab Seyed Shahriar",
+    "Behmanesh Mehrdad"
+   ],
+   "author_count": 3,
+   "last_author": "Behmanesh Mehrdad",
+   "affiliation": "Department of Genetics, Faculty of Biological Sciences, Tarbiat Modares University, Tehran, Iran.",
+   "last_affiliation": "Department of Genetics, Faculty of Biological Sciences, Tarbiat Modares University, Tehran, Iran.",
+   "institutions": [
+    "Tarbiat Modares University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 22
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "인테그린 자극 콜라겐 펩타이드와 클로렐라 추출물 병용으로 콜라겐 합성 유도",
+   "abstract_ko": "10개 아미노산 인테그린 결합 펩타이드(YFPGERGRPG)와 클로렐라 추출물을 함께 처리하자 진피 섬유아세포 콜라겐 생산과 쥐 상처 치유가 더 좋아졌다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "병용 시 콜라겐·상처 치유 향상"
+   ],
+   "implication": "펩타이드+조류 병용 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "integrin-binding collagen peptide",
+    "Chlorella vulgaris extract"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   }
  ]
 }

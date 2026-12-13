@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 1,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,91 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:43143400",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Antioxidant and anti-skin aging effects of gelatins from different sources: Evidence from in vitro and in vivo studies.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43143400/",
-   "doi": "10.1016/j.foodres.2026.121244",
-   "pmid": "43143400",
-   "journal": "Food research international (Ottawa, Ont.)",
-   "published": "2027 Jan 01",
-   "authors": [
-    "Peng Chun-Yan",
-    "Li Xin",
-    "Hu Zi-Zi",
-    "Hu Ming-Ming",
-    "Shao Yan-Hong",
-    "Tu Zong-Cai"
-   ],
-   "author_count": 8,
-   "last_author": "Tu Zong-Cai",
-   "affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China.",
-   "last_affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China; State Key Laboratory of Food Science and Resources, Nanchang Un",
-   "institutions": [
-    "Jiangxi Normal University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 12,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1",
-     "MMP-1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:43143488",
    "source": "pubmed",
@@ -191,47 +106,135 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 58,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "재조합 3형 콜라겐이 UVA 섬유아세포 광노화 반응을 NRF2, MAPK/AP-1, TGF-β/Smad로 완화",
+   "abstract_ko": "UVA를 쬔 NHDF에 재조합 3형 콜라겐을 처리하자 ROS와 MMP가 줄고 1형·4형 콜라겐이 유지됐다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "NHDF",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-3",
-     "matrix metalloproteinase*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NHDF에서 COL-I 유지, MMP 감소"
+   ],
+   "implication": "재조합 콜라겐은 국내 스킨부스터 핵심 경쟁 원료 — NHDF 비교 대조 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "recombinant type III collagen"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43143400",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Antioxidant and anti-skin aging effects of gelatins from different sources: Evidence from in vitro and in vivo studies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43143400/",
+   "doi": "10.1016/j.foodres.2026.121244",
+   "pmid": "43143400",
+   "journal": "Food research international (Ottawa, Ont.)",
+   "published": "2027 Jan 01",
+   "authors": [
+    "Peng Chun-Yan",
+    "Li Xin",
+    "Hu Zi-Zi",
+    "Hu Ming-Ming",
+    "Shao Yan-Hong",
+    "Tu Zong-Cai"
+   ],
+   "author_count": 8,
+   "last_author": "Tu Zong-Cai",
+   "affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China.",
+   "last_affiliation": "National R&D Center for Freshwater Fish Processing, College of Life Science, Jiangxi Normal University, Nanchang, Jiangxi 330022, China; State Key Laboratory of Food Science and Resources, Nanchang Un",
+   "institutions": [
+    "Jiangxi Normal University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 20
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "출처별 젤라틴의 항산화·항노화 효과",
+   "abstract_ko": "돼지, 소, 틸라피아, 대구, 당나귀 피부 젤라틴의 소화물이 H2O2 자극 HDF-α의 산화 스트레스를 줄이고 콜라겐 관련 지표를 개선했으며, 동물 실험으로 확인했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "원료별 젤라틴 소화물 효과 비교"
+   ],
+   "implication": "먹는 콜라겐 원료 비교 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "gelatins (porcine, bovine, tilapia, cod, donkey)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43144255",

@@ -5,8 +5,8 @@
   "start": "2026-08-26",
   "end": "2026-08-28"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 20,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,169 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42663556",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Glucagon-like peptide-1 receptor agonist treatment is associated with lower frequency of diabetic peripheral neuropathy and neuropathic pain in type 2 diabetes.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42663556/",
-   "doi": "10.1097/j.pain.0000000000004104",
-   "pmid": "42663556",
-   "journal": "Pain",
-   "published": "2026 Nov 01",
-   "authors": [
-    "Falco Pietro",
-    "Di Flaviani Alessandra",
-    "Galosi Eleonora",
-    "Angotti Stefania",
-    "De Stefano Gianfranco",
-    "Truini Andrea"
-   ],
-   "author_count": 15,
-   "last_author": "Truini Andrea",
-   "affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
-   "last_affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
-   "institutions": [
-    "Sapienza University"
-   ],
-   "country": "Italy",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "A",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42664583",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Human dermal fibroblast-derived exosomes attenuate UVB-induced photoaging phenotypes by reducing oxidative DNA damage and modulating PGC-1α/Nrf2 signaling.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42664583/",
-   "doi": "10.1016/j.tice.2026.103894",
-   "pmid": "42664583",
-   "journal": "Tissue & cell",
-   "published": "2027 Feb",
-   "authors": [
-    "Qiu He",
-    "Ji Qiang",
-    "Chen Ciqiong",
-    "Huang Jin",
-    "Wu Dongmei"
-   ],
-   "author_count": 5,
-   "last_author": "Wu Dongmei",
-   "affiliation": "Department of Cosmetic and Plastic Surgery, West China School of Public Health and West China Fourth Hospital, Sichuan University, Chengdu, Sichuan, China.",
-   "last_affiliation": "Department of Cosmetic and Plastic Surgery, West China Second University Hospital, Sichuan University, Chengdu, Sichuan, China. Electronic address: dr.wudongmei@foxmail.com.",
-   "institutions": [
-    "West China Second University Hospital",
-    "West China School of Public Health and West China Fourth Hospital"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 12,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "matrix metalloproteinase*",
-     "type I collagen"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42662208",
    "source": "pubmed",
@@ -268,7 +105,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "rct",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -276,40 +113,130 @@
     "model": 20,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 35
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "국소 비타민 K2(MK-7)의 미토콘드리아 에너지 활성과 항노화: 반쪽 얼굴·목 무작위 연구",
+   "abstract_ko": "UVA나 H2O2로 손상된 피부세포에 MK-7을 처리하자 ATP, NAD+/NADH, 막전위, mtDNA 복제수, 호흡이 개선됐다. 반쪽 얼굴·목 무작위 임상에서 정량 항노화 효과도 확인했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "SASP",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "피부세포 ATP·NAD+ 회복",
+    "반쪽 얼굴 무작위 임상에서 효과"
+   ],
+   "implication": "에너지 대사 소재의 임상 근거 사례 — 영양 제한 NHDF 에너지 회복 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "menaquinone-7 (vitamin K2)"
+   ],
+   "next_experiment": "당 제한 NHDF에 MK-7 처리 후 ATP·NAD+/NADH와 COL1A1 동시 측정",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42664583",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Human dermal fibroblast-derived exosomes attenuate UVB-induced photoaging phenotypes by reducing oxidative DNA damage and modulating PGC-1α/Nrf2 signaling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42664583/",
+   "doi": "10.1016/j.tice.2026.103894",
+   "pmid": "42664583",
+   "journal": "Tissue & cell",
+   "published": "2027 Feb",
+   "authors": [
+    "Qiu He",
+    "Ji Qiang",
+    "Chen Ciqiong",
+    "Huang Jin",
+    "Wu Dongmei"
+   ],
+   "author_count": 5,
+   "last_author": "Wu Dongmei",
+   "affiliation": "Department of Cosmetic and Plastic Surgery, West China School of Public Health and West China Fourth Hospital, Sichuan University, Chengdu, Sichuan, China.",
+   "last_affiliation": "Department of Cosmetic and Plastic Surgery, West China Second University Hospital, Sichuan University, Chengdu, Sichuan, China. Electronic address: dr.wudongmei@foxmail.com.",
+   "institutions": [
+    "West China Second University Hospital",
+    "West China School of Public Health and West China Fourth Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 58,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 15,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 25
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "진피 섬유아세포 유래 엑소좀이 PGC-1α/Nrf2로 UVB 광노화 완화",
+   "abstract_ko": "UVB에 노출된 진피 섬유아세포에 같은 세포 유래 엑소좀을 48시간 처리하자 ROS, MMP-1, 8-OHdG, γH2AX가 줄고 1형 콜라겐이 늘었으며 PGC-1α/Nrf2 신호가 조절됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "MMP-1↓ COL-1↑, DNA 산화 손상 감소"
+   ],
+   "implication": "섬유아세포 엑소좀 소재 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "HDF-derived exosomes"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42661567",
@@ -351,23 +278,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 56,
+   "score": 50,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 6,
+    "bonus": 10,
+    "rule_total": 57,
+    "ai_relevance": 40
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "소아 GLP-1RA 피부 이상반응이 간과되고 있나",
+   "abstract_ko": "소아의 GLP-1RA 피부 이상반응 자료를 성인과 비교했다. 주사형을 쓰는 소아에서는 발진, 두드러기, 탈모가 더 흔할 수 있고, 얼굴 지방이상증은 성인에서 더 많이 보고됐다. 소아 자료는 아직 부족하다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -375,8 +304,11 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "소아는 발진·두드러기·탈모 빈도 높을 수 있음",
+    "얼굴 지방이상증은 성인에서 더 많이 보고"
+   ],
+   "implication": "연령대별 피부 반응 차이 — 성인 여성 중심 기획의 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -385,8 +317,91 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42663556",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Glucagon-like peptide-1 receptor agonist treatment is associated with lower frequency of diabetic peripheral neuropathy and neuropathic pain in type 2 diabetes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42663556/",
+   "doi": "10.1097/j.pain.0000000000004104",
+   "pmid": "42663556",
+   "journal": "Pain",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Falco Pietro",
+    "Di Flaviani Alessandra",
+    "Galosi Eleonora",
+    "Angotti Stefania",
+    "De Stefano Gianfranco",
+    "Truini Andrea"
+   ],
+   "author_count": 15,
+   "last_author": "Truini Andrea",
+   "affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
+   "last_affiliation": "Department of Human Neuroscience, Sapienza University, Rome, Italy.",
+   "institutions": [
+    "Sapienza University"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 42,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "GLP-1RA 치료와 당뇨 말초신경병증·신경병성 통증 감소",
+   "abstract_ko": "2형 당뇨 환자 500명을 단면 분석해 GLP-1RA 사용군의 말초신경병증 빈도가 표준 치료보다 낮았다(46.4% vs 60.6%). 일부 환자는 피부 생검으로 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1RA군 신경병증 46.4% vs 60.6%"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

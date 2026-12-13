@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 4,
-  "ai_summarized": 2
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -105,119 +105,36 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "D",
-   "score": 59,
+   "score": 48,
    "score_breakdown": {
     "axis": 25,
     "model": 15,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "p16",
-     "p16INK4a",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42989057",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Role of Sirtuins in the Hallmarks of Skin Aging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42989057/",
-   "doi": "10.1111/acel.70789",
-   "pmid": "42989057",
-   "journal": "Aging cell",
-   "published": "2026 Nov",
-   "authors": [
-    "Kala Rishabh",
-    "Rella Antonella",
-    "Eagle Whitby",
-    "Goyarts Earl",
-    "Cao Jian",
-    "Trivero Jacqueline"
-   ],
-   "author_count": 11,
-   "last_author": "Trivero Jacqueline",
-   "affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
-   "last_affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
-   "institutions": [
-    "The Estée Lauder Companies"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE",
-    "SIRT1"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 52,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 11,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "여성 표피에서 나이별 노화 마커 발현 양상",
+   "abstract_ko": "유방축소술 여성 35명의 햇빛 차단 부위 피부를 세 연령대로 나눠 lamin B1, β-gal, p16INK4a, 4-HNE, HMGB1을 면역염색했다. 나이에 따라 표피가 얇아지고 lamin B1이 줄었다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "autophagy",
-     "senescen*",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "내인성 노화에서 lamin B1 감소·표피 얇아짐"
+   ],
+   "implication": "사람 피부 노화 마커 기준 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -226,8 +143,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42994958",
@@ -310,6 +227,90 @@
    ],
    "next_experiment": "",
    "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42989057",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Role of Sirtuins in the Hallmarks of Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42989057/",
+   "doi": "10.1111/acel.70789",
+   "pmid": "42989057",
+   "journal": "Aging cell",
+   "published": "2026 Nov",
+   "authors": [
+    "Kala Rishabh",
+    "Rella Antonella",
+    "Eagle Whitby",
+    "Goyarts Earl",
+    "Cao Jian",
+    "Trivero Jacqueline"
+   ],
+   "author_count": 11,
+   "last_author": "Trivero Jacqueline",
+   "affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
+   "last_affiliation": "The Estée Lauder Companies, Melville, New York, USA.",
+   "institutions": [
+    "The Estée Lauder Companies"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 47,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 11,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 51,
+    "ai_relevance": 40
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "피부 노화 특징에서 시르투인의 역할",
+   "abstract_ko": "시르투인은 유전체 안정성, 미토콘드리아, 노화, 염증, 자가포식을 조절해 피부를 보호하며, 나이와 UV로 감소한다. 13가지 노화 특징별로 시르투인의 역할을 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "시르투인이 피부 노화 13개 특징 전반에 관여",
+    "나이·UV로 감소"
+   ],
+   "implication": "SIRT1 마커 선택 근거를 정리한 배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 40,
    "basis": "abstract_only"
   },
   {

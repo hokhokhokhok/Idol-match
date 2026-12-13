@@ -5,8 +5,8 @@
   "start": "2026-09-14",
   "end": "2026-09-16"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 3,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 10,
   "final": 3,
-  "ai_summarized": 0
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,7 +107,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -115,43 +115,42 @@
     "model": 20,
     "marker": 20,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 86,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "SIRT6 알로스테릭 활성제 MDL800이 UV 광노화를 완화",
+   "abstract_ko": "반복 UVA로 진피 섬유아세포의 SIRT6가 줄었고, MDL800이 SIRT6를 회복시키며 H3K9·H3K56 아세틸화, ROS, DNA 손상을 줄이고 Lamin B1, SOD, NRF2를 회복시켰다. 생쥐 피부에서도 콜라겐 분해가 줄었다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDF",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP1",
-     "MMP3",
-     "SA-β-gal",
-     "senescen*",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "SIRT6 활성화로 광노화·DNA 손상 완화"
+   ],
+   "implication": "시르투인 활성 소재 동향 — SIRT1 외 SIRT6도 마커 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "MDL800 (SIRT6 activator)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42745668",
@@ -194,47 +193,50 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 48,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "대식세포 표적 로이폴린 마이크로니들이 섬유아세포 노화를 줄여 당뇨 상처 치유",
+   "abstract_ko": "당뇨 상처에서 IL-11이 M1 대식세포를 유도해 IL-1β·IL-6로 섬유아세포 노화를 일으켰다. 로이폴린이 이를 막았고, 대식세포막 코팅 나노입자-하이드로젤 마이크로니들로 전달했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "대식세포 → 섬유아세포 노화 경로 차단"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "rhoifolin"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42746716",
@@ -273,34 +275,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 32,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 46,
+    "ai_relevance": 10
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "기미: 진피 광노화가 멜라닌세포 노화보다 먼저",
+   "abstract_ko": "기미를 노화 섬유아세포 등으로 이루어진 광노화 진피가 멜라닌세포를 지속 자극하는 질환으로 보고, 진피 노화가 멜라닌세포 노화보다 먼저 와서 생기는 '멜라닌 생성 창'을 제안했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 섬유아세포가 기미를 유지"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -309,8 +313,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   }
  ]
 }

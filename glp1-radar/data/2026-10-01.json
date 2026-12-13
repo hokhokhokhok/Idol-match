@@ -26,7 +26,7 @@
   "excluded": 4,
   "duplicate_of_past": 2,
   "final": 4,
-  "ai_summarized": 1
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -100,6 +100,7 @@
    ],
    "marker_groups": [
     "COL",
+    "ENERGY",
     "HA",
     "MMP",
     "SENESCENCE",
@@ -108,7 +109,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -117,41 +118,43 @@
     "marker": 20,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 85,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "석곡 다당류·HA·NMN 자가조립 하이드로젤의 FOXO 경로 항노화",
+   "abstract_ko": "석곡 다당류, HA, NMN을 자가조립한 복합 하이드로젤이 엘라스타제·콜라게나제를 억제하고 1형 콜라겐 분비를 높이며 ROS와 IL-6·MMP-3를 줄였다. FOXO 경로가 기전이었다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP-3",
-     "SIRT1",
-     "hyaluronic acid",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NMN 포함 복합 하이드로젤의 콜라겐 증가"
+   ],
+   "implication": "NMN 복합 원료 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Dendrobium polysaccharide",
+    "hyaluronic acid",
+    "NMN"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42820368",
@@ -189,6 +192,7 @@
    "marker_groups": [
     "COL",
     "ELASTIC",
+    "ENERGY",
     "HA",
     "MMP",
     "SENESCENCE"
@@ -204,47 +208,42 @@
     "model": 20,
     "marker": 20,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 86,
+    "ai_relevance": 38
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "유비퀴놀-10 유도체가 진피 섬유아세포 ECM 합성 반응을 높임",
+   "abstract_ko": "나이 들며 피부에서 줄어드는 유비퀴놀-10의 불안정성을 개선한 에스테르 유도체 2종을 정상 진피 섬유아세포(NHDF)에 48시간 처리하자 세포 내 농도와 ATP가 늘고 ECM 합성 관련 반응이 강화됐다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "NHDF",
+    "drug_dose": "100 μM",
+    "duration": "48 h",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "IL6",
-     "MMP1",
-     "MMP3",
-     "SASP",
-     "elastin",
-     "hyaluronic acid",
-     "matrix metalloproteinase*",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "안정화 유비퀴놀 유도체가 NHDF ATP·ECM 합성 증가"
+   ],
+   "implication": "NHDF 에너지-ECM 연결 소재 — 당 제한 모델에서 비교 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "ubiquinol-10 derivatives (UqH-SUC, UqH-GLUT)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 38,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42817007",
@@ -288,38 +287,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 55,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 82,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "M2 대식세포-각질형성세포 융합 세포외소포의 UVB 광노화 완화",
+   "abstract_ko": "M2 대식세포와 각질형성세포의 세포외소포를 융합해 IL-4Rα/JAK/STAT3 경로로 UVB 광노화의 염증, 노화, 콜라겐 분해를 동시에 줄였다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-3",
-     "senescen*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "융합 세포외소포로 다중 경로 표적"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -328,8 +327,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42822650",

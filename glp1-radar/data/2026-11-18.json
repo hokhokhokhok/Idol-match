@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 13,
   "final": 15,
-  "ai_summarized": 5
+  "ai_summarized": 15
  },
  "briefing_threshold": 60,
  "axes": {
@@ -535,135 +535,57 @@
     "human"
    ],
    "marker_groups": [
+    "COL",
     "ENERGY"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "rct",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
     "axis": 25,
     "model": 15,
-    "marker": 3,
+    "marker": 10,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 45
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "새 TORC1 억제제 RLX-201이 피부 건강·역학·ECM을 개선: 이중맹검 임상",
+   "abstract_ko": "중등도~중증 얼굴 광노화 여성이 RLX-201 제형이나 위약을 12주간 하루 2회 발랐다. 임상 평가, 탄성 측정, 분자 바이오마커에서 개선을 확인한 무작위 이중맹검 연구다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "mTOR"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "국소 mTORC1 억제로 피부 탄성·ECM 개선",
+    "이중맹검 위약 대조"
+   ],
+   "implication": "mTOR 억제(영양 제한 모방) 국소 소재가 임상 근거 확보 — '제한=노화 방지'와 '제한=피부 손상' 사이의 균형점 시사",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "RLX-201 (TORC1 inhibitor)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43047014",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Ashwagandha Root Extract and Its Potential Modulation of CCN1-Associated Pathways in Sensitive-Skin Aging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43047014/",
-   "doi": "10.1111/jocd.71010",
-   "pmid": "43047014",
-   "journal": "Journal of cosmetic dermatology",
-   "published": "2026 Jul",
-   "authors": [
-    "Kang Liying",
-    "Liu Yanhong",
-    "Xin Yuchen",
-    "Geng Lin",
-    "Cai Shaochun",
-    "Jiang Naisheng"
-   ],
-   "author_count": 14,
-   "last_author": "Jiang Naisheng",
-   "affiliation": "Key Laboratory of Advanced Materials and Devices for Post-Moore Chips, Ministry of Education, School of Materials Science and Engineering University of Science and Technology Beijing Beijing China.",
-   "last_affiliation": "Key Laboratory of Advanced Materials and Devices for Post-Moore Chips, Ministry of Education, School of Materials Science and Engineering University of Science and Technology Beijing Beijing China.",
-   "institutions": [
-    "School of Materials Science and Engineering University of Science and Technology"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 9,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP-1",
-     "matrix metalloproteinase*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 45,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047358",
@@ -697,6 +619,7 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
     "MMP"
    ],
    "drugs": [],
@@ -708,40 +631,44 @@
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 5,
+    "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "PRGF로 희석한 CaHA의 희석비에 따른 생체자극 신호 조절",
+   "abstract_ko": "래디어스(CaHA)를 백혈구 적은 성장인자 풍부 혈장(PRGF)으로 임상 비율에 맞춰 희석했을 때 섬유아세포 부착, 증식, ECM 유전자 발현이 어떻게 달라지는지 평가했다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "희석비에 따라 생체자극 신호 달라짐"
+   ],
+   "implication": "GLP-1 얼굴 볼륨 임상에 쓰이는 희석 CaHA의 기전 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "CaHA (Radiesse) diluted with PRGF"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047167",
@@ -779,6 +706,7 @@
     "human"
    ],
    "marker_groups": [
+    "COL",
     "ENERGY",
     "SENESCENCE",
     "SIRT1"
@@ -792,125 +720,47 @@
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 11,
+    "marker": 18,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 84,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "건기식이 중년 여성의 전신 노화 바이오마커와 피부 노화에 미치는 영향",
+   "abstract_ko": "경옥고 기반 건기식에 PQQ, 아스타잔틴, 사과 폴리페놀을 더한 제품이 섬유아세포 노화 지표를 줄이고 콜라겐을 높였으며, 중년 여성 12주 임상 2건에서 피부와 전신 노화 바이오마커를 함께 평가했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "NAD+",
-     "SA-β-gal",
-     "senescen*",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "먹는 제품으로 피부+전신 노화 지표 동시 평가"
+   ],
+   "implication": "경구+국소 병용, 피부+전신 바이오마커 동시 평가 설계 — 건기식 임상 설계 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "FHLS supplement",
+    "PQQ",
+    "astaxanthin",
+    "apple polyphenols"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43046983",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Identification of A Novel Antioxidant Tripeptide Ameliorating Skin Photoaging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43046983/",
-   "doi": "10.1111/jocd.70977",
-   "pmid": "43046983",
-   "journal": "Journal of cosmetic dermatology",
-   "published": "2026 Jun",
-   "authors": [
-    "Lu Jianghua",
-    "Li Jie",
-    "Wang Liang",
-    "Xia Liming",
-    "Wan Yang",
-    "Li Qingyong"
-   ],
-   "author_count": 6,
-   "last_author": "Li Qingyong",
-   "affiliation": "Guangzhou Yiyang Biotechnology Co., Ltd Guangzhou China.",
-   "last_affiliation": "Guangzhou Yiyang Biotechnology Co., Ltd Guangzhou China.",
-   "institutions": [
-    "Ltd Guangzhou China"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047233",
@@ -956,37 +806,208 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 57,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 15,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "네르본산이 콜라겐 합성 촉진과 염증 억제로 피부 재생 촉진",
+   "abstract_ko": "네르본산이 진피 섬유아세포의 증식, 이동, 콜라겐 생산을 높이고 섬유아세포와 대식세포의 염증 반응을 줄였다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP9",
-     "collagen synthesis",
-     "mTOR",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "섬유아세포 콜라겐 생산 증가"
+   ],
+   "implication": "지방산 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "nervonic acid"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43047014",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Ashwagandha Root Extract and Its Potential Modulation of CCN1-Associated Pathways in Sensitive-Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43047014/",
+   "doi": "10.1111/jocd.71010",
+   "pmid": "43047014",
+   "journal": "Journal of cosmetic dermatology",
+   "published": "2026 Jul",
+   "authors": [
+    "Kang Liying",
+    "Liu Yanhong",
+    "Xin Yuchen",
+    "Geng Lin",
+    "Cai Shaochun",
+    "Jiang Naisheng"
+   ],
+   "author_count": 14,
+   "last_author": "Jiang Naisheng",
+   "affiliation": "Key Laboratory of Advanced Materials and Devices for Post-Moore Chips, Ministry of Education, School of Materials Science and Engineering University of Science and Technology Beijing Beijing China.",
+   "last_affiliation": "Key Laboratory of Advanced Materials and Devices for Post-Moore Chips, Ministry of Education, School of Materials Science and Engineering University of Science and Technology Beijing Beijing China.",
+   "institutions": [
+    "School of Materials Science and Engineering University of Science and Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "D",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "아쉬와간다 뿌리 추출물이 CCN1 관련 경로로 민감성 피부 노화 개선",
+   "abstract_ko": "H2O2로 손상된 섬유아세포에서 아쉬와간다 뿌리 추출물이 CCN1, 인테그린, MMP-1, IL-6, IL-1β를 줄이고 COL-1을 높였다. 민감성 피부 중국 여성 31명의 28일 공개 임상에서 수분 등이 개선됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "CCN1 경로 조절, 28일 임상 개선"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Ashwagandha root extract"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43047057",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Mechanistic Review of Topical Therapies Targeting Dermal Fibroblasts in Skin Aging and Rejuvenation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43047057/",
+   "doi": "10.1111/jocd.70987",
+   "pmid": "43047057",
+   "journal": "Journal of cosmetic dermatology",
+   "published": "2026 Jun",
+   "authors": [
+    "Akaberi Seyedeh Melika",
+    "Esfandiyari Mohammad",
+    "Ahmadi Ashtiani Hamid Reza"
+   ],
+   "author_count": 3,
+   "last_author": "Ahmadi Ashtiani Hamid Reza",
+   "affiliation": "Department of Pathobiology, Cummings School of Veterinary Medicine Tufts University North Grafton Massachusetts USA.",
+   "last_affiliation": "Department of Biochemistry, TeMS.C. Islamic Azad University Tehran Iran.",
+   "institutions": [
+    "TeMS.C. Islamic Azad University Tehran Iran",
+    "Cummings School of Veterinary Medicine Tufts University North Grafton Massachuse"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 20,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 61,
+    "ai_relevance": 40
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "피부 노화·회춘에서 진피 섬유아세포를 표적으로 하는 국소 치료의 기전 종설",
+   "abstract_ko": "주름, 처짐, 흉터, 위축, 광노화가 모두 진피 섬유아세포 기능 이상에서 비롯된다고 보고, 표적 경로와 국소 치료를 정리했다. UVB는 위쪽 진피의 콜라겐 분해효소로 주름을, UVA는 깊은 결합조직 손상으로 처짐을 일으킨다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "피부 노화 표현형별 섬유아세포 경로 정리",
+    "처짐은 깊은 결합조직 손상과 연관"
+   ],
+   "implication": "국소 소재가 어떤 섬유아세포 경로를 겨냥해야 하는지 지도 — 소재 기획 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -995,8 +1016,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047211",
@@ -1031,6 +1052,7 @@
     "animal"
    ],
    "marker_groups": [
+    "COL",
     "ELASTIC"
    ],
    "drugs": [],
@@ -1038,46 +1060,133 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 53,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "투명 돼지 1형 아텔로콜라겐 진피 주사로 새 탄력섬유 형성 (생쥐)",
+   "abstract_ko": "젊은(4개월)·자연 노화(15개월) 생쥐 진피에 저면역원성 돼지 1형 아텔로콜라겐을 주사하자 2~4주 뒤 피부 두께가 늘고 새 탄력섬유가 생겼으며 대식세포 분극이 바뀌었다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "ELN",
-     "FBN1",
-     "LOX"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 피부에서 새 탄력섬유 형성"
+   ],
+   "implication": "스킨부스터의 탄력섬유 재생 근거 — 처짐 대응 소재 비교 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "porcine type I atelocollagen"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43046983",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Identification of A Novel Antioxidant Tripeptide Ameliorating Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43046983/",
+   "doi": "10.1111/jocd.70977",
+   "pmid": "43046983",
+   "journal": "Journal of cosmetic dermatology",
+   "published": "2026 Jun",
+   "authors": [
+    "Lu Jianghua",
+    "Li Jie",
+    "Wang Liang",
+    "Xia Liming",
+    "Wan Yang",
+    "Li Qingyong"
+   ],
+   "author_count": 6,
+   "last_author": "Li Qingyong",
+   "affiliation": "Guangzhou Yiyang Biotechnology Co., Ltd Guangzhou China.",
+   "last_affiliation": "Guangzhou Yiyang Biotechnology Co., Ltd Guangzhou China.",
+   "institutions": [
+    "Ltd Guangzhou China"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "새 항산화 트리펩타이드의 광노화 개선",
+   "abstract_ko": "항산화 아미노산 17종으로 4,913개 트리펩타이드 라이브러리를 만들고 다표적 스크리닝으로 항산화·항광노화 펩타이드를 찾았다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "조합 라이브러리로 펩타이드 발굴"
+   ],
+   "implication": "펩타이드 발굴법 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "antioxidant tripeptide"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047031",
@@ -1119,115 +1228,36 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "D",
-   "score": 59,
+   "score": 41,
    "score_breakdown": {
     "axis": 25,
     "model": 15,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 10
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43047057",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Mechanistic Review of Topical Therapies Targeting Dermal Fibroblasts in Skin Aging and Rejuvenation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43047057/",
-   "doi": "10.1111/jocd.70987",
-   "pmid": "43047057",
-   "journal": "Journal of cosmetic dermatology",
-   "published": "2026 Jun",
-   "authors": [
-    "Akaberi Seyedeh Melika",
-    "Esfandiyari Mohammad",
-    "Ahmadi Ashtiani Hamid Reza"
-   ],
-   "author_count": 3,
-   "last_author": "Ahmadi Ashtiani Hamid Reza",
-   "affiliation": "Department of Pathobiology, Cummings School of Veterinary Medicine Tufts University North Grafton Massachusetts USA.",
-   "last_affiliation": "Department of Biochemistry, TeMS.C. Islamic Azad University Tehran Iran.",
-   "institutions": [
-    "TeMS.C. Islamic Azad University Tehran Iran",
-    "Cummings School of Veterinary Medicine Tufts University North Grafton Massachuse"
-   ],
-   "country": "Iran",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "COL",
-    "ELASTIC",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 56,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 15,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "VEMF 치료(Biodermogenesi)의 얼굴·목 노화 경험",
+   "abstract_ko": "30~78세 28명에게 VEMF 치료를 주 1회 6회 시행하고 3D 영상, Visia, 주름 척도, FACE-Q로 평가해 주름이 유의하게 줄었다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen synthesis",
-     "elastin",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "주름 감소 보고"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -1236,8 +1266,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43047072",
@@ -1274,34 +1304,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 32,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부 노화의 후성유전 동인과 세포 역분화를 통한 회춘 가능성",
+   "abstract_ko": "피부 노화의 후성유전 변화를 정리하고 세포 역분화 기술이 미용 재생의학에서 피부 노화를 되돌릴 가능성을 전임상 근거로 검토했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세포 역분화의 피부 회춘 가능성"
+   ],
+   "implication": "장기 기술 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -1310,8 +1342,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   }
  ]
 }

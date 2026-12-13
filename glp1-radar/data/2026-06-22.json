@@ -5,8 +5,8 @@
   "start": "2026-06-20",
   "end": "2026-06-22"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 5,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 1,
   "final": 5,
-  "ai_summarized": 0
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,85 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42326458",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Anterior Cutaneous Nerve Entrapment Syndrome From Glucagon-Like Peptide-1 Receptor Agonist Injection.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42326458/",
-   "doi": "10.14309/crj.0000000000002168",
-   "pmid": "42326458",
-   "journal": "ACG case reports journal",
-   "published": "2026 Jun",
-   "authors": [
-    "Singh Neha",
-    "Chaparro Elisa",
-    "Shapiro Jordan Michael",
-    "Husu Emanuel Narcis"
-   ],
-   "author_count": 4,
-   "last_author": "Husu Emanuel Narcis",
-   "affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
-   "last_affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
-   "institutions": [
-    "Baylor College of Medicine"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [
-    "A"
-   ],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "tirzepatide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "case_report",
-   "axis": "A",
-   "score": 75,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "tirzepatide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42328491",
    "source": "pubmed",
@@ -187,97 +108,113 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "A",
-   "score": 68,
+   "axis": "B",
+   "score": 75,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 3,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 9,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 80
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1RA 감량 여성에게 PLLA·HA 필러 병용: 라틴아메리카 실사용 증례",
+   "abstract_ko": "라틴아메리카 4개국에서 GLP-1RA로 감량한 30~50세 여성 15명에게 PLLA와 HA 필러를 병용하고 약 90일 뒤 얼굴 처짐(FLRS)과 주름 지표를 평가한 후향 다기관 증례 연구다. 약물 감량에 따른 얼굴 패임·처짐·주름 심화를 최소 침습으로 개선할 수 있다고 보고했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "GLP-1 감량 여성 15명",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, liraglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "hyaluronic acid"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "FLRS",
+     "주름 척도",
+     "임상 사진"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 감량 여성 15명에서 PLLA+HA 병용 후 처짐·주름 개선",
+    "약 90일 시점 평가, 대조군 없음"
+   ],
+   "implication": "GLP-1 사용자 대상 시술 근거가 쌓이는 중 — 국소 소재 임상도 같은 평가 척도(FLRS) 사용 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "PLLA-SCA",
+    "hyaluronic acid filler"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 80,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42330432",
+   "id": "pmid:42326458",
    "source": "pubmed",
    "type": "paper",
-   "evidence": "review",
-   "title": "Augmentation, Mastopexy, and Augmentation-Mastopexy: Navigating Surgical Decision-Making and Optimizing Outcomes.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42330432/",
-   "doi": "10.1097/sap.0000000000004792",
-   "pmid": "42330432",
-   "journal": "Annals of plastic surgery",
-   "published": "2026 Sep 01",
+   "evidence": "peer_reviewed",
+   "title": "Anterior Cutaneous Nerve Entrapment Syndrome From Glucagon-Like Peptide-1 Receptor Agonist Injection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42326458/",
+   "doi": "10.14309/crj.0000000000002168",
+   "pmid": "42326458",
+   "journal": "ACG case reports journal",
+   "published": "2026 Jun",
    "authors": [
-    "Johnson Jordan",
-    "Berry Kendyl",
-    "Dave Vidhi",
-    "Giannas Emmanuel",
-    "Gergoudis Franklin R",
-    "Abou Ghanem Odette"
+    "Singh Neha",
+    "Chaparro Elisa",
+    "Shapiro Jordan Michael",
+    "Husu Emanuel Narcis"
    ],
-   "author_count": 7,
-   "last_author": "Abou Ghanem Odette",
-   "affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
-   "last_affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
+   "author_count": 4,
+   "last_author": "Husu Emanuel Narcis",
+   "affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
+   "last_affiliation": "Department of Physical Medicine and Rehabilitation, Baylor College of Medicine, H. Ben Taub, Houston, TX.",
    "institutions": [
-    "Vanderbilt University Medical Center"
+    "Baylor College of Medicine"
    ],
    "country": "USA",
    "axes_matched": [
-    "B"
+    "A"
    ],
-   "title_axes": [],
-   "models": [],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
    "marker_groups": [],
-   "drugs": [],
+   "drugs": [
+    "tirzepatide"
+   ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "review",
-   "axis": "B",
+   "study_design": "case_report",
+   "axis": "A",
    "score": 46,
    "score_breakdown": {
     "axis": 30,
-    "model": 0,
+    "model": 15,
     "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 10,
+    "rule_total": 73,
+    "ai_relevance": 5
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "GLP-1RA 주사 후 전방 피부신경 포착 증후군",
+   "abstract_ko": "티르제파타이드 복부 주사를 시작한 44세 남성에게 국소 신경병증성 복통(ACNES)이 생겼고, 주사 부위를 옮기자 호전됐다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
@@ -289,8 +226,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "주사 부위 관련 신경 포착 증례"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -299,8 +238,86 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42331301",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Contribution of lipids and epilipids to the hallmarks of skin aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42331301/",
+   "doi": "10.1016/j.freeradbiomed.2026.06.024",
+   "pmid": "42331301",
+   "journal": "Free radical biology & medicine",
+   "published": "2026 Oct",
+   "authors": [
+    "Gruber Florian",
+    "Bauer Christina",
+    "Kremslehner Christopher"
+   ],
+   "author_count": 3,
+   "last_author": "Kremslehner Christopher",
+   "affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria. Electronic a",
+   "last_affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria.",
+   "institutions": [
+    "Medical University of Vienna"
+   ],
+   "country": "Austria",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 32,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "피부 노화의 특징에서 지질·에피지질의 역할",
+   "abstract_ko": "시간에 따른 노화와 광노화 모두 피부 지질 구성의 변화를 동반하며, 지질 합성·이용·변형 변화가 피부 노화의 특징에 기여한다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화에 따른 피부 지질체 변화"
+   ],
+   "implication": "지질 대사 관점의 노화 배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42327723",
@@ -342,23 +359,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 29,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 8
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "HS·건선과 대사이상 지방간의 면역학적 연결",
+   "abstract_ko": "HS와 건선 환자의 대사이상 지방간 유병률(최대 57%)과 공통 면역 기전을 정리하고, GLP-1RA를 치료 후보로 언급했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -366,8 +385,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "HS·건선 환자 지방간 유병률 최대 57%"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -376,74 +397,77 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42331301",
+   "id": "pmid:42330432",
    "source": "pubmed",
    "type": "paper",
    "evidence": "review",
-   "title": "Contribution of lipids and epilipids to the hallmarks of skin aging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42331301/",
-   "doi": "10.1016/j.freeradbiomed.2026.06.024",
-   "pmid": "42331301",
-   "journal": "Free radical biology & medicine",
-   "published": "2026 Oct",
+   "title": "Augmentation, Mastopexy, and Augmentation-Mastopexy: Navigating Surgical Decision-Making and Optimizing Outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42330432/",
+   "doi": "10.1097/sap.0000000000004792",
+   "pmid": "42330432",
+   "journal": "Annals of plastic surgery",
+   "published": "2026 Sep 01",
    "authors": [
-    "Gruber Florian",
-    "Bauer Christina",
-    "Kremslehner Christopher"
+    "Johnson Jordan",
+    "Berry Kendyl",
+    "Dave Vidhi",
+    "Giannas Emmanuel",
+    "Gergoudis Franklin R",
+    "Abou Ghanem Odette"
    ],
-   "author_count": 3,
-   "last_author": "Kremslehner Christopher",
-   "affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria. Electronic a",
-   "last_affiliation": "Department of Dermatology, Medical University of Vienna, Austria; Christian Doppler Laboratory for Skin Multimodal Analytical Imaging of Aging and Senescence, SKINMAGINE, Vienna, Austria.",
+   "author_count": 7,
+   "last_author": "Abou Ghanem Odette",
+   "affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
+   "last_affiliation": "Department of Plastic Surgery, Vanderbilt University Medical Center, Nashville, TN.",
    "institutions": [
-    "Medical University of Vienna"
+    "Vanderbilt University Medical Center"
    ],
-   "country": "Austria",
+   "country": "USA",
    "axes_matched": [
-    "D"
+    "B"
    ],
    "title_axes": [],
    "models": [],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
+   "marker_groups": [],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "review",
-   "axis": "D",
-   "score": 45,
+   "axis": "B",
+   "score": 26,
    "score_breakdown": {
-    "axis": 25,
+    "axis": 30,
     "model": 0,
-    "marker": 4,
+    "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 42,
+    "ai_relevance": 3
    },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "가슴 확대·거상술의 수술 결정과 결과 최적화",
+   "abstract_ko": "가슴 확대, 거상, 동시 수술의 평가·술식 선택·합병증 관리를 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "가슴 성형 술식 정리"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -452,8 +476,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 3,
+   "basis": "abstract_only"
   }
  ]
 }

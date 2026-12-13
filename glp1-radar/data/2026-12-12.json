@@ -5,8 +5,8 @@
   "start": "2026-12-10",
   "end": "2026-12-12"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 5,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,93 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:43176355",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Polydeoxyribonucleotide and Skin Photoaging: Mechanisms, Clinical Evidence, and Therapeutic Applications.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43176355/",
+   "doi": "10.3390/ijms272310917",
+   "pmid": "43176355",
+   "journal": "International journal of molecular sciences",
+   "published": "2026 Dec 02",
+   "authors": [
+    "Lin Tsen-Jung",
+    "Wu Po-Yuan",
+    "Xu Li-Deng",
+    "Chen Pin-Yu",
+    "Chang Yung-Hua",
+    "Chiang Hsiu-Mei"
+   ],
+   "author_count": 8,
+   "last_author": "Chiang Hsiu-Mei",
+   "affiliation": "School of Pharmacy, China Medical University, Taichung 404, Taiwan.",
+   "last_affiliation": "Department of Cosmeceutics, China Medical University, Taichung 406, Taiwan.",
+   "institutions": [
+    "China Medical University"
+   ],
+   "country": "Taiwan",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 15,
+    "evidence": 11,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 56,
+    "ai_relevance": 35
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "PDRN과 피부 광노화: 기전, 임상 근거, 치료 적용",
+   "abstract_ko": "연어 정자 유래 PDRN과 장쇄 PN의 다섯 가지 기전(A2A 수용체 매개 혈관신생·콜라겐 합성, 뉴클레오타이드 재활용 DNA 수선, SIRT1 보존을 통한 노화 억제 등)과 전임상·임상 결과를 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "PDRN 기전 5가지 정리",
+    "SIRT1 보존 포함"
+   ],
+   "implication": "PDRN 경쟁 원료 종합 자료 — 비교 포지셔닝 시 인용",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "PDRN",
+    "PN"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:43174205",
    "source": "pubmed",
@@ -107,39 +194,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 46,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 2
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "다크론 코팅 다공성 티타늄 임플란트의 골·연조직 통합",
+   "abstract_ko": "다크론 코팅 티타늄 임플란트가 각질형성세포, 줄기세포, 진피 섬유아세포에서 세포 적합성과 ECM 리모델링을 개선했다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-3",
-     "MMP-9",
-     "TIMP-1",
-     "collagen I",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "임플란트 표면 개선"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -148,8 +232,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43176632",
@@ -193,39 +277,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 8,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 2
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Has2 결핍이 천식-COPD 중첩 생쥐 모델을 악화",
+   "abstract_ko": "히알루론산 합성효소 2(Has2) 이형접합 생쥐에서 파파인 유도 천식-COPD 중첩 모델의 폐포 확장과 호산구 증가가 더 심했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "HAS2",
-     "MMP9",
-     "hyaluronan",
-     "hyaluronan synthase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "HAS2의 폐 보호 역할"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -234,8 +317,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43176267",
@@ -275,120 +358,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 7,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 3
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43176355",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Polydeoxyribonucleotide and Skin Photoaging: Mechanisms, Clinical Evidence, and Therapeutic Applications.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43176355/",
-   "doi": "10.3390/ijms272310917",
-   "pmid": "43176355",
-   "journal": "International journal of molecular sciences",
-   "published": "2026 Dec 02",
-   "authors": [
-    "Lin Tsen-Jung",
-    "Wu Po-Yuan",
-    "Xu Li-Deng",
-    "Chen Pin-Yu",
-    "Chang Yung-Hua",
-    "Chiang Hsiu-Mei"
-   ],
-   "author_count": 8,
-   "last_author": "Chiang Hsiu-Mei",
-   "affiliation": "School of Pharmacy, China Medical University, Taichung 404, Taiwan.",
-   "last_affiliation": "Department of Cosmeceutics, China Medical University, Taichung 406, Taiwan.",
-   "institutions": [
-    "China Medical University"
-   ],
-   "country": "Taiwan",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "COL",
-    "SENESCENCE",
-    "SIRT1"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 56,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 15,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "건선 진피 섬유아세포에서 PRSS23 증가: 단일세포·공간 전사체 분석",
+   "abstract_ko": "공개 단일세포·공간 전사체 데이터에서 건선 병변 섬유아세포의 PRSS23이 비병변보다 높았고, 배양 섬유아세포에서 사이토카인 자극과 녹다운 효과를 확인했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SIRT1",
-     "collagen synthesis",
-     "senescen*",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "건선 섬유아세포 PRSS23 증가"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -397,8 +398,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 3,
+   "basis": "abstract_only"
   }
  ]
 }

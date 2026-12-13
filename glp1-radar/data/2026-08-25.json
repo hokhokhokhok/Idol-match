@@ -5,8 +5,8 @@
   "start": "2026-08-23",
   "end": "2026-08-25"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 5,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 5,
   "final": 5,
-  "ai_summarized": 0
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,33 +107,40 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "A",
-   "score": 65,
+   "axis": "B",
+   "score": 74,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 82
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "약물 체중 관리의 미용·근육·피부 영향: 환자 보고 기반 예방 시술 접근",
+   "abstract_ko": "원격진료 플랫폼에서 약물 체중 관리를 받는 1,226명을 익명 설문해 피부·미용·근육 관련 환자 보고 결과를 분석하고, 문헌 검토를 더해 관리 틀을 제시했다. 참여자의 60% 이상이 관련 변화를 보고했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "약물 체중 관리 환자 1,226명",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "익명 설문"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "약물 감량 환자의 60% 이상이 미용·근육·피부 변화 보고",
+    "예방 중심 시술 접근 틀 제안"
+   ],
+   "implication": "'예방' 포지셔닝의 근거가 되는 환자 수요 자료 — 같은 1,226명 코호트의 다른 분석",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -142,8 +149,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 82,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42639574",
@@ -190,49 +197,48 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 19,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "히드록시피나콜론 레티노에이트가 p38/MMP9/콜라겐 축으로 UV 노화 완화",
+   "abstract_ko": "UVB 광노화 생쥐에 히드록시피나콜론 레티노에이트(0.025·0.5·1%)를 바르자 농도에 따라 p38 인산화와 MMP9가 줄고 콜라겐이 보존됐다. 전사체·대사체로 기전을 확인했다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP9",
-     "TIMP1",
-     "autophagy",
-     "collagen I",
-     "collagen synthesis",
-     "elastin"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "농도 의존 p38/MMP9 억제·콜라겐 보존"
+   ],
+   "implication": "레티노이드 원료 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "hydroxypinacolone retinoate"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42639533",
@@ -273,36 +279,37 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 57,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 16,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 56,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "줄기세포 세포외소포의 다중 신호 조절: 광노화 대응 전략",
+   "abstract_ko": "줄기세포 유래 세포외소포가 TGF-β/Smad, MAPK/AP-1, NF-κB, SIRT1 경로를 조절해 MMP와 염증을 줄이고 콜라겐 합성을 높인다고 정리했다. 근거 대부분은 세포 실험이나 피하 투여이며 국소 적용 가능성은 아직 불확실하다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SIRT1",
-     "collagen synthesis",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "엑소좀이 SIRT1·TGF-β 경로 조절",
+    "국소 적용 근거는 부족"
+   ],
+   "implication": "엑소좀 소재 근거 수준 점검 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -311,88 +318,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42640108",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Decoding the multidimensional landscape of skin aging: molecular pathways and next-generation diagnostics & therapeutics.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42640108/",
-   "doi": "10.1080/21688370.2026.2721715",
-   "pmid": "42640108",
-   "journal": "Tissue barriers",
-   "published": "2026 Aug 25",
-   "authors": [
-    "Sharma Megha",
-    "Chawla Sonam"
-   ],
-   "author_count": 2,
-   "last_author": "Chawla Sonam",
-   "affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
-   "last_affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
-   "institutions": [
-    "Jaypee Institute of Information Technology (Main Campus)"
-   ],
-   "country": "India",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE",
-    "SIRT1"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 52,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 11,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "mTOR",
-     "senescen*",
-     "sirtuin*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42641691",
@@ -433,23 +360,25 @@
    "head_to_head": false,
    "study_design": "commentary",
    "axis": "E",
-   "score": 35,
+   "score": 38,
    "score_breakdown": {
     "axis": 15,
     "model": 0,
     "marker": 0,
     "evidence": 5,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 4,
+    "bonus": 10,
+    "rule_total": 34,
+    "ai_relevance": 45
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1 탈모 TriNetX 연구에 대한 방법론적 우려",
+   "abstract_ko": "초록 없음. 'GLP-1 작용제 치료 후 탈모' TriNetX 능동 대조 연구의 방법론적 문제를 지적한 서신이다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -457,8 +386,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 탈모 코호트 연구 방법론 비판"
+   ],
+   "implication": "탈모 위험 추정치의 불확실성 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -467,8 +398,87 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42640108",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Decoding the multidimensional landscape of skin aging: molecular pathways and next-generation diagnostics & therapeutics.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42640108/",
+   "doi": "10.1080/21688370.2026.2721715",
+   "pmid": "42640108",
+   "journal": "Tissue barriers",
+   "published": "2026 Aug 25",
+   "authors": [
+    "Sharma Megha",
+    "Chawla Sonam"
+   ],
+   "author_count": 2,
+   "last_author": "Chawla Sonam",
+   "affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
+   "last_affiliation": "Department of Biotechnology, Jaypee Institute of Information Technology (Main Campus), Noida, India.",
+   "institutions": [
+    "Jaypee Institute of Information Technology (Main Campus)"
+   ],
+   "country": "India",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 35,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 11,
+    "evidence": 11,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "피부 노화의 다차원 지형: 분자 경로와 차세대 진단·치료",
+   "abstract_ko": "내인성(텔로미어, 미토콘드리아, 후성유전, 섬유아세포 노화)과 외인성(UV, 오염) 노화 경로를 정리하고 차세대 진단·치료를 개관했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 경로 개관"
+   ],
+   "implication": "배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   }
  ]
 }

@@ -5,8 +5,8 @@
   "start": "2026-07-14",
   "end": "2026-07-16"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 12,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -100,43 +100,45 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 57,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "광노화 피부 단일세포 지도: JAK-STAT 차단으로 진피 리모델링 역전",
+   "abstract_ko": "만성 UVA+UVB 광노화 생쥐 피부를 단일세포 분석한 결과, 세포 구성은 유지되지만 JAK-STAT/IRF/AP-1 염증·산화 프로그램이 활성화됐다. 섬유아세포는 8가지 상태로 나뉘었고, 룩솔리티닙으로 JAK-STAT를 막자 진피 리모델링이 되돌아갔다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "CDKN1A",
-     "SASP",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "광노화에서 JAK-STAT 염증 프로그램 활성",
+    "JAK 억제로 진피 리모델링 역전"
+   ],
+   "implication": "광노화 기전 — GLP-1과 직접 관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -145,8 +147,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42458574",
@@ -191,35 +193,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 50,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "V-ATPase 서브유닛 ATP6V1A가 UVB 각질형성세포 노화를 억제",
+   "abstract_ko": "V-ATPase siRNA 라이브러리 스크리닝으로 ATP6V1A를 찾았다. ATP6V1A를 낮추면 UVB 노화와 리소좀 산성화 장애가 심해졌고, 과발현하면 노화가 완화됐다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "autophagy",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "리소좀 산성화가 각질형성세포 노화를 조절"
+   ],
+   "implication": "리소좀 기능 — 섬유아세포 자가포식 연구와 연결 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -228,8 +231,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   }
  ]
 }

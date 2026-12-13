@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 4,
   "final": 2,
-  "ai_summarized": 1
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -184,6 +184,7 @@
     "animal"
    ],
    "marker_groups": [
+    "COL",
     "SIRT1"
    ],
    "drugs": [],
@@ -191,44 +192,49 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 51,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 67,
+    "ai_relevance": 28
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "바쿠치올 페룰레이트의 광노화 보호: 후성유전 변화와 SIRT1-β-catenin 축",
+   "abstract_ko": "새 에스테르 결합체 바쿠치올 페룰레이트를 UVA 누드 생쥐에 발랐더니 바쿠치올이나 페룰산 단독보다 효과가 컸고, 0.4%는 0.01% 레티놀보다 표피 두께와 진피 콜라겐 개선이 컸다. 전사체·메틸화·miRNA 분석에서 SIRT1-β-catenin 축이 후보로 나왔다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SIRT1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "레티놀 대비 동등~우월 효과",
+    "SIRT1-β-catenin 축 후보"
+   ],
+   "implication": "레티놀 대체 원료 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "bakuchiol ferulate"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 28,
+   "basis": "abstract_only"
   }
  ]
 }

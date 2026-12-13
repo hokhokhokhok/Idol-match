@@ -5,8 +5,8 @@
   "start": "2026-09-07",
   "end": "2026-09-09"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 6,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,96 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "nct:NCT07419854:2026-09-09",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Restoring Facial Volume After GLP-1 Weight Loss With Radiesse",
+   "url": "https://clinicaltrials.gov/study/NCT07419854",
+   "nct": "NCT07419854",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · PHASE4",
+   "published": "2026-09-09",
+   "authors": [
+    "Kalpna K Durairaj, MD"
+   ],
+   "last_author": "Kalpna K Durairaj, MD",
+   "affiliation": "K. Kay Durairaj, MD, A Medical Corp.",
+   "institutions": [
+    "K. Kay Durairaj, MD, A Medical Corp.",
+    "Kalpna Kay Durairaj, MD, FACS",
+    "Merz Aesthetics Inc."
+   ],
+   "sponsor": "Kalpna Kay Durairaj, MD, FACS",
+   "sponsor_class": "OTHER",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "trial_registration",
+   "axis": "B",
+   "score": 83,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 11,
+    "bonus": 16,
+    "rule_total": 81,
+    "ai_relevance": 85
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1 감량 후 얼굴 볼륨 회복: 래디어스(CaHA) 무작위 임상",
+   "abstract_ko": "GLP-1RA 첫 투여일을 시작점으로 맞춘 48명을 무작위로 나눠, A군은 시작 시 희석 CaHA를 주사하고 B군은 6개월간 대조군으로 있다가 CaHA를 주사한다. 평가자 맹검으로 얼굴 볼륨과 피부 질을 임상 사진으로 추적한다.",
+   "conditions": {
+    "model": "GLP-1RA 시작 성인 48명",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "6개월 대조 기간",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": [
+     "임상 사진",
+     "얼굴 볼륨·피부 질 평가"
+    ]
+   },
+   "key_findings": [
+    "GLP-1 시작과 동시에 예방적 CaHA vs 6개월 대기 대조 무작위 비교",
+    "평가자 맹검"
+   ],
+   "implication": "'감량 시작 시 예방 개입' 효과를 무작위로 검증하는 첫 임상급 설계 — 국소 소재도 같은 설계로 검증 가능",
+   "comparison": {
+    "intervention": "GLP-1 감량 + 예방적 CaHA",
+    "comparator": "GLP-1 감량 단독 (6개월)",
+    "skin_outcome": "얼굴 볼륨·피부 질",
+    "direction": "unclear"
+   },
+   "actives": [
+    "hyperdiluted calcium hydroxylapatite (Radiesse)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 85,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42714323",
    "source": "pubmed",
@@ -107,23 +197,25 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "A",
-   "score": 75,
+   "score": 54,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 10
+    "bonus": 10,
+    "rule_total": 75,
+    "ai_relevance": 22
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "비만 환자에서 세마글루타이드·티르제파타이드 사용과 피부암 위험 감소",
+   "abstract_ko": "초록 없음. 제목상 비만 환자에서 세마글루타이드·티르제파타이드 사용이 흑색종과 비흑색종 피부암 위험 감소와 관련됐다는 연구다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -131,8 +223,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "피부암 위험 감소 관련"
+   ],
+   "implication": "피부 안전성 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -141,88 +235,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "nct:NCT07419854:2026-09-09",
-   "source": "clinicaltrials",
-   "type": "trial",
-   "evidence": "clinical_trial",
-   "title": "Restoring Facial Volume After GLP-1 Weight Loss With Radiesse",
-   "url": "https://clinicaltrials.gov/study/NCT07419854",
-   "nct": "NCT07419854",
-   "doi": "",
-   "journal": "ClinicalTrials.gov · RECRUITING · PHASE4",
-   "published": "2026-09-09",
-   "authors": [
-    "Kalpna K Durairaj, MD"
-   ],
-   "last_author": "Kalpna K Durairaj, MD",
-   "affiliation": "K. Kay Durairaj, MD, A Medical Corp.",
-   "institutions": [
-    "K. Kay Durairaj, MD, A Medical Corp.",
-    "Kalpna Kay Durairaj, MD, FACS",
-    "Merz Aesthetics Inc."
-   ],
-   "sponsor": "Kalpna Kay Durairaj, MD, FACS",
-   "sponsor_class": "OTHER",
-   "country": "USA",
-   "trial_status": "업데이트",
-   "axes_matched": [
-    "A",
-    "B"
-   ],
-   "title_axes": [
-    "A"
-   ],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "trial_registration",
-   "axis": "A",
-   "score": 69,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 9,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   }
  ]
 }

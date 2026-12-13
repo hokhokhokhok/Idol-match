@@ -5,8 +5,8 @@
   "start": "2026-09-01",
   "end": "2026-09-03"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 6,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 4,
   "final": 6,
-  "ai_summarized": 0
+  "ai_summarized": 6
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,24 +107,26 @@
    "weight_independent": "unclear",
    "head_to_head": true,
    "study_design": "observational",
-   "axis": "A",
-   "score": 71,
+   "axis": "B",
+   "score": 73,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 6
+    "novelty": 8,
+    "bonus": 6,
+    "rule_total": 74,
+    "ai_relevance": 72
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "바디 컨투어링 환자의 수술 전 감량 방식 추세",
+   "abstract_ko": "TriNetX에서 2012~2024년 복부성형, 피부절제, 허벅지·팔 거상을 받은 27,443명의 감량 방식을 분석했다. 비만대사수술(15.86%)이 가장 흔했고, GLP-1RA 사용이 늘고 있었으며, 감량 방식에 따라 술식 선택과 수술 결과가 달랐다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "바디 컨투어링 환자 27,443명",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, liraglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -132,18 +134,188 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "바디 컨투어링 환자 27,443명 중 비만대사수술 15.86%",
+    "GLP-1RA 감량 환자 비중 증가 추세"
+   ],
+   "implication": "GLP-1 감량 후 바디 시술 시장의 성장 근거 — 바디 피부 처짐 소재 수요",
    "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
+    "intervention": "GLP-1RA 감량",
+    "comparator": "비만대사수술 등 다른 방식",
+    "skin_outcome": "술식 선택·수술 결과",
     "direction": "unclear"
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 72,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42692190",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A causal effect of increased GLP1R expression on male-pattern hair loss is suggested by 2-sample Mendelian randomization.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692190/",
+   "doi": "10.1016/j.jid.2026.07.024",
+   "pmid": "42692190",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Sep 03",
+   "authors": [
+    "Ramessur Ravi",
+    "Spindler Archie",
+    "Maas Derek",
+    "Casagrande Mary",
+    "Gould Poppy A",
+    "Petukhova Lynn"
+   ],
+   "author_count": 9,
+   "last_author": "Petukhova Lynn",
+   "affiliation": "Center for Clinical Sciences in Dermatology, Department of Dermatology, Perelman School of Medicine, University of Pennsylvania, Philadelphia, Pennsylvania, USA; St John's Institute of Dermatology, Sc",
+   "last_affiliation": "The Ronald O. Perelman Department of Dermatology, New York University Grossman School of Medicine, New York, New York, USA; Department of Population Health, New York University Grossman School of Medi",
+   "institutions": [
+    "New York University Grossman School of Medicine",
+    "University of Pennsylvania"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "yes",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "E",
+   "score": 66,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 11,
+    "bonus": 4,
+    "rule_total": 60,
+    "ai_relevance": 75
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP1R 발현 증가가 남성형 탈모에 미치는 인과 효과: 멘델 무작위화",
+   "abstract_ko": "초록 없음. 제목상 이표본 멘델 무작위화로 GLP1R 발현 증가가 남성형 탈모에 인과적 영향을 준다는 결과를 제시한 연구다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "유전적으로 GLP1R 발현이 높으면 남성형 탈모 위험이 달라짐 (방향 원문 확인)"
+   ],
+   "implication": "감량과 무관한 GLP-1R 경로 자체의 모발 영향 근거 — 원문 방향(위험↑/↓) 확인이 중요",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 75,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42692277",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Glucagon-like peptide-1 receptor agonist-associated injection site and dermatologic reactions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692277/",
+   "doi": "10.1016/j.clindermatol.2026.08.012",
+   "pmid": "42692277",
+   "journal": "Clinics in dermatology",
+   "published": "2026",
+   "authors": [
+    "Elgindi Dareen",
+    "Petronic-Rosic Vesna"
+   ],
+   "author_count": 2,
+   "last_author": "Petronic-Rosic Vesna",
+   "affiliation": "The Ohio State University Wexner Medical Center, Department of Hospital Medicine, Columbus, Ohio, USA. Electronic address: dareenelgindi@gmail.com.",
+   "last_affiliation": "Cook County John H. Stroger Hospital Department of Dermatology, Chicago, Illinois, USA.",
+   "institutions": [
+    "Cook County John H. Stroger Hospital Department of Dermatology",
+    "The Ohio State University Wexner Medical Center"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide",
+    "liraglutide",
+    "exenatide",
+    "dulaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "A",
+   "score": 43,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 11,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 40
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 주사 부위·피부 반응",
+   "abstract_ko": "임상시험, 약물감시, 증례와 FAERS 자료로 GLP-1RA의 비면역성 주사 부위 반응과 피부 이상반응의 빈도, 특징, 기전, 관리를 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "주사 부위 반응이 피부 이상반응의 큰 부분",
+    "약물별 FAERS 보고 비교"
+   ],
+   "implication": "피부 안전성 배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42688304",
@@ -187,36 +359,36 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 41,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 59,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "PPARα가 UVB 피부 손상에 미치는 역할",
+   "abstract_ko": "PPARα 결손 생쥐와 정상 생쥐에 UVB를 조사해 피부 손상과 피부 지질 구성 변화를 비교했다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "p16",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "PPARα 결손 시 UVB 손상·지질 변화"
+   ],
+   "implication": "지질 대사 수용체와 피부 손상 — 관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -225,8 +397,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42689125",
@@ -271,110 +443,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 57,
+   "score": 40,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 16,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 55,
+    "ai_relevance": 18
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "한약의 피부 노화 분자 기전 서술 종설",
+   "abstract_ko": "단일 생약 19편과 처방 17편 연구를 종합해 Nrf2 활성, ROS·MDA 감소, SOD 증가, MMP 억제, 노화 마커 감소와 MAPK, PI3K/Akt/mTOR, TGF-β, NAD+/시르투인 경로 조절을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "SA-β-gal",
-     "mTOR",
-     "matrix metalloproteinase*",
-     "p16",
-     "p21",
-     "senescen*",
-     "sirtuin*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42692277",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Glucagon-like peptide-1 receptor agonist-associated injection site and dermatologic reactions.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42692277/",
-   "doi": "10.1016/j.clindermatol.2026.08.012",
-   "pmid": "42692277",
-   "journal": "Clinics in dermatology",
-   "published": "2026",
-   "authors": [
-    "Elgindi Dareen",
-    "Petronic-Rosic Vesna"
-   ],
-   "author_count": 2,
-   "last_author": "Petronic-Rosic Vesna",
-   "affiliation": "The Ohio State University Wexner Medical Center, Department of Hospital Medicine, Columbus, Ohio, USA. Electronic address: dareenelgindi@gmail.com.",
-   "last_affiliation": "Cook County John H. Stroger Hospital Department of Dermatology, Chicago, Illinois, USA.",
-   "institutions": [
-    "Cook County John H. Stroger Hospital Department of Dermatology",
-    "The Ohio State University Wexner Medical Center"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide",
-    "tirzepatide",
-    "liraglutide",
-    "exenatide",
-    "dulaglutide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 46,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide, liraglutide, exenatide, dulaglutide",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -382,8 +469,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "한약이 NAD+/시르투인 등 다중 경로 조절"
+   ],
+   "implication": "한방 원료 근거 지도",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -392,8 +481,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 18,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42691159",
@@ -432,23 +521,25 @@
    "head_to_head": false,
    "study_design": "commentary",
    "axis": "A",
-   "score": 40,
+   "score": 26,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 5,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 38,
+    "ai_relevance": 8
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "GLP-1 대량 처방의 (비)의도적 결과",
+   "abstract_ko": "WHO의 첫 GLP-1 비만 치료 가이드라인과 공정 접근, 식품 환경 정책 등 GLP-1 대량 처방의 사회적 함의를 논평했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -456,8 +547,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "WHO GLP-1 가이드라인과 사회적 함의"
+   ],
+   "implication": "시장 배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -466,86 +559,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42692190",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A causal effect of increased GLP1R expression on male-pattern hair loss is suggested by 2-sample Mendelian randomization.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42692190/",
-   "doi": "10.1016/j.jid.2026.07.024",
-   "pmid": "42692190",
-   "journal": "The Journal of investigative dermatology",
-   "published": "2026 Sep 03",
-   "authors": [
-    "Ramessur Ravi",
-    "Spindler Archie",
-    "Maas Derek",
-    "Casagrande Mary",
-    "Gould Poppy A",
-    "Petukhova Lynn"
-   ],
-   "author_count": 9,
-   "last_author": "Petukhova Lynn",
-   "affiliation": "Center for Clinical Sciences in Dermatology, Department of Dermatology, Perelman School of Medicine, University of Pennsylvania, Philadelphia, Pennsylvania, USA; St John's Institute of Dermatology, Sc",
-   "last_affiliation": "The Ronald O. Perelman Department of Dermatology, New York University Grossman School of Medicine, New York, New York, USA; Department of Population Health, New York University Grossman School of Medi",
-   "institutions": [
-    "New York University Grossman School of Medicine",
-    "University of Pennsylvania"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "E"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "E",
-   "score": 35,
-   "score_breakdown": {
-    "axis": 15,
-    "model": 0,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

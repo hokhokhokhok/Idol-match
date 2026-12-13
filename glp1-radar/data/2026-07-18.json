@@ -5,8 +5,8 @@
   "start": "2026-07-16",
   "end": "2026-07-18"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 5,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -99,41 +99,45 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 9,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부 감각 글루탐산성 신경이 피부 노화를 조절",
+   "abstract_ko": "피부 신경을 끊으면 콜라겐이 줄며 노화가 빨라졌다. 노화 피부에서 Vglut2+ 신경의 Nefh가 감소했고, Nefh를 없애면 섬유아세포 노화와 콜라겐 손실이 생겼으며, 글루탐산을 보충하자 개선됐다. Cdk5가 글루탐산 분비와 콜라겐 항상성을 유지했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "신경 글루탐산이 섬유아세포 콜라겐 유지",
+    "탈신경 시 노화 가속"
+   ],
+   "implication": "신경-섬유아세포 축 — 새로운 콜라겐 유지 표적",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -142,8 +146,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   }
  ]
 }

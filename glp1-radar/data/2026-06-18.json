@@ -5,8 +5,8 @@
   "start": "2026-06-16",
   "end": "2026-06-18"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 5,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,94 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42310090",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Computational Trial of Dermal Mechanotransduction in GLP-1 Receptor Agonist-Associated Premature Facial Ageing.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42310090/",
+   "doi": "10.1007/s00266-026-05973-2",
+   "pmid": "42310090",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Aug",
+   "authors": [
+    "Rahman Eqram",
+    "Webb William Richard",
+    "Carruthers Jean D A"
+   ],
+   "author_count": 3,
+   "last_author": "Carruthers Jean D A",
+   "affiliation": "Research and Innovation Hub, Innovation Aesthetics, London, WC2H 9JQ, UK. Eqram.rahman@gmail.com.",
+   "last_affiliation": "Department of Ophthalmology, University of British Columbia, Vancouver, BC, Canada.",
+   "institutions": [
+    "University of British Columbia",
+    "Research and Innovation Hub"
+   ],
+   "country": "Canada",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [
+    "A"
+   ],
+   "models": [
+    "cell",
+    "ex_vivo",
+    "human"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "A",
+   "score": 86,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 12,
+    "bonus": 10,
+    "rule_total": 94,
+    "ai_relevance": 75
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1RA 관련 조기 얼굴 노화에서 진피 기계신호전달 가상 임상",
+   "abstract_ko": "BMI 30 이상 디지털 트윈 2만 명을 다섯 군으로 나눈 가상 무작위 시험이다. 모든 군에 같은 초음파 리프팅(Sofwave)을 하고 세마글루타이드 시작 시점만 달리했다. 초음파 조직 응력 유한요소 모델과 섬유아세포·ECM 리모델링 에이전트 모델을 결합해, 감량 시점이 섬유아세포 기계신호전달과 시술 효과에 주는 영향을 추정했다.",
+   "conditions": {
+    "model": "디지털 트윈 2만 명 (가상 시험)",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "세마글루타이드 시작 시점이 초음파 리프팅 효과를 바꾼다는 가상 임상",
+    "섬유아세포 기계신호전달이 비만·감량에 따라 달라짐"
+   ],
+   "implication": "감량 '시점'과 섬유아세포 기계신호를 연결한 첫 모델 — 섬유아세포 강성 반응 실험 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "강성 기질(2 vs 20 kPa)에서 당 제한·liraglutide 조건별 NHDF YAP 핵이동과 COL1A1 비교",
+   "ai_relevance": 75,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42310082",
    "source": "pubmed",
@@ -105,124 +193,51 @@
    "weight_independent": "unclear",
    "head_to_head": true,
    "study_design": "observational",
-   "axis": "A",
-   "score": 81,
+   "axis": "B",
+   "score": 79,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 16
+    "novelty": 9,
+    "bonus": 16,
+    "rule_total": 85,
+    "ai_relevance": 70
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1 감량 vs 비만대사수술 감량 후 바디 컨투어링 여성의 심리·만족도 비교",
+   "abstract_ko": "GLP-1으로 감량한 여성(38명)과 비만대사수술로 감량한 여성(34명)이 바디 컨투어링을 받은 뒤 심리 상태, 신체 이미지, 만족도를 6개월간 전향 비교한 파일럿 연구다. 1차 지표는 BODY-Q 신체 만족도 변화이며, 얼굴 관련 FACE-Q와 주름 지표도 함께 봤다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "여성 72명 (GLP-1 38, 수술 34)",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "BODY-Q",
+     "FACE-Q"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 감량 환자와 수술 감량 환자를 수술 전후 전향 비교",
+    "BODY-Q·FACE-Q로 만족도·얼굴 지표 평가"
+   ],
+   "implication": "GLP-1 감량 환자가 별도 미용 집단으로 다뤄지기 시작 — 결과 수치는 원문 확인 필요",
    "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
+    "intervention": "GLP-1 감량",
+    "comparator": "비만대사수술 감량",
+    "skin_outcome": "바디 컨투어링 후 만족도·얼굴 지표",
     "direction": "unclear"
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42310090",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A Computational Trial of Dermal Mechanotransduction in GLP-1 Receptor Agonist-Associated Premature Facial Ageing.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42310090/",
-   "doi": "10.1007/s00266-026-05973-2",
-   "pmid": "42310090",
-   "journal": "Aesthetic plastic surgery",
-   "published": "2026 Aug",
-   "authors": [
-    "Rahman Eqram",
-    "Webb William Richard",
-    "Carruthers Jean D A"
-   ],
-   "author_count": 3,
-   "last_author": "Carruthers Jean D A",
-   "affiliation": "Research and Innovation Hub, Innovation Aesthetics, London, WC2H 9JQ, UK. Eqram.rahman@gmail.com.",
-   "last_affiliation": "Department of Ophthalmology, University of British Columbia, Vancouver, BC, Canada.",
-   "institutions": [
-    "University of British Columbia",
-    "Research and Innovation Hub"
-   ],
-   "country": "Canada",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [
-    "A"
-   ],
-   "models": [
-    "cell",
-    "ex_vivo",
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "rct",
-   "axis": "A",
-   "score": 80,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 20,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, ex vivo 피부조직, 사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 70,
+   "basis": "abstract_only"
   }
  ]
 }

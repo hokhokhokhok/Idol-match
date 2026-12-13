@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 2,
-  "ai_summarized": 1
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -102,37 +102,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "other",
+   "study_design": "review",
    "axis": "D",
-   "score": 52,
+   "score": 36,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "외인성 피부 노화에서 소포체 스트레스와 식물 천연물 보호 전략",
+   "abstract_ko": "UV와 오염이 소포체 스트레스와 비접힘 단백질 반응을 일으켜 외인성 노화를 만든다고 정리하고, 이를 조절하는 식물 천연물을 소개했다(같은 제목 종설의 다른 판본).",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "autophagy",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "소포체 스트레스가 외인성 노화를 매개"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -141,8 +142,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43076613",

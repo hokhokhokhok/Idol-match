@@ -5,8 +5,8 @@
   "start": "2026-07-06",
   "end": "2026-07-08"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 3,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 3,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -108,46 +108,54 @@
    ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "rct",
-   "axis": "A",
-   "score": 78,
+   "study_design": "other",
+   "axis": "B",
+   "score": 74,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 3,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 9,
+    "bonus": 10,
+    "rule_total": 82,
+    "ai_relevance": 62
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1RA 감량 시 얼굴 처짐 예방 시술 가상 임상",
+   "abstract_ko": "30~50세 BMI 30 이상 디지털 트윈 12,000명을 대조군, HA, 희석 CaHA, HA+CaHA, PLLA, 바이오 리모델링 주사의 여섯 군에 무작위 배정해 1년간 세마글루타이드 감량에 따른 얼굴 처짐을 가상으로 비교했다. 측면 벡터 예방 주사의 제품군별 효과를 추정했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "디지털 트윈 12,000명",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "hyaluronic acid"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "감량 중 예방 시술의 제품군별 효과를 가상 시험으로 비교",
+    "실제 임상 근거는 아님"
+   ],
+   "implication": "'감량 중 예방' 포지셔닝 근거 — 실제 데이터 아닌 시뮬레이션임에 유의",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "HA",
+    "CaHA",
+    "PLLA",
+    "bio-remodelling injectable"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 62,
+   "basis": "abstract_only"
   },
   {
    "id": "nct:NCT07685834:2026-07-08",
@@ -186,43 +194,54 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "trial_registration",
-   "axis": "A",
-   "score": 69,
+   "axis": "B",
+   "score": 73,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 9,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 10,
+    "bonus": 10,
+    "rule_total": 74,
+    "ai_relevance": 72
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "티르제파타이드 시작 성인의 얼굴·목 처짐에 SofWave 임상",
+   "abstract_ko": "티르제파타이드로 감량을 시작하는 성인 30명을 대상으로 SofWave 초음파와 전기근육자극 모듈의 얼굴·목 처짐 개선 효과를 보는 공개 무작위 자기대조 임상이다. 1차 지표는 처짐 외관 개선, 2차 지표는 조직학이다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "티르제파타이드 시작 성인 30명",
     "cell_line": "명시 없음",
-    "drug_dose": "tirzepatide",
+    "drug_dose": "tirzepatide (참여자 자체 처방)",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "외관 평가",
+     "조직학"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 감량 '시작 시점'부터 장비 개입",
+    "조직학을 2차 지표로 포함"
+   ],
+   "implication": "장비 기업이 GLP-1 감량 초기부터 개입하는 '예방' 시장을 공략 — 국소 소재도 같은 시점 포지셔닝 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Sofwave ultrasound",
+    "EMS"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 72,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42415498",
@@ -255,44 +274,49 @@
    ],
    "title_axes": [],
    "models": [
-    "cell"
+    "cell",
+    "human"
    ],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "observational",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "인간 음경 피부 노화: 섬유아세포 상태 변화와 기질 감소",
+   "abstract_ko": "자외선이 거의 닿지 않는 음경 피부 13명(13~63세)의 세포 137,880개를 단일세포 분석했다. 나이가 들수록 섬유아세포와 혈관주위세포가 줄어드는 기질 감소가 뚜렷했고, 노화·염증 프로그램 증가와 ECM 조직화·Wnt 신호 감소가 나타났다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "내인성 노화에서 섬유아세포 수 감소가 주된 변화",
+    "ECM 조직화·Wnt 신호 감소"
+   ],
+   "implication": "자외선 없는 내인성 노화 기준 데이터 — 섬유아세포 수 유지가 핵심 표적",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -301,8 +325,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42415541",
@@ -349,7 +373,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "rct",
+   "study_design": "observational",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -357,32 +381,31 @@
     "model": 20,
     "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 82,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "IPL과 글리콜산 병용의 광노화 효과와 CD26의 역할",
+   "abstract_ko": "광노화 환자 20명의 얼굴을 반반 나눠 IPL+글리콜산과 IPL 단독을 비교한 전향 연구다. 병용이 더 효과적이었고, 섬유아세포 기능과 콜라겐 합성 마커인 CD26의 광보호 역할을 함께 조사했다.",
    "conditions": {
-    "model": "세포, 동물, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP3",
-     "SA-β-gal",
-     "collagen synthesis",
-     "senescen*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "IPL+글리콜산 병용 효과 우수",
+    "CD26(DPP4)이 광보호에 관여"
+   ],
+   "implication": "CD26(=DPP4, GLP-1 분해효소)이 피부 섬유아세포 기능 마커로 등장 — GLP-1 신호와 연결 가능한 지점",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -391,8 +414,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   }
  ]
 }

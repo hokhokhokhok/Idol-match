@@ -5,8 +5,8 @@
   "start": "2026-08-04",
   "end": "2026-08-06"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 3,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 2,
   "final": 3,
-  "ai_summarized": 0
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,85 +64,6 @@
  },
  "items": [
   {
-   "id": "pmid:42556047",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Extraction process, structural features, and bioactivity validation of Dendrobium officinale polysaccharides.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42556047/",
-   "doi": "10.1016/j.carres.2026.110054",
-   "pmid": "42556047",
-   "journal": "Carbohydrate research",
-   "published": "2026 Oct",
-   "authors": [
-    "Wang Xingchen",
-    "Cao Mingzhu"
-   ],
-   "author_count": 2,
-   "last_author": "Cao Mingzhu",
-   "affiliation": "Wuhu Institute of Technology, Wuhu, PR China. Electronic address: 1446548563@qq.com.",
-   "last_affiliation": "Wuhu Institute of Technology, Wuhu, PR China.",
-   "institutions": [
-    "Wuhu Institute of Technology"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "COL",
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 16,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "SA-β-gal",
-     "collagen I"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
    "id": "pmid:42556752",
    "source": "pubmed",
    "type": "paper",
@@ -177,6 +98,7 @@
     "ex_vivo"
    ],
    "marker_groups": [
+    "COL",
     "HA",
     "MMP"
    ],
@@ -185,45 +107,132 @@
    "head_to_head": false,
    "study_design": "ex_vivo",
    "axis": "D",
-   "score": 59,
+   "score": 56,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 8,
+    "marker": 15,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "PEG-400 트랜스에토좀으로 레스베라트롤 진피 전달·콜라겐 리모델링",
+   "abstract_ko": "PEG 수식 변형 리포좀으로 레스베라트롤을 진피 깊이까지 전달했고, HA 코팅과 순차 적용 전략이 더마롤링보다 콜라겐 리모델링에 효과적이었다.",
    "conditions": {
-    "model": "ex vivo 피부조직",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "hyaluronic acid"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "진피 깊이 전달 확인",
+    "더마롤링보다 콜라겐 리모델링 우수"
+   ],
+   "implication": "SIRT1 활성 소재(레스베라트롤) 전달 기술",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "resveratrol PEG-transethosomes"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42556047",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Extraction process, structural features, and bioactivity validation of Dendrobium officinale polysaccharides.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42556047/",
+   "doi": "10.1016/j.carres.2026.110054",
+   "pmid": "42556047",
+   "journal": "Carbohydrate research",
+   "published": "2026 Oct",
+   "authors": [
+    "Wang Xingchen",
+    "Cao Mingzhu"
+   ],
+   "author_count": 2,
+   "last_author": "Cao Mingzhu",
+   "affiliation": "Wuhu Institute of Technology, Wuhu, PR China. Electronic address: 1446548563@qq.com.",
+   "last_affiliation": "Wuhu Institute of Technology, Wuhu, PR China.",
+   "institutions": [
+    "Wuhu Institute of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "석곡 다당류 추출 공정과 광노화 억제 활성",
+   "abstract_ko": "석곡 다당류 추출 공정을 최적화하고 두 분획의 구조를 분석했으며, HFF 섬유아세포에서 광노화 억제 활성(SA-β-gal 감소, TGF-β/Smad 유전자)을 확인했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "다당류 수율 개선과 광노화 억제"
+   ],
+   "implication": "다당류 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Dendrobium officinale polysaccharides"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42557794",
@@ -267,46 +276,50 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 47,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "당나귀 우유 유래 엑소좀의 UVB 광노화 보호",
+   "abstract_ko": "당나귀 우유 엑소좀이 세포와 생쥐에서 UVB 노화, ROS, DNA 손상(γ-H2AX·8-OHdG)을 줄이고 노화 관련 전사 변화를 완화했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "DNA 손상·노화 감소"
+   ],
+   "implication": "동물 유래 엑소좀 소재 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "donkey milk exosomes"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   }
  ]
 }

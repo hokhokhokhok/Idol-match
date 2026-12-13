@@ -5,8 +5,8 @@
   "start": "2026-07-12",
   "end": "2026-07-14"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 0,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,33 +64,32 @@
  },
  "items": [
   {
-   "id": "pmid:42442629",
+   "id": "pmid:42445113",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "Antioxidant efficiency is associated with differential susceptibility to oxidative damage and senescence progression in dermal and lung fibroblasts exposed to occupationally relevant glyphosate concentrations.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42442629/",
-   "doi": "10.1016/j.etap.2026.105096",
-   "pmid": "42442629",
-   "journal": "Environmental toxicology and pharmacology",
-   "published": "2026 Sep",
+   "title": "In vitro antioxidant and collagen restoration activities of a standardized Centella asiatica L. extract formulated with phospholipids.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42445113/",
+   "doi": "10.3389/fmolb.2026.1832045",
+   "pmid": "42445113",
+   "journal": "Frontiers in molecular biosciences",
+   "published": "2026",
    "authors": [
-    "Novaes Rômulo D",
-    "Souza-E-Leite Elda G",
-    "Silva Thiago D",
-    "Pinheiro Aristides",
-    "Reis Luis Felipe C",
-    "Gonçalves Reggiani V"
+    "Nezi Paola",
+    "Vella Enrica",
+    "Riva Antonella",
+    "Cicogni Mattia",
+    "Cicaloni Vittoria",
+    "Tinti Laura"
    ],
-   "author_count": 8,
-   "last_author": "Gonçalves Reggiani V",
-   "affiliation": "Instituto de Ciências Biomédicas (ICB), Departamento de Biologia Estrutural, Universidade Federal de Alfenas (UNIFAL-MG), Alfenas, Minas Gerais 37130-001, Brazil; Departamento de Biologia Animal (DBA)",
-   "last_affiliation": "Departamento de Biologia Animal (DBA), Programa de Pós-Graduação em Biologia Animal (PPGBA), Universidade Federal de Viçosa (UFV), Viçosa, Minas Gerais 36570-900, Brazil; Programa de Pós-Graduação em ",
+   "author_count": 7,
+   "last_author": "Tinti Laura",
+   "affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
+   "last_affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
    "institutions": [
-    "Universidade Federal de Viçosa (UFV)",
-    "Instituto de Ciências Biomédicas (ICB)"
+    "Botanicals Lab"
    ],
-   "country": "Brazil",
+   "country": "Italy",
    "axes_matched": [
     "D"
    ],
@@ -99,6 +98,8 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
+    "MMP",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -106,46 +107,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 58,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "인지질 제형 병풀 추출물의 항산화·콜라겐 회복 효과",
+   "abstract_ko": "인지질로 제형화한 표준화 병풀 추출물(Centextra)이 진피 섬유아세포에서 일반 추출물보다 ROS 감소와 콜라겐 항상성 회복 효과가 컸다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "p16",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "인지질 제형으로 효능 향상"
+   ],
+   "implication": "병풀 원료 경쟁 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Centella asiatica phospholipid extract (Centextra)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42444277",
@@ -190,37 +193,37 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 51,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "GRWD1이 피부 노화에서 인터페론 신호를 낮추는 새 지표",
+   "abstract_ko": "생물정보학으로 피부 노화 핵심 유전자 GRWD1을 찾았다. 노화 진피 섬유아세포에서 GRWD1이 줄어 있었고, 과발현하면 인터페론 신호와 염증·면역 반응이 줄었다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "1차 HDF",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "IL-8",
-     "p16",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 HDF에서 GRWD1 감소",
+    "GRWD1 과발현 시 인터페론 신호 감소"
+   ],
+   "implication": "새 노화 마커 후보 — 마커 패널 확장 검토",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -229,36 +232,37 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42445113",
+   "id": "pmid:42442629",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "In vitro antioxidant and collagen restoration activities of a standardized Centella asiatica L. extract formulated with phospholipids.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42445113/",
-   "doi": "10.3389/fmolb.2026.1832045",
-   "pmid": "42445113",
-   "journal": "Frontiers in molecular biosciences",
-   "published": "2026",
+   "title": "Antioxidant efficiency is associated with differential susceptibility to oxidative damage and senescence progression in dermal and lung fibroblasts exposed to occupationally relevant glyphosate concentrations.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42442629/",
+   "doi": "10.1016/j.etap.2026.105096",
+   "pmid": "42442629",
+   "journal": "Environmental toxicology and pharmacology",
+   "published": "2026 Sep",
    "authors": [
-    "Nezi Paola",
-    "Vella Enrica",
-    "Riva Antonella",
-    "Cicogni Mattia",
-    "Cicaloni Vittoria",
-    "Tinti Laura"
+    "Novaes Rômulo D",
+    "Souza-E-Leite Elda G",
+    "Silva Thiago D",
+    "Pinheiro Aristides",
+    "Reis Luis Felipe C",
+    "Gonçalves Reggiani V"
    ],
-   "author_count": 7,
-   "last_author": "Tinti Laura",
-   "affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
-   "last_affiliation": "Botanicals Lab, Fondazione Toscana Life Sciences, Siena, Italy.",
+   "author_count": 8,
+   "last_author": "Gonçalves Reggiani V",
+   "affiliation": "Instituto de Ciências Biomédicas (ICB), Departamento de Biologia Estrutural, Universidade Federal de Alfenas (UNIFAL-MG), Alfenas, Minas Gerais 37130-001, Brazil; Departamento de Biologia Animal (DBA)",
+   "last_affiliation": "Departamento de Biologia Animal (DBA), Programa de Pós-Graduação em Biologia Animal (PPGBA), Universidade Federal de Viçosa (UFV), Viçosa, Minas Gerais 36570-900, Brazil; Programa de Pós-Graduação em ",
    "institutions": [
-    "Botanicals Lab"
+    "Universidade Federal de Viçosa (UFV)",
+    "Instituto de Ciências Biomédicas (ICB)"
    ],
-   "country": "Italy",
+   "country": "Brazil",
    "axes_matched": [
     "D"
    ],
@@ -267,7 +271,6 @@
     "cell"
    ],
    "marker_groups": [
-    "MMP",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -275,35 +278,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 43,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 9,
+    "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 67,
+    "ai_relevance": 8
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "글리포세이트 노출과 진피·폐 섬유아세포의 산화 손상·노화",
+   "abstract_ko": "직업적 노출 농도의 글리포세이트에 10계대 노출된 섬유아세포에서 산화 손상과 p16, p21, p53 발현이 늘고 증식이 떨어졌다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP-1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "장기 노출 시 노화 마커 증가"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -312,8 +316,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42445716",
@@ -351,6 +355,7 @@
    ],
    "models": [],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -358,35 +363,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 41,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
-    "marker": 4,
+    "marker": 11,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 51,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "진피 섬유아세포 노화에서 비암호화 RNA의 이중 작용",
+   "abstract_ko": "miRNA, lncRNA, circRNA가 직접 조절과 ceRNA 경쟁으로 진피 섬유아세포 노화, ECM 합성·분해, SASP를 조절하는 기전을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "ncRNA가 섬유아세포 노화를 이중 조절"
+   ],
+   "implication": "miRNA 마커 후보 목록 — GLP-1 노화 구별 miRNA 연구와 연결",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -395,8 +401,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   }
  ]
 }

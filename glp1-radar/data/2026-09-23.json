@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 7,
   "final": 6,
-  "ai_summarized": 2
+  "ai_summarized": 6
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,92 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42773974",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Peppermint-Derived Extracellular Vesicles Promote Extracellular Matrix Synthesis and Suppress Matrix Metalloproteinase Expression in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42773974/",
+   "doi": "10.22074/cellj.2026.2082114.1989",
+   "pmid": "42773974",
+   "journal": "Cell journal",
+   "published": "2026 Sep 12",
+   "authors": [
+    "Zahiri Mina",
+    "Bagheri Maryam Sadat",
+    "Yarmohammadi Kimia",
+    "Karimzadeh Bardeei Latifeh",
+    "Nabiuni Mohammad"
+   ],
+   "author_count": 5,
+   "last_author": "Nabiuni Mohammad",
+   "affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran.",
+   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran. Email: nabiuni@khu.ac.ir.",
+   "institutions": [
+    "Kharazmi University"
+   ],
+   "country": "Iran",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 81,
+    "ai_relevance": 20
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "박하 유래 세포외소포가 진피 섬유아세포의 ECM 합성을 높이고 MMP를 억제",
+   "abstract_ko": "박하잎 세포외소포(1~20 μg/mL)가 진피 섬유아세포의 생존, 증식, 이동을 높이고 ECM 합성 유전자를 올리며 MMP 발현을 줄였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "ECM 합성↑ MMP↓"
+   ],
+   "implication": "식물 엑소좀 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "peppermint-derived EVs"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42775285",
    "source": "pubmed",
@@ -106,36 +192,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 47,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "청색광 노출이 진피 섬유아세포의 노화 변화를 유도",
+   "abstract_ko": "신생아 진피 섬유아세포에 청색광을 용량별로 조사하자 γH2AX와 SA-β-gal 등 노화 지표가 늘었다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDFn",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "청색광이 섬유아세포 노화 유도"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -144,8 +230,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42775811",
@@ -182,6 +268,7 @@
     "animal"
    ],
    "marker_groups": [
+    "ENERGY",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -189,34 +276,36 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
-    "marker": 4,
+    "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "대식세포 에너지 대사를 되살리는 공학 세포외소포로 노화 상처 회복",
+   "abstract_ko": "노화 피부에서 아르기닌-산화적 인산화 대사 이상을 찾고, 미토콘드리아 단백질이 풍부한 4-옥틸이타코네이트 공학 세포외소포로 노화·당뇨 생쥐 상처 회복을 촉진했다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "대식세포 대사 재활성으로 노화 상처 회복"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -225,8 +314,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42773852",
@@ -271,35 +360,36 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "D",
-   "score": 59,
+   "score": 42,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 2
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "노화 섬유아세포 관련 ADAMTS2가 염증성 장질환 지표",
+   "abstract_ko": "단일세포 분석으로 장 섬유아세포를 노화 정도로 나누고 ADAMTS2를 장 염증 지표로 제시했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "장 섬유아세포 노화 지표"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -308,94 +398,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42773974",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Peppermint-Derived Extracellular Vesicles Promote Extracellular Matrix Synthesis and Suppress Matrix Metalloproteinase Expression in Human Dermal Fibroblasts.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42773974/",
-   "doi": "10.22074/cellj.2026.2082114.1989",
-   "pmid": "42773974",
-   "journal": "Cell journal",
-   "published": "2026 Sep 12",
-   "authors": [
-    "Zahiri Mina",
-    "Bagheri Maryam Sadat",
-    "Yarmohammadi Kimia",
-    "Karimzadeh Bardeei Latifeh",
-    "Nabiuni Mohammad"
-   ],
-   "author_count": 5,
-   "last_author": "Nabiuni Mohammad",
-   "affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran.",
-   "last_affiliation": "Department of Cell and Molecular Biology, Faculty of Biological Sciences, Kharazmi University, Tehran, Iran. Email: nabiuni@khu.ac.ir.",
-   "institutions": [
-    "Kharazmi University"
-   ],
-   "country": "Iran",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "ELASTIC",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 16,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "ELN",
-     "MMP1",
-     "MMP9",
-     "matrix metalloproteinase*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42774394",

@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 5,
   "final": 11,
-  "ai_summarized": 7
+  "ai_summarized": 11
  },
  "briefing_threshold": 60,
  "axes": {
@@ -329,6 +329,97 @@
    "basis": "abstract_only"
   },
   {
+   "id": "pmid:42866687",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Topical application of urolithin A activates mitophagy and enhances mitochondrial function to promote skin longevity.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42866687/",
+   "doi": "10.1016/j.isci.2026.117646",
+   "pmid": "42866687",
+   "journal": "iScience",
+   "published": "2026 Oct 16",
+   "authors": [
+    "D'Amico Davide",
+    "Faitg Julie",
+    "Amaral Frédéric",
+    "Ballihaut Carine",
+    "Fouassier Andréane M",
+    "Singh Anurag"
+   ],
+   "author_count": 19,
+   "last_author": "Singh Anurag",
+   "affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
+   "last_affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
+   "institutions": [
+    "Amazentis SA (Timeline)"
+   ],
+   "country": "Switzerland",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "ex_vivo",
+    "human",
+    "organoid"
+   ],
+   "marker_groups": [
+    "COL",
+    "ELASTIC",
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "rct",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 18,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 86,
+    "ai_relevance": 45
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "국소 유롤리틴 A가 미토파지를 활성화해 피부 장수 증진",
+   "abstract_ko": "유롤리틴 A(Mitopure)가 2D·3D 재구성 사람 피부와 ex vivo 피부 explant에서 미토콘드리아 호흡과 미토파지를 높이고 염증·노화 마커를 줄이며 ECM 단백질을 늘렸다. 위약 대조 무작위 임상에서 8주 후 눈가 주름 깊이가 줄고 UVB 홍반이 완화됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "재구성 피부·ex vivo explant·RCT로 이어진 근거",
+    "8주 후 눈가 주름 깊이 감소"
+   ],
+   "implication": "세포→재구성 피부→ex vivo→RCT로 이어지는 근거 설계의 모범 — 우리 소재 개발 경로 벤치마크",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "urolithin A (Mitopure)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
    "id": "pmid:42864634",
    "source": "pubmed",
    "type": "paper",
@@ -370,38 +461,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 58,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Foxn1이 표피 구조·산화환원 균형·나이 관련 변화를 조절",
+   "abstract_ko": "세 연령대 생쥐에서 Foxn1 이형접합 결손 시 표피가 얇아지고 진피가 두꺼워지며 각질형성세포 분화가 무너졌다. 정상 생쥐 피부는 1형 콜라겐이 많고 회복 지향적이었다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen I",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "Foxn1이 피부 구조와 콜라겐을 나이별로 조절"
+   ],
+   "implication": "Foxn1은 Wnt5b-dWAT 축(앞서 본 논문)의 상류 인자 — dWAT 조절 표적과 연결",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -410,8 +501,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42865293",
@@ -454,210 +545,50 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "ex_vivo",
+   "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 53,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 28
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, ex vivo 피부조직",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42866687",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Topical application of urolithin A activates mitophagy and enhances mitochondrial function to promote skin longevity.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42866687/",
-   "doi": "10.1016/j.isci.2026.117646",
-   "pmid": "42866687",
-   "journal": "iScience",
-   "published": "2026 Oct 16",
-   "authors": [
-    "D'Amico Davide",
-    "Faitg Julie",
-    "Amaral Frédéric",
-    "Ballihaut Carine",
-    "Fouassier Andréane M",
-    "Singh Anurag"
-   ],
-   "author_count": 19,
-   "last_author": "Singh Anurag",
-   "affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
-   "last_affiliation": "Amazentis SA (Timeline), EPFL Innovation Park, 1015 Lausanne, Switzerland.",
-   "institutions": [
-    "Amazentis SA (Timeline)"
-   ],
-   "country": "Switzerland",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "ex_vivo",
-    "human"
-   ],
-   "marker_groups": [
-    "ELASTIC",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 8,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "ex vivo 피부조직, 사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "elastin",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42866038",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Single‑Cell in silico Perturbation Uncovers a Ferroptosis Regulatory Network for Cigarette Smoke‑Induced Skin Aging and Identifies Dapivirine as a Candidate Agent.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42866038/",
-   "doi": "10.2147/ccid.s640350",
-   "pmid": "42866038",
-   "journal": "Clinical, cosmetic and investigational dermatology",
-   "published": "2026",
-   "authors": [
-    "Tan Xiujuan",
-    "Tao Lin",
-    "Liang Binqi",
-    "Liu Hongtao",
-    "Zhou Fengkun"
-   ],
-   "author_count": 5,
-   "last_author": "Zhou Fengkun",
-   "affiliation": "Anesthesiology Department,The Affiliated Hospital of Guangdong Medical University, Zhanjiang, People's Republic of China.",
-   "last_affiliation": "Neurology Department, Liuzhou Workers' Hospital, Liuzhou, People's Republic of China.",
-   "institutions": [
-    "Liuzhou Workers' Hospital",
-    "The Affiliated Hospital of Guangdong Medical University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "D",
-   "score": 49,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "식물 유래 세놀리틱 성분 차나무 뿌리 추출물(SENOMUNE)의 피부 노화 개선",
+   "abstract_ko": "독소루비신과 IGF-1로 노화시킨 정상 진피 섬유아세포(NHDF)에서 차나무 뿌리 추출물이 노화 세포 생존을 낮추고 세포사멸을 유도해 세놀리틱 효과를 보였다.",
    "conditions": {
     "model": "명시 없음",
-    "cell_line": "명시 없음",
+    "cell_line": "NHDF",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NHDF 노화 모델에서 세놀리틱 효과"
+   ],
+   "implication": "세놀리틱 화장품 원료 경쟁 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Camellia sinensis root extract (SENOMUNE)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 28,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42867352",
@@ -903,6 +834,87 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42866038",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Single‑Cell in silico Perturbation Uncovers a Ferroptosis Regulatory Network for Cigarette Smoke‑Induced Skin Aging and Identifies Dapivirine as a Candidate Agent.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42866038/",
+   "doi": "10.2147/ccid.s640350",
+   "pmid": "42866038",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Tan Xiujuan",
+    "Tao Lin",
+    "Liang Binqi",
+    "Liu Hongtao",
+    "Zhou Fengkun"
+   ],
+   "author_count": 5,
+   "last_author": "Zhou Fengkun",
+   "affiliation": "Anesthesiology Department,The Affiliated Hospital of Guangdong Medical University, Zhanjiang, People's Republic of China.",
+   "last_affiliation": "Neurology Department, Liuzhou Workers' Hospital, Liuzhou, People's Republic of China.",
+   "institutions": [
+    "Liuzhou Workers' Hospital",
+    "The Affiliated Hospital of Guangdong Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "D",
+   "score": 31,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 5
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "단일세포 가상 교란으로 흡연 피부 노화의 페롭토시스 조절망과 후보 약물 발굴",
+   "abstract_ko": "단일세포 전사체로 흡연이 높이는 페롭토시스 유전자 7종을 가상으로 결손·과발현시켜 분석하고, 딥러닝 가상 스크리닝으로 다피비린을 후보로 찾았다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "흡연 피부 노화 페롭토시스 조절망"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 5,
    "basis": "abstract_only"
   },
   {

@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 2,
   "final": 5,
-  "ai_summarized": 2
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -106,7 +106,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -114,207 +114,42 @@
     "model": 20,
     "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 82,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "남극 크릴 펩타이드가 에스트로겐 신호로 UV 광노화 완화",
+   "abstract_ko": "저분자(평균 약 331 Da) 남극 크릴 펩타이드가 UV 손상 진피 섬유아세포의 산화 손상을 줄이고 1·17형 콜라겐 분비를 높이며 MMP-1을 낮췄다. 생쥐에서도 주름과 콜라겐 손실을 줄였고, 피부 단백체상 에스트로겐 수용체 신호가 올라갔다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "CDKN1A",
-     "MMP-1",
-     "TIMP-1",
-     "collagen I",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "에스트로겐 수용체 신호 경로로 콜라겐 증가"
+   ],
+   "implication": "에스트로겐 경로 소재 — 폐경기 GLP-1 사용자 피부 기획과 연결 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Antarctic krill peptides"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42928631",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Integrated Metabolomics and Network Pharmacology Reveal Anti-Aging and Anti-MRSA Activities of Cucumis melo Var. flexuosus.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42928631/",
-   "doi": "10.1002/cbdv.71874",
-   "pmid": "42928631",
-   "journal": "Chemistry & biodiversity",
-   "published": "2026 Oct",
-   "authors": [
-    "Khalil Mohammed N A",
-    "Radwan Rasha A",
-    "Hassan Mariam",
-    "Ahmed Noha A",
-    "Mohamed Osama G",
-    "Taher Rehab F"
-   ],
-   "author_count": 8,
-   "last_author": "Taher Rehab F",
-   "affiliation": "Pharmacognosy Department, Faculty of Pharmacy, Cairo University, Cairo, Egypt.",
-   "last_affiliation": "Pharmacognosy Department, Faculty of Pharmacy and Drug Technology, Egyptian Chinese University, Cairo, Egypt.",
-   "institutions": [
-    "Egyptian Chinese University",
-    "Cairo University"
-   ],
-   "country": "Egypt",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 9,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP-1",
-     "TIMP-1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42929735",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Targeting Fibrotic Scars With Extracellular Vesicles Extracted From Mature Aloe vera Gel: Enhanced Antioxidant, Anti-Inflammatory, and Antifibrotic Activity Through M2 Macrophage Polarization and Inhibition of Myofibroblast Differentiation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42929735/",
-   "doi": "10.1002/adbi.202500421",
-   "pmid": "42929735",
-   "journal": "Advanced biology",
-   "published": "2026 Oct",
-   "authors": [
-    "Ceballos-Santa M Camila",
-    "Venkatachala-Babu Janitri",
-    "Gaborski Thomas R",
-    "Schulze Stefan",
-    "Wuertz-Kozak Karin"
-   ],
-   "author_count": 5,
-   "last_author": "Wuertz-Kozak Karin",
-   "affiliation": "Department of Biomedical Engineering, Rochester Institute of Technology, Rochester, New York, USA.",
-   "last_affiliation": "Department of Biomedical Engineering, Rochester Institute of Technology, Rochester, New York, USA.",
-   "institutions": [
-    "Rochester Institute of Technology"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "COL"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42930571",
@@ -399,6 +234,175 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 55,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42929735",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Targeting Fibrotic Scars With Extracellular Vesicles Extracted From Mature Aloe vera Gel: Enhanced Antioxidant, Anti-Inflammatory, and Antifibrotic Activity Through M2 Macrophage Polarization and Inhibition of Myofibroblast Differentiation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42929735/",
+   "doi": "10.1002/adbi.202500421",
+   "pmid": "42929735",
+   "journal": "Advanced biology",
+   "published": "2026 Oct",
+   "authors": [
+    "Ceballos-Santa M Camila",
+    "Venkatachala-Babu Janitri",
+    "Gaborski Thomas R",
+    "Schulze Stefan",
+    "Wuertz-Kozak Karin"
+   ],
+   "author_count": 5,
+   "last_author": "Wuertz-Kozak Karin",
+   "affiliation": "Department of Biomedical Engineering, Rochester Institute of Technology, Rochester, New York, USA.",
+   "last_affiliation": "Department of Biomedical Engineering, Rochester Institute of Technology, Rochester, New York, USA.",
+   "institutions": [
+    "Rochester Institute of Technology"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 22
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "성숙 알로에 젤 유래 세포외소포의 항섬유화 효과",
+   "abstract_ko": "성숙 알로에 잎 젤 세포외소포가 M2 대식세포 분극을 유도하고 TGF-β1으로 활성화한 진피 섬유아세포의 근섬유아세포 분화를 억제했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "근섬유아세포 분화 억제"
+   ],
+   "implication": "흉터 억제 원료 — GLP-1 노출 비후성 반흔 대응 후보",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Aloe vera gel EVs"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 22,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42928631",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Integrated Metabolomics and Network Pharmacology Reveal Anti-Aging and Anti-MRSA Activities of Cucumis melo Var. flexuosus.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42928631/",
+   "doi": "10.1002/cbdv.71874",
+   "pmid": "42928631",
+   "journal": "Chemistry & biodiversity",
+   "published": "2026 Oct",
+   "authors": [
+    "Khalil Mohammed N A",
+    "Radwan Rasha A",
+    "Hassan Mariam",
+    "Ahmed Noha A",
+    "Mohamed Osama G",
+    "Taher Rehab F"
+   ],
+   "author_count": 8,
+   "last_author": "Taher Rehab F",
+   "affiliation": "Pharmacognosy Department, Faculty of Pharmacy, Cairo University, Cairo, Egypt.",
+   "last_affiliation": "Pharmacognosy Department, Faculty of Pharmacy and Drug Technology, Egyptian Chinese University, Cairo, Egypt.",
+   "institutions": [
+    "Egyptian Chinese University",
+    "Cairo University"
+   ],
+   "country": "Egypt",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 45,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 9,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 5
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "Cucumis melo var. flexuosus의 대사체·네트워크 약리학 항노화·항MRSA 활성",
+   "abstract_ko": "뱀오이 열매와 잎 추출물의 성분 100여 종을 분석하고 항노화, 항MRSA 활성을 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "잎 추출물 항산화 활성 최고"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 5,
    "basis": "abstract_only"
   },
   {

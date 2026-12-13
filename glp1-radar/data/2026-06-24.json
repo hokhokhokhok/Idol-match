@@ -5,8 +5,8 @@
   "start": "2026-06-22",
   "end": "2026-06-24"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 6,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -104,34 +104,37 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "B",
-   "score": 74,
+   "score": 64,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 45
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "Twf1이 Yap 핵 축적으로 지방세포 증식·분화를 조절",
+   "abstract_ko": "고지방식 비만 쥐와 열량 제한 감량 쥐의 지방조직 단백질체를 비교해 Twinfilin-1(Twf1)을 찾았다. 전지방세포에서 Twf1이 Yap 핵 축적을 통해 지방세포 증식과 분화를 조절했다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "C3H10T1/2 전지방세포",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "adipogenesis"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "열량 제한 감량 시 지방조직 Twf1 변화",
+    "Twf1-Yap 축이 지방세포 증식·분화 조절"
+   ],
+   "implication": "감량 후 지방세포 재생을 조절하는 표적 후보 — dWAT 회복 소재 아이디어",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -140,8 +143,92 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42338185",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Substrate Stiffness and Viscoelasticity Influence Fibroblast Senescence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42338185/",
+   "doi": "10.1002/jbm.a.70111",
+   "pmid": "42338185",
+   "journal": "Journal of biomedical materials research. Part A",
+   "published": "2026 Jul",
+   "authors": [
+    "Skelton Mackenzie L",
+    "Bhat Tanvi",
+    "Yu Ethan",
+    "Ofori Afia",
+    "Caliari Steven R"
+   ],
+   "author_count": 5,
+   "last_author": "Caliari Steven R",
+   "affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
+   "last_affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
+   "institutions": [
+    "University of Virginia"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 57,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 35
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "기질 강성·점탄성이 섬유아세포 노화에 미치는 영향",
+   "abstract_ko": "폐 섬유아세포를 강성과 점탄성이 다른 하이드로젤에서 배양했다. 노화 섬유아세포도 기계 감지 능력을 유지했고, 부드러운(2 kPa) 점탄성 기질은 유전독성 자극 없이도 노화를 유도·증폭했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "폐 섬유아세포",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "부드러운 점탄성 기질이 섬유아세포 노화를 유도",
+    "노화 세포도 YAP/TAZ 기계 감지 유지"
+   ],
+   "implication": "감량으로 지방층이 줄어 주변 기질이 바뀌면 섬유아세포 노화를 바꿀 수 있다는 단서",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42339692",
@@ -187,128 +274,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Caulerpa lentillifera 추출물의 UV 보호: Nrf2 활성·MMP 억제",
+   "abstract_ko": "해조류 Caulerpa lentillifera 에틸아세테이트 추출물이 UV에 노출된 각질형성세포와 섬유아세포의 생존을 높이고 ROS를 줄였으며, Nrf2 핵 이동과 MMP 억제를 보였다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP1",
-     "MMP3",
-     "matrix metalloproteinase*",
-     "procollagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "UV 손상 세포 생존·항산화 개선"
+   ],
+   "implication": "해조류 소재 동향 (광노화)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Caulerpa lentillifera extract"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42338185",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Substrate Stiffness and Viscoelasticity Influence Fibroblast Senescence.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42338185/",
-   "doi": "10.1002/jbm.a.70111",
-   "pmid": "42338185",
-   "journal": "Journal of biomedical materials research. Part A",
-   "published": "2026 Jul",
-   "authors": [
-    "Skelton Mackenzie L",
-    "Bhat Tanvi",
-    "Yu Ethan",
-    "Ofori Afia",
-    "Caliari Steven R"
-   ],
-   "author_count": 5,
-   "last_author": "Caliari Steven R",
-   "affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
-   "last_affiliation": "Department of Biomedical Engineering, University of Virginia, Charlottesville, Virginia, USA.",
-   "institutions": [
-    "University of Virginia"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42336773",
@@ -352,34 +359,36 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 58,
+   "score": 34,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 3,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 55,
+    "ai_relevance": 2
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "광노화된 스크럽 마이크로비드의 제브라피시 신경 독성",
+   "abstract_ko": "광노화된 스크럽 미세플라스틱이 제브라피시 유생에서 미토콘드리아 기능과 신경전달을 교란했다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "NAD+"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "광노화 미세플라스틱 신경 독성"
+   ],
+   "implication": "관련 없음 ('photoaging' 키워드 오탐)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -388,8 +397,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   }
  ]
 }

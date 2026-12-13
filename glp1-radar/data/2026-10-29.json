@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 12,
   "final": 6,
-  "ai_summarized": 5
+  "ai_summarized": 6
  },
  "briefing_threshold": 60,
  "axes": {
@@ -156,91 +156,6 @@
    "next_experiment": "젊은/노화 공여자 NHDF에 당·혈청 제한을 걸고 LC3-II/p62 흐름과 COL1A1을 함께 측정, TFEB 활성제 처리군 추가",
    "ai_relevance": 70,
    "basis": "abstract_only"
-  },
-  {
-   "id": "pmid:42952218",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Nrf2 Activation Induces Fibroblast Senescence and Promotes Melanosome Accumulation in a Fibroblast-Keratinocyte Co-Culture Model.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42952218/",
-   "doi": "10.4062/biomolther.2026.104",
-   "pmid": "42952218",
-   "journal": "Biomolecules & therapeutics",
-   "published": "2026 Nov 01",
-   "authors": [
-    "Yoon Ji Hye",
-    "Kil In Seop",
-    "Cho Siyoung",
-    "Park Sunyoung",
-    "Kim Hyung-Su",
-    "Cho Jae Youl"
-   ],
-   "author_count": 7,
-   "last_author": "Cho Jae Youl",
-   "affiliation": "Department of Interdisciplinary Programs in Biocosmetics, Sungkyunkwan University, Suwon 16419, Republic of Korea.",
-   "last_affiliation": "Department of Integrative Biotechnology, Sungkyunkwan University, Suwon 16419, Republic of Korea.",
-   "institutions": [
-    "Sungkyunkwan University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "SASP",
-     "autophagy",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
   },
   {
    "id": "pmid:42954816",
@@ -487,6 +402,90 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 18,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42952218",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Nrf2 Activation Induces Fibroblast Senescence and Promotes Melanosome Accumulation in a Fibroblast-Keratinocyte Co-Culture Model.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42952218/",
+   "doi": "10.4062/biomolther.2026.104",
+   "pmid": "42952218",
+   "journal": "Biomolecules & therapeutics",
+   "published": "2026 Nov 01",
+   "authors": [
+    "Yoon Ji Hye",
+    "Kil In Seop",
+    "Cho Siyoung",
+    "Park Sunyoung",
+    "Kim Hyung-Su",
+    "Cho Jae Youl"
+   ],
+   "author_count": 7,
+   "last_author": "Cho Jae Youl",
+   "affiliation": "Department of Interdisciplinary Programs in Biocosmetics, Sungkyunkwan University, Suwon 16419, Republic of Korea.",
+   "last_affiliation": "Department of Integrative Biotechnology, Sungkyunkwan University, Suwon 16419, Republic of Korea.",
+   "institutions": [
+    "Sungkyunkwan University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "Nrf2 활성화가 섬유아세포 노화를 유도하고 공배양에서 멜라노솜 축적 촉진",
+   "abstract_ko": "진피 섬유아세포에 Nrf2를 과발현하자 SA-β-gal과 SASP 유전자가 늘며 노화가 유도됐고, 각질형성세포 공배양에서 멜라노솜 축적을 촉진했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "Nrf2 과활성이 오히려 섬유아세포 노화 유도"
+   ],
+   "implication": "항산화 경로 과활성의 역효과 — 소재 용량 설정 시 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
    "basis": "abstract_only"
   },
   {

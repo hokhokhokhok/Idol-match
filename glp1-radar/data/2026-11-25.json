@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 6,
   "final": 8,
-  "ai_summarized": 1
+  "ai_summarized": 8
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,95 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:43079999",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Apigenin Protects Skin Keratinocytes From UV-B Induced Photodamage and Photoaging by Nrf2 and MAPK Signalling.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43079999/",
-   "doi": "10.1002/ardp.70386",
-   "pmid": "43079999",
-   "journal": "Archiv der Pharmazie",
-   "published": "2026 Nov",
-   "authors": [
-    "Alasmari Abdulrahman",
-    "Panneerselvam Chellasamy",
-    "Al-Otaibi Amenah S",
-    "Alalawy Adel I",
-    "Alshehri Dikhnah",
-    "Alasmari Ahmad A"
-   ],
-   "author_count": 8,
-   "last_author": "Alasmari Ahmad A",
-   "affiliation": "Department of Biology, Faculty of Science, University of Tabuk, Tabuk, Saudi Arabia.",
-   "last_affiliation": "Department of Management Information Systems, University of Tabuk, Tabuk, Saudi Arabia.",
-   "institutions": [
-    "University of Tabuk"
-   ],
-   "country": "Saudi Arabia",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell",
-    "organoid"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 16,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 오가노이드·재구성피부",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "IL-6",
-     "IL-8",
-     "MMP1",
-     "MMP3",
-     "MMP9"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:43081613",
    "source": "pubmed",
@@ -197,29 +108,35 @@
     "model": 20,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 50
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "동결보존 사람 피부 조직이 섬유아세포 성장과 TGF-β1 반응을 유지",
+   "abstract_ko": "복부성형술에서 얻은 전층 피부를 DMSO 혈청으로 동결보존했다가 녹여도 모든 explant에서 섬유아세포가 자라 약 한 달 만에 가득 찼고, 조직 구조와 TGF-β1 섬유화 반응이 유지됐다.",
    "conditions": {
-    "model": "세포, ex vivo 피부조직",
+    "model": "동결보존 사람 전층 피부 explant",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL1A2"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "explant 섬유아세포 성장",
+     "조직학",
+     "qPCR"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "동결보존 피부에서도 섬유아세포 성장·TGF-β1 반응 유지",
+    "조직 구조 보존"
+   ],
+   "implication": "ex vivo 피부 실험의 조직 확보 유연성 — 대량 감량 환자 복부성형 조직을 은행화해 쓸 수 있는 방법",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -227,9 +144,351 @@
     "direction": "not_applicable"
    },
    "actives": [],
+   "next_experiment": "복부성형 피부를 동결보존해 감량 방식별(GLP-1 vs 수술) 조직 은행 구축 검토",
+   "ai_relevance": 50,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43082772",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Mitochondrial Dysfunction and Skin Aging: From Fibroblast Senescence to Disrupted ECM Homeostasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43082772/",
+   "doi": "10.3390/cells15222112",
+   "pmid": "43082772",
+   "journal": "Cells",
+   "published": "2026 Nov 19",
+   "authors": [
+    "Liu Zhe",
+    "Gu Zhenglong"
+   ],
+   "author_count": 2,
+   "last_author": "Gu Zhenglong",
+   "affiliation": "Bloomage Biotechnology Co., Ltd., Beijing 100022, China.",
+   "last_affiliation": "Bioscience and Biomedical Engineering Thrust, Systems Hub, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511453, China.",
+   "institutions": [
+    "The Hong Kong University of Science and Technology (Guangzhou)",
+    "Ltd"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 14,
+    "evidence": 11,
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 57,
+    "ai_relevance": 50
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "미토콘드리아 기능 이상과 피부 노화: 섬유아세포 노화에서 ECM 항상성 붕괴까지",
+   "abstract_ko": "NAD+ 재생 부족과 리소좀 분해 장애가 손상 미토콘드리아를 쌓이게 하고, 미토콘드리아 단백질이 콜라겐 가공·분비·섬유 형성 단계를 조절하므로 유전자 발현이 정상이어도 기질 침착이 떨어질 수 있다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "COL1A1 mRNA가 정상이어도 콜라겐 침착은 떨어질 수 있음",
+    "NAD+ 재생 부족이 핵심"
+   ],
+   "implication": "영양 제한 NHDF에서 COL1A1 mRNA만 보면 놓칠 수 있음 — 분비 콜라겐·프로콜라겐 단백 측정이 필요하다는 근거",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "당 제한 NHDF에서 COL1A1 mRNA와 함께 분비 프로콜라겐(PIP ELISA)·NAD+/NADH 측정",
+   "ai_relevance": 50,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43079999",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Apigenin Protects Skin Keratinocytes From UV-B Induced Photodamage and Photoaging by Nrf2 and MAPK Signalling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43079999/",
+   "doi": "10.1002/ardp.70386",
+   "pmid": "43079999",
+   "journal": "Archiv der Pharmazie",
+   "published": "2026 Nov",
+   "authors": [
+    "Alasmari Abdulrahman",
+    "Panneerselvam Chellasamy",
+    "Al-Otaibi Amenah S",
+    "Alalawy Adel I",
+    "Alshehri Dikhnah",
+    "Alasmari Ahmad A"
+   ],
+   "author_count": 8,
+   "last_author": "Alasmari Ahmad A",
+   "affiliation": "Department of Biology, Faculty of Science, University of Tabuk, Tabuk, Saudi Arabia.",
+   "last_affiliation": "Department of Management Information Systems, University of Tabuk, Tabuk, Saudi Arabia.",
+   "institutions": [
+    "University of Tabuk"
+   ],
+   "country": "Saudi Arabia",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "organoid"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 51,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 8
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "아피제닌이 Nrf2와 MAPK 신호로 UV-B 광손상으로부터 각질형성세포 보호",
+   "abstract_ko": "아피제닌이 UV-B 조사 HaCaT의 생존을 높이고 ROS, LDH, MDA를 줄이며 Nrf2 핵 이동과 HO-1을 높이고 MAPK 인산화를 줄였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "Nrf2 활성·MAPK 억제"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "apigenin"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43078773",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Fermented Sasa quelpaertensis-Supplemented Milk Attenuates UVB-Induced Skin Photoaging and Alters Gut Microbial and Short-Chain Fatty Acid Profiles.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43078773/",
+   "doi": "10.4014/jmb.2611.11011",
+   "pmid": "43078773",
+   "journal": "Journal of microbiology and biotechnology",
+   "published": "2026 Nov 23",
+   "authors": [
+    "Han Ji Seung",
+    "Kim Jin Hwan",
+    "Lee Won Pyo",
+    "Li Jiangyu",
+    "Oh Nam Su"
+   ],
+   "author_count": 5,
+   "last_author": "Oh Nam Su",
+   "affiliation": "Department of Food and Biotechnology, Korea University, Sejong 30019, Republic of Korea.",
+   "last_affiliation": "Department of Food and Biotechnology, Korea University, Sejong 30019, Republic of Korea.",
+   "institutions": [
+    "Korea University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "HA",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "발효 조릿대 우유가 UVB 광노화를 줄이고 장내 미생물·단쇄지방산을 바꿈",
+   "abstract_ko": "락토바실러스로 발효한 제주조릿대 우유가 HaCaT에서 ERK 인산화와 MMP1/3/9를 줄였고, 무모 생쥐에 매일 먹이자 광노화가 줄고 장내 미생물과 단쇄지방산이 달라졌다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "경구 섭취로 광노화 완화",
+    "장-피부 축 변화"
+   ],
+   "implication": "장-피부 축 건기식 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "fermented Sasa quelpaertensis milk"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43083151",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Salmon-Derived Polydeoxyribonucleotide: A Potent Marine Bioactive Agent Against Skin Photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43083151/",
+   "doi": "10.3390/md24110395",
+   "pmid": "43083151",
+   "journal": "Marine drugs",
+   "published": "2026 Nov 04",
+   "authors": [
+    "Jeong Byunghan",
+    "Ku Saekwang",
+    "Oh Taeho"
+   ],
+   "author_count": 3,
+   "last_author": "Oh Taeho",
+   "affiliation": "Department of Veterinary Medicine, Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea.",
+   "last_affiliation": "Department of Veterinary Medicine, Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea.",
+   "institutions": [
+    "Kyungpook National University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal"
+   ],
+   "marker_groups": [
+    "COL",
+    "HA"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 49,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 10,
+    "marker": 10,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 65,
+    "ai_relevance": 25
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "연어 유래 PDRN의 국소 도포가 UVB 광노화를 용량 의존적으로 완화",
+   "abstract_ko": "무모 생쥐에 15주간 UVB를 쬐며 0.25~1% PDRN을 발랐더니 용량 의존적으로 주름과 부종이 줄고 프로콜라겐이 회복됐다. 0.5% PDRN은 주름 길이·깊이를 약 41% 줄여 1% 비타민 C와 비교됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "국소 PDRN 용량 의존 효과",
+    "비타민 C와 비교"
+   ],
+   "implication": "PDRN 경쟁 원료 근거 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "salmon PDRN (topical)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43083166",
@@ -273,36 +532,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 43,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 5
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "해양 곰팡이 사이클로디펩타이드 추출물의 각질형성세포 보호",
+   "abstract_ko": "이탈리아 연안 해수에서 분리한 Penicillium chrysogenum의 부탄올 추출물(사이클로디펩타이드 12종 포함)이 H2O2, LPS, UV 스트레스를 받은 HaCaT 세포를 보호했다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "SA-β-gal",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "산화·염증·UV 스트레스 완화"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -311,176 +570,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43078773",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Fermented Sasa quelpaertensis-Supplemented Milk Attenuates UVB-Induced Skin Photoaging and Alters Gut Microbial and Short-Chain Fatty Acid Profiles.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43078773/",
-   "doi": "10.4014/jmb.2611.11011",
-   "pmid": "43078773",
-   "journal": "Journal of microbiology and biotechnology",
-   "published": "2026 Nov 23",
-   "authors": [
-    "Han Ji Seung",
-    "Kim Jin Hwan",
-    "Lee Won Pyo",
-    "Li Jiangyu",
-    "Oh Nam Su"
-   ],
-   "author_count": 5,
-   "last_author": "Oh Nam Su",
-   "affiliation": "Department of Food and Biotechnology, Korea University, Sejong 30019, Republic of Korea.",
-   "last_affiliation": "Department of Food and Biotechnology, Korea University, Sejong 30019, Republic of Korea.",
-   "institutions": [
-    "Korea University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "HA",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 8,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "HAS1",
-     "MMP-9",
-     "MMP1",
-     "MMP3",
-     "MMP9"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43083151",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Salmon-Derived Polydeoxyribonucleotide: A Potent Marine Bioactive Agent Against Skin Photoaging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43083151/",
-   "doi": "10.3390/md24110395",
-   "pmid": "43083151",
-   "journal": "Marine drugs",
-   "published": "2026 Nov 04",
-   "authors": [
-    "Jeong Byunghan",
-    "Ku Saekwang",
-    "Oh Taeho"
-   ],
-   "author_count": 3,
-   "last_author": "Oh Taeho",
-   "affiliation": "Department of Veterinary Medicine, Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea.",
-   "last_affiliation": "Department of Veterinary Medicine, Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea.",
-   "institutions": [
-    "Kyungpook National University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal"
-   ],
-   "marker_groups": [
-    "COL",
-    "HA"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "animal",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 10,
-    "marker": 10,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "HAS1",
-     "hyaluronan",
-     "procollagen"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43081329",
@@ -520,36 +611,39 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "other",
+   "study_design": "review",
    "axis": "D",
-   "score": 49,
+   "score": 42,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "사람 피부 노화 단백체학: 분자·번역상의 한계",
+   "abstract_ko": "성인 피부 노화 단백체 연구 35건(직접 피부, explant, 일차세포)을 정리해 ECM, 표피 분화, 산화환원, 단백질 항상성, 염증, 노화 영역별 근거와 한계를 평가했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "사람 피부 노화 단백체 근거 정리",
+    "방법론적 한계 지적"
+   ],
+   "implication": "explant 단백체 분석 설계 시 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -558,88 +652,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43082772",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Mitochondrial Dysfunction and Skin Aging: From Fibroblast Senescence to Disrupted ECM Homeostasis.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43082772/",
-   "doi": "10.3390/cells15222112",
-   "pmid": "43082772",
-   "journal": "Cells",
-   "published": "2026 Nov 19",
-   "authors": [
-    "Liu Zhe",
-    "Gu Zhenglong"
-   ],
-   "author_count": 2,
-   "last_author": "Gu Zhenglong",
-   "affiliation": "Bloomage Biotechnology Co., Ltd., Beijing 100022, China.",
-   "last_affiliation": "Bioscience and Biomedical Engineering Thrust, Systems Hub, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511453, China.",
-   "institutions": [
-    "The Hong Kong University of Science and Technology (Guangzhou)",
-    "Ltd"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [
-    "D"
-   ],
-   "models": [],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 48,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 7,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43081068",

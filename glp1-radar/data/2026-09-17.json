@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 11,
   "final": 2,
-  "ai_summarized": 1
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -106,37 +106,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 46,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 3
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "황색포도상구균 항원 52종에 대한 진피 섬유아세포 반응 단백체 분석",
+   "abstract_ko": "재조합 황색포도상구균 항원 52종을 진피 섬유아세포에 처리하고 Olink 단백체로 염증 반응을 분석해 세 가지 반응 군집을 찾았다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "IL-6",
-     "IL-8",
-     "IL6"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "항원별 섬유아세포 반응 군집"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -145,8 +144,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 3,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42754392",

@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 4,
   "final": 5,
-  "ai_summarized": 1
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,6 +64,97 @@
  },
  "items": [
   {
+   "id": "pmid:43038781",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Top-down strategy for discovering bioavailable and bioactive natural compounds targeting aging and obesity: A human-to-cellular investigation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43038781/",
+   "doi": "10.1016/j.foodchem.2026.151530",
+   "pmid": "43038781",
+   "journal": "Food chemistry",
+   "published": "2026 Dec 30",
+   "authors": [
+    "Sánchez-Marzo Noelia",
+    "Bonet-García Raúl",
+    "Echeberria María Losada-",
+    "Olivares-Vicente Mariló",
+    "Ruiz-Torres Verónica",
+    "Barrajón-Catalán Enrique"
+   ],
+   "author_count": 16,
+   "last_author": "Barrajón-Catalán Enrique",
+   "affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain.",
+   "last_affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain; Alicante Institute for Health and Biomedical Research (ISABIAL-FISABIO Foundation)",
+   "institutions": [
+    "Instituto de Investigación en Biotecnología y Salud (IDIBE)"
+   ],
+   "country": "Spain",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "ADIPO",
+    "SENESCENCE",
+    "SIRT1"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "rct",
+   "axis": "D",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 35
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "노화·비만 표적 생체이용 천연 화합물의 하향식 발굴: 사람에서 세포로",
+   "abstract_ko": "레몬버베나, 올리브잎, 밀크씨슬 추출물을 사람에게 먹인 위약 대조 무작위 시험에서 혈중에 실제로 도달한 대사물 6종을 찾아, 노화 섬유아세포와 비대 지방세포 모델에서 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "사람 혈중 도달 대사물만 골라 세포 평가",
+    "노화 섬유아세포·비대 지방세포 동시 표적"
+   ],
+   "implication": "먹는 소재는 '혈중 도달 대사물'로 세포 시험해야 한다는 설계 원칙 — 건기식 소재 검증에 적용",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "lemon verbena",
+    "olive leaf",
+    "milk thistle metabolites"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
    "id": "pmid:43036407",
    "source": "pubmed",
    "type": "paper",
@@ -99,41 +190,44 @@
     "cell"
    ],
    "marker_groups": [
+    "ENERGY",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 57,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "미토콘드리아 이식으로 대사를 높인 섬유아세포 치료의 상처 치유 강화",
+   "abstract_ko": "진피 섬유아세포에 외부 미토콘드리아를 넣자 산화적 인산화와 ATP 생산이 늘고, 노화나 독성 없이 이동성과 재생 능력이 좋아져 상처 치유가 강화됐다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "섬유아세포 에너지 증가가 재생 능력을 높임"
+   ],
+   "implication": "섬유아세포 에너지 상태가 회복력을 결정 — 영양 제한 시 에너지 부족 가설 지지",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -142,8 +236,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43036720",
@@ -181,42 +275,44 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 49,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 10
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "중국 왕도롱뇽 피부 분비물 추출물이 MAPK 억제로 피부 노화 지연",
+   "abstract_ko": "D-갈락토스나 UVB로 노화시킨 피부 섬유아세포와 UVB 생쥐에서 왕도롱뇽 피부 분비물 추출물이 노화, ROS, DNA 손상을 줄이고 콜라겐 분해를 억제했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "MAPK 억제로 노화 지연"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -225,92 +321,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43038781",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Top-down strategy for discovering bioavailable and bioactive natural compounds targeting aging and obesity: A human-to-cellular investigation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43038781/",
-   "doi": "10.1016/j.foodchem.2026.151530",
-   "pmid": "43038781",
-   "journal": "Food chemistry",
-   "published": "2026 Dec 30",
-   "authors": [
-    "Sánchez-Marzo Noelia",
-    "Bonet-García Raúl",
-    "Echeberria María Losada-",
-    "Olivares-Vicente Mariló",
-    "Ruiz-Torres Verónica",
-    "Barrajón-Catalán Enrique"
-   ],
-   "author_count": 16,
-   "last_author": "Barrajón-Catalán Enrique",
-   "affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain.",
-   "last_affiliation": "Instituto de Investigación en Biotecnología y Salud (IDIBE), Universidad Miguel Hernández (UMH), Elche, 03202, Spain; Alicante Institute for Health and Biomedical Research (ISABIAL-FISABIO Foundation)",
-   "institutions": [
-    "Instituto de Investigación en Biotecnología y Salud (IDIBE)"
-   ],
-   "country": "Spain",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell",
-    "human"
-   ],
-   "marker_groups": [
-    "SENESCENCE",
-    "SIRT1"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "rct",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 8,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SIRT1",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43036749",
@@ -347,35 +359,38 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "review",
-   "axis": "D",
-   "score": 45,
+   "axis": "F",
+   "score": 36,
    "score_breakdown": {
-    "axis": 25,
+    "axis": 15,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 36,
+    "ai_relevance": 35
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부 장수 의학: 개인 맞춤 피부 건강과 노화 개입의 계층 틀",
+   "abstract_ko": "노화 특징과 정밀 노화의학을 바탕으로 '피부 장수'를 외모 중심 항노화에서 조직 기능·구조·회복력 유지로 재정의하고, 전신 대사·영양 최적화를 바닥으로 하는 5단 개입 피라미드를 제안했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "전신 대사·영양을 피부 장수의 기초로 둠",
+    "5단 개입 피라미드"
+   ],
+   "implication": "'스킨 롱제비티' 컨셉의 학술 틀 — GLP-1 사용자 대사 변화와 피부를 연결하는 마케팅 논리로 활용 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -384,8 +399,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 35,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43038446",

@@ -5,8 +5,8 @@
   "start": "2026-08-18",
   "end": "2026-08-20"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 3,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,56 +64,62 @@
  },
  "items": [
   {
-   "id": "pmid:42619511",
+   "id": "pmid:42621629",
    "source": "pubmed",
    "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Steatocystoma multiplex occurring during a strict diet: report of a case treated with Er:YAG laser.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42619511/",
-   "doi": "10.1080/14764172.2026.2718063",
-   "pmid": "42619511",
-   "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
-   "published": "2026 Dec",
+   "evidence": "review",
+   "title": "GLP-1 Receptor Agonists and Alopecia: A Systematic Review and Meta-Analysis of Incidence, Risk, Subtypes, and Mechanisms.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42621629/",
+   "doi": "10.1159/000553070",
+   "pmid": "42621629",
+   "journal": "Skin appendage disorders",
+   "published": "2026 Jun 30",
    "authors": [
-    "Yıldız Kadir Atacan",
-    "Serdaroğlu Server"
+    "Viquez Burboa Gerardo Uriel",
+    "Flores Guillén Miguel Ángel Rafael",
+    "Duardo González Vania Sofia"
    ],
-   "author_count": 2,
-   "last_author": "Serdaroğlu Server",
-   "affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
-   "last_affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
+   "author_count": 3,
+   "last_author": "Duardo González Vania Sofia",
+   "affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
+   "last_affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
    "institutions": [
-    "İstanbul University-Cerrahpaşa"
+    "Hospital General Regional No. 2"
    ],
-   "country": "Türkiye",
+   "country": "Mexico",
    "axes_matched": [
-    "B"
+    "E"
    ],
-   "title_axes": [],
-   "models": [
-    "human"
+   "title_axes": [
+    "E"
    ],
+   "models": [],
    "marker_groups": [],
-   "drugs": [],
+   "drugs": [
+    "semaglutide",
+    "tirzepatide"
+   ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "case_report",
-   "axis": "B",
-   "score": 65,
+   "study_design": "review",
+   "axis": "E",
+   "score": 62,
    "score_breakdown": {
-    "axis": 30,
-    "model": 15,
+    "axis": 15,
+    "model": 0,
     "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "evidence": 11,
+    "novelty": 9,
+    "bonus": 10,
+    "rule_total": 45,
+    "ai_relevance": 88
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1RA와 탈모: 발생률·위험·아형·기전 메타분석",
+   "abstract_ko": "GLP-1RA 사용 성인의 탈모를 보고한 코호트, 약물감시, 증례 연구 17편을 무작위효과 메타분석해 아형별, 약물별, 추적 기간별로 위험을 통합하고 기전과 관리 근거를 정리했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -123,8 +129,11 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "탈모 위험을 아형·약물·기간별로 처음 통합 추정",
+    "기전·관리 근거 정리 (수치는 원문 확인)"
+   ],
+   "implication": "GLP-1 탈모의 가장 포괄적 정량 근거 — 두피 소재 기획서 핵심 인용 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -132,9 +141,9 @@
     "direction": "not_applicable"
    },
    "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "원문의 약물별 위험비를 확인해 티르제파타이드/세마글루타이드 사용자 우선순위 정하기",
+   "ai_relevance": 88,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42620155",
@@ -177,7 +186,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "other",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -185,30 +194,31 @@
     "model": 20,
     "marker": 16,
     "evidence": 10,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 35
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "섬유아세포 기계신호전달과 조직 성장을 잇는 피부 확장 다중척도 모델",
+   "abstract_ko": "문헌으로 진피 섬유아세포 신호망(96개 노드, 151개 반응)을 만들고, 신장 자극과 8개 리간드를 입력으로 MMP, 콜라겐, α-SMA, 증식을 예측하는 모델을 피부 확장 조직 성장과 결합했다. 보정 자료의 82%를 재현했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL6",
-     "MMP1",
-     "collagen I"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "섬유아세포 신호망 모델이 82% 재현",
+    "신장-콜라겐 연결 정량 모델"
+   ],
+   "implication": "피부가 '늘어났다 줄어드는' 감량 상황을 모사할 계산 도구 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -217,8 +227,85 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42619511",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Steatocystoma multiplex occurring during a strict diet: report of a case treated with Er:YAG laser.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42619511/",
+   "doi": "10.1080/14764172.2026.2718063",
+   "pmid": "42619511",
+   "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+   "published": "2026 Dec",
+   "authors": [
+    "Yıldız Kadir Atacan",
+    "Serdaroğlu Server"
+   ],
+   "author_count": 2,
+   "last_author": "Serdaroğlu Server",
+   "affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
+   "last_affiliation": "Cerrahpaşa Medical Faculty, Department of Dermatology and Venereology, İstanbul University-Cerrahpaşa, İstanbul, Turkey.",
+   "institutions": [
+    "İstanbul University-Cerrahpaşa"
+   ],
+   "country": "Türkiye",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 66,
+    "ai_relevance": 30
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "엄격한 식이 중 생긴 다발성 지방낭종: Er:YAG 레이저 치료 증례",
+   "abstract_ko": "빠른 감량 뒤 허리·엉덩이에 수많은 진피 낭종(다발성 지방낭종)이 생긴 24세 남성을 Er:YAG 레이저로 치료했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "급격한 식이 감량 후 모피지선 낭종 발생"
+   ],
+   "implication": "급격 감량이 피지선 단위에 변화를 줄 수 있다는 드문 사례",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42620743",
@@ -258,23 +345,25 @@
    "head_to_head": false,
    "study_design": "commentary",
    "axis": "A",
-   "score": 50,
+   "score": 45,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 5,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 4,
+    "bonus": 10,
+    "rule_total": 49,
+    "ai_relevance": 40
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1 기반 치료와 대사·피부 질환의 교차점",
+   "abstract_ko": "초록 없음. 제목상 GLP-1 기반 치료가 대사 질환과 피부 질환이 만나는 지점을 다룬 논평이다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -282,8 +371,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "대사-피부 교차점 논평"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -292,85 +383,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42621629",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "GLP-1 Receptor Agonists and Alopecia: A Systematic Review and Meta-Analysis of Incidence, Risk, Subtypes, and Mechanisms.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42621629/",
-   "doi": "10.1159/000553070",
-   "pmid": "42621629",
-   "journal": "Skin appendage disorders",
-   "published": "2026 Jun 30",
-   "authors": [
-    "Viquez Burboa Gerardo Uriel",
-    "Flores Guillén Miguel Ángel Rafael",
-    "Duardo González Vania Sofia"
-   ],
-   "author_count": 3,
-   "last_author": "Duardo González Vania Sofia",
-   "affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
-   "last_affiliation": "Hospital General Regional No. 2, Instituto Mexicano del Seguro Social (IMSS), Mexico City, Mexico.",
-   "institutions": [
-    "Hospital General Regional No. 2"
-   ],
-   "country": "Mexico",
-   "axes_matched": [
-    "E"
-   ],
-   "title_axes": [
-    "E"
-   ],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide",
-    "tirzepatide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "E",
-   "score": 41,
-   "score_breakdown": {
-    "axis": 15,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, tirzepatide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   }
  ]
 }

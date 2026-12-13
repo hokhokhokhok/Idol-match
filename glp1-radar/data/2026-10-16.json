@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 7,
   "final": 5,
-  "ai_summarized": 2
+  "ai_summarized": 5
  },
  "briefing_threshold": 60,
  "axes": {
@@ -150,6 +150,89 @@
    "basis": "abstract_only"
   },
   {
+   "id": "pmid:42883222",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Hemp Seed-Derived Vesicle-like Nanoparticles Modulate Dermal Collagen Homeostasis and Attenuate UVB-Induced Photoaging-Related Responses.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42883222/",
+   "doi": "10.3390/molecules31193455",
+   "pmid": "42883222",
+   "journal": "Molecules (Basel, Switzerland)",
+   "published": "2026 Sep 28",
+   "authors": [
+    "Park Hannah S",
+    "Shin Sehyun"
+   ],
+   "author_count": 2,
+   "last_author": "Shin Sehyun",
+   "affiliation": "Engineering Research Center for Biofluid Biopsy, Seoul 02841, Republic of Korea.",
+   "last_affiliation": "Engineering Research Center for Biofluid Biopsy, Seoul 02841, Republic of Korea.",
+   "institutions": [
+    "Engineering Research Center for Biofluid Biopsy"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 52,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 12,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "대마씨 유래 소포 유사 나노입자가 진피 콜라겐 항상성 조절",
+   "abstract_ko": "대마씨에서 분리한 100~200 nm 소포 유사 나노입자가 진피 섬유아세포의 콜라겐 항상성을 조절하고 UVB 광노화 반응을 줄였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "콜라겐 항상성 조절"
+   ],
+   "implication": "식물 엑소좀 원료 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "hemp seed vesicle-like nanoparticles"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
    "id": "pmid:42884647",
    "source": "pubmed",
    "type": "paper",
@@ -191,125 +274,49 @@
    "head_to_head": false,
    "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 10,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 59,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "빌베리 추출물이 고온 구운 식단에 의한 피부 노화를 완화 (쥐)",
+   "abstract_ko": "AGEs가 많은 고온 구운 식단을 16개월 먹인 쥐에서 피부 노화가 진행됐고, 빌베리 추출물(100 mg/kg/일) 경구 투여가 AGEs와 노화 표현형을 줄였다.",
    "conditions": {
-    "model": "동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "식이 AGEs가 피부 노화 유발",
+    "빌베리 추출물로 완화"
+   ],
+   "implication": "식이 당화(AGEs)와 피부 노화 — GLP-1 혈당 개선 시 AGEs 감소 효과 해석에 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "European bilberry extract"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42883222",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Hemp Seed-Derived Vesicle-like Nanoparticles Modulate Dermal Collagen Homeostasis and Attenuate UVB-Induced Photoaging-Related Responses.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42883222/",
-   "doi": "10.3390/molecules31193455",
-   "pmid": "42883222",
-   "journal": "Molecules (Basel, Switzerland)",
-   "published": "2026 Sep 28",
-   "authors": [
-    "Park Hannah S",
-    "Shin Sehyun"
-   ],
-   "author_count": 2,
-   "last_author": "Shin Sehyun",
-   "affiliation": "Engineering Research Center for Biofluid Biopsy, Seoul 02841, Republic of Korea.",
-   "last_affiliation": "Engineering Research Center for Biofluid Biopsy, Seoul 02841, Republic of Korea.",
-   "institutions": [
-    "Engineering Research Center for Biofluid Biopsy"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 12,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "matrix metalloproteinase*",
-     "procollagen"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42885644",
@@ -354,34 +361,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 42,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 2
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "노화 섬유아세포가 세포 접촉으로 B세포 증식을 방해",
+   "abstract_ko": "CD40L을 발현하는 섬유아세포와 B세포 공배양에서 블레오마이신으로 노화시킨 섬유아세포가 B세포 증식을 떨어뜨렸다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 섬유아세포의 면역 억제"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -390,8 +399,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42884704",

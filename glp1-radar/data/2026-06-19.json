@@ -5,8 +5,8 @@
   "start": "2026-06-17",
   "end": "2026-06-19"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,171 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42319880",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Enhancing the Culture of Mouse Primary Fibroblasts to Study Age-Dependent Effects in Skin Tissue Engineering in vitro.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42319880/",
-   "doi": "10.1159/000553121",
-   "pmid": "42319880",
-   "journal": "Cells, tissues, organs",
-   "published": "2026 Jun 19",
-   "authors": [
-    "Casado Mayo Laura",
-    "Wingell Micah",
-    "Moise Chanelle A",
-    "Kearney Cathal J"
-   ],
-   "author_count": 4,
-   "last_author": "Kearney Cathal J",
-   "affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA.",
-   "last_affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA, ckearney@umass.edu.",
-   "institutions": [
-    "University of Massachusetts Amherst"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42314933",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Fibroblast-specific deletion of Yap/Taz impairs mouse postnatal dermal development by diminishing collagenous matrix.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42314933/",
-   "doi": "10.1016/j.jid.2026.05.034",
-   "pmid": "42314933",
-   "journal": "The Journal of investigative dermatology",
-   "published": "2026 Nov",
-   "authors": [
-    "Ermilov Alexandre N",
-    "Kim Ava J",
-    "Hansen Kirk C",
-    "McCabe Maxwell",
-    "Kim Jun Young",
-    "Quan Taihao"
-   ],
-   "author_count": 12,
-   "last_author": "Quan Taihao",
-   "affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA.",
-   "last_affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA. Electronic address: thquan@umich.edu.",
-   "institutions": [
-    "University of Michigan Medical School"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL1A2",
-     "collagen synthesis",
-     "collagen type I"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42316209",
    "source": "pubmed",
@@ -279,28 +114,206 @@
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 45
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "HIF-1α가 NF-κB-DPP4 경로로 페롭토시스 관련 진피 섬유아세포 노화를 억제",
+   "abstract_ko": "노화 인간 진피 섬유아세포와 햇빛 노출 피부에서 HIF-1α가 줄어 있었다. HIF-1α가 NF-κB-DPP4 신호를 조절해 페롭토시스 관련 노화를 완화한다는 것을 약물 조절로 확인했다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "인간 진피 섬유아세포",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [
-     "senescen*"
+     "HIF-1α",
+     "DPP4",
+     "NF-κB"
     ],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 섬유아세포에서 HIF-1α 감소",
+    "HIF-1α → NF-κB-DPP4 억제 → 노화 완화"
+   ],
+   "implication": "DPP4(CD26)는 GLP-1을 분해하는 효소 — 섬유아세포 노화와 GLP-1 신호를 잇는 연결점",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "NHDF 노화 모델에서 DPP4 억제제와 liraglutide 병용 시 노화 마커(p21·SA-β-gal) 비교",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42314933",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Fibroblast-specific deletion of Yap/Taz impairs mouse postnatal dermal development by diminishing collagenous matrix.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42314933/",
+   "doi": "10.1016/j.jid.2026.05.034",
+   "pmid": "42314933",
+   "journal": "The Journal of investigative dermatology",
+   "published": "2026 Nov",
+   "authors": [
+    "Ermilov Alexandre N",
+    "Kim Ava J",
+    "Hansen Kirk C",
+    "McCabe Maxwell",
+    "Kim Jun Young",
+    "Quan Taihao"
+   ],
+   "author_count": 12,
+   "last_author": "Quan Taihao",
+   "affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA.",
+   "last_affiliation": "Department of Dermatology, University of Michigan Medical School, Ann Arbor, Michigan, USA. Electronic address: thquan@umich.edu.",
+   "institutions": [
+    "University of Michigan Medical School"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 58,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 35
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "섬유아세포 Yap/Taz 결손이 생쥐 출생 후 진피 콜라겐 기질 발달을 저해",
+   "abstract_ko": "출생 후 진피 섬유아세포에서 Yap/Taz를 없애자 콜라겐 발현, 침착, 배열이 크게 떨어져 진피 ECM 성숙이 손상됐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "YAP",
+     "TAZ",
+     "COL1A1"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "섬유아세포 Yap/Taz가 진피 콜라겐 성숙에 필수"
+   ],
+   "implication": "기계신호(YAP/TAZ)-콜라겐 축 — 감량에 따른 피부 장력 변화가 콜라겐에 미치는 경로 후보",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "장력 해제(감량 모사) 조건에서 NHDF YAP 활성과 COL1A1 동시 측정",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42319880",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Enhancing the Culture of Mouse Primary Fibroblasts to Study Age-Dependent Effects in Skin Tissue Engineering in vitro.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42319880/",
+   "doi": "10.1159/000553121",
+   "pmid": "42319880",
+   "journal": "Cells, tissues, organs",
+   "published": "2026 Jun 19",
+   "authors": [
+    "Casado Mayo Laura",
+    "Wingell Micah",
+    "Moise Chanelle A",
+    "Kearney Cathal J"
+   ],
+   "author_count": 4,
+   "last_author": "Kearney Cathal J",
+   "affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA.",
+   "last_affiliation": "Department of Biomedical Engineering, University of Massachusetts Amherst, Amherst, Massachusetts, USA, ckearney@umass.edu.",
+   "institutions": [
+    "University of Massachusetts Amherst"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 11,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 76,
+    "ai_relevance": 25
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "나이별 생쥐 1차 섬유아세포 배양으로 피부 조직공학 노화 효과 연구",
+   "abstract_ko": "나이 든 진피 섬유아세포는 이동, 증식, ECM 생산이 떨어지고 염증 신호가 늘어 상처 치유를 방해한다. 연령별 생쥐에서 섬유아세포를 분리해 시간에 따른 노화를 반영하는 배양 체계를 확립했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "연령별 생쥐 진피 섬유아세포",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "실제 나이별 섬유아세포 배양 체계 확립"
+   ],
+   "implication": "'공여자 나이' 변수의 중요성 — 노화 NHDF 사용 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -309,8 +322,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42315527",
@@ -356,34 +369,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 44,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 8
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "폐섬유증 노화 섬유아세포의 이질성과 DNA 손상 반응",
+   "abstract_ko": "건강인과 특발성 폐섬유증 환자의 폐 섬유아세포에서 DNA 손상 후 노화 양상의 이질성과 DNA 손상 반응 이상을 전사체·단백질로 분석했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "폐 섬유아세포",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 섬유아세포 이질성"
+   ],
+   "implication": "폐 섬유아세포 — 관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -392,8 +407,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

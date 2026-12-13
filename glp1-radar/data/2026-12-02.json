@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 4,
-  "ai_summarized": 1
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -106,48 +106,50 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "ex_vivo",
+   "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 56,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 16,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "진세노사이드 컴파운드 K가 UVA 광손상에서 진피 ECM·기저막 단백질 보존",
+   "abstract_ko": "UVA는 진피 콜라겐, 엘라스틴, 기저막을 분해한다. 진세노사이드 컴파운드 K가 UVA 광손상에서 이들 단백질 발현을 유지하는지 평가했다.",
    "conditions": {
-    "model": "세포, ex vivo 피부조직",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP3",
-     "collagen I",
-     "elastin"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "진피 ECM·기저막 보존"
+   ],
+   "implication": "인삼 유래 원료 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "ginsenoside compound K"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43126135",
@@ -192,35 +194,38 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "D",
-   "score": 59,
+   "axis": "F",
+   "score": 54,
    "score_breakdown": {
-    "axis": 25,
+    "axis": 15,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 9,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "과도한 운동의 근육 산성화가 여러 장기의 노화 표현형과 연결",
+   "abstract_ko": "UK Biobank 등 코호트에서 운동량과 노화 표현형(피부 포함)이 비선형 관계였다. 과도한 운동이 근육을 산성화시켜 EPDR1 분비를 늘리고, EPDR1이 섬유아세포 LRP1에 작용해 피부 노화를 일으켰다. 마라톤 코호트에서 혈중 EPDR1이 피부 노화와 상관했다.",
    "conditions": {
-    "model": "세포, 동물, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "근육 분비 인자 EPDR1이 피부 섬유아세포 노화 유발",
+    "운동량과 피부 노화는 비선형"
+   ],
+   "implication": "근육-피부 축 — GLP-1 감량 중 근육 손실·운동이 피부에 주는 영향을 볼 때 참고할 새 매개체",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -228,9 +233,9 @@
     "direction": "not_applicable"
    },
    "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "GLP-1 사용자 혈청 EPDR1과 피부 노화 지표 상관 탐색 검토",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43123129",
@@ -273,37 +278,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 46,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 7,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 8
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Npas2-세로토닌 축이 피부 상처 치유의 섬유화 반응을 조절",
+   "abstract_ko": "생쥐 전층 상처 모델에서 일주기 전사인자 Npas2와 세로토닌 신호가 함께 섬유아세포 활성화와 섬유화 유전자 프로그램을 조절했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "일주기-세로토닌 축의 섬유화 조절"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -312,8 +318,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43123804",

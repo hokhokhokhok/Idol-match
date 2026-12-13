@@ -128,6 +128,9 @@ button:hover { border-color: var(--accent); }
 .abs { margin: 6px 0 6px; font-size: 14px; line-height: 1.65; color: var(--text); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
 .abs::before { content: "초록 요약"; display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
 .abs:empty { display: none; }
+.abs.abs-missing { color: var(--muted); font-size: 13px; background: none; border: 1px dashed var(--line); }
+.badge.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .rank-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .rank-row.watch { border-color: var(--star); }

@@ -5,8 +5,8 @@
   "start": "2026-08-17",
   "end": "2026-08-19"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 1,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,85 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42615532",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Optimized Reverse Transfection Protocol for Telomerase mRNA Delivery to Early-Senescent Human Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42615532/",
+   "doi": "10.3791/71538",
+   "pmid": "42615532",
+   "journal": "Journal of visualized experiments : JoVE",
+   "published": "2026 Aug 18",
+   "authors": [
+    "Jash Sukanta",
+    "Sedivy John"
+   ],
+   "author_count": 2,
+   "last_author": "Sedivy John",
+   "affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University; sukanta_jash@brown.edu.",
+   "last_affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University.",
+   "institutions": [
+    "Brown University"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "초기 노화 섬유아세포에 텔로머라제 mRNA를 전달하는 역형질주입 프로토콜",
+   "abstract_ko": "막 유동성과 세포내 이입이 떨어진 노화 섬유아세포에 mRNA를 효율적으로 전달하는 역형질주입 방법을 hTERT mRNA로 제시했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 세포 mRNA 전달 효율 향상 방법"
+   ],
+   "implication": "실험 방법 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42615893",
    "source": "pubmed",
@@ -102,26 +181,28 @@
     "GLP-1(일반)"
    ],
    "weight_independent": "unclear",
-   "head_to_head": true,
+   "head_to_head": false,
    "study_design": "observational",
    "axis": "A",
-   "score": 71,
+   "score": 41,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 6
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 8
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "비당뇨 환자 후방 경추 수술과 GLP-1RA",
+   "abstract_ko": "비당뇨 GLP-1RA 사용자와 비사용자를 짝지어 후방 경추 수술 후 상처 합병증, 감염, 정맥혈전 등을 비교했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -129,87 +210,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "unclear"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42615532",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Optimized Reverse Transfection Protocol for Telomerase mRNA Delivery to Early-Senescent Human Fibroblasts.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42615532/",
-   "doi": "10.3791/71538",
-   "pmid": "42615532",
-   "journal": "Journal of visualized experiments : JoVE",
-   "published": "2026 Aug 18",
-   "authors": [
-    "Jash Sukanta",
-    "Sedivy John"
+   "key_findings": [
+    "경추 수술 결과 비교"
    ],
-   "author_count": 2,
-   "last_author": "Sedivy John",
-   "affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University; sukanta_jash@brown.edu.",
-   "last_affiliation": "Center on the Biology of Aging, and Department of Molecular Biology, Cell Biology, and Biochemistry, Brown University.",
-   "institutions": [
-    "Brown University"
-   ],
-   "country": "",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "p16",
-     "p21",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -218,8 +222,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

@@ -93,7 +93,8 @@ def run(args) -> dict:
     ai_count = 0
     if ai_enabled and items:
         items.sort(key=lambda i: -prescore(i, weights))
-        targets = items[: settings["ai"]["max_items_per_day"]]
+        pool = items if settings["ai"].get("include_reference", True) else [i for i in items if prescore(i, weights) >= 1000]
+        targets = pool[: settings["ai"]["max_items_per_day"]]  # 참고용 포함 기본: 모든 항목에 한글 초록 요약
         try:
             ai_count = Summarizer(settings, kw).summarize_many(targets)
         except Exception as e:

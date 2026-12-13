@@ -5,8 +5,8 @@
   "start": "2026-07-01",
   "end": "2026-07-03"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 6,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -106,36 +106,38 @@
    ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "ex_vivo",
+   "study_design": "in_vitro",
    "axis": "A",
-   "score": 73,
+   "score": 54,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
     "marker": 3,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 25
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "L-아르기닌 용해성 마이크로니들로 세마글루타이드 안정성·경피 전달 향상",
+   "abstract_ko": "HA·PETOX·L-아르기닌 혼합 용해성 마이크로니들로 세마글루타이드를 전달하고, L-아르기닌이 펩타이드 안정성을 높인다는 것을 처음으로 체계적으로 보였다.",
    "conditions": {
-    "model": "ex vivo 피부조직, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "hyaluronic acid"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "L-아르기닌이 마이크로니들 내 세마글루타이드 안정화"
+   ],
+   "implication": "GLP-1 경피 전달 기술 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -144,8 +146,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42394134",
@@ -190,35 +192,36 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 51,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "M2 대식세포의 ENPP2/LPA 신호가 UVB 섬유아세포 광노화를 완화",
+   "abstract_ko": "M2 대식세포 conditioned medium이 ENPP2 의존 LPA 신호와 LPAR1/3을 통해 UVB로 손상된 섬유아세포의 노화, 산화 스트레스, 미토파지 장애를 완화했다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "L929 + RAW264.7",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "M2 대식세포 → ENPP2/LPA → 섬유아세포 노화 완화"
+   ],
+   "implication": "대식세포-섬유아세포 상호작용 — 공배양 모델 설계 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -227,8 +230,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42396030",
@@ -273,44 +276,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 46,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 69,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "카페산-키토산으로 안정화한 오록실린 A 트랜스퍼좀의 광노화 보호",
+   "abstract_ko": "카페산을 접목한 키토산으로 코팅해 오록실린 A 트랜스퍼좀의 안정성과 항산화 효과를 높이고, 경피 전달과 UVB 노화 억제를 개선했다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "제형 안정성·경피 전달 개선"
+   ],
+   "implication": "전달체 기술 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "oroxylin A transfersomes"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42392654",
@@ -352,45 +359,51 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 49,
+   "score": 39,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 8,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 48,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부의 생물학적 개선: 줄기세포·성장인자·펩타이드 경로",
+   "abstract_ko": "줄기세포 분비체, 성장인자, 펩타이드, 엑소좀, Klotho, 시르투인, 세놀리틱의 피부 개선 기전과 임상 근거를 정리하고, 안면 성형 시술과 병용하는 방안을 제시했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*",
-     "sirtuin*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "생물학적 소재와 시술 병용의 상승효과"
+   ],
+   "implication": "재생 소재 지도 — 배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "exosomes",
+    "growth factors",
+    "peptides",
+    "Klotho"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   }
  ]
 }

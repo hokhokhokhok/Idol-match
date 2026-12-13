@@ -5,8 +5,8 @@
   "start": "2026-06-14",
   "end": "2026-06-16"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 12,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 0,
   "final": 12,
-  "ai_summarized": 0
+  "ai_summarized": 12
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,288 +64,61 @@
  },
  "items": [
   {
-   "id": "pmid:42298152",
+   "id": "pmid:42298156",
    "source": "pubmed",
    "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Anesthetic Management and Perioperative Predictors of Outcomes in Combined Body Contouring Procedures.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42298152/",
-   "doi": "10.1007/s00266-026-05991-0",
-   "pmid": "42298152",
+   "evidence": "review",
+   "title": "GLP-1 Receptor Agonists in Aesthetic Surgery: A Narrative Review on Perioperative Safety, Sarcopenic Morphologies, and Adapted Body Contouring Strategies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42298156/",
+   "doi": "10.1007/s00266-026-05980-3",
+   "pmid": "42298156",
    "journal": "Aesthetic plastic surgery",
    "published": "2026 Aug",
    "authors": [
-    "Sahin Taylan",
-    "Kavakli Ali Sait",
-    "Aydinli Yasemin",
-    "Kutluturk Sahin Nese",
-    "Hepsev Alp"
-   ],
-   "author_count": 5,
-   "last_author": "Hepsev Alp",
-   "affiliation": "Department of Anesthesiology and Reanimation, Faculty of Medicine, Istinye University, Istanbul, Turkey. taylansah@hotmail.com.",
-   "last_affiliation": "Department of Anesthesiology and Reanimation, Faculty of Health Sciences, Istanbul Gelisim University, Istanbul, Turkey.",
-   "institutions": [
-    "Istanbul Gelisim University",
-    "Istinye University"
-   ],
-   "country": "Türkiye",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42293801",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Dynamic Multiform Fat Grafting for Facial Rejuvenation.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42293801/",
-   "doi": "10.1097/gox.0000000000007817",
-   "pmid": "42293801",
-   "journal": "Plastic and reconstructive surgery. Global open",
-   "published": "2026 Jun",
-   "authors": [
-    "Ren Beibei",
-    "Guo Tongrong"
+    "Venza Mario",
+    "Venza Isabella"
    ],
    "author_count": 2,
-   "last_author": "Guo Tongrong",
-   "affiliation": "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital, Hangzhou City, Zhejiang Province, China.",
-   "last_affiliation": "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital, Hangzhou City, Zhejiang Province, China.",
+   "last_author": "Venza Isabella",
+   "affiliation": "Unit of Plastic Surgery, Department of BIOMORF, University of Messina, Via Consolare Valeria 1, 98125, Messina, Italy. mario.venza@unime.it.",
+   "last_affiliation": "Unit of Ophthalmology, Department of BIOMORF, University of Messina, Messina, Italy.",
    "institutions": [
-    "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital"
+    "University of Messina"
    ],
-   "country": "China",
+   "country": "Italy",
    "axes_matched": [
+    "A",
     "B"
    ],
    "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42295431",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Health-related quality of life of people with obesity who have and have not received metabolic bariatric surgery: a qualitative study in Singapore.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42295431/",
-   "doi": "10.1007/s11136-026-04288-8",
-   "pmid": "42295431",
-   "journal": "Quality of life research : an international journal of quality of life aspects of treatment, care and rehabilitation",
-   "published": "2026 Jun 15",
-   "authors": [
-    "Lee Jia Jia",
-    "Chen Le Ann",
-    "Cheng Ling Jie",
-    "Bansback Nick",
-    "Shabbir Asim",
-    "Luo Nan"
-   ],
-   "author_count": 6,
-   "last_author": "Luo Nan",
-   "affiliation": "Saw Swee Hock School of Public Health, National University of Singapore, Singapore, Singapore.",
-   "last_affiliation": "Saw Swee Hock School of Public Health, National University of Singapore, Singapore, Singapore. ephln@nus.edu.sg.",
-   "institutions": [
-    "National University of Singapore"
-   ],
-   "country": "Singapore",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42291462",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Spontaneous Pneumomediastinum Associated with Semaglutide Therapy: A Case Report.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42291462/",
-   "doi": "10.1159/000551669",
-   "pmid": "42291462",
-   "journal": "Case reports in gastroenterology",
-   "published": "2026",
-   "authors": [
-    "Diebold Johanna",
-    "Gubler Christoph",
-    "Murray Fritz Ruprecht"
-   ],
-   "author_count": 3,
-   "last_author": "Murray Fritz Ruprecht",
-   "affiliation": "Department of Gastroenterology and Hepatology, Stadtspital Triemli, Zurich, Switzerland.",
-   "last_affiliation": "Department of Gastroenterology and Hepatology, Stadtspital Triemli, Zurich, Switzerland.",
-   "institutions": [
-    "Stadtspital Triemli"
-   ],
-   "country": "Switzerland",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
+   "models": [],
    "marker_groups": [],
    "drugs": [
     "semaglutide"
    ],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "case_report",
-   "axis": "A",
-   "score": 65,
+   "study_design": "review",
+   "axis": "B",
+   "score": 61,
    "score_breakdown": {
     "axis": 30,
-    "model": 15,
+    "model": 0,
     "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "evidence": 11,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 78
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1RA와 미용 수술: 수술 전후 안전성·근감소 형태·바디 컨투어링 전략",
+   "abstract_ko": "GLP-1RA의 위 배출 지연과 빠른 감량이 미용·바디 컨투어링 수술에 주는 과제를 정리했다. 미용·바디 컨투어링 코호트에서 GLP-1RA 사용자의 상처 합병증, 특히 세마글루타이드 사용자의 상처 벌어짐 증가 신호를 보고한다. 고전적 대량 감량 수술 원칙과 근감소형 체형을 반영한 평가·수술 계획 틀을 제안한다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -353,8 +126,11 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1RA 사용자 상처 합병증·상처 벌어짐 증가 신호",
+    "근감소형(sarcopenic) 체형을 별도로 평가하는 수술 틀"
+   ],
+   "implication": "GLP-1 감량 피부의 회복력 저하 신호 반복 확인 — 상처 회복 실험의 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -363,8 +139,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 78,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42294256",
@@ -408,7 +184,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "in_vitro",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -416,30 +192,121 @@
     "model": 20,
     "marker": 10,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 45
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "만노스-6-인산(M6P)의 미토콘드리아 기능·콜라겐 리모델링 개선",
+   "abstract_ko": "각질형성세포와 진피 섬유아세포에 M6P를 처리하자 ATP, NADH, NAD+가 늘고 UV로 손상된 미토콘드리아 기능이 회복됐다. 미토파지를 촉진하고 세포 내 산화 스트레스를 82% 줄였으며, 전사체상 콜라겐 합성 관련 유전자가 증가했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "각질형성세포·진피 섬유아세포",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "NAD+",
-     "autophagy",
-     "collagen synthesis"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NAD+·ATP 증가, 산화 스트레스 82% 감소",
+    "콜라겐 합성 유전자 증가"
+   ],
+   "implication": "당대사 중간체(M6P)로 섬유아세포 에너지·콜라겐 회복 — 당 제한 NHDF 모델에서 시험할 후보 소재",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "mannose-6-phosphate"
+   ],
+   "next_experiment": "당 제한 NHDF에 M6P 처리 후 NAD+·SIRT1·COL1A1 회복률 측정",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42289724",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Role of LDHA in senescent fibroblast exosomes promoting ferroptosis via histone lactylation-mediated ACSL4 regulation in skin photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42289724/",
+   "doi": "10.1186/s13072-026-00683-0",
+   "pmid": "42289724",
+   "journal": "Epigenetics & chromatin",
+   "published": "2026 Jun 14",
+   "authors": [
+    "Yan Tingting",
+    "Huang Lixia",
+    "Tao Jingjing",
+    "Yan Yunling",
+    "Zhong Yiping",
+    "Peng Xuebiao"
+   ],
+   "author_count": 6,
+   "last_author": "Peng Xuebiao",
+   "affiliation": "Department of Dermatology, Nanfang Hospital Southern Medical University, Guangzhou, 510515, Guangdong, China.",
+   "last_affiliation": "Department of Dermatology, Nanfang Hospital Southern Medical University, Guangzhou, 510515, Guangdong, China. pengxuebiao@126.com.",
+   "institutions": [
+    "Nanfang Hospital Southern Medical University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [
+    "D"
+   ],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 74,
+    "ai_relevance": 30
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "노화 섬유아세포 엑소좀의 LDHA가 히스톤 락틸화로 페롭토시스를 유도해 광노화 촉진",
+   "abstract_ko": "UVB로 노화시킨 인간 섬유아세포의 엑소좀에서 LDHA가 젖산을 늘리고 히스톤 락틸화로 ACSL4 발현을 높여 페롭토시스를 일으키고 광노화를 가속한다는 기전을 밝혔다. LDHA·ACSL4 억제와 페롭토시스 억제제로 효과가 사라졌다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "인간 포피 섬유아세포",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 섬유아세포 엑소좀 LDHA → 히스톤 락틸화 → ACSL4 → 페롭토시스",
+    "LDHA·ACSL4 억제로 광노화 지표 회복"
+   ],
+   "implication": "해당과정·젖산 대사가 섬유아세포 노화를 매개 — 당 조건 실험 해석에 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -448,8 +315,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42298090",
@@ -495,132 +362,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 8,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "대마 부정근 배양 유래 세포외소포 유사 나노입자의 UVB 보호 효과",
+   "abstract_ko": "대마 부정근 배양에서 얻은 약 128 nm 나노입자(CA-NPs)가 UVB에 노출된 HaCaT 각질형성세포의 생존을 높이고 세포사멸·산화 스트레스를 줄였다. 피부 장벽 성분과 MMP 발현, MAPK·Nrf2 경로를 분석했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HaCaT",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "HAS1",
-     "MMP-1",
-     "MMP-3",
-     "MMP-9",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "UVB 손상 각질형성세포 생존·항산화 개선"
+   ],
+   "implication": "식물 유래 엑소좀 소재 동향 — 광노화 중심",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "Cannabis sativa root EV-like nanoparticles"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42289724",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Role of LDHA in senescent fibroblast exosomes promoting ferroptosis via histone lactylation-mediated ACSL4 regulation in skin photoaging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42289724/",
-   "doi": "10.1186/s13072-026-00683-0",
-   "pmid": "42289724",
-   "journal": "Epigenetics & chromatin",
-   "published": "2026 Jun 14",
-   "authors": [
-    "Yan Tingting",
-    "Huang Lixia",
-    "Tao Jingjing",
-    "Yan Yunling",
-    "Zhong Yiping",
-    "Peng Xuebiao"
-   ],
-   "author_count": 6,
-   "last_author": "Peng Xuebiao",
-   "affiliation": "Department of Dermatology, Nanfang Hospital Southern Medical University, Guangzhou, 510515, Guangdong, China.",
-   "last_affiliation": "Department of Dermatology, Nanfang Hospital Southern Medical University, Guangzhou, 510515, Guangdong, China. pengxuebiao@126.com.",
-   "institutions": [
-    "Nanfang Hospital Southern Medical University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [
-    "D"
-   ],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42291404",
@@ -664,36 +447,120 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 8,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 20
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "동결건조 PRP의 혈관신생·재생 기능 보존",
+   "abstract_ko": "수혈 기한이 지난 혈소판으로 만든 PRP를 동결건조해도 FGF-1, PDGF, VEGF와 진피 섬유아세포·혈관내피세포에 대한 재생 활성(상처 폐쇄, MMP-1·MMP-3·Ang1 발현)이 유지되는지 평가했다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDF, HUVEC",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-3",
-     "mTOR"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "동결건조 PRP의 성장인자·재생 활성 유지"
+   ],
+   "implication": "재생 소재 제형 기술 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "lyophilized PRP"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42296165",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A Standardized Protocol for Inducing Stress-Induced Premature Senescence in Primary Human Melanocytes Using Tert-butyl Hydroperoxide.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42296165/",
+   "doi": "10.3791/70595",
+   "pmid": "42296165",
+   "journal": "Journal of visualized experiments : JoVE",
+   "published": "2026 May 29",
+   "authors": [
+    "Hassan Amina",
+    "Guerrero-Navarro Lena",
+    "Martic Ines",
+    "Declercq Lieve",
+    "Cavinato Maria"
+   ],
+   "author_count": 5,
+   "last_author": "Cavinato Maria",
+   "affiliation": "Institute for Biomedical Aging Research, Universität Innsbruck; Center for Molecular Biosciences Innsbruck (CMBI).",
+   "last_affiliation": "Institute for Biomedical Aging Research, Universität Innsbruck; Center for Molecular Biosciences Innsbruck (CMBI); maria.cavinato-nascimento@uibk.ac.at.",
+   "institutions": [
+    "Institute for Biomedical Aging Research"
+   ],
+   "country": "",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 68,
+    "ai_relevance": 12
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "tBHP로 인간 멜라닌세포 스트레스 유도 조기 노화 모델 표준화",
+   "abstract_ko": "산화 스트레스 유발제 tBHP로 신생아 멜라닌세포에 재현 가능한 노화 모델을 만들었다. 노화 멜라닌세포는 피부 노화와 색소 이상에 기여한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "신생아 멜라닌세포",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "멜라닌세포 노화 유도 표준 프로토콜"
+   ],
+   "implication": "노화 모델 방법론 참고 — 섬유아세포 중심 연구와는 간접적",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -702,8 +569,329 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42293801",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Dynamic Multiform Fat Grafting for Facial Rejuvenation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42293801/",
+   "doi": "10.1097/gox.0000000000007817",
+   "pmid": "42293801",
+   "journal": "Plastic and reconstructive surgery. Global open",
+   "published": "2026 Jun",
+   "authors": [
+    "Ren Beibei",
+    "Guo Tongrong"
+   ],
+   "author_count": 2,
+   "last_author": "Guo Tongrong",
+   "affiliation": "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital, Hangzhou City, Zhejiang Province, China.",
+   "last_affiliation": "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital, Hangzhou City, Zhejiang Province, China.",
+   "institutions": [
+    "From the Hangzhou United Bea Care Sixth Medical Cosmetology Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 46,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 20
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "동적 평가 기반 다형태 지방이식으로 얼굴 회춘",
+   "abstract_ko": "원심분리로 층을 나눈 지방이 서로 다른 생물학적 특성을 갖는다는 점에 착안해, 표정 움직임을 동적으로 평가한 뒤 여러 형태의 지방을 층별·단계적으로 이식하는 전략을 제안했다. 19~56세 305명에 적용했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "표정 역학을 반영한 층별 지방이식 프로토콜"
+   ],
+   "implication": "얼굴 볼륨 회복 시술 트렌드 — GLP-1 직접 근거 아님",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "autologous fat graft"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42298152",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Anesthetic Management and Perioperative Predictors of Outcomes in Combined Body Contouring Procedures.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42298152/",
+   "doi": "10.1007/s00266-026-05991-0",
+   "pmid": "42298152",
+   "journal": "Aesthetic plastic surgery",
+   "published": "2026 Aug",
+   "authors": [
+    "Sahin Taylan",
+    "Kavakli Ali Sait",
+    "Aydinli Yasemin",
+    "Kutluturk Sahin Nese",
+    "Hepsev Alp"
+   ],
+   "author_count": 5,
+   "last_author": "Hepsev Alp",
+   "affiliation": "Department of Anesthesiology and Reanimation, Faculty of Medicine, Istinye University, Istanbul, Turkey. taylansah@hotmail.com.",
+   "last_affiliation": "Department of Anesthesiology and Reanimation, Faculty of Health Sciences, Istanbul Gelisim University, Istanbul, Turkey.",
+   "institutions": [
+    "Istanbul Gelisim University",
+    "Istinye University"
+   ],
+   "country": "Türkiye",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 40,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "복합 바디 컨투어링(BBL·지방흡입·복부성형)의 마취·합병증 예측인자",
+   "abstract_ko": "BBL, 지방흡입, 복부성형을 함께 받은 환자 550명과 BBL·지방흡입만 받은 570명(총 1,120명)을 후향 분석했다. 수술 중 변수와 검사값이 수술 후 합병증과 어떻게 연관되는지 다변량 분석으로 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "복합 시술 시 수술 시간·마취 변수와 합병증 관계 분석"
+   ],
+   "implication": "관련 낮음 (수술 안전성)",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42295431",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Health-related quality of life of people with obesity who have and have not received metabolic bariatric surgery: a qualitative study in Singapore.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42295431/",
+   "doi": "10.1007/s11136-026-04288-8",
+   "pmid": "42295431",
+   "journal": "Quality of life research : an international journal of quality of life aspects of treatment, care and rehabilitation",
+   "published": "2026 Jun 15",
+   "authors": [
+    "Lee Jia Jia",
+    "Chen Le Ann",
+    "Cheng Ling Jie",
+    "Bansback Nick",
+    "Shabbir Asim",
+    "Luo Nan"
+   ],
+   "author_count": 6,
+   "last_author": "Luo Nan",
+   "affiliation": "Saw Swee Hock School of Public Health, National University of Singapore, Singapore, Singapore.",
+   "last_affiliation": "Saw Swee Hock School of Public Health, National University of Singapore, Singapore, Singapore. ephln@nus.edu.sg.",
+   "institutions": [
+    "National University of Singapore"
+   ],
+   "country": "Singapore",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 39,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 5
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "싱가포르 비만인의 비만대사수술 전후 삶의 질 질적 연구",
+   "abstract_ko": "비만대사수술을 받은 사람과 받지 않은 비만인 25명을 심층 인터뷰해 건강 관련 삶의 질을 주제 분석했다. 비만인은 증상 부담과 신체 기능 저하를 크게 호소했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "비만·수술 후 삶의 질 경험 질적 분석"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 5,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42291462",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Spontaneous Pneumomediastinum Associated with Semaglutide Therapy: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42291462/",
+   "doi": "10.1159/000551669",
+   "pmid": "42291462",
+   "journal": "Case reports in gastroenterology",
+   "published": "2026",
+   "authors": [
+    "Diebold Johanna",
+    "Gubler Christoph",
+    "Murray Fritz Ruprecht"
+   ],
+   "author_count": 3,
+   "last_author": "Murray Fritz Ruprecht",
+   "affiliation": "Department of Gastroenterology and Hepatology, Stadtspital Triemli, Zurich, Switzerland.",
+   "last_affiliation": "Department of Gastroenterology and Hepatology, Stadtspital Triemli, Zurich, Switzerland.",
+   "institutions": [
+    "Stadtspital Triemli"
+   ],
+   "country": "Switzerland",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "A",
+   "score": 38,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 3
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "세마글루타이드 사용 후 자연 종격동기종 증례",
+   "abstract_ko": "온라인으로 산 세마글루타이드를 스스로 투여한 26세 여성이 구토 후 자연 종격동기종과 경부·흉부 피하기종이 생겨 보존 치료로 회복했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "구토 합병증으로 종격동기종"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 3,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42295612",
@@ -741,27 +929,29 @@
    "drugs": [
     "GLP-1(일반)"
    ],
-   "weight_independent": "yes",
+   "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 50,
+   "score": 31,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 4
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 12
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "화농성 한선염에서 GLP-1RA 임상 효과: 체계적 고찰",
+   "abstract_ko": "화농성 한선염 환자에서 GLP-1RA 사용 결과를 PRISMA로 체계적으로 고찰했다. 중증도, 삶의 질, 대사, 염증 지표, 의료 이용 자료를 정리했고 근거는 제한적이다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -769,8 +959,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "HS에서 GLP-1RA 근거 제한적"
+   ],
+   "implication": "관련 낮음 (염증성 질환)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -779,86 +971,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42296165",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A Standardized Protocol for Inducing Stress-Induced Premature Senescence in Primary Human Melanocytes Using Tert-butyl Hydroperoxide.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42296165/",
-   "doi": "10.3791/70595",
-   "pmid": "42296165",
-   "journal": "Journal of visualized experiments : JoVE",
-   "published": "2026 May 29",
-   "authors": [
-    "Hassan Amina",
-    "Guerrero-Navarro Lena",
-    "Martic Ines",
-    "Declercq Lieve",
-    "Cavinato Maria"
-   ],
-   "author_count": 5,
-   "last_author": "Cavinato Maria",
-   "affiliation": "Institute for Biomedical Aging Research, Universität Innsbruck; Center for Molecular Biosciences Innsbruck (CMBI).",
-   "last_affiliation": "Institute for Biomedical Aging Research, Universität Innsbruck; Center for Molecular Biosciences Innsbruck (CMBI); maria.cavinato-nascimento@uibk.ac.at.",
-   "institutions": [
-    "Institute for Biomedical Aging Research"
-   ],
-   "country": "",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "D",
-   "score": 49,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42290223",
@@ -896,23 +1010,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 26,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 42,
+    "ai_relevance": 3
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "소아 화농성 한선염 치료 동향",
+   "abstract_ko": "소아·청소년 HS 치료를 2025 북미 가이드라인 중심으로 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -920,8 +1036,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "소아 HS 치료 정리"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -930,82 +1048,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42298156",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "GLP-1 Receptor Agonists in Aesthetic Surgery: A Narrative Review on Perioperative Safety, Sarcopenic Morphologies, and Adapted Body Contouring Strategies.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42298156/",
-   "doi": "10.1007/s00266-026-05980-3",
-   "pmid": "42298156",
-   "journal": "Aesthetic plastic surgery",
-   "published": "2026 Aug",
-   "authors": [
-    "Venza Mario",
-    "Venza Isabella"
-   ],
-   "author_count": 2,
-   "last_author": "Venza Isabella",
-   "affiliation": "Unit of Plastic Surgery, Department of BIOMORF, University of Messina, Via Consolare Valeria 1, 98125, Messina, Italy. mario.venza@unime.it.",
-   "last_affiliation": "Unit of Ophthalmology, Department of BIOMORF, University of Messina, Messina, Italy.",
-   "institutions": [
-    "University of Messina"
-   ],
-   "country": "Italy",
-   "axes_matched": [
-    "A",
-    "B"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "A",
-   "score": 46,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 3,
+   "basis": "abstract_only"
   }
  ]
 }

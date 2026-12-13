@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 3,
   "final": 4,
-  "ai_summarized": 2
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,175 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42902956",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Development of a Hyaluronic Acid-Retinol Conjugate for Enhanced Photostability and Transdermal Delivery.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42902956/",
-   "doi": "10.1021/acs.bioconjchem.6c00425",
-   "pmid": "42902956",
-   "journal": "Bioconjugate chemistry",
-   "published": "2026 Oct 21",
-   "authors": [
-    "Park Chaeheon",
-    "Lee Seungchan",
-    "Jung Seung Oh",
-    "Lee Yujin",
-    "Chang Il-Sun",
-    "Kim Hyemin"
-   ],
-   "author_count": 7,
-   "last_author": "Kim Hyemin",
-   "affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
-   "last_affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
-   "institutions": [
-    "Konkuk University"
-   ],
-   "country": "Korea",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell",
-    "ex_vivo"
-   ],
-   "marker_groups": [
-    "HA",
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "ex_vivo",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 8,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, ex vivo 피부조직",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "hyaluronic acid",
-     "matrix metalloproteinase*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42903992",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Single-cell RNA sequencing profiles age-related transcriptional landscapes in human hair follicle cells.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42903992/",
-   "doi": "10.1016/j.hlife.2025.10.003",
-   "pmid": "42903992",
-   "journal": "hLife",
-   "published": "2025 Dec",
-   "authors": [
-    "Zhao Qian",
-    "Ma Rui",
-    "Huang Kun",
-    "Wang Juan",
-    "Zhang Donglin",
-    "Lai Yongxian"
-   ],
-   "author_count": 19,
-   "last_author": "Lai Yongxian",
-   "affiliation": "BGI Cell, Shenzhen, Guangdong, China.",
-   "last_affiliation": "Department of Dermatologic Surgery, Shanghai Skin Disease Hospital, Tongji University School of Medicine, Shanghai, China.",
-   "institutions": [
-    "Shanghai Skin Disease Hospital",
-    "BGI Cell"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell",
-    "human"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42906796",
    "source": "pubmed",
@@ -315,6 +146,179 @@
    "actives": [],
    "next_experiment": "",
    "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42903992",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Single-cell RNA sequencing profiles age-related transcriptional landscapes in human hair follicle cells.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42903992/",
+   "doi": "10.1016/j.hlife.2025.10.003",
+   "pmid": "42903992",
+   "journal": "hLife",
+   "published": "2025 Dec",
+   "authors": [
+    "Zhao Qian",
+    "Ma Rui",
+    "Huang Kun",
+    "Wang Juan",
+    "Zhang Donglin",
+    "Lai Yongxian"
+   ],
+   "author_count": 19,
+   "last_author": "Lai Yongxian",
+   "affiliation": "BGI Cell, Shenzhen, Guangdong, China.",
+   "last_affiliation": "Department of Dermatologic Surgery, Shanghai Skin Disease Hospital, Tongji University School of Medicine, Shanghai, China.",
+   "institutions": [
+    "Shanghai Skin Disease Hospital",
+    "BGI Cell"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "E",
+   "score": 55,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 45
+   },
+   "reference_only": true,
+   "ai_gated": false,
+   "summary_ko": "사람 모낭 세포의 나이별 전사체 지형: 단일세포 분석",
+   "abstract_ko": "젊은·중년·노년 두피 11명의 세포 57,181개를 단일세포·공간 전사체로 분석하고, 92명의 트리코스코피 검사를 더해 모낭 줄기세포와 미세환경의 노화 기전을 밝혔다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "두피 노화의 세포 유형별 전사 변화 지도",
+    "트리코스코피로 나이별 변화 확인"
+   ],
+   "implication": "두피 노화 기준 데이터 — 모유두세포 실험 마커 선정에 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 45,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42902956",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Development of a Hyaluronic Acid-Retinol Conjugate for Enhanced Photostability and Transdermal Delivery.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42902956/",
+   "doi": "10.1021/acs.bioconjchem.6c00425",
+   "pmid": "42902956",
+   "journal": "Bioconjugate chemistry",
+   "published": "2026 Oct 21",
+   "authors": [
+    "Park Chaeheon",
+    "Lee Seungchan",
+    "Jung Seung Oh",
+    "Lee Yujin",
+    "Chang Il-Sun",
+    "Kim Hyemin"
+   ],
+   "author_count": 7,
+   "last_author": "Kim Hyemin",
+   "affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
+   "last_affiliation": "Department of Biological Engineering, Konkuk University, 120 Neungdong-ro, Gwangjin-gu, Seoul05029, Korea.",
+   "institutions": [
+    "Konkuk University"
+   ],
+   "country": "Korea",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "ex_vivo"
+   ],
+   "marker_groups": [
+    "HA",
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 48,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 8,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 10
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "히알루론산-레티놀 접합체로 광안정성·경피 전달 향상",
+   "abstract_ko": "HA-레티놀 접합체가 UVA에서 광안정성이 높고 히알루로니다제에 반응해 서서히 방출되며 레티놀 세포독성을 줄였다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "광안정성·서방성 향상"
+   ],
+   "implication": "제형 기술 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "hyaluronic acid-retinol conjugate"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 10,
    "basis": "abstract_only"
   },
   {

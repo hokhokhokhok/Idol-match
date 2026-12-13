@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 3,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,87 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:43146307",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Oxidative Stress and Skin Ageing Research: A Comprehensive Bibliometric Study on Scientific Output, Collaborative Networks and Emerging Frontiers.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43146307/",
-   "doi": "10.2147/ccid.s643976",
-   "pmid": "43146307",
-   "journal": "Clinical, cosmetic and investigational dermatology",
-   "published": "2026",
-   "authors": [
-    "Hu Yidan",
-    "Liu Shangke",
-    "Ma Guangzhi",
-    "Gong Zhipeng",
-    "Wen Xue",
-    "Xu Xuewen"
-   ],
-   "author_count": 7,
-   "last_author": "Xu Xuewen",
-   "affiliation": "Department of Plastic and Burn Surgery, West China Hospital, Sichuan University, Chengdu, Sichuan, 610041, People's Republic of China.",
-   "last_affiliation": "Department of Plastic and Burn Surgery, West China Hospital, Sichuan University, Chengdu, Sichuan, 610041, People's Republic of China.",
-   "institutions": [
-    "West China Hospital"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "ENERGY",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "D",
-   "score": 52,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 7,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "autophagy",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:43148968",
    "source": "pubmed",
@@ -268,34 +187,37 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 33,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "광노화에서 전달체와 국소 물리치료 병용: 전달 기전, 임상 근거, 안전성 평가 틀",
+   "abstract_ko": "리포좀, 마이크로니들, 하이드로겔, 세포외소포를 물리 치료와 병용하는 전략을 전달 변수별로 정리하고 임상 주장을 연구 설계로 등급화했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "전달체+물리치료 병용이 주류 전략",
+    "임상 근거 등급화"
+   ],
+   "implication": "전달 기술 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -304,8 +226,90 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43146307",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Oxidative Stress and Skin Ageing Research: A Comprehensive Bibliometric Study on Scientific Output, Collaborative Networks and Emerging Frontiers.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43146307/",
+   "doi": "10.2147/ccid.s643976",
+   "pmid": "43146307",
+   "journal": "Clinical, cosmetic and investigational dermatology",
+   "published": "2026",
+   "authors": [
+    "Hu Yidan",
+    "Liu Shangke",
+    "Ma Guangzhi",
+    "Gong Zhipeng",
+    "Wen Xue",
+    "Xu Xuewen"
+   ],
+   "author_count": 7,
+   "last_author": "Xu Xuewen",
+   "affiliation": "Department of Plastic and Burn Surgery, West China Hospital, Sichuan University, Chengdu, Sichuan, 610041, People's Republic of China.",
+   "last_affiliation": "Department of Plastic and Burn Surgery, West China Hospital, Sichuan University, Chengdu, Sichuan, 610041, People's Republic of China.",
+   "institutions": [
+    "West China Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 33,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 50,
+    "ai_relevance": 8
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "산화 스트레스와 피부 노화 연구의 계량서지 분석",
+   "abstract_ko": "산화 스트레스-피부 노화 분야 논문의 산출, 협력 네트워크, 신흥 주제를 계량서지로 분석했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "연구 지형 지도"
+   ],
+   "implication": "배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   }
  ]
 }

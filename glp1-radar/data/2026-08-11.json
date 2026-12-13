@@ -5,8 +5,8 @@
   "start": "2026-08-09",
   "end": "2026-08-11"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 3,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 10,
   "final": 3,
-  "ai_summarized": 0
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -110,110 +110,40 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "A",
-   "score": 75,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42579245",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Real Robotic 3-arm, 3-port versus laparoscopic Roux-en-Y gastric bypass: a prospective single-center comparative study of operative time, costs and short-term outcomes.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42579245/",
-   "doi": "10.1007/s11701-026-03789-5",
-   "pmid": "42579245",
-   "journal": "Journal of robotic surgery",
-   "published": "2026 Aug 11",
-   "authors": [
-    "Mayne Timothy",
-    "Hartman Audrey",
-    "Vandeplas Gaetan",
-    "Dessily Michael",
-    "Channawi Ali",
-    "Simonelli Vincenzo"
-   ],
-   "author_count": 6,
-   "last_author": "Simonelli Vincenzo",
-   "affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium. mayne.timothy@outlook.com.",
-   "last_affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium.",
-   "institutions": [
-    "CHU Tivoli"
-   ],
-   "country": "Belgium",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
    "axis": "B",
-   "score": 65,
+   "score": 83,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 10,
+    "bonus": 10,
+    "rule_total": 80,
+    "ai_relevance": 88
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "GLP-1 치료의 피부 영향과 득실: '오젬픽 페이스' 시대 환자 보고 1,226명",
+   "abstract_ko": "가상 심신대사 치료 프로그램 환자 1,226명에게 GLP-1RA 감량 중 피부·모발·손톱 변화를 익명 설문했다. 얼굴 패임·처짐 등 '오젬픽 페이스' 증상의 빈도를 감량률에 따라 분석했고, 감량률이 클수록 볼륨 소실·처짐 보고가 많았다. 동시에 염증성 피부질환이 있던 환자는 증상이 개선됐다고 보고했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "GLP-1RA 사용 환자 1,226명",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
-    "weight_loss": "명시 없음",
+    "weight_loss": "감량률 구간별 분석",
     "donor": "명시 없음",
-    "readouts": []
+    "readouts": [
+     "익명 설문"
+    ]
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "감량률이 클수록 얼굴 볼륨 소실·처짐 보고 증가",
+    "염증성 피부질환 증상은 개선 — 득실 공존"
+   ],
+   "implication": "감량률-피부 변화 용량반응 관계의 실사용 근거 — '감량률'을 실험 조건 강도(제한 정도)로 옮길 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -221,9 +151,9 @@
     "direction": "not_applicable"
    },
    "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "영양 제한 강도(당 1/5/25 mM, FBS 0.5/2/10%)별 NHDF COL1A1·MMP1 용량반응 곡선 작성",
+   "ai_relevance": 88,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42578070",
@@ -265,36 +195,38 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "review",
-   "axis": "D",
-   "score": 44,
+   "axis": "C",
+   "score": 43,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 3,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "노화와 식이 제한 장수에서 마이크로RNA의 역할",
+   "abstract_ko": "miRNA가 인슐린/IGF-1, mTOR, 자가포식, 미토콘드리아, 염증 경로를 조절해 노화와 수명에 관여하며, 식이 제한에 따른 장수 효과도 매개한다고 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "autophagy",
-     "mTOR"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "식이 제한의 장수 효과를 miRNA가 매개",
+    "mTOR·자가포식 경로 조절"
+   ],
+   "implication": "'영양 제한=항노화'와 '영양 제한=피부 손상'의 양면 — 우리 모델에서 제한 강도·기간 설정의 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -303,8 +235,89 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42579245",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Real Robotic 3-arm, 3-port versus laparoscopic Roux-en-Y gastric bypass: a prospective single-center comparative study of operative time, costs and short-term outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42579245/",
+   "doi": "10.1007/s11701-026-03789-5",
+   "pmid": "42579245",
+   "journal": "Journal of robotic surgery",
+   "published": "2026 Aug 11",
+   "authors": [
+    "Mayne Timothy",
+    "Hartman Audrey",
+    "Vandeplas Gaetan",
+    "Dessily Michael",
+    "Channawi Ali",
+    "Simonelli Vincenzo"
+   ],
+   "author_count": 6,
+   "last_author": "Simonelli Vincenzo",
+   "affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium. mayne.timothy@outlook.com.",
+   "last_affiliation": "Department of Digestive Surgery, CHU Tivoli, La Louvière, Belgium.",
+   "institutions": [
+    "CHU Tivoli"
+   ],
+   "country": "Belgium",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "B",
+   "score": 38,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 1
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "3팔 3포트 로봇 vs 복강경 위우회술 비교",
+   "abstract_ko": "로봇 위우회술과 복강경 위우회술의 수술 시간, 비용, 단기 결과를 전향 비교했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "수술 방식 비교"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 1,
+   "basis": "abstract_only"
   }
  ]
 }

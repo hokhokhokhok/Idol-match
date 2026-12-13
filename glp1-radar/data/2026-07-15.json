@@ -5,8 +5,8 @@
   "start": "2026-07-13",
   "end": "2026-07-15"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 8,
@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 4,
   "final": 8,
-  "ai_summarized": 0
+  "ai_summarized": 8
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,83 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42449549",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Ultrasound-guided versus palpation-guided radial artery cannulation in patients with obesity: A randomized controlled trial.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42449549/",
-   "doi": "10.1177/11297298261465954",
-   "pmid": "42449549",
-   "journal": "The journal of vascular access",
-   "published": "2026 Jul 14",
-   "authors": [
-    "Zhou Xuelong",
-    "Liu Jia",
-    "Zhu Jingming",
-    "Jiang Xiuhong",
-    "Zou Qi"
-   ],
-   "author_count": 5,
-   "last_author": "Zou Qi",
-   "affiliation": "Department of Anesthesia, Women's Hospital, Zhejiang University School of Medicine, Hangzhou, China.",
-   "last_affiliation": "Department of Anesthesiology and Perioperative Medicine, The First Affiliated Hospital with Nanjing Medical University, Nanjing, Jiangsu, China.",
-   "institutions": [
-    "The First Affiliated Hospital with Nanjing Medical University",
-    "Women's Hospital"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42451165",
    "source": "pubmed",
@@ -191,31 +114,206 @@
     "model": 20,
     "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "클로렐라 열수 추출물이 miR-193a-5p를 되돌려 노화 섬유아세포 콜라겐 회복",
+   "abstract_ko": "노화 인간 섬유아세포에서 클로렐라 추출물이 SOD2를 높여 미토콘드리아 기능을 회복시켰다. COL1A1 mRNA는 그대로인데 콜라겐 단백질이 늘었고, 노화 시 1.73배 늘어난 miR-193a-5p가 정상화돼 번역 억제가 풀린 것으로 밝혀졌다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "collagen type I",
-     "senescen*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "노화 시 miR-193a-5p 1.73배 증가가 COL1A1 번역 억제",
+    "mRNA 변화 없이 콜라겐 단백질 증가"
+   ],
+   "implication": "콜라겐은 mRNA만 보면 놓칠 수 있음 — 우리 실험도 단백질(western/ELISA) 지표 병행 필요",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "chlorella hot water extract"
+   ],
+   "next_experiment": "당 제한 NHDF에서 COL1A1 mRNA와 단백질을 함께 측정하고 miR-193a-5p 발현 확인",
+   "ai_relevance": 40,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42451721",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Tremella fuciformis Extract Evokes Similar Effect as Hyaluronic Acid on Wound Healing but Through Different Mechanisms in Human Dermal Fibroblasts.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42451721/",
+   "doi": "10.3390/molecules31132354",
+   "pmid": "42451721",
+   "journal": "Molecules (Basel, Switzerland)",
+   "published": "2026 Jul 03",
+   "authors": [
+    "Wolosik Katarzyna",
+    "Gasiewska Gabriela",
+    "Wrzesniok Dorota",
+    "Palka Jerzy",
+    "Surazynski Arkadiusz"
+   ],
+   "author_count": 5,
+   "last_author": "Surazynski Arkadiusz",
+   "affiliation": "Independent Cosmetology Laboratory, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
+   "last_affiliation": "Department of Medicinal Chemistry, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
+   "institutions": [
+    "Medical University of Bialystok"
+   ],
+   "country": "Poland",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "HA"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 58,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 13,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 28
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "흰목이버섯 추출물과 HA의 섬유아세포 상처 치유 비교",
+   "abstract_ko": "인간 진피 섬유아세포에 흰목이버섯 추출물(200·500 μg/mL)과 HA(500 μg/mL)를 처리해 비교했다. 추출물은 DNA 합성과 콜라겐 합성을 높였고, 상처 폐쇄 효과는 HA와 비슷했지만 신호 기전이 달랐다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "추출물이 콜라겐·DNA 합성 증가",
+    "상처 폐쇄는 HA와 비슷, 기전은 다름"
+   ],
+   "implication": "보습 다당류 원료의 섬유아세포 효능 비교 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Tremella fuciformis extract",
+    "hyaluronic acid"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 28,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42453843",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "commentary",
+   "title": "Cellulite as a Possible Biomarker of Metabolic Dysfunction: Redefining Body Remodeling in the Glucagon-Like Peptide-1 Era Through the Cellulite Removal Medical Protocol-G21 Concept.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42453843/",
+   "doi": "10.7759/cureus.110805",
+   "pmid": "42453843",
+   "journal": "Cureus",
+   "published": "2026 Jun",
+   "authors": [
+    "Adamidis Nikos",
+    "Adamidi Sofia",
+    "Georgakopoulou Vasiliki E",
+    "Papadopoulou Nektaria",
+    "Adamidis Sotirios"
+   ],
+   "author_count": 5,
+   "last_author": "Adamidis Sotirios",
+   "affiliation": "First Department of Internal Medicine, Sismanogleio Hospital, Athens, GRC.",
+   "last_affiliation": "First Department of Internal Medicine, Athens Medical Group, Athens, GRC.",
+   "institutions": [
+    "Athens Medical Group",
+    "Sismanogleio Hospital"
+   ],
+   "country": "",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "ADIPO",
+    "COL"
+   ],
+   "drugs": [
+    "tirzepatide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 55,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 11,
+    "evidence": 5,
+    "novelty": 9,
+    "bonus": 0,
+    "rule_total": 55,
+    "ai_relevance": 55
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "셀룰라이트를 대사 이상 바이오마커로: GLP-1 시대 바디 리모델링",
+   "abstract_ko": "셀룰라이트를 지방조직, 진피 구조, 미세순환, ECM, 염증, 대사 상태가 얽힌 '대사-진피 축'의 표지로 보자고 제안한 편집자 글이다. 티르제파타이드 등으로 체중·대사가 좋아져도 셀룰라이트 같은 진피-지방 구조 변화는 남을 수 있다고 지적한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "셀룰라이트를 대사-진피 축의 표지로 재정의",
+    "감량·대사 개선 후에도 진피-지방 구조 이상은 남을 수 있음"
+   ],
+   "implication": "체부 피부(셀룰라이트·처짐)를 GLP-1 감량 후 시장으로 보는 시각 — 바디 소재 기획 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -224,8 +322,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 55,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42451748",
@@ -271,46 +369,48 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 53,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 16,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 81,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "효소 프럭토실화로 EGCG 안정성 향상",
+   "abstract_ko": "재조합 레반수크라제로 EGCG를 프럭토실화(EGCG-1F)해 수용성을 96.6배 높이고 산·열 안정성을 개선했다. HaCaT 이동과 UVB 손상 후 기저막 콜라겐 발현을 높였다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "matrix metalloproteinase*",
-     "senescen*",
-     "type I collagen"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "수용성 96.6배, 안정성 향상"
+   ],
+   "implication": "원료 안정화 기술 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "EGCG-1F (fructosylated EGCG)"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42448833",
@@ -356,120 +456,121 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "rct",
+   "study_design": "observational",
    "axis": "D",
-   "score": 59,
+   "score": 53,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 14,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "콜라겐-가교 HA 복합 필러의 눈밑 회춘 효과",
+   "abstract_ko": "콜라겐과 HA 필러의 최적 혼합비를 광노화 진피 섬유아세포 실험과 동물 실험으로 찾고, 눈물고랑 교정의 임상 효과와 안전성을 평가했다.",
    "conditions": {
-    "model": "세포, 동물, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen synthesis",
-     "hyaluronic acid",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "콜라겐-HA 혼합 필러 최적 비율 도출"
+   ],
+   "implication": "필러 시장 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "collagen-HA composite filler"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
-   "id": "pmid:42451721",
+   "id": "pmid:42449549",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "Tremella fuciformis Extract Evokes Similar Effect as Hyaluronic Acid on Wound Healing but Through Different Mechanisms in Human Dermal Fibroblasts.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42451721/",
-   "doi": "10.3390/molecules31132354",
-   "pmid": "42451721",
-   "journal": "Molecules (Basel, Switzerland)",
-   "published": "2026 Jul 03",
+   "title": "Ultrasound-guided versus palpation-guided radial artery cannulation in patients with obesity: A randomized controlled trial.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42449549/",
+   "doi": "10.1177/11297298261465954",
+   "pmid": "42449549",
+   "journal": "The journal of vascular access",
+   "published": "2026 Jul 14",
    "authors": [
-    "Wolosik Katarzyna",
-    "Gasiewska Gabriela",
-    "Wrzesniok Dorota",
-    "Palka Jerzy",
-    "Surazynski Arkadiusz"
+    "Zhou Xuelong",
+    "Liu Jia",
+    "Zhu Jingming",
+    "Jiang Xiuhong",
+    "Zou Qi"
    ],
    "author_count": 5,
-   "last_author": "Surazynski Arkadiusz",
-   "affiliation": "Independent Cosmetology Laboratory, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
-   "last_affiliation": "Department of Medicinal Chemistry, Medical University of Bialystok, Kilinskiego 1, 15-089 Bialystok, Poland.",
+   "last_author": "Zou Qi",
+   "affiliation": "Department of Anesthesia, Women's Hospital, Zhejiang University School of Medicine, Hangzhou, China.",
+   "last_affiliation": "Department of Anesthesiology and Perioperative Medicine, The First Affiliated Hospital with Nanjing Medical University, Nanjing, Jiangsu, China.",
    "institutions": [
-    "Medical University of Bialystok"
+    "The First Affiliated Hospital with Nanjing Medical University",
+    "Women's Hospital"
    ],
-   "country": "Poland",
+   "country": "China",
    "axes_matched": [
-    "D"
+    "B"
    ],
    "title_axes": [],
    "models": [
-    "cell"
+    "human"
    ],
-   "marker_groups": [
-    "ENERGY",
-    "HA"
-   ],
+   "marker_groups": [],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
+   "study_design": "rct",
+   "axis": "B",
+   "score": 37,
    "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 6,
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 1,
+    "bonus": 0,
+    "rule_total": 61,
+    "ai_relevance": 1
    },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "비만 환자 요골동맥 천자: 초음파 vs 촉진 RCT",
+   "abstract_ko": "소매위절제술을 받는 BMI 30 초과 성인에서 초음파 유도와 촉진 유도 요골동맥 천자의 첫 시도 성공률을 비교했다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "hyaluronic acid",
-     "mTOR"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "천자 성공률 비교"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -478,8 +579,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 1,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42454220",
@@ -519,23 +620,25 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 46,
+   "score": 31,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 44,
+    "ai_relevance": 12
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "HS에서 GLP-1RA: 환자 전체를 치료할 때",
+   "abstract_ko": "대사 동반질환이 많은 HS에서 GLP-1RA가 감량과 직접 항염 작용으로 질환 활성을 개선한다는 예비 근거를 바탕으로, 피부과에서 대사 관리를 통합하자고 주장했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "semaglutide, liraglutide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -543,8 +646,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "감량 + 직접 항염 이중 효과 주장"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -553,8 +658,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42453814",
@@ -593,19 +698,21 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "B",
-   "score": 46,
+   "score": 27,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 2
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "성형수술 혈전 예방 결정 모델(TROMBO-PLAST)",
+   "abstract_ko": "성형수술의 혈전·출혈 위험 평가 도구를 검토하고 전문 분야 맞춤 의사결정 모델을 제안했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
@@ -617,8 +724,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "혈전 예방 결정 모델"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -627,85 +736,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42453843",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "commentary",
-   "title": "Cellulite as a Possible Biomarker of Metabolic Dysfunction: Redefining Body Remodeling in the Glucagon-Like Peptide-1 Era Through the Cellulite Removal Medical Protocol-G21 Concept.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42453843/",
-   "doi": "10.7759/cureus.110805",
-   "pmid": "42453843",
-   "journal": "Cureus",
-   "published": "2026 Jun",
-   "authors": [
-    "Adamidis Nikos",
-    "Adamidi Sofia",
-    "Georgakopoulou Vasiliki E",
-    "Papadopoulou Nektaria",
-    "Adamidis Sotirios"
-   ],
-   "author_count": 5,
-   "last_author": "Adamidis Sotirios",
-   "affiliation": "First Department of Internal Medicine, Sismanogleio Hospital, Athens, GRC.",
-   "last_affiliation": "First Department of Internal Medicine, Athens Medical Group, Athens, GRC.",
-   "institutions": [
-    "Athens Medical Group",
-    "Sismanogleio Hospital"
-   ],
-   "country": "",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "tirzepatide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "commentary",
-   "axis": "A",
-   "score": 40,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 0,
-    "marker": 0,
-    "evidence": 5,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "tirzepatide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   }
  ]
 }

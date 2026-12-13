@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 6,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,87 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42802000",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "CCN1 upregulation in diabetic wounds suppresses PINK1/Parkin-mediated mitophagy in dermal fibroblasts by regulating HIF-1α protein stability under decompensated hypoxic conditions.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42802000/",
-   "doi": "10.1016/j.cellsig.2026.112909",
-   "pmid": "42802000",
-   "journal": "Cellular signalling",
-   "published": "2027 Jan",
-   "authors": [
-    "Chen Tianzhe",
-    "Yang Ping",
-    "Xie Yi",
-    "Huang Yumeng",
-    "Dong Zheng",
-    "Tan Qian"
-   ],
-   "author_count": 11,
-   "last_author": "Tan Qian",
-   "affiliation": "Department of Burn and Plastic Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China.",
-   "last_affiliation": "Department of Burn and Plastic Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China. Electronic address: smmutanqian@sina.com",
-   "institutions": [
-    "Nanjing Drum Tower Hospital"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42801762",
    "source": "pubmed",
@@ -188,39 +107,122 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 52,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 15,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 79,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Duchesnea chrysantha 에탄올 추출물의 UVB 피부 손상 보호",
+   "abstract_ko": "사매(뱀딸기류) 추출물이 HaCaT과 진피 섬유아세포에서 UVB에 의한 ROS, 세포사멸, COX-2, MMP-1·2·9를 줄이고 COL1A1과 장벽 인자를 회복시켰다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "MMP-9",
-     "collagen type I",
-     "hyaluronan",
-     "hyaluronan synthase*",
-     "matrix metalloproteinase*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "MMP 억제와 COL1A1 회복"
+   ],
+   "implication": "관련 낮음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Duchesnea chrysantha extract"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 12,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42802000",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "CCN1 upregulation in diabetic wounds suppresses PINK1/Parkin-mediated mitophagy in dermal fibroblasts by regulating HIF-1α protein stability under decompensated hypoxic conditions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42802000/",
+   "doi": "10.1016/j.cellsig.2026.112909",
+   "pmid": "42802000",
+   "journal": "Cellular signalling",
+   "published": "2027 Jan",
+   "authors": [
+    "Chen Tianzhe",
+    "Yang Ping",
+    "Xie Yi",
+    "Huang Yumeng",
+    "Dong Zheng",
+    "Tan Qian"
+   ],
+   "author_count": 11,
+   "last_author": "Tan Qian",
+   "affiliation": "Department of Burn and Plastic Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China.",
+   "last_affiliation": "Department of Burn and Plastic Surgery, Nanjing Drum Tower Hospital, Affiliated Hospital of Medical School, Nanjing University, Nanjing 210008, Jiangsu, China. Electronic address: smmutanqian@sina.com",
+   "institutions": [
+    "Nanjing Drum Tower Hospital"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 7,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 73,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "당뇨 상처의 CCN1 과발현이 섬유아세포 PINK1/Parkin 미토파지를 억제",
+   "abstract_ko": "고혈당이 혈관 형성을 막아 상처가 저산소 상태가 되면 진피 섬유아세포의 CCN1이 계속 높게 유지되고, HIF-1α를 불안정하게 만들어 미토파지를 억제했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "HDF",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "고혈당·저산소에서 섬유아세포 미토파지 장애"
+   ],
+   "implication": "고당 조건 섬유아세포 기능 저하 — 당 조건 연구 배경",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -229,8 +231,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42799185",

@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 4,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -150,86 +150,6 @@
    "basis": "abstract_only"
   },
   {
-   "id": "pmid:42896328",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Generation of cyclic peptides with improved anti-Photoaging activity during the thermal processing of collagen peptides.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42896328/",
-   "doi": "10.1016/j.foodchem.2026.151561",
-   "pmid": "42896328",
-   "journal": "Food chemistry",
-   "published": "2026 Dec 15",
-   "authors": [
-    "Li Wenxin",
-    "Yang Danyin",
-    "Zheng Lin",
-    "Zhao Mouming"
-   ],
-   "author_count": 4,
-   "last_author": "Zhao Mouming",
-   "affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, 510640, PR China.",
-   "last_affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, 510640, PR China; Guangdong Food Green Processing and Nutrition Regulation Technologies Research Center, Guangz",
-   "institutions": [
-    "South China University of Technology"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 5,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "MMP-1",
-     "matrix metalloproteinase*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
    "id": "pmid:42896756",
    "source": "pubmed",
    "type": "paper",
@@ -270,49 +190,134 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 54,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "멜라토닌이 CXCL9 관련 염증 신호와 미토콘드리아 스트레스를 억제해 진피 섬유아세포 노화 완화",
+   "abstract_ko": "복제·방사선·독소루비신 노화 진피 섬유아세포에서 멜라토닌이 SA-β-gal 양성 세포를 38.5~41.6% 줄이고 p16INK4a, γH2AX, IL1A, IL6를 낮췄으며 ROS를 50.8~87.7% 줄이고 미토콘드리아 막전위를 회복시켰다. 노화 생쥐 피부에서도 CXCL9 신호가 억제됐다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDF",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL6",
-     "SASP",
-     "p16INK4a",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세 가지 노화 모델에서 SA-β-gal 약 40% 감소",
+    "CXCL9 염증 신호 억제"
+   ],
+   "implication": "CXCL9는 앞서 본 '비만대사수술 후 지방-건선 공통 유전자'와 같음 — 감량-지방-피부 염증 연결 후보",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "melatonin"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42896328",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Generation of cyclic peptides with improved anti-Photoaging activity during the thermal processing of collagen peptides.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42896328/",
+   "doi": "10.1016/j.foodchem.2026.151561",
+   "pmid": "42896328",
+   "journal": "Food chemistry",
+   "published": "2026 Dec 15",
+   "authors": [
+    "Li Wenxin",
+    "Yang Danyin",
+    "Zheng Lin",
+    "Zhao Mouming"
+   ],
+   "author_count": 4,
+   "last_author": "Zhao Mouming",
+   "affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, 510640, PR China.",
+   "last_affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, 510640, PR China; Guangdong Food Green Processing and Nutrition Regulation Technologies Research Center, Guangz",
+   "institutions": [
+    "South China University of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "MMP"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 5,
+    "evidence": 15,
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 72,
+    "ai_relevance": 25
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "콜라겐 펩타이드 열처리 중 생기는 고리형 펩타이드의 항광노화 활성 향상",
+   "abstract_ko": "콜라겐 가수분해물을 열처리하면 cyclo(LO), cyclo(GP) 같은 고리형 디펩타이드가 생기고, 이들은 선형 펩타이드보다 MMP-1 억제가 강했다(64%, 53%).",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "열처리로 생긴 고리형 펩타이드가 MMP-1 억제 강화"
+   ],
+   "implication": "먹는 콜라겐 원료 공정 개선 아이디어 — GLP-1 사용자 콜라겐 건기식 차별화 포인트",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "cyclic dipeptides from collagen hydrolysate"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   }
  ]
 }

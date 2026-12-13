@@ -5,8 +5,8 @@
   "start": "2026-06-23",
   "end": "2026-06-25"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 4,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 5,
   "final": 4,
-  "ai_summarized": 0
+  "ai_summarized": 4
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,162 +63,6 @@
   "human": "사람 임상"
  },
  "items": [
-  {
-   "id": "pmid:42344748",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Facial Adipostructuring With Biochemical Modulation in Chronic Peripheral Facial Paralysis: A Case Report.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42344748/",
-   "doi": "10.7759/cureus.111350",
-   "pmid": "42344748",
-   "journal": "Cureus",
-   "published": "2026 Jun",
-   "authors": [
-    "Calfin Hector",
-    "Riquelme Veronica",
-    "Velazco Gladys",
-    "Sequera Manuel",
-    "Castro César"
-   ],
-   "author_count": 5,
-   "last_author": "Castro César",
-   "affiliation": "Aesthetic Medicine, Climedent Puerto Montt, Puerto Montt, CHL.",
-   "last_affiliation": "Dentistry, Universidad San Sebastian, Puerto Montt, CHL.",
-   "institutions": [
-    "Universidad San Sebastian",
-    "Aesthetic Medicine"
-   ],
-   "country": "",
-   "axes_matched": [
-    "B"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "case_report",
-   "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42344960",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Psychiatric Outcomes after GLP-1 Receptor Agonists versus Metformin in Hidradenitis Suppurativa.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42344960/",
-   "doi": "10.1159/000551916",
-   "pmid": "42344960",
-   "journal": "Skin appendage disorders",
-   "published": "2026 Apr 24",
-   "authors": [
-    "Shrestha Raslina",
-    "Tran Hue T T",
-    "Ma Jun",
-    "Van Duc L",
-    "Wetter David A",
-    "Nguyen Giang H"
-   ],
-   "author_count": 7,
-   "last_author": "Nguyen Giang H",
-   "affiliation": "Department of Surgery, Mayo Clinic, Rochester, MN, USA.",
-   "last_affiliation": "Department of Dermatology, Mayo Clinic, Rochester, MN, USA.",
-   "institutions": [
-    "Mayo Clinic"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "observational",
-   "axis": "A",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
   {
    "id": "pmid:42346805",
    "source": "pubmed",
@@ -271,31 +115,115 @@
     "model": 20,
     "marker": 15,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 82,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "해조류 추출물이 피부 미생물 포르피린 노화를 표적",
+   "abstract_ko": "피부 세균 유래 포르피린이 노화 유전자, 멜라닌 생성, 1형 콜라겐 감소에 관여한다. 업사이클 Laminaria hyperborea 추출물이 세균 포르피린 생성을 줄였고, 위약 대조 이중맹검 임상에서 피부 표면 포르피린과 주름을 개선했다.",
    "conditions": {
-    "model": "세포, ex vivo 피부조직, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen I",
-     "collagen type I",
-     "elastin",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세균 포르피린 감소, 이중맹검 임상에서 주름 개선"
+   ],
+   "implication": "미생물-노화 축의 새 소재 컨셉 — GLP-1과 무관",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Laminaria hyperborea extract (laminaran, mannitol)"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 25,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42344748",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Facial Adipostructuring With Biochemical Modulation in Chronic Peripheral Facial Paralysis: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42344748/",
+   "doi": "10.7759/cureus.111350",
+   "pmid": "42344748",
+   "journal": "Cureus",
+   "published": "2026 Jun",
+   "authors": [
+    "Calfin Hector",
+    "Riquelme Veronica",
+    "Velazco Gladys",
+    "Sequera Manuel",
+    "Castro César"
+   ],
+   "author_count": 5,
+   "last_author": "Castro César",
+   "affiliation": "Aesthetic Medicine, Climedent Puerto Montt, Puerto Montt, CHL.",
+   "last_affiliation": "Dentistry, Universidad San Sebastian, Puerto Montt, CHL.",
+   "institutions": [
+    "Universidad San Sebastian",
+    "Aesthetic Medicine"
+   ],
+   "country": "",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [
+    "ADIPO"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "case_report",
+   "axis": "B",
+   "score": 53,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 28
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "만성 안면마비에서 얼굴 지방 구조화와 생화학 조절 증례",
+   "abstract_ko": "만성 말초 안면마비 환자에서 캐뉼라 기계신호전달로 지방 구획을 재배열하고 진피 백색지방(dWAT) 기능 이상을 함께 다루는 치료 전략을 보고했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "dWAT 기능 이상을 표적으로 한 얼굴 지방 재구조화"
+   ],
+   "implication": "dWAT를 시술 표적으로 다루는 사례 — GLP-1과는 간접적",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -304,8 +232,91 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 28,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42344960",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Psychiatric Outcomes after GLP-1 Receptor Agonists versus Metformin in Hidradenitis Suppurativa.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42344960/",
+   "doi": "10.1159/000551916",
+   "pmid": "42344960",
+   "journal": "Skin appendage disorders",
+   "published": "2026 Apr 24",
+   "authors": [
+    "Shrestha Raslina",
+    "Tran Hue T T",
+    "Ma Jun",
+    "Van Duc L",
+    "Wetter David A",
+    "Nguyen Giang H"
+   ],
+   "author_count": 7,
+   "last_author": "Nguyen Giang H",
+   "affiliation": "Department of Surgery, Mayo Clinic, Rochester, MN, USA.",
+   "last_affiliation": "Department of Dermatology, Mayo Clinic, Rochester, MN, USA.",
+   "institutions": [
+    "Mayo Clinic"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 41,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 8
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "HS에서 GLP-1RA vs 메트포르민 후 정신과 결과",
+   "abstract_ko": "미국 All of Us 자료에서 HS 성인의 GLP-1RA 신규 사용자와 메트포르민 신규 사용자를 비교해 정신과 결과를 평가했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "HS 환자 정신과 결과 비교"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42343432",
@@ -343,34 +354,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 32,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 15
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "피부 노화 연구 진전: 후성유전·세포·면역 기전 통합",
+   "abstract_ko": "후성유전 표류, 세포 노화, 미토콘드리아 리모델링, 면역노화와 염증노화를 통합해 피부 노화 기전과 표적 치료를 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "후성유전-세포-면역 노화 기전 통합"
+   ],
+   "implication": "배경 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -379,8 +392,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   }
  ]
 }

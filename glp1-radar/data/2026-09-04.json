@@ -5,8 +5,8 @@
   "start": "2026-09-02",
   "end": "2026-09-04"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 7,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 7,
   "final": 7,
-  "ai_summarized": 0
+  "ai_summarized": 7
  },
  "briefing_threshold": 60,
  "axes": {
@@ -64,65 +64,64 @@
  },
  "items": [
   {
-   "id": "pmid:42695811",
+   "id": "pmid:42696329",
    "source": "pubmed",
    "type": "paper",
    "evidence": "peer_reviewed",
-   "title": "Comments on \"Abdominoplasty Outcomes After GLP-1 Agonist-Induced Versus Postbariatric Massive Weight Loss: A Retrospective Comparative Case Series\".",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42695811/",
-   "doi": "10.1097/prs.0000000000013427",
-   "pmid": "42695811",
-   "journal": "Plastic and reconstructive surgery",
-   "published": "2026 Sep 03",
+   "title": "GLP-1 Receptor Agonist Paradox in Hair Biology: A Biphasic dWAT-Follicle Signaling Hypothesis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42696329/",
+   "doi": "10.36849/jdd.9868",
+   "pmid": "42696329",
+   "journal": "Journal of drugs in dermatology : JDD",
+   "published": "2026 Sep 01",
    "authors": [
-    "D'Anna Gaetano",
-    "Caimi Edoardo",
-    "Vaccari Stefano",
-    "Cavallero Federico Mattia",
-    "Di Giuli Riccardo",
-    "Camilloni Chiara"
+    "Kahn Michelle A",
+    "Avram Marc R"
    ],
-   "author_count": 6,
-   "last_author": "Camilloni Chiara",
-   "affiliation": "School of Plastic, Reconstructive and Aesthetic Surgery, University of Milan, Via Festa del Perdono 7 20122, Milan, Italy.",
-   "last_affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Fondazione Policlinico Campus Bio-Medico di Roma, Via Alvaro del Portillo 200, 00128 Rome, Italy.",
-   "institutions": [
-    "Fondazione Policlinico Campus Bio-Medico di Roma",
-    "University of Milan"
-   ],
-   "country": "Italy",
+   "author_count": 2,
+   "last_author": "Avram Marc R",
+   "affiliation": "",
+   "last_affiliation": "",
+   "institutions": [],
+   "country": "",
    "axes_matched": [
-    "B"
+    "B",
+    "E"
    ],
-   "title_axes": [],
-   "models": [
-    "human"
+   "title_axes": [
+    "B",
+    "E"
    ],
-   "marker_groups": [],
+   "models": [],
+   "marker_groups": [
+    "ADIPO"
+   ],
    "drugs": [
     "GLP-1(일반)"
    ],
    "weight_independent": "unclear",
-   "head_to_head": true,
-   "study_design": "observational",
-   "axis": "B",
-   "score": 71,
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "E",
+   "score": 66,
    "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
+    "axis": 15,
+    "model": 0,
+    "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 6
+    "novelty": 12,
+    "bonus": 10,
+    "rule_total": 56,
+    "ai_relevance": 82
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "모발 생물학의 GLP-1RA 역설: 2상 dWAT-모낭 신호 가설",
+   "abstract_ko": "초록 없음. 제목상 GLP-1RA가 모발에 해로운 면(감량 탈모)과 이로운 면(염증성 탈모 개선)을 동시에 보이는 역설을, 진피 백색지방(dWAT)과 모낭 사이의 2상 신호로 설명하는 가설 논문이다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -130,18 +129,20 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1RA 모발 효과의 양면성을 dWAT-모낭 신호로 설명"
+   ],
+   "implication": "우리 두피 가설과 같은 축 — 원문의 2상 모델을 실험 설계 틀로 활용",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
-    "direction": "unclear"
+    "direction": "not_applicable"
    },
    "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "next_experiment": "dWAT 지방세포 conditioned medium을 시간대별(초기·후기 감량 모사)로 모유두세포에 처리해 2상 반응 확인",
+   "ai_relevance": 82,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42696340",
@@ -182,24 +183,26 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "observational",
-   "axis": "A",
-   "score": 70,
+   "axis": "F",
+   "score": 64,
    "score_breakdown": {
-    "axis": 30,
+    "axis": 15,
     "model": 20,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 58,
+    "ai_relevance": 72
    },
    "reference_only": false,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "다중 생리활성 국소 피부 치료제(ST26-PF-F1)의 임상 효과",
+   "abstract_ko": "GLP-1RA의 미용 영향 대응을 배경으로 든 펩타이드 세럼(ST26-PF-F1)을 45세 이상 여성이 12주간 하루 2회 발랐다. 전문가 평가, 기기 측정, 공초점 현미경, 자기평가에서 통계적으로 유의한 개선을 보였다(대조군 없음).",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -207,8 +210,181 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1 시대 대응을 내세운 펩타이드 세럼 12주 개선",
+    "대조군 없는 단일군"
+   ],
+   "implication": "경쟁 제품 — 'GLP-1 사용자용 펩타이드 세럼' 포지셔닝이 이미 시장에 등장",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "ST26-PF-F1 peptide serum"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 72,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42697300",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Polysaccharides from Sargassum fusiforme attenuate UV-induced skin photoaging via epidermal repair and dermal matrix reconstruction.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42697300/",
+   "doi": "10.1016/j.ijbiomac.2026.154356",
+   "pmid": "42697300",
+   "journal": "International journal of biological macromolecules",
+   "published": "2026 Nov",
+   "authors": [
+    "Chen Yifan",
+    "Deng Lijuan",
+    "You Lijun",
+    "Sun-Waterhouse Dongxiao"
+   ],
+   "author_count": 4,
+   "last_author": "Sun-Waterhouse Dongxiao",
+   "affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China.",
+   "last_affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China; School of Chemical Sciences, the University of Auckland, Auckland, New Zealand. Elect",
+   "institutions": [
+    "South China University of Technology"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 54,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 16,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 15
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "톳 다당류가 표피 회복·진피 기질 재건으로 UV 광노화 완화",
+   "abstract_ko": "톳 다당류(DSFP-45)가 UVB HaCaT, UVA 섬유아세포, UVA+UVB 생쥐(경구 100~200 mg/kg/일)에서 ROS를 약 75% 줄이고 표피와 진피 ECM을 회복시켰다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "ROS 약 75% 감소, 경구로 진피 회복"
+   ],
+   "implication": "해조 다당류 소재 동향",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [
+    "Sargassum fusiforme polysaccharides"
+   ],
+   "next_experiment": "",
+   "ai_relevance": 15,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:42695811",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Comments on \"Abdominoplasty Outcomes After GLP-1 Agonist-Induced Versus Postbariatric Massive Weight Loss: A Retrospective Comparative Case Series\".",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42695811/",
+   "doi": "10.1097/prs.0000000000013427",
+   "pmid": "42695811",
+   "journal": "Plastic and reconstructive surgery",
+   "published": "2026 Sep 03",
+   "authors": [
+    "D'Anna Gaetano",
+    "Caimi Edoardo",
+    "Vaccari Stefano",
+    "Cavallero Federico Mattia",
+    "Di Giuli Riccardo",
+    "Camilloni Chiara"
+   ],
+   "author_count": 6,
+   "last_author": "Camilloni Chiara",
+   "affiliation": "School of Plastic, Reconstructive and Aesthetic Surgery, University of Milan, Via Festa del Perdono 7 20122, Milan, Italy.",
+   "last_affiliation": "Department of Plastic, Reconstructive and Aesthetic Surgery, Fondazione Policlinico Campus Bio-Medico di Roma, Via Alvaro del Portillo 200, 00128 Rome, Italy.",
+   "institutions": [
+    "Fondazione Policlinico Campus Bio-Medico di Roma",
+    "University of Milan"
+   ],
+   "country": "Italy",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "commentary",
+   "axis": "B",
+   "score": 47,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 45
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "GLP-1 감량 vs 비만대사수술 감량 후 복부성형 결과 비교 연구에 대한 논평",
+   "abstract_ko": "초록 없음. 'GLP-1 작용제 감량과 비만대사수술 대량 감량 후 복부성형 결과 비교' 후향 증례 연구에 대한 논평이다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "GLP-1 vs 수술 감량 복부성형 비교 연구 존재"
+   ],
+   "implication": "원 연구(직접 비교) 찾아볼 가치",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -217,8 +393,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 45,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42694337",
@@ -259,23 +435,25 @@
    "head_to_head": false,
    "study_design": "case_report",
    "axis": "A",
-   "score": 65,
+   "score": 40,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 5
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "티르제파타이드 첫 투여 후 이상성 아나필락시스 의심 증례",
+   "abstract_ko": "티르제파타이드 첫 피하 투여 후 혈관부종, 두드러기, 기관지 경련, 저혈압이 생기고 1시간 뒤 재발한 37세 여성 증례다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "tirzepatide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -283,8 +461,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "이상성 아나필락시스"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -293,8 +473,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42695059",
@@ -323,107 +503,32 @@
     "B"
    ],
    "title_axes": [],
-   "models": [
-    "human"
-   ],
+   "models": [],
    "marker_groups": [],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "review",
    "axis": "B",
-   "score": 65,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42696329",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "GLP-1 Receptor Agonist Paradox in Hair Biology: A Biphasic dWAT-Follicle Signaling Hypothesis.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42696329/",
-   "doi": "10.36849/jdd.9868",
-   "pmid": "42696329",
-   "journal": "Journal of drugs in dermatology : JDD",
-   "published": "2026 Sep 01",
-   "authors": [
-    "Kahn Michelle A",
-    "Avram Marc R"
-   ],
-   "author_count": 2,
-   "last_author": "Avram Marc R",
-   "affiliation": "",
-   "last_affiliation": "",
-   "institutions": [],
-   "country": "",
-   "axes_matched": [
-    "B",
-    "E"
-   ],
-   "title_axes": [
-    "B",
-    "E"
-   ],
-   "models": [],
-   "marker_groups": [],
-   "drugs": [
-    "GLP-1(일반)"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "B",
-   "score": 60,
+   "score": 33,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 10
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 49,
+    "ai_relevance": 8
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "역복부성형 해부·수술 분류(Gil 분류)",
+   "abstract_ko": "상복부 처짐 정도를 4단계로 나누는 역복부성형 분류 체계를 제안했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -431,8 +536,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "상복부 처짐 4단계 분류"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -441,90 +548,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42697300",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Polysaccharides from Sargassum fusiforme attenuate UV-induced skin photoaging via epidermal repair and dermal matrix reconstruction.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42697300/",
-   "doi": "10.1016/j.ijbiomac.2026.154356",
-   "pmid": "42697300",
-   "journal": "International journal of biological macromolecules",
-   "published": "2026 Nov",
-   "authors": [
-    "Chen Yifan",
-    "Deng Lijuan",
-    "You Lijun",
-    "Sun-Waterhouse Dongxiao"
-   ],
-   "author_count": 4,
-   "last_author": "Sun-Waterhouse Dongxiao",
-   "affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China.",
-   "last_affiliation": "School of Food Science and Engineering, South China University of Technology, Guangzhou, Guangdong, 510640, China; School of Chemical Sciences, the University of Auckland, Auckland, New Zealand. Elect",
-   "institutions": [
-    "South China University of Technology"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 9,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "matrix metalloproteinase*",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:42697334",
@@ -565,34 +590,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 45,
+   "score": 32,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 4,
     "evidence": 11,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 45,
+    "ai_relevance": 12
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "SOD1 번역 후 산화와 피부 노화",
+   "abstract_ko": "SOD1이 산화되면 잘못 접히고 독성 단백질을 만들어 초과산화물 축적과 단백질 손상의 악순환을 일으킬 수 있으며, 진피 섬유아세포 등 피부 세포에서의 근거와 공백을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "SOD1 산화가 단백질 항상성 붕괴 유발 가능"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -601,8 +628,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 12,
+   "basis": "abstract_only"
   }
  ]
 }

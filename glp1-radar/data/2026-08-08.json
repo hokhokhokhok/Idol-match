@@ -5,8 +5,8 @@
   "start": "2026-08-06",
   "end": "2026-08-08"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 4,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -101,26 +101,28 @@
     "GLP-1(일반)"
    ],
    "weight_independent": "unclear",
-   "head_to_head": true,
+   "head_to_head": false,
    "study_design": "review",
    "axis": "A",
-   "score": 52,
+   "score": 27,
    "score_breakdown": {
     "axis": 30,
     "model": 0,
     "marker": 0,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 6
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 43,
+    "ai_relevance": 2
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "고도비만·대사증후군과 척추 수술 결과",
+   "abstract_ko": "BMI 40 이상 고도비만과 대사증후군이 척추 수술 합병증, 자원 사용, 환자 보고 결과에 미치는 영향을 체계적으로 고찰했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -128,18 +130,20 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "고도비만 시 척추 수술 합병증 증가"
+   ],
+   "implication": "관련 없음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
-    "direction": "unclear"
+    "direction": "not_applicable"
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 2,
+   "basis": "abstract_only"
   }
  ]
 }

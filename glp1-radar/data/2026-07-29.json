@@ -5,8 +5,8 @@
   "start": "2026-07-27",
   "end": "2026-07-29"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 14,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,23 +107,25 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "A",
-   "score": 75,
+   "score": 54,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 10
+    "bonus": 10,
+    "rule_total": 75,
+    "ai_relevance": 22
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "2형 당뇨에서 GLP-1RA와 피부암 위험: 표적시험 모사",
+   "abstract_ko": "TriNetX로 2형 당뇨 성인의 GLP-1RA 신규 사용자를 SGLT2·DPP4 억제제와 비교해 3년간 흑색종·비흑색종 피부암 위험을 분석했다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "GLP-1(일반)",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -131,8 +133,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "GLP-1RA와 피부암 위험 비교"
+   ],
+   "implication": "피부 안전성 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -141,8 +145,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   }
  ]
 }

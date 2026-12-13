@@ -5,8 +5,8 @@
   "start": "2026-08-28",
   "end": "2026-08-30"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 5,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,36 +107,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "in_vitro",
    "axis": "B",
-   "score": 74,
+   "score": 53,
    "score_breakdown": {
     "axis": 30,
     "model": 20,
     "marker": 4,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 20
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "칼펩틴이 사람 지방세포의 세포외소포 분비를 줄이고 아디포넥틴을 변화",
+   "abstract_ko": "분화한 사람 지방세포(SGBS)에 칼페인 억제제 칼펩틴을 처리하자 세포외소포 분비가 줄고 항염 효과가 나타났지만 HO-1이 늘고 아디포넥틴 수준이 변했다.",
    "conditions": {
-    "model": "세포, ex vivo 피부조직, 동물, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "adiponectin"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "지방세포 세포외소포 분비 억제"
+   ],
+   "implication": "지방세포 분비체 조절 — dWAT 연구 방법 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -145,8 +147,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   }
  ]
 }

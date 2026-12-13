@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 6,
   "final": 3,
-  "ai_summarized": 1
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -101,6 +101,7 @@
    ],
    "marker_groups": [
     "ADIPO",
+    "COL",
     "ELASTIC",
     "HA",
     "SENESCENCE"
@@ -114,34 +115,32 @@
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 15,
+    "marker": 20,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 86,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "폐경 단계별 얼굴 피부 조직 변화와 호르몬 대체요법",
+   "abstract_ko": "폐경 전후 여성의 얼굴 피부 조직학적 변화를 호르몬 대체요법 여부에 따라 비교했다.",
    "conditions": {
-    "model": "세포, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "adiponectin",
-     "elastin",
-     "hyaluronic acid",
-     "p16",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "폐경 단계별 얼굴 피부 조직 변화"
+   ],
+   "implication": "GLP-1 사용자 다수가 중년 여성 — 폐경 효과를 감량 효과와 분리해야 한다는 교란 변수 자료",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -150,8 +149,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43158757",
@@ -189,6 +188,7 @@
     "organoid"
    ],
    "marker_groups": [
+    "COL",
     "SENESCENCE"
    ],
    "drugs": [],
@@ -200,32 +200,32 @@
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 4,
+    "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 78,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "노화 섬유아세포와 노화 진피 ECM이 함께 사람 피부 등가물의 노화 특징을 유발",
+   "abstract_ko": "복제 노화 진피 섬유아세포와 노화 진피 ECM을 조합한 사람 피부 등가물에서, 두 요소가 상승적으로 노화 표현형을 만들었다.",
    "conditions": {
-    "model": "세포, 오가노이드·재구성피부",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "p21",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "세포 노화만으로는 부족, 노화 ECM이 함께 필요"
+   ],
+   "implication": "노화 모델 설계 — 섬유아세포 단층 배양만으로는 한계, 3D 모델 고려 근거",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -234,8 +234,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   },
   {
    "id": "nct:NCT07984600:2026-12-09",

@@ -5,8 +5,8 @@
   "start": "2026-11-26",
   "end": "2026-11-28"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 14,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -95,6 +95,7 @@
    ],
    "title_axes": [],
    "models": [
+    "animal",
     "cell"
    ],
    "marker_groups": [
@@ -104,47 +105,52 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 56,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 10,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 25
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "코어-쉘 마이크로캡슐로 표피-진피 결합을 이용한 광노화 치료",
+   "abstract_ko": "프로바이오틱스와 NMN 리포좀을 담은 코어-쉘 마이크로캡슐이 표피(TGF-β/SMAD)와 진피(Wnt/β-catenin, mTOR) 경로를 함께 조절해 광노화를 개선했다.",
    "conditions": {
-    "model": "세포",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "collagen synthesis",
-     "mTOR"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "NMN을 진피까지 전달",
+    "표피-진피 동시 조절"
+   ],
+   "implication": "NMN 국소 전달 기술 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "NMN liposome",
+    "probiotic microcapsule"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 25,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43105964",
@@ -182,35 +188,37 @@
    "weight_independent": "unclear",
    "head_to_head": false,
    "study_design": "review",
-   "axis": "D",
-   "score": 45,
+   "axis": "F",
+   "score": 34,
    "score_breakdown": {
-    "axis": 25,
+    "axis": 15,
     "model": 0,
     "marker": 4,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 36,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "항노화를 넘어: 회복력 중심 피부 장수 틀과 국소 어댑토젠",
+   "abstract_ko": "피부 노화를 손상 누적뿐 아니라 회복 능력(피부 회복력)으로도 평가해야 한다고 제안하고, 국소 어댑토젠의 역할을 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "'피부 회복력' 개념 제안"
+   ],
+   "implication": "스킨 롱제비티 마케팅 언어 — '회복력' 프레임은 GLP-1 감량 후 피부 회복 소재 포지셔닝에 응용 가능",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -219,8 +227,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   }
  ]
 }

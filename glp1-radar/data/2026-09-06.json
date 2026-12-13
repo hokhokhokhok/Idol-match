@@ -5,8 +5,8 @@
   "start": "2026-09-04",
   "end": "2026-09-06"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 7,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -107,7 +107,7 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "observational",
+   "study_design": "rct",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
@@ -115,43 +115,45 @@
     "model": 20,
     "marker": 19,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 85,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "에르고티오네인·콜라겐 펩타이드·HA 병용의 얼굴 피부 노화 개선",
+   "abstract_ko": "ex vivo 사람 피부에서 세 성분 병용이 UV에 의한 상피 얇아짐과 콜라겐 손상을 줄이고 Nrf2·SOD2를 높이며 IL-1α, IL-6, MMP1을 낮추고 1·3·4·7·17형 콜라겐과 HA를 보존했다. 임상에서도 얼굴 노화 지표가 개선됐다.",
    "conditions": {
-    "model": "ex vivo 피부조직, 사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "IL-6",
-     "MMP1",
-     "SASP",
-     "collagen I",
-     "hyaluronic acid",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "ex vivo 피부에서 여러 콜라겐 유형과 HA 보존",
+    "임상 개선 확인"
+   ],
+   "implication": "ex vivo 사람 피부 + 임상의 근거 설계 예 — 우리 소재 검증 경로 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "ergothioneine",
+    "collagen peptides",
+    "sodium hyaluronate"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   }
  ]
 }

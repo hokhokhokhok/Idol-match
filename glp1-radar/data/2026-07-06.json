@@ -5,8 +5,8 @@
   "start": "2026-07-04",
   "end": "2026-07-06"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 2,
@@ -26,7 +26,7 @@
   "excluded": 0,
   "duplicate_of_past": 2,
   "final": 2,
-  "ai_summarized": 0
+  "ai_summarized": 2
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,92 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:42407185",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Deep learning of multiplexed mitochondrial morphology identified natural compound combinations against skin photoaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42407185/",
+   "doi": "10.1016/j.phymed.2026.158526",
+   "pmid": "42407185",
+   "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+   "published": "2026 Sep",
+   "authors": [
+    "Zheng Ruiqi",
+    "Yu Min",
+    "Wei Jihua",
+    "Zhang Zuyong",
+    "Wang Jing",
+    "Wang Yi"
+   ],
+   "author_count": 13,
+   "last_author": "Wang Yi",
+   "affiliation": "NMPA Center for Innovation and Research in Regulatory Science, School of Pharmacy, Zhejiang University, Hangzhou, 310058, China.",
+   "last_affiliation": "NMPA Center for Innovation and Research in Regulatory Science, School of Pharmacy, Zhejiang University, Hangzhou, 310058, China; State Key Laboratory of Chinese Medicine Modernization, Zhejiang Univer",
+   "institutions": [
+    "Zhejiang University"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "animal",
+    "cell"
+   ],
+   "marker_groups": [
+    "COL",
+    "ENERGY",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "animal",
+   "axis": "D",
+   "score": 56,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 14,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 80,
+    "ai_relevance": 20
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "딥러닝 미토콘드리아 형태 분석으로 광노화 억제 천연물 조합 발굴",
+   "abstract_ko": "AI 기반 고함량 스크리닝으로 미토콘드리아 형태를 분석해 UVB 광손상을 막는 천연 화합물 조합을 찾고, 세포·제브라피시·생쥐에서 검증했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "미토콘드리아 형태 기반 소재 스크리닝"
+   ],
+   "implication": "스크리닝 방법론 참고",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42405306",
    "source": "pubmed",
@@ -104,21 +190,23 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "B",
-   "score": 65,
+   "score": 42,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 63,
+    "ai_relevance": 10
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "대량 감량 후 무배액 복부성형 2,533례",
+   "abstract_ko": "두 대형 기관에서 같은 팀이 시행한 대량 감량 후 무배액 복부성형 2,533례의 결과를 분석했고, 합병증률이 허용 가능한 수준이었다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -128,8 +216,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "대규모 무배액 복부성형 결과"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -138,93 +228,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:42407185",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "Deep learning of multiplexed mitochondrial morphology identified natural compound combinations against skin photoaging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42407185/",
-   "doi": "10.1016/j.phymed.2026.158526",
-   "pmid": "42407185",
-   "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
-   "published": "2026 Sep",
-   "authors": [
-    "Zheng Ruiqi",
-    "Yu Min",
-    "Wei Jihua",
-    "Zhang Zuyong",
-    "Wang Jing",
-    "Wang Yi"
-   ],
-   "author_count": 13,
-   "last_author": "Wang Yi",
-   "affiliation": "NMPA Center for Innovation and Research in Regulatory Science, School of Pharmacy, Zhejiang University, Hangzhou, 310058, China.",
-   "last_affiliation": "NMPA Center for Innovation and Research in Regulatory Science, School of Pharmacy, Zhejiang University, Hangzhou, 310058, China; State Key Laboratory of Chinese Medicine Modernization, Zhejiang Univer",
-   "institutions": [
-    "Zhejiang University"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [
-    "animal",
-    "cell"
-   ],
-   "marker_groups": [
-    "COL",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "in_vitro",
-   "axis": "D",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 20,
-    "marker": 11,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "SA-β-gal",
-     "collagen I",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
   }
  ]
 }

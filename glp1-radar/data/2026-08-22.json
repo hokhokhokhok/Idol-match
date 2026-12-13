@@ -5,8 +5,8 @@
   "start": "2026-08-20",
   "end": "2026-08-22"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 1,
   "duplicate_of_past": 4,
   "final": 1,
-  "ai_summarized": 0
+  "ai_summarized": 1
  },
  "briefing_threshold": 60,
  "axes": {
@@ -112,39 +112,43 @@
     "model": 20,
     "marker": 7,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 40
    },
    "reference_only": true,
    "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "summary_ko": "나노구조 기능화 CaHA가 마이크로구조보다 섬유아세포 콜라겐 생산을 높임",
+   "abstract_ko": "나노분무건조로 만든 약 181 nm 락토스 기능화 칼슘하이드록시아파타이트(nanoCaHA)가 진피 섬유아세포와 말초혈액 단핵세포 공배양에서 기존 마이크로 CaHA보다 콜라겐 생산을 더 높였다.",
    "conditions": {
-    "model": "세포, 동물",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HDF + PBMC",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "COL3A1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "나노 CaHA가 콜라겐 생산 더 높임",
+    "얕은 주입·국소 적용 가능성"
+   ],
+   "implication": "바이오스티뮬레이터를 국소(바르는) 형태로 옮기려는 시도 — 국소 소재 경쟁 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "nanostructured CaHA"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 40,
+   "basis": "abstract_only"
   }
  ]
 }

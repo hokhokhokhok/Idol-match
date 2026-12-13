@@ -5,8 +5,8 @@
   "start": "2026-07-29",
   "end": "2026-07-31"
  },
- "ai_enabled": false,
- "ai_model": null,
+ "ai_enabled": true,
+ "ai_model": "Claude (세션 내 직접 요약)",
  "sample": false,
  "counts": {
   "paper": 1,
@@ -26,7 +26,7 @@
   "excluded": 2,
   "duplicate_of_past": 2,
   "final": 3,
-  "ai_summarized": 0
+  "ai_summarized": 3
  },
  "briefing_threshold": 60,
  "axes": {
@@ -63,6 +63,88 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "nct:NCT07673900:2026-07-31",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Semaglutide Delivered Epi-Intradermally by Microarray Patch (VX-201) Versus Subcutaneous Administration in Healthy Overweight and Obese Participants",
+   "url": "https://clinicaltrials.gov/study/NCT07673900",
+   "nct": "NCT07673900",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · RECRUITING · PHASE1",
+   "published": "2026-07-31",
+   "authors": [
+    "Bridgette Blazek, MD"
+   ],
+   "last_author": "Bridgette Blazek, MD",
+   "affiliation": "Celerion",
+   "institutions": [
+    "Celerion",
+    "Terrestrial Bio, Inc.",
+    "Celerion"
+   ],
+   "sponsor": "Terrestrial Bio, Inc.",
+   "sponsor_class": "INDUSTRY",
+   "country": "USA",
+   "trial_status": "업데이트",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 51,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 8,
+    "bonus": 0,
+    "rule_total": 62,
+    "ai_relevance": 35
+   },
+   "reference_only": false,
+   "ai_gated": true,
+   "summary_ko": "세마글루타이드 마이크로어레이 패치(VX-201) 첫 인체 1상",
+   "abstract_ko": "주사 없이 피부로 세마글루타이드를 전달하는 마이크로니들 패치(VX-201)를 과체중·비만 성인 62명에서 피하주사와 비교하는 첫 인체 1상이다. 적용 부위 피부 민감성 등 안전성을 1차로 평가한다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "패치형 세마글루타이드 첫 인체 시험",
+    "적용 부위 피부 반응 평가"
+   ],
+   "implication": "GLP-1 경피 패치가 임상 단계 진입 — 피부 접촉 GLP-1 노출이 늘어날 시장 신호",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 35,
+   "basis": "abstract_only"
+  },
   {
    "id": "pmid:42532547",
    "source": "pubmed",
@@ -105,23 +187,25 @@
    "head_to_head": false,
    "study_design": "observational",
    "axis": "A",
-   "score": 65,
+   "score": 44,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 64,
+    "ai_relevance": 15
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "비만 건선성 관절염에서 티르제파타이드+생물학적 제제 병용",
+   "abstract_ko": "비만 건선성 관절염 환자가 생물학적 제제와 티르제파타이드를 함께 시작하면 6개월 환자 보고 결과가 단독보다 좋았다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
-    "drug_dose": "tirzepatide",
+    "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
     "markers": [],
@@ -129,8 +213,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "병용 시 환자 보고 결과 개선"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -139,8 +225,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 15,
+   "basis": "abstract_only"
   },
   {
    "id": "nct:NCT07006636:2026-07-31",
@@ -180,21 +266,23 @@
    "head_to_head": false,
    "study_design": "trial_registration",
    "axis": "A",
-   "score": 59,
+   "score": 36,
    "score_breakdown": {
     "axis": 30,
     "model": 15,
     "marker": 0,
     "evidence": 9,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 3,
+    "bonus": 0,
+    "rule_total": 57,
+    "ai_relevance": 5
    },
    "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "수박 주스의 심혈관·대사 건강 효과 임상",
+   "abstract_ko": "수박 주스 355 mL를 마셨을 때 혈압, 동맥 경직도, 혈당, 지질, 장 호르몬, UVB에 대한 피부 저항성이 바로, 그리고 4주 후 어떻게 달라지는지 보는 임상이다.",
    "conditions": {
-    "model": "사람 임상",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
@@ -204,8 +292,10 @@
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "UVB 피부 저항성을 2차 지표로 포함"
+   ],
+   "implication": "관련 낮음 (GLP-1은 장 호르몬 지표로만 등장)",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -214,85 +304,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "nct:NCT07673900:2026-07-31",
-   "source": "clinicaltrials",
-   "type": "trial",
-   "evidence": "clinical_trial",
-   "title": "Semaglutide Delivered Epi-Intradermally by Microarray Patch (VX-201) Versus Subcutaneous Administration in Healthy Overweight and Obese Participants",
-   "url": "https://clinicaltrials.gov/study/NCT07673900",
-   "nct": "NCT07673900",
-   "doi": "",
-   "journal": "ClinicalTrials.gov · RECRUITING · PHASE1",
-   "published": "2026-07-31",
-   "authors": [
-    "Bridgette Blazek, MD"
-   ],
-   "last_author": "Bridgette Blazek, MD",
-   "affiliation": "Celerion",
-   "institutions": [
-    "Celerion",
-    "Terrestrial Bio, Inc.",
-    "Celerion"
-   ],
-   "sponsor": "Terrestrial Bio, Inc.",
-   "sponsor_class": "INDUSTRY",
-   "country": "USA",
-   "trial_status": "업데이트",
-   "axes_matched": [
-    "A"
-   ],
-   "title_axes": [],
-   "models": [
-    "human"
-   ],
-   "marker_groups": [],
-   "drugs": [
-    "semaglutide"
-   ],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "trial_registration",
-   "axis": "A",
-   "score": 59,
-   "score_breakdown": {
-    "axis": 30,
-    "model": 15,
-    "marker": 0,
-    "evidence": 9,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": false,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "사람 임상",
-    "cell_line": "명시 없음",
-    "drug_dose": "semaglutide",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 5,
+   "basis": "abstract_only"
   }
  ]
 }

@@ -26,7 +26,7 @@
   "excluded": 3,
   "duplicate_of_past": 7,
   "final": 8,
-  "ai_summarized": 2
+  "ai_summarized": 8
  },
  "briefing_threshold": 60,
  "axes": {
@@ -99,53 +99,58 @@
     "cell"
    ],
    "marker_groups": [
+    "COL",
+    "ENERGY",
     "HA",
     "SENESCENCE"
    ],
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
    "score": 59,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
-    "marker": 7,
+    "marker": 17,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 7,
+    "bonus": 0,
+    "rule_total": 84,
+    "ai_relevance": 30
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "생체 에너지 활성 필러가 미토콘드리아 항상성과 ECM을 재구성해 피부 노화 완화",
+   "abstract_ko": "마그네슘 강화 하이드록시아파타이트 미세구를 HA에 넣은 필러(HA/MgHAp)가 생체 이온을 지속 방출해 에너지 항상성과 조직 리모델링을 높였다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "hyaluronic acid",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "필러에 에너지 대사 기능 추가"
+   ],
+   "implication": "'에너지 활성' 필러 개념 — 섬유아세포 에너지 표적 소재 경쟁 동향",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "HA/magnesium-hydroxyapatite filler"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 30,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43044664",
@@ -190,45 +195,49 @@
    "head_to_head": false,
    "study_design": "in_vitro",
    "axis": "D",
-   "score": 59,
+   "score": 54,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 11,
     "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 75,
+    "ai_relevance": 22
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "광생물조절과 PDRN이 진피 섬유아세포 증식·ECM 발현에 미치는 영향",
+   "abstract_ko": "HFF-2 섬유아세포에서 PDRN(0.5 mg/mL)은 증식과 TGFB1 발현을, 광생물조절(660·810 nm)은 COL3A1과 ELN 발현을 더 높였고, 병용의 추가 효과는 없었다.",
    "conditions": {
-    "model": "세포",
-    "cell_line": "명시 없음",
+    "model": "명시 없음",
+    "cell_line": "HFF-2",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL3A1",
-     "ELN"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "PDRN은 증식·TGFB1, 광조사는 COL3A1·ELN"
+   ],
+   "implication": "PDRN 효능 프로필 참고",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
     "skin_outcome": "명시 없음",
     "direction": "not_applicable"
    },
-   "actives": [],
+   "actives": [
+    "PDRN",
+    "photobiomodulation"
+   ],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 22,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43044690",
@@ -272,37 +281,38 @@
    "drugs": [],
    "weight_independent": "unclear",
    "head_to_head": false,
-   "study_design": "in_vitro",
+   "study_design": "animal",
    "axis": "D",
-   "score": 59,
+   "score": 50,
    "score_breakdown": {
     "axis": 25,
     "model": 20,
     "marker": 12,
     "evidence": 15,
     "novelty": 5,
-    "bonus": 0
+    "bonus": 0,
+    "rule_total": 77,
+    "ai_relevance": 10
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "Quercus aquifolioides의 UVB 광노화 보호 (세포·제브라피시)",
+   "abstract_ko": "참나무류 식물에서 새 활성 성분 두 가지를 분리했고, 이들이 AKT, MMP1, COL1A1 단백질 발현을 조절해 UVB 광노화를 막았다.",
    "conditions": {
-    "model": "세포, 동물",
+    "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "COL1A1",
-     "MMP1"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "신규 성분 2종의 광노화 보호"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -311,8 +321,166 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 10,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43044829",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "A HERV transcriptional signature of cellular aging persists after iPSC reprogramming.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044829/",
+   "doi": "10.1016/j.virs.2026.11.009",
+   "pmid": "43044829",
+   "journal": "Virologica Sinica",
+   "published": "2026 Nov 18",
+   "authors": [
+    "Xu Chen-Ze",
+    "Cui Jie"
+   ],
+   "author_count": 2,
+   "last_author": "Cui Jie",
+   "affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
+   "last_affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
+   "institutions": [
+    "National Medical Center for Infectious Diseases"
+   ],
+   "country": "China",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "in_vitro",
+   "axis": "D",
+   "score": 43,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 6,
+    "bonus": 0,
+    "rule_total": 70,
+    "ai_relevance": 3
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "세포 노화의 HERV 전사 신호가 iPSC 역분화 후에도 남음",
+   "abstract_ko": "노화 중간엽 전구세포를 iPSC로 역분화해도 노화 관련 내인성 레트로바이러스(HERV) 발현이 남아 재분화 시 노화를 앞당겼다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 흔적이 역분화 후에도 남음"
+   ],
+   "implication": "관련 없음",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 3,
+   "basis": "abstract_only"
+  },
+  {
+   "id": "pmid:43045400",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "review",
+   "title": "Biology of Skin Aging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43045400/",
+   "doi": "10.1016/j.fsc.2026.09.006",
+   "pmid": "43045400",
+   "journal": "Facial plastic surgery clinics of North America",
+   "published": "2027 Feb",
+   "authors": [
+    "Nasrollahi Tasha S",
+    "Shive Melissa L",
+    "Wong Brian J"
+   ],
+   "author_count": 3,
+   "last_author": "Wong Brian J",
+   "affiliation": "Department of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA.",
+   "last_affiliation": "Facial Plastic and Reconstructive Surgery, Departments of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA. Electronic address: bjwong@hs.uci.edu.",
+   "institutions": [
+    "University of California"
+   ],
+   "country": "USA",
+   "axes_matched": [
+    "D"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [
+    "MMP",
+    "SENESCENCE"
+   ],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "review",
+   "axis": "D",
+   "score": 36,
+   "score_breakdown": {
+    "axis": 25,
+    "model": 0,
+    "marker": 9,
+    "evidence": 11,
+    "novelty": 2,
+    "bonus": 0,
+    "rule_total": 47,
+    "ai_relevance": 20
+   },
+   "reference_only": true,
+   "ai_gated": true,
+   "summary_ko": "피부 노화의 생물학",
+   "abstract_ko": "내인성(나이, 유전, 호르몬)과 외인성(UV, 흡연, 오염) 노화가 ROS, 텔로미어 단축, 세포 노화로 수렴해 섬유아세포 기능 저하, MMP 증가, ECM 분해를 일으키고 주름과 처짐으로 나타난다고 정리했다.",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [
+    "노화 경로가 섬유아세포 기능 저하로 수렴"
+   ],
+   "implication": "배경 자료",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": 20,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43044695",
@@ -355,37 +523,36 @@
    "head_to_head": false,
    "study_design": "review",
    "axis": "D",
-   "score": 53,
+   "score": 34,
    "score_breakdown": {
     "axis": 25,
     "model": 0,
     "marker": 12,
     "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
+    "novelty": 4,
+    "bonus": 0,
+    "rule_total": 52,
+    "ai_relevance": 8
    },
    "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
+   "ai_gated": true,
+   "summary_ko": "UV와 오염의 교차점에서의 염증: 피부 노화 가속의 분자 상승작용",
+   "abstract_ko": "UV와 벤조피렌 같은 다환방향족탄화수소가 함께 노출되면 산화 스트레스와 염증이 비선형적으로 증폭되는 '옥시염증'이 피부 노화를 가속한다고 정리했다.",
    "conditions": {
     "model": "명시 없음",
     "cell_line": "명시 없음",
     "drug_dose": "명시 없음",
     "duration": "명시 없음",
     "media": "명시 없음",
-    "markers": [
-     "SASP",
-     "autophagy",
-     "matrix metalloproteinase*",
-     "senescen*"
-    ],
+    "markers": [],
     "weight_loss": "명시 없음",
     "donor": "명시 없음",
     "readouts": []
    },
-   "key_findings": [],
-   "implication": "",
+   "key_findings": [
+    "UV+오염 복합 노출의 상승효과"
+   ],
+   "implication": "관련 낮음",
    "comparison": {
     "intervention": "명시 없음",
     "comparator": "명시 없음",
@@ -394,161 +561,8 @@
    },
    "actives": [],
    "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43045400",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "review",
-   "title": "Biology of Skin Aging.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43045400/",
-   "doi": "10.1016/j.fsc.2026.09.006",
-   "pmid": "43045400",
-   "journal": "Facial plastic surgery clinics of North America",
-   "published": "2027 Feb",
-   "authors": [
-    "Nasrollahi Tasha S",
-    "Shive Melissa L",
-    "Wong Brian J"
-   ],
-   "author_count": 3,
-   "last_author": "Wong Brian J",
-   "affiliation": "Department of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA.",
-   "last_affiliation": "Facial Plastic and Reconstructive Surgery, Departments of Otolaryngology-Head and Neck Surgery, University of California, Irvine, Orange, CA, USA. Electronic address: bjwong@hs.uci.edu.",
-   "institutions": [
-    "University of California"
-   ],
-   "country": "USA",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "MMP",
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "review",
-   "axis": "D",
-   "score": 50,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 9,
-    "evidence": 11,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "matrix metalloproteinase*",
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
-  },
-  {
-   "id": "pmid:43044829",
-   "source": "pubmed",
-   "type": "paper",
-   "evidence": "peer_reviewed",
-   "title": "A HERV transcriptional signature of cellular aging persists after iPSC reprogramming.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43044829/",
-   "doi": "10.1016/j.virs.2026.11.009",
-   "pmid": "43044829",
-   "journal": "Virologica Sinica",
-   "published": "2026 Nov 18",
-   "authors": [
-    "Xu Chen-Ze",
-    "Cui Jie"
-   ],
-   "author_count": 2,
-   "last_author": "Cui Jie",
-   "affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
-   "last_affiliation": "Shanghai Sci-Tech Inno Center for Infection & Immunity, National Medical Center for Infectious Diseases, Huashan Hospital, Institute of Infection and Health, School of Life Sciences, Fudan University,",
-   "institutions": [
-    "National Medical Center for Infectious Diseases"
-   ],
-   "country": "China",
-   "axes_matched": [
-    "D"
-   ],
-   "title_axes": [],
-   "models": [],
-   "marker_groups": [
-    "SENESCENCE"
-   ],
-   "drugs": [],
-   "weight_independent": "unclear",
-   "head_to_head": false,
-   "study_design": "other",
-   "axis": "D",
-   "score": 49,
-   "score_breakdown": {
-    "axis": 25,
-    "model": 0,
-    "marker": 4,
-    "evidence": 15,
-    "novelty": 5,
-    "bonus": 0
-   },
-   "reference_only": true,
-   "ai_gated": false,
-   "summary_ko": "",
-   "abstract_ko": "",
-   "conditions": {
-    "model": "명시 없음",
-    "cell_line": "명시 없음",
-    "drug_dose": "명시 없음",
-    "duration": "명시 없음",
-    "media": "명시 없음",
-    "markers": [
-     "senescen*"
-    ],
-    "weight_loss": "명시 없음",
-    "donor": "명시 없음",
-    "readouts": []
-   },
-   "key_findings": [],
-   "implication": "",
-   "comparison": {
-    "intervention": "명시 없음",
-    "comparator": "명시 없음",
-    "skin_outcome": "명시 없음",
-    "direction": "not_applicable"
-   },
-   "actives": [],
-   "next_experiment": "",
-   "ai_relevance": null,
-   "basis": "rule_only"
+   "ai_relevance": 8,
+   "basis": "abstract_only"
   },
   {
    "id": "pmid:43045410",
