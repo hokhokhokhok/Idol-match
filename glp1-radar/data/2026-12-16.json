@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T00:33:23+09:00",
+ "window": {
+  "start": "2026-12-14",
+  "end": "2026-12-16"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 1,
+  "preprint": 0,
+  "trial": 1,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 499,
+  "per_source": {
+   "pubmed": 1,
+   "biorxiv": 485,
+   "ctgov": 13
+  },
+  "passed_filter": 2,
+  "no_axis": 497,
+  "excluded": 0,
+  "duplicate_of_past": 0,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "nct:NCT07990619:2026-12-14",
+   "source": "clinicaltrials",
+   "type": "trial",
+   "evidence": "clinical_trial",
+   "title": "Safety, Tolerability, and Pharmacokinetics of Semaglutide Microneedle Patch Versus Subcutaneous Injection in Healthy Adults With Overweight",
+   "url": "https://clinicaltrials.gov/study/NCT07990619",
+   "nct": "NCT07990619",
+   "doi": "",
+   "journal": "ClinicalTrials.gov · NOT_YET_RECRUITING · PHASE1",
+   "published": "2026-12-14",
+   "authors": [
+    "Health Research and Innovation Institute Nepal"
+   ],
+   "affiliation": "Health Research and Innovation Institute Nepal",
+   "trial_status": "신규",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "trial_registration",
+   "axis": "A",
+   "score": 59,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 9,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43189154",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Regenerative endoscopy: biologic scaffolding for the management of a refractory gastrojejunal anastomotic ulcer.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43189154/",
+   "doi": "10.1016/j.vgie.2026.07.001",
+   "pmid": "43189154",
+   "journal": "VideoGIE : an official video journal of the American Society for Gastrointestinal Endoscopy",
+   "published": "2026 Dec",
+   "authors": [
+    "Bashir MA",
+    "Adoor D",
+    "Adeniran O",
+    "Tandon K",
+    "Sobani Z",
+    "Thakkar S"
+   ],
+   "affiliation": "Department of Internal Medicine, West Virginia University, Morgantown, West Virginia, USA.",
+   "axes_matched": [
+    "B"
+   ],
+   "title_axes": [],
+   "models": [],
+   "marker_groups": [],
+   "drugs": [],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "other",
+   "axis": "B",
+   "score": 50,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 0,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "명시 없음",
+    "cell_line": "명시 없음",
+    "drug_dose": "명시 없음",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}
