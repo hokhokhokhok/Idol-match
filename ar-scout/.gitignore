@@ -1,0 +1,18 @@
+# Raw PubChem assay tables. These are downloads, not source: build_tox21.py,
+# build_tox21_potency.py and build_selectivity.py fetch them and the builders
+# say which AIDs. 100 MB of CSV committed once is 100 MB in the history
+# forever, and the derived JSON in web/assets is what the app actually reads.
+local/tox21_raw/
+local/nr_raw/
+
+# Docking work directories: receptors, poses and per-run scratch. The
+# receptor is rebuilt by `ar_dock.py --prepare` and the poses by
+# build_pocket_scene.py.
+local/dock/poses/
+local/dock/contacts/
+local/_insilico_tmp/
+local/_rd/
+local/_t/
+local/_scene*.log
+local/_extern*.js
+local/_extern*.json

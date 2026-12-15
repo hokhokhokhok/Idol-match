@@ -1,0 +1,1682 @@
+[
+ {
+  "cid": "190",
+  "t": "Adenine",
+  "smi": "C1=NC2=NC=NC(=C2N1)N",
+  "mw": 135.13,
+  "f": "C5H5N5"
+ },
+ {
+  "cid": "232",
+  "t": "DL-Arginine",
+  "smi": "C(CC(C(=O)O)N)CN=C(N)N",
+  "mw": 174.2,
+  "f": "C6H14N4O2"
+ },
+ {
+  "cid": "238",
+  "t": "Phycoerythrin",
+  "smi": "C1=NC(=C2C(=N1)N(C=N2)C3C(C(C(O3)COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O)O)N",
+  "mw": 507.18,
+  "f": "C10H16N5O13P3"
+ },
+ {
+  "cid": "247",
+  "t": "Betaine",
+  "smi": "C[N+](C)(C)CC(=O)[O-]",
+  "mw": 117.15,
+  "f": "C5H11NO2"
+ },
+ {
+  "cid": "288",
+  "t": "DL-Carnitine",
+  "smi": "C[N+](C)(C)CC(CC(=O)[O-])O",
+  "mw": 161.2,
+  "f": "C7H15NO3"
+ },
+ {
+  "cid": "499",
+  "t": "Pyrrolidone carboxylic acid",
+  "smi": "C1CC(=O)NC1C(=O)O",
+  "mw": 129.11,
+  "f": "C5H7NO3"
+ },
+ {
+  "cid": "525",
+  "t": "Malic Acid",
+  "smi": "C(C(C(=O)O)O)C(=O)O",
+  "mw": 134.09,
+  "f": "C4H6O5"
+ },
+ {
+  "cid": "573",
+  "t": "Neo-beta-carotene",
+  "smi": "CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(CCCC2(C)C)C)C)C",
+  "mw": 536.9,
+  "f": "C40H56"
+ },
+ {
+  "cid": "586",
+  "t": "Creatine",
+  "smi": "CN(CC(=O)O)C(=N)N",
+  "mw": 131.13,
+  "f": "C4H9N3O2"
+ },
+ {
+  "cid": "594",
+  "t": "DL-cysteine",
+  "smi": "C(C(C(=O)O)N)S",
+  "mw": 121.16,
+  "f": "C3H7NO2S"
+ },
+ {
+  "cid": "617",
+  "t": "DL-Serine",
+  "smi": "C(C(C(=O)O)N)O",
+  "mw": 105.09,
+  "f": "C3H7NO3"
+ },
+ {
+  "cid": "670",
+  "t": "Dihydroxyacetone",
+  "smi": "C(C(=O)CO)O",
+  "mw": 90.08,
+  "f": "C3H6O3"
+ },
+ {
+  "cid": "690",
+  "t": "2-Methyl-4-carboxy-3,4,5,6-tetrahydropyrimidine",
+  "smi": "CC1=NCCC(N1)C(=O)O",
+  "mw": 142.16,
+  "f": "C6H10N2O2"
+ },
+ {
+  "cid": "736",
+  "t": "Aldono-1,5-lactone",
+  "smi": "C(C1C(C(C(C(=O)O1)O)O)O)O",
+  "mw": 178.14,
+  "f": "C6H10O6"
+ },
+ {
+  "cid": "827",
+  "t": "Pentitol",
+  "smi": "C(C(C(C(CO)O)O)O)O",
+  "mw": 152.15,
+  "f": "C5H12O5"
+ },
+ {
+  "cid": "864",
+  "t": "alpha Lipoic acid",
+  "smi": "C1CSSC1CCCCC(=O)O",
+  "mw": 206.3,
+  "f": "C8H14O2S2"
+ },
+ {
+  "cid": "890",
+  "t": "Phytate",
+  "smi": "C1(C(C(C(C(C1OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O)OP(=O)(O)O",
+  "mw": 660.04,
+  "f": "C6H18O24P6"
+ },
+ {
+  "cid": "892",
+  "t": "An inositol",
+  "smi": "C1(C(C(C(C(C1O)O)O)O)O)O",
+  "mw": 180.16,
+  "f": "C6H12O6"
+ },
+ {
+  "cid": "952",
+  "t": "2-(Hydroxymethyl)tetrahydrofuran-3,4-diol",
+  "smi": "C1C(C(C(O1)CO)O)O",
+  "mw": 134.13,
+  "f": "C5H10O4"
+ },
+ {
+  "cid": "1054",
+  "t": "Pyridoxine",
+  "smi": "CC1=NC=C(C(=C1O)CO)CO",
+  "mw": 169.18,
+  "f": "C8H11NO3"
+ },
+ {
+  "cid": "1094",
+  "t": "3,4,5-Trihydroxy-1-cyclohexene-1-carboxylic acid",
+  "smi": "C1C(C(C(C=C1C(=O)O)O)O)O",
+  "mw": 174.15,
+  "f": "C7H10O5"
+ },
+ {
+  "cid": "2246",
+  "t": "Nanoactive astaxanthin",
+  "smi": "CC1=C(C(CC(C1=O)O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(=O)C(CC2(C)C)O)C)C)C",
+  "mw": 596.8,
+  "f": "C40H52O4"
+ },
+ {
+  "cid": "2450",
+  "t": "Bronopol",
+  "smi": "C(C(CO)([N+](=O)[O-])Br)O",
+  "mw": 199.99,
+  "f": "C3H6BrNO4"
+ },
+ {
+  "cid": "2682",
+  "t": "Cetyl Alcohol",
+  "smi": "CCCCCCCCCCCCCCCCO",
+  "mw": 242.44,
+  "f": "C16H34O"
+ },
+ {
+  "cid": "3610",
+  "t": "Hexylresorcinol",
+  "smi": "CCCCCCC1=C(C=C(C=C1)O)O",
+  "mw": 194.27,
+  "f": "C12H18O2"
+ },
+ {
+  "cid": "3830",
+  "t": "Kinetin",
+  "smi": "C1=COC(=C1)CNC2=NC=NC3=C2NC=N3",
+  "mw": 215.21,
+  "f": "C10H9N5O"
+ },
+ {
+  "cid": "5054",
+  "t": "Resorcinol",
+  "smi": "C1=CC(=CC(=C1)O)O",
+  "mw": 110.11,
+  "f": "C6H6O2"
+ },
+ {
+  "cid": "5145",
+  "t": "beta-D-Glucopyranoside, 2-(hydroxymethyl)phenyl",
+  "smi": "C1=CC=C(C(=C1)CO)OC2C(C(C(C(O2)CO)O)O)O",
+  "mw": 286.28,
+  "f": "C13H18O7"
+ },
+ {
+  "cid": "5192",
+  "t": "Sebacic Acid",
+  "smi": "C(CCCCC(=O)O)CCCC(=O)O",
+  "mw": 202.25,
+  "f": "C10H18O4"
+ },
+ {
+  "cid": "5541",
+  "t": "Triacetin",
+  "smi": "CC(=O)OCC(COC(=O)C)OC(=O)C",
+  "mw": 218.2,
+  "f": "C9H14O6"
+ },
+ {
+  "cid": "6213",
+  "t": "Dimethyl Sulfone",
+  "smi": "CS(=O)(=O)C",
+  "mw": 94.14,
+  "f": "C2H6O2S"
+ },
+ {
+  "cid": "7191",
+  "t": "Benzyl Nicotinate",
+  "smi": "C1=CC=C(C=C1)COC(=O)C2=CN=CC=C2",
+  "mw": 213.23,
+  "f": "C13H11NO2"
+ },
+ {
+  "cid": "7410",
+  "t": "Acetophenone",
+  "smi": "CC(=O)C1=CC=CC=C1",
+  "mw": 120.15,
+  "f": "C8H8O"
+ },
+ {
+  "cid": "7478",
+  "t": "4-Methoxybenzoic Acid",
+  "smi": "COC1=CC=C(C=C1)C(=O)O",
+  "mw": 152.15,
+  "f": "C8H8O3"
+ },
+ {
+  "cid": "7585",
+  "t": "2-(Phenylmethylene)octanal",
+  "smi": "CCCCCCC(=CC1=CC=CC=C1)C=O",
+  "mw": 216.32,
+  "f": "C15H20O"
+ },
+ {
+  "cid": "7618",
+  "t": "Triethanolamine",
+  "smi": "C(CO)N(CCO)CCO",
+  "mw": 149.19,
+  "f": "C6H15NO3"
+ },
+ {
+  "cid": "7652",
+  "t": "2-Propenoic acid, 3-phenyl-, phenylmethyl ester",
+  "smi": "C1=CC=C(C=C1)COC(=O)C=CC2=CC=CC=C2",
+  "mw": 238.28,
+  "f": "C16H14O2"
+ },
+ {
+  "cid": "7697",
+  "t": "Chlorphenesin",
+  "smi": "C1=CC(=CC=C1OCC(CO)O)Cl",
+  "mw": 202.63,
+  "f": "C9H11ClO3"
+ },
+ {
+  "cid": "7870",
+  "t": "Hexylene Glycol",
+  "smi": "CC(CC(C)(C)O)O",
+  "mw": 118.17,
+  "f": "C6H14O2"
+ },
+ {
+  "cid": "7888",
+  "t": "Hydroxycitronellal",
+  "smi": "CC(CCCC(C)(C)O)CC=O",
+  "mw": 172.26,
+  "f": "C10H20O2"
+ },
+ {
+  "cid": "7924",
+  "t": "Propylene Carbonate",
+  "smi": "CC1COC(=O)O1",
+  "mw": 102.09,
+  "f": "C4H6O3"
+ },
+ {
+  "cid": "8042",
+  "t": "Isopropyl Myristate",
+  "smi": "CCCCCCCCCCCCCC(=O)OC(C)C",
+  "mw": 270.5,
+  "f": "C17H34O2"
+ },
+ {
+  "cid": "8087",
+  "t": "1,1'-Oxydi-2-propanol",
+  "smi": "CC(COCC(C)O)O",
+  "mw": 134.17,
+  "f": "C6H14O3"
+ },
+ {
+  "cid": "8089",
+  "t": "Squalane",
+  "smi": "CC(C)CCCC(C)CCCC(C)CCCCC(C)CCCC(C)CCCC(C)C",
+  "mw": 422.8,
+  "f": "C30H62"
+ },
+ {
+  "cid": "8123",
+  "t": "Ethyl octadec-9-enoate",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OCC",
+  "mw": 310.5,
+  "f": "C20H38O2"
+ },
+ {
+  "cid": "8146",
+  "t": "Diethylene Glycol Monoethyl Ether",
+  "smi": "CCOCCOCCO",
+  "mw": 134.17,
+  "f": "C6H14O3"
+ },
+ {
+  "cid": "8162",
+  "t": "Isopropyl Stearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OC(C)C",
+  "mw": 326.6,
+  "f": "C21H42O2"
+ },
+ {
+  "cid": "8172",
+  "t": "Triethylene Glycol",
+  "smi": "C(COCCOCCO)O",
+  "mw": 150.17,
+  "f": "C6H14O4"
+ },
+ {
+  "cid": "8221",
+  "t": "Stearyl Alcohol",
+  "smi": "CCCCCCCCCCCCCCCCCCO",
+  "mw": 270.5,
+  "f": "C18H38O"
+ },
+ {
+  "cid": "8430",
+  "t": "Lauric acid diethanolamide",
+  "smi": "CCCCCCCCCCCC(=O)N(CCO)CCO",
+  "mw": 287.44,
+  "f": "C16H33NO3"
+ },
+ {
+  "cid": "8571",
+  "t": "2,2',4,4'-Tetrahydroxybenzophenone",
+  "smi": "C1=CC(=C(C=C1O)O)C(=O)C2=C(C=C(C=C2)O)O",
+  "mw": 246.21,
+  "f": "C13H10O5"
+ },
+ {
+  "cid": "8841",
+  "t": "9-Octadecenoic acid, 12-hydroxy-, methyl ester",
+  "smi": "CCCCCCC(CC=CCCCCCCCC(=O)OC)O",
+  "mw": 312.5,
+  "f": "C19H36O3"
+ },
+ {
+  "cid": "8843",
+  "t": "3,7-Dimethylocta-2,6-Dienal",
+  "smi": "CC(=CCCC(=CC=O)C)C",
+  "mw": 152.23,
+  "f": "C10H16O"
+ },
+ {
+  "cid": "8876",
+  "t": "Bis(2-ethylhexyl) but-2-enedioate",
+  "smi": "CCCCC(CC)COC(=O)C=CC(=O)OCC(CC)CCCC",
+  "mw": 340.5,
+  "f": "C20H36O4"
+ },
+ {
+  "cid": "8898",
+  "t": "Butyl 9-octadecenoate",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OCCCC",
+  "mw": 338.6,
+  "f": "C22H42O2"
+ },
+ {
+  "cid": "8907",
+  "t": "Isopropyl Palmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OC(C)C",
+  "mw": 298.5,
+  "f": "C19H38O2"
+ },
+ {
+  "cid": "9369",
+  "t": "Beta-Alanylhistidine",
+  "smi": "C1=C(NC=N1)CC(C(=O)O)NC(=O)CCN",
+  "mw": 226.23,
+  "f": "C9H14N4O3"
+ },
+ {
+  "cid": "10266",
+  "t": "6-Aminohexane-1,2,3,4,5-pentol",
+  "smi": "C(C(C(C(C(CO)O)O)O)O)N",
+  "mw": 181.19,
+  "f": "C6H15NO5"
+ },
+ {
+  "cid": "10580",
+  "t": "beta,beta-Carotene-4,4'-dione",
+  "smi": "CC1=C(C(CCC1=O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(=O)CCC2(C)C)C)C)C",
+  "mw": 564.8,
+  "f": "C40H52O2"
+ },
+ {
+  "cid": "10850",
+  "t": "Tricaprylin",
+  "smi": "CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CCCCCCC",
+  "mw": 470.7,
+  "f": "C27H50O6"
+ },
+ {
+  "cid": "10889",
+  "t": "Cetyl Palmitate",
+  "smi": "CCCCCCCCCCCCCCCCOC(=O)CCCCCCCCCCCCCCC",
+  "mw": 480.8,
+  "f": "C32H64O2"
+ },
+ {
+  "cid": "11230",
+  "t": "Terpinen-4-ol",
+  "smi": "CC1=CCC(CC1)(C(C)C)O",
+  "mw": 154.25,
+  "f": "C10H18O"
+ },
+ {
+  "cid": "11579",
+  "t": "Levulinic Acid",
+  "smi": "CC(=O)CCC(=O)O",
+  "mw": 116.11,
+  "f": "C5H8O3"
+ },
+ {
+  "cid": "12393",
+  "t": "Cetyl Acetate",
+  "smi": "CCCCCCCCCCCCCCCCOC(=O)C",
+  "mw": 284.5,
+  "f": "C18H36O2"
+ },
+ {
+  "cid": "12399",
+  "t": "Dicaprylyl Ether",
+  "smi": "CCCCCCCCOCCCCCCCC",
+  "mw": 242.44,
+  "f": "C16H34O"
+ },
+ {
+  "cid": "12620",
+  "t": "Behenyl Alcohol",
+  "smi": "CCCCCCCCCCCCCCCCCCCCCCO",
+  "mw": 326.6,
+  "f": "C22H46O"
+ },
+ {
+  "cid": "14138",
+  "t": "Heptyl p-hydroxybenzoate",
+  "smi": "CCCCCCCOC(=O)C1=CC=C(C=C1)O",
+  "mw": 236.31,
+  "f": "C14H20O3"
+ },
+ {
+  "cid": "14231",
+  "t": "1,2-Octanediol",
+  "smi": "CCCCCCC(CO)O",
+  "mw": 146.23,
+  "f": "C8H18O2"
+ },
+ {
+  "cid": "15433",
+  "t": "Dodecyldimethylamine oxide",
+  "smi": "CCCCCCCCCCCC[N+](C)(C)[O-]",
+  "mw": 229.4,
+  "f": "C14H31NO"
+ },
+ {
+  "cid": "18605",
+  "t": "Myristyl Myristate",
+  "smi": "CCCCCCCCCCCCCCOC(=O)CCCCCCCCCCCCC",
+  "mw": 424.7,
+  "f": "C28H56O2"
+ },
+ {
+  "cid": "18827",
+  "t": "1-Octen-3-Ol",
+  "smi": "CCCCCC(C=C)O",
+  "mw": 128.21,
+  "f": "C8H16O"
+ },
+ {
+  "cid": "19059",
+  "t": "Hexadecyl phosphate",
+  "smi": "CCCCCCCCCCCCCCCCOP(=O)(O)O",
+  "mw": 322.42,
+  "f": "C16H35O4P"
+ },
+ {
+  "cid": "21414",
+  "t": "2-Octyldodecanol",
+  "smi": "CCCCCCCCCCC(CCCCCCCC)CO",
+  "mw": 298.5,
+  "f": "C20H42O"
+ },
+ {
+  "cid": "21859",
+  "t": "16-Methylheptadecanoic Acid",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)O",
+  "mw": 284.5,
+  "f": "C18H36O2"
+ },
+ {
+  "cid": "22947",
+  "t": "DMDM hydantoin",
+  "smi": "CC1(C(=O)N(C(=O)N1CO)CO)C",
+  "mw": 188.18,
+  "f": "C7H12N2O4"
+ },
+ {
+  "cid": "23368",
+  "t": "Diisopropyl Adipate",
+  "smi": "CC(C)OC(=O)CCCCC(=O)OC(C)C",
+  "mw": 230.3,
+  "f": "C12H22O4"
+ },
+ {
+  "cid": "23459",
+  "t": "2-Methylundecane",
+  "smi": "CCCCCCCCCC(C)C",
+  "mw": 170.33,
+  "f": "C12H26"
+ },
+ {
+  "cid": "24096",
+  "t": "Diisopropyl Sebacate",
+  "smi": "CC(C)OC(=O)CCCCCCCCC(=O)OC(C)C",
+  "mw": 286.41,
+  "f": "C16H30O4"
+ },
+ {
+  "cid": "24699",
+  "t": "Monostearin",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O",
+  "mw": 358.6,
+  "f": "C21H42O4"
+ },
+ {
+  "cid": "24762",
+  "t": "Glycol monostearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCCO",
+  "mw": 328.5,
+  "f": "C20H40O3"
+ },
+ {
+  "cid": "31404",
+  "t": "2,6-Di-tert-butyl-4-methylphenol",
+  "smi": "CC1=CC(=C(C(=C1)C(C)(C)C)O)C(C)(C)C",
+  "mw": 220.35,
+  "f": "C15H24O"
+ },
+ {
+  "cid": "33022",
+  "t": "2,3-Dihydroxypropyl octadec-9-enoate",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OCC(CO)O",
+  "mw": 356.5,
+  "f": "C21H40O4"
+ },
+ {
+  "cid": "33120",
+  "t": "Glyceryl dioleate",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OCC(COC(=O)CCCCCCCC=CCCCCCCCC)O",
+  "mw": 621,
+  "f": "C39H72O5"
+ },
+ {
+  "cid": "33919",
+  "t": "2-Phenylbenzimidazole-5-Sulfonic Acid",
+  "smi": "C1=CC=C(C=C1)C2=NC3=C(N2)C=C(C=C3)S(=O)(=O)O",
+  "mw": 274.3,
+  "f": "C13H10N2O3S"
+ },
+ {
+  "cid": "42017",
+  "t": "N,N-bis(2-hydroxyethyl)octadeca-9,12-dienamide",
+  "smi": "CCCCCC=CCC=CCCCCCCCC(=O)N(CCO)CCO",
+  "mw": 367.6,
+  "f": "C22H41NO3"
+ },
+ {
+  "cid": "42891",
+  "t": "Isostearyl Neopentanoate",
+  "smi": "CC(C)CCCCCCCCCCCCCCCOC(=O)C(C)(C)C",
+  "mw": 354.6,
+  "f": "C23H46O2"
+ },
+ {
+  "cid": "42953",
+  "t": "Diglycerin",
+  "smi": "C(C(COCC(CO)O)O)O",
+  "mw": 166.17,
+  "f": "C6H14O5"
+ },
+ {
+  "cid": "42956",
+  "t": "Cetearyl Ethylhexanoate",
+  "smi": "CCCCCCCCCCCCCCCCOC(=O)C(CC)CCCC",
+  "mw": 368.6,
+  "f": "C24H48O2"
+ },
+ {
+  "cid": "60793",
+  "t": "4-O-Hexopyranosylhexonic acid",
+  "smi": "C(C1C(C(C(C(O1)OC(C(CO)O)C(C(C(=O)O)O)O)O)O)O)O",
+  "mw": 358.3,
+  "f": "C12H22O12"
+ },
+ {
+  "cid": "61174",
+  "t": "Glycol Distearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCCOC(=O)CCCCCCCCCCCCCCCCC",
+  "mw": 595,
+  "f": "C38H74O4"
+ },
+ {
+  "cid": "61948",
+  "t": "1,2-Dibromo-2,4-dicyanobutane",
+  "smi": "C(CC(CBr)(C#N)Br)C#N",
+  "mw": 265.93,
+  "f": "C6H6Br2N2"
+ },
+ {
+  "cid": "62097",
+  "t": "3-Iodo-2-propynyl butylcarbamate",
+  "smi": "CCCCNC(=O)OCC#CI",
+  "mw": 281.09,
+  "f": "C8H12INO2"
+ },
+ {
+  "cid": "62109",
+  "t": "Stearamidopropyl Dimethylamine",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)NCCCN(C)C",
+  "mw": 368.6,
+  "f": "C23H48N2O"
+ },
+ {
+  "cid": "62142",
+  "t": "Decyl Glucoside",
+  "smi": "CCCCCCCCCCOC1C(C(C(C(O1)CO)O)O)O",
+  "mw": 320.42,
+  "f": "C16H32O6"
+ },
+ {
+  "cid": "62277",
+  "t": "Diazolidinylurea",
+  "smi": "C(NC(=O)N(CO)C1C(=O)N(C(=O)N1CO)CO)O",
+  "mw": 278.22,
+  "f": "C8H14N4O7"
+ },
+ {
+  "cid": "62726",
+  "t": "Glyceryl Tribehenate",
+  "smi": "CCCCCCCCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCCCCCC",
+  "mw": 1059.8,
+  "f": "C69H134O6"
+ },
+ {
+  "cid": "62825",
+  "t": "Isostearyl Alcohol EX",
+  "smi": "CC(C)CCCCCCCCCCCCCCCO",
+  "mw": 270.5,
+  "f": "C18H38O"
+ },
+ {
+  "cid": "62851",
+  "t": "Ethylhexyl Palmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OCC(CC)CCCC",
+  "mw": 368.6,
+  "f": "C24H48O2"
+ },
+ {
+  "cid": "64819",
+  "t": "Antioxidant 1010",
+  "smi": "CC(C)(C)C1=CC(=CC(=C1O)C(C)(C)C)CCC(=O)OCC(COC(=O)CCC2=CC(=C(C(=C2)C(C)(C)C)O)C(C)(C)C)(COC(=O)CCC3=CC(=C(C(=C3)C(C)(C)C)O)C(C)(C)C)COC(=O)CCC4=CC(=C(C(=C4)C(C)(C)C)O)C(C)(C)C",
+  "mw": 1177.6,
+  "f": "C73H108O12"
+ },
+ {
+  "cid": "69310",
+  "t": "Tricaprin",
+  "smi": "CCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCC)OC(=O)CCCCCCCCC",
+  "mw": 554.8,
+  "f": "C33H62O6"
+ },
+ {
+  "cid": "75103",
+  "t": "Methylpropanediol",
+  "smi": "CC(CO)CO",
+  "mw": 90.12,
+  "f": "C4H10O2"
+ },
+ {
+  "cid": "76290",
+  "t": "Monostearyl phosphate",
+  "smi": "CCCCCCCCCCCCCCCCCCOP(=O)(O)O",
+  "mw": 350.5,
+  "f": "C18H39O4P"
+ },
+ {
+  "cid": "76459",
+  "t": "Heptaethylene glycol dodecyl ether",
+  "smi": "CCCCCCCCCCCCOCCOCCOCCOCCOCCOCCOCCO",
+  "mw": 494.7,
+  "f": "C26H54O8"
+ },
+ {
+  "cid": "80276",
+  "t": "Diisostearyl Malate",
+  "smi": "CC(C)CCCCCCCCCCCCCCCOC(=O)CC(C(=O)OCCCCCCCCCCCCCCCC(C)C)O",
+  "mw": 639,
+  "f": "C40H78O5"
+ },
+ {
+  "cid": "82755",
+  "t": "Hydroxytyrosol",
+  "smi": "C1=CC(=C(C=C1CCO)O)O",
+  "mw": 154.16,
+  "f": "C8H10O3"
+ },
+ {
+  "cid": "83574",
+  "t": "Triundecanoin",
+  "smi": "CCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCC)OC(=O)CCCCCCCCCC",
+  "mw": 596.9,
+  "f": "C36H68O6"
+ },
+ {
+  "cid": "84290",
+  "t": "Capryloyl Glycine",
+  "smi": "CCCCCCCC(=O)NCC(=O)O",
+  "mw": 201.26,
+  "f": "C10H19NO3"
+ },
+ {
+  "cid": "87227",
+  "t": "Octadec-9-en-1-yl docos-13-enoate",
+  "smi": "CCCCCCCCC=CCCCCCCCCCCCC(=O)OCCCCCCCCC=CCCCCCCCC",
+  "mw": 589,
+  "f": "C40H76O2"
+ },
+ {
+  "cid": "89468",
+  "t": "(c)(3/4)-Oryzanol;Gamma Oryzanol",
+  "smi": "CC(CCC=C(C)C)C1CCC2(C1(CCC34C2CCC5C3(C4)CCC(C5(C)C)OC(=O)C=CC6=CC(=C(C=C6)O)OC)C)C",
+  "mw": 602.9,
+  "f": "C40H58O4"
+ },
+ {
+  "cid": "91604",
+  "t": "Liral",
+  "smi": "CC(C)(CCCC1=CCC(CC1)C=O)O",
+  "mw": 210.31,
+  "f": "C13H22O2"
+ },
+ {
+  "cid": "93000",
+  "t": "1,2-Pentanediol",
+  "smi": "CCCC(CO)O",
+  "mw": 104.15,
+  "f": "C5H12O2"
+ },
+ {
+  "cid": "94335",
+  "t": "1,2-Hexanediol",
+  "smi": "CCCCC(CO)O",
+  "mw": 118.17,
+  "f": "C6H14O2"
+ },
+ {
+  "cid": "94339",
+  "t": "Propylene Glycol Dicaprylate",
+  "smi": "CCCCCCCC(=O)OCC(C)OC(=O)CCCCCCC",
+  "mw": 328.5,
+  "f": "C19H36O4"
+ },
+ {
+  "cid": "94625",
+  "t": "Isopropyl Isostearate",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OC(C)C",
+  "mw": 326.6,
+  "f": "C21H42O2"
+ },
+ {
+  "cid": "99870",
+  "t": "Dimethyl phenylbutanol",
+  "smi": "CC(CC(C)(C)C1=CC=CC=C1)O",
+  "mw": 178.27,
+  "f": "C12H18O"
+ },
+ {
+  "cid": "102606",
+  "t": "Glyceryl Hydroxystearate",
+  "smi": "CCCCCCCCCCCCCCCCC(C(=O)OC(CO)CO)O",
+  "mw": 374.6,
+  "f": "C21H42O5"
+ },
+ {
+  "cid": "103849",
+  "t": "Propylene Glycol Dicaprate",
+  "smi": "CCCCCCCCCC(=O)OCC(C)OC(=O)CCCCCCCCC",
+  "mw": 384.6,
+  "f": "C23H44O4"
+ },
+ {
+  "cid": "109682",
+  "t": "Isooctadecanoic acid, monoester with 1,2-propanediol",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(C)O",
+  "mw": 342.6,
+  "f": "C21H42O3"
+ },
+ {
+  "cid": "110973",
+  "t": "Glyceryl tri(2-ethylhexanoate)",
+  "smi": "CCCCC(CC)C(=O)OCC(COC(=O)C(CC)CCCC)OC(=O)C(CC)CCCC",
+  "mw": 470.7,
+  "f": "C27H50O6"
+ },
+ {
+  "cid": "119690",
+  "t": "Erucical EG-20",
+  "smi": "CCCCCCCCC=CCCCCCCCCCCCCOC(=O)CCCCCCCCCCCC=CCCCCCCCC",
+  "mw": 645.1,
+  "f": "C44H84O2"
+ },
+ {
+  "cid": "122218",
+  "t": "1,2-Diacyl-sn-glycero-3-phosphocholine",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OCC(COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCC=CCC=CCCCCC",
+  "mw": 758.1,
+  "f": "C42H80NO8P"
+ },
+ {
+  "cid": "122903",
+  "t": "Dehydroacetic acid",
+  "smi": "CC1=CC(=O)C(C(=O)O1)C(=O)C",
+  "mw": 168.15,
+  "f": "C8H8O4"
+ },
+ {
+  "cid": "123395",
+  "t": "Edds",
+  "smi": "C(CNC(CC(=O)O)C(=O)O)NC(CC(=O)O)C(=O)O",
+  "mw": 292.24,
+  "f": "C10H16N2O8"
+ },
+ {
+  "cid": "137081",
+  "t": "Isoeicosane",
+  "smi": "CCCCCCCCCCCCCCCCCC(C)C",
+  "mw": 282.5,
+  "f": "C20H42"
+ },
+ {
+  "cid": "154267",
+  "t": "Rlm 45",
+  "smi": "CCCCCCCCCCCCOCCOCC(=O)O",
+  "mw": 288.42,
+  "f": "C16H32O4"
+ },
+ {
+  "cid": "159201",
+  "t": "Ethylhexyl triazone",
+  "smi": "CCCCC(CC)COC(=O)C1=CC=C(C=C1)NC2=NC(=NC(=N2)NC3=CC=C(C=C3)C(=O)OCC(CC)CCCC)NC4=CC=C(C=C4)C(=O)OCC(CC)CCCC",
+  "mw": 823.1,
+  "f": "C48H66N6O6"
+ },
+ {
+  "cid": "162406",
+  "t": "Erythrulose, DL-",
+  "smi": "C(C(C(=O)CO)O)O",
+  "mw": 120.1,
+  "f": "C4H8O4"
+ },
+ {
+  "cid": "168634",
+  "t": "Triisostearin",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCCCCCCC(C)C",
+  "mw": 891.5,
+  "f": "C57H110O6"
+ },
+ {
+  "cid": "205912",
+  "t": "4-Butylresorcinol",
+  "smi": "CCCCC1=C(C=C(C=C1)O)O",
+  "mw": 166.22,
+  "f": "C10H14O2"
+ },
+ {
+  "cid": "237322",
+  "t": "1,4:3,6-Dianhydro-2,5-di-O-methylhexitol",
+  "smi": "COC1COC2C1OCC2OC",
+  "mw": 174.19,
+  "f": "C8H14O4"
+ },
+ {
+  "cid": "248575",
+  "t": "2-Aminooctadecane-1,3,4-triol",
+  "smi": "CCCCCCCCCCCCCCC(C(C(CO)N)O)O",
+  "mw": 317.5,
+  "f": "C18H39NO3"
+ },
+ {
+  "cid": "347468",
+  "t": "[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] dodecanoate",
+  "smi": "CCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+  "mw": 346.5,
+  "f": "C18H34O6"
+ },
+ {
+  "cid": "347521",
+  "t": "3,6-Anhydro-1-O-octadec-9-enoylhexitol",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+  "mw": 428.6,
+  "f": "C24H44O6"
+ },
+ {
+  "cid": "369373",
+  "t": "Coco glucoside",
+  "smi": "CCCCCCCCCCCCOC1C(C(C(C(O1)CO)O)O)O",
+  "mw": 348.5,
+  "f": "C18H36O6"
+ },
+ {
+  "cid": "441476",
+  "t": "Pectin",
+  "smi": "C1(C(C(OC(C1O)O)C(=O)O)O)O",
+  "mw": 194.14,
+  "f": "C6H10O7"
+ },
+ {
+  "cid": "444041",
+  "t": "beta-Cyclodextrin",
+  "smi": "C(C1C2C(C(C(O1)OC3C(OC(C(C3O)O)OC4C(OC(C(C4O)O)OC5C(OC(C(C5O)O)OC6C(OC(C(C6O)O)OC7C(OC(C(C7O)O)OC8C(OC(O2)C(C8O)O)CO)CO)CO)CO)CO)CO)O)O)O",
+  "mw": 1135,
+  "f": "C42H70O35"
+ },
+ {
+  "cid": "446925",
+  "t": "Lycopene",
+  "smi": "CC(=CCCC(=CC=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC=C(C)CCC=C(C)C)C)C)C)C",
+  "mw": 536.9,
+  "f": "C40H56"
+ },
+ {
+  "cid": "448173",
+  "t": "Heptyl glucoside",
+  "smi": "CCCCCCCOC1C(C(C(C(O1)CO)O)O)O",
+  "mw": 278.34,
+  "f": "C13H26O6"
+ },
+ {
+  "cid": "2724259",
+  "t": "Polyethylene Glycol Cetyl Ether",
+  "smi": "CCCCCCCCCCCCCCCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCO",
+  "mw": 1123.5,
+  "f": "C56H114O21"
+ },
+ {
+  "cid": "3016527",
+  "t": "Glyceryl Isostearate",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(CO)O",
+  "mw": 358.6,
+  "f": "C21H42O4"
+ },
+ {
+  "cid": "3018525",
+  "t": "Phytantriol",
+  "smi": "CC(C)CCCC(C)CCCC(C)CCCC(C)(C(CO)O)O",
+  "mw": 330.5,
+  "f": "C20H42O3"
+ },
+ {
+  "cid": "3034483",
+  "t": "Glyceryl Diisostearate",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(CO)OC(=O)CCCCCCCCCCCCCCC(C)C",
+  "mw": 625,
+  "f": "C39H76O5"
+ },
+ {
+  "cid": "3856251",
+  "t": "N-(3-Ethoxypropyl)-2,4-dihydroxy-3,3-dimethylbutanamide",
+  "smi": "CCOCCCNC(=O)C(C(C)(C)CO)O",
+  "mw": 233.3,
+  "f": "C11H23NO4"
+ },
+ {
+  "cid": "4165923",
+  "t": "Steareth-2",
+  "smi": "CCCCCCCCCCCCCCCCCCOCCOCCO",
+  "mw": 358.6,
+  "f": "C22H46O3"
+ },
+ {
+  "cid": "4255985",
+  "t": "2-Octadecanoylaminooctadecane-1,3-diol",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)NC(CO)C(CCCCCCCCCCCCCCC)O",
+  "mw": 568,
+  "f": "C36H73NO3"
+ },
+ {
+  "cid": "4292413",
+  "t": "Lauryldimethylbetaine",
+  "smi": "CCCCCCCCCCCC[N+](C)(C)CC(=O)[O-]",
+  "mw": 271.44,
+  "f": "C16H33NO2"
+ },
+ {
+  "cid": "4484219",
+  "t": "Npc82997",
+  "smi": "CC1(C=CC2=C(O1)C=CC3=C2OCC(C3)C4=C(C=C(C=C4)O)O)C",
+  "mw": 324.4,
+  "f": "C20H20O4"
+ },
+ {
+  "cid": "4489683",
+  "t": "Glyceryl glucoside",
+  "smi": "C(C1C(C(C(C(O1)OC(CO)CO)O)O)O)O",
+  "mw": 254.23,
+  "f": "C9H18O8"
+ },
+ {
+  "cid": "5489459",
+  "t": "alpha-Glucosylrutin",
+  "smi": "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)OC6C(C(C(C(O6)CO)O)O)O)O)O)O",
+  "mw": 772.7,
+  "f": "C33H40O21"
+ },
+ {
+  "cid": "6325610",
+  "t": "Melanins",
+  "smi": "CC1=C2C3=C(C4=CNC5=C(C(=O)C(=O)C(=C45)C3=CN2)C)C(=O)C1=O",
+  "mw": 318.3,
+  "f": "C18H10N2O4"
+ },
+ {
+  "cid": "6451828",
+  "t": "Isostearyl lactate",
+  "smi": "CC(C)CCCCCCCCCCCCCCCOC(=O)C(C)O",
+  "mw": 342.6,
+  "f": "C21H42O3"
+ },
+ {
+  "cid": "9797624",
+  "t": "Panthenol triacetate, (+-)-",
+  "smi": "CC(=O)OCCCNC(=O)C(C(C)(C)COC(=O)C)OC(=O)C",
+  "mw": 331.36,
+  "f": "C15H25NO7"
+ },
+ {
+  "cid": "9810174",
+  "t": "Anvaena",
+  "smi": "CC(C)C(C(=O)NC(C)C(=O)NC(CCC(=O)O)C(=O)NC(CC(=O)N)C(=O)NC(C)C(=O)O)NC(=O)C(CC(=O)N)NC(=O)C(C)N",
+  "mw": 687.7,
+  "f": "C27H45N9O12"
+ },
+ {
+  "cid": "9838950",
+  "t": "[2-(3,4-Dihydroxyoxolan-2-yl)-2-hydroxyethyl] octanoate",
+  "smi": "CCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+  "mw": 290.35,
+  "f": "C14H26O6"
+ },
+ {
+  "cid": "9859093",
+  "t": "3-((2-Ethylhexyl)oxy)-1,2-propanediol",
+  "smi": "CCCCC(CC)COCC(CO)O",
+  "mw": 204.31,
+  "f": "C11H24O3"
+ },
+ {
+  "cid": "9873475",
+  "t": "Cyclotetrapeptide-24 aminocyclohexane carboxylate",
+  "smi": "C1CCC2(CC1)C(=O)NC(C(=O)NCC(=O)NC(C(=O)NC(C(=O)N2)CC3=CC=CC=C3)CC(=O)O)CCCN=C(N)N",
+  "mw": 600.7,
+  "f": "C28H40N8O7"
+ },
+ {
+  "cid": "9882283",
+  "t": "7-Methyloctyl 7-methyloctanoate",
+  "smi": "CC(C)CCCCCCOC(=O)CCCCCC(C)C",
+  "mw": 284.5,
+  "f": "C18H36O2"
+ },
+ {
+  "cid": "9896421",
+  "t": "Polyglyceryl-2 Distearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCCCC)O)O",
+  "mw": 699.1,
+  "f": "C42H82O7"
+ },
+ {
+  "cid": "9897237",
+  "t": "Palmitoyl Pentapeptide-4",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(C(C)O)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O",
+  "mw": 802.1,
+  "f": "C39H75N7O10"
+ },
+ {
+  "cid": "9904000",
+  "t": "Dicaprylyl Carbonate",
+  "smi": "CCCCCCCCOC(=O)OCCCCCCCC",
+  "mw": 286.4,
+  "f": "C17H34O3"
+ },
+ {
+  "cid": "9926846",
+  "t": "Isopropyl lauroyl sarcosinate",
+  "smi": "CCCCCCCCCCCC(=O)N(C)CC(=O)OC(C)C",
+  "mw": 313.5,
+  "f": "C18H35NO3"
+ },
+ {
+  "cid": "10099522",
+  "t": "Pentapeptide-18",
+  "smi": "CC(C)CC(C(=O)O)NC(=O)C(CC1=CC=CC=C1)NC(=O)CNC(=O)C(C)NC(=O)C(CC2=CC=C(C=C2)O)N",
+  "mw": 569.6,
+  "f": "C29H39N5O7"
+ },
+ {
+  "cid": "10111431",
+  "t": "Hexyl 2-(4-(diethylamino)-2-hydroxybenzoyl)benzoate",
+  "smi": "CCCCCCOC(=O)C1=CC=CC=C1C(=O)C2=C(C=C(C=C2)N(CC)CC)O",
+  "mw": 397.5,
+  "f": "C24H31NO4"
+ },
+ {
+  "cid": "10122822",
+  "t": "Polyglyceryl-2 Diisostearate",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCC(C)C)O)O",
+  "mw": 699.1,
+  "f": "C42H82O7"
+ },
+ {
+  "cid": "10129683",
+  "t": "Acetyl hexapeptide-1",
+  "smi": "CCCCC(C(=O)NC(C)C(=O)NC(CC1=CN=CN1)C(=O)NC(CC2=CC=CC=C2)C(=O)NC(CCCN=C(N)N)C(=O)NC(CC3=CNC4=CC=CC=C43)C(=O)N)NC(=O)C",
+  "mw": 870,
+  "f": "C43H59N13O7"
+ },
+ {
+  "cid": "10145673",
+  "t": "Hexapeptide-10",
+  "smi": "CCC(C)C(C(=O)NC(CCCCN)C(=O)NC(C(C)C)C(=O)NC(C)C(=O)NC(C(C)C)C(=O)O)NC(=O)C(CO)N",
+  "mw": 615.8,
+  "f": "C28H53N7O8"
+ },
+ {
+  "cid": "10212452",
+  "t": "Palmitoyl Hexapeptide-12",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(C(C)C)C(=O)NCC(=O)NC(C(C)C)C(=O)NC(C)C(=O)N1CCCC1C(=O)NCC(=O)O",
+  "mw": 737,
+  "f": "C38H68N6O8"
+ },
+ {
+  "cid": "10220190",
+  "t": "Decyloxazolidinone",
+  "smi": "CCCCCCCCCCC1COC(=O)N1",
+  "mw": 227.34,
+  "f": "C13H25NO2"
+ },
+ {
+  "cid": "10221530",
+  "t": "Octyldodecyl Neopentanoate",
+  "smi": "CCCCCCCCCCC(CCCCCCCC)COC(=O)C(C)(C)C",
+  "mw": 382.7,
+  "f": "C25H50O2"
+ },
+ {
+  "cid": "10305988",
+  "t": "Polyglyceryl-3 Distearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCC(COCC(COCC(COC(=O)CCCCCCCCCCCCCCCCC)O)O)O",
+  "mw": 773.2,
+  "f": "C45H88O9"
+ },
+ {
+  "cid": "11313447",
+  "t": "N~6~-Dodecanoyllysine",
+  "smi": "CCCCCCCCCCCC(=O)NCCCCC(C(=O)O)N",
+  "mw": 328.5,
+  "f": "C18H36N2O3"
+ },
+ {
+  "cid": "11443583",
+  "t": "Isostearyl Palmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OCCCCCCCCCCCCCCCC(C)C",
+  "mw": 508.9,
+  "f": "C34H68O2"
+ },
+ {
+  "cid": "11534242",
+  "t": "Biotinoyl tripeptide-1",
+  "smi": "C1C2C(C(S1)CCCCC(=O)NCC(=O)NC(CC3=CN=CN3)C(=O)NC(CCCCN)C(=O)O)NC(=O)N2",
+  "mw": 566.7,
+  "f": "C24H38N8O6S"
+ },
+ {
+  "cid": "11563408",
+  "t": "Idealift",
+  "smi": "CCCCCCCCCCCCCCCCOC(=O)C(CCCN=C(N)N)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C",
+  "mw": 603.8,
+  "f": "C33H57N5O5"
+ },
+ {
+  "cid": "11605666",
+  "t": "Pentapeptide-3",
+  "smi": "CC(C(=O)N)NC(=O)C1CCCN1C(=O)C(CCCN=C(N)N)NC(=O)C2CCCN2C(=O)CN",
+  "mw": 495.6,
+  "f": "C21H37N9O5"
+ },
+ {
+  "cid": "11606295",
+  "t": "Acetyl tetrapeptide-9",
+  "smi": "CC(C)C(C(=O)NC(CC1=CN=CN1)C(=O)O)NC(=O)C(CC(=O)O)NC(=O)C(CCC(=O)N)NC(=O)C",
+  "mw": 539.5,
+  "f": "C22H33N7O9"
+ },
+ {
+  "cid": "11620163",
+  "t": "Acetyl tetrapeptide-5",
+  "smi": "CC(=O)NCCC(=O)NC(CC1=CN=CN1)C(=O)NC(CO)C(=O)NC(CC2=CN=CN2)C(=O)O",
+  "mw": 492.5,
+  "f": "C20H28N8O7"
+ },
+ {
+  "cid": "11752568",
+  "t": "Acetyl tetrapeptide-3",
+  "smi": "CC(=O)NC(CCCCN)C(=O)NCC(=O)NC(CC1=CN=CN1)C(=O)NC(CCCCN)C(=O)N",
+  "mw": 509.6,
+  "f": "C22H39N9O5"
+ },
+ {
+  "cid": "11845292",
+  "t": "Polyglyceryl-2 Triisostearate",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(COCC(COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCCCCCCC(C)C)O",
+  "mw": 965.6,
+  "f": "C60H116O8"
+ },
+ {
+  "cid": "13783498",
+  "t": "N(6)-(Octanoyl)lysine",
+  "smi": "CCCCCCCC(=O)NCCCCC(C(=O)O)N",
+  "mw": 272.38,
+  "f": "C14H28N2O3"
+ },
+ {
+  "cid": "14462253",
+  "t": "5-O-?-D-Glucopyranosyl-D-xylitol",
+  "smi": "C(C1C(C(C(C(O1)OCC(C(C(CO)O)O)O)O)O)O)O",
+  "mw": 314.29,
+  "f": "C11H22O10"
+ },
+ {
+  "cid": "15801174",
+  "t": "Kojic acid dipalmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OCC1=CC(=O)C(=CO1)OC(=O)CCCCCCCCCCCCCCC",
+  "mw": 618.9,
+  "f": "C38H66O6"
+ },
+ {
+  "cid": "16129319",
+  "t": "Hexapeptide-9",
+  "smi": "C1CC(N(C1)C(=O)CN)C(=O)NC(CCC(=O)N)C(=O)NCC(=O)N2CCCC2C(=O)NC(CCC(=O)N)C(=O)O",
+  "mw": 582.6,
+  "f": "C24H38N8O9"
+ },
+ {
+  "cid": "16218600",
+  "t": "Sorbitan monooctadecanoate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+  "mw": 430.6,
+  "f": "C24H46O6"
+ },
+ {
+  "cid": "16657324",
+  "t": "Octapeptide-2",
+  "smi": "CC(C)CC(C(=O)NC(CCCCN)C(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(CCC(=O)O)C(=O)NC(C(C)O)C(=O)NC(CCC(=O)N)C(=O)O)NC(=O)C(CCCCN)N",
+  "mw": 975.1,
+  "f": "C42H78N12O14"
+ },
+ {
+  "cid": "16657387",
+  "t": "Acetyl tetrapeptide-15",
+  "smi": "CC(=O)NC(CC1=CC=C(C=C1)O)C(=O)N2CCCC2C(=O)NC(CC3=CC=CC=C3)C(=O)NC(CC4=CC=CC=C4)C(=O)N",
+  "mw": 613.7,
+  "f": "C34H39N5O6"
+ },
+ {
+  "cid": "17965565",
+  "t": "Rtbwwwvnzwfnbv-uhfffaoysa-N",
+  "smi": "C=CCCCCCCCCC(=O)NC(CC1=CC=CC=C1)C(=O)O",
+  "mw": 331.4,
+  "f": "C20H29NO3"
+ },
+ {
+  "cid": "19821415",
+  "t": "Isostearyl Hydroxystearate",
+  "smi": "CCCCCCC(CCCCCCCCCCC(=O)OCCCCCCCCCCCCCCCC(C)C)O",
+  "mw": 553,
+  "f": "C36H72O3"
+ },
+ {
+  "cid": "19939355",
+  "t": "2-Octyldodecyl 5-oxopyrrolidine-2-carboxylate",
+  "smi": "CCCCCCCCCCC(CCCCCCCC)COC(=O)C1CCC(=O)N1",
+  "mw": 409.6,
+  "f": "C25H47NO3"
+ },
+ {
+  "cid": "19991269",
+  "t": "Glucam E-10",
+  "smi": "COC1C(C(C(C(O1)COCCO)OCCO)OCCO)OCCO",
+  "mw": 370.39,
+  "f": "C15H30O10"
+ },
+ {
+  "cid": "22287846",
+  "t": "Dihydroabietyl behenate",
+  "smi": "CCCCCCCCCCCCCCCCCCCCCC(=O)OCC1(CCCC2(C1CCC3C2CCC(C3)C(C)C)C)C",
+  "mw": 615.1,
+  "f": "C42H78O2"
+ },
+ {
+  "cid": "22496690",
+  "t": "Octyldodecyl Octyldodecanoate",
+  "smi": "CCCCCCCCCCCC(CCCCCCCC)OC(=O)C(CCCCCCCC)CCCCCCCCCC",
+  "mw": 593.1,
+  "f": "C40H80O2"
+ },
+ {
+  "cid": "24703269",
+  "t": "3-((2-Acetamidoacetyl)amino)propanoic acid",
+  "smi": "CC(=O)NCC(=O)NCCC(=O)O",
+  "mw": 188.18,
+  "f": "C7H12N2O4"
+ },
+ {
+  "cid": "24998056",
+  "t": "Hexapeptide-11",
+  "smi": "CC(C)C(C(=O)NC(C)C(=O)N1CCCC1C(=O)NC(CC2=CC=CC=C2)C(=O)N3CCCC3C(=O)O)NC(=O)C(CC4=CC=CC=C4)N",
+  "mw": 676.8,
+  "f": "C36H48N6O7"
+ },
+ {
+  "cid": "44134490",
+  "t": "N-ACETYLNEURAMINYL-alpha-(2-->6)-LACTOSE",
+  "smi": "CC(=O)NC1C(CC(OC1C(C(CO)O)O)(C(=O)O)OC2C(C(OC(C2O)OC(C(CO)O)C(C(C=O)O)O)CO)O)O",
+  "mw": 633.6,
+  "f": "C23H39NO19"
+ },
+ {
+  "cid": "44135672",
+  "t": "Deoxyribonucleic Acid",
+  "smi": "C1C(C(OC1N)COP(=O)(O)OC2CC(OC2COP(=O)(O)OC3CC(OC3CO)N)N)O",
+  "mw": 523.37,
+  "f": "C15H31N3O13P2"
+ },
+ {
+  "cid": "44148920",
+  "t": "Isocetyl Behenate",
+  "smi": "CCCCCCCCCCCCCCCCCCCCCC(=O)OCCCCCCCCCCCCCC(C)C",
+  "mw": 565,
+  "f": "C38H76O2"
+ },
+ {
+  "cid": "44186805",
+  "t": "Acetyl RHH(Cit)",
+  "smi": "CC(=O)NC(CCCN=C(N)N)C(=O)NC(CC1=CN=CN1)C(=O)NC(CC2=CN=CN2)C(=O)NC(CCCNC(=O)N)C(=O)O",
+  "mw": 647.7,
+  "f": "C26H41N13O7"
+ },
+ {
+  "cid": "54396851",
+  "t": "Octadec-9-EN-1-YL 2-hydroxypropanoate",
+  "smi": "CCCCCCCCC=CCCCCCCCCOC(=O)C(C)O",
+  "mw": 340.5,
+  "f": "C21H40O3"
+ },
+ {
+  "cid": "54676866",
+  "t": "Vitamin C monostearate",
+  "smi": "CCCCCCCCCCCCCCCCCC(=O)OCC(C1C(=C(C(=O)O1)O)O)O",
+  "mw": 442.6,
+  "f": "C24H42O7"
+ },
+ {
+  "cid": "54722209",
+  "t": "Ascorbyl Dipalmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OCC(C1C(=C(C(=O)O1)OC(=O)CCCCCCCCCCCCCCC)O)O",
+  "mw": 652.9,
+  "f": "C38H68O8"
+ },
+ {
+  "cid": "56843908",
+  "t": "Methyl undecenoyl leucinate",
+  "smi": "CC(C)CC(C(=O)OC)NC(=O)CCCCCCCCC=C",
+  "mw": 311.5,
+  "f": "C18H33NO3"
+ },
+ {
+  "cid": "57078918",
+  "t": "Subtilisin",
+  "smi": "CCCCCCCCC1CC(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2CCCC2C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N1)C(C)O)CO)CCC(=O)O)CC(=O)N)CC3=CC=C(C=C3)O)CC(=O)N",
+  "mw": 989.1,
+  "f": "C45H68N10O15"
+ },
+ {
+  "cid": "59018958",
+  "t": "Glucam P-20",
+  "smi": "COC1C(C(C(C(O1)COCCCO)OCCCO)OCCCO)OCCCO",
+  "mw": 426.5,
+  "f": "C19H38O10"
+ },
+ {
+  "cid": "66550605",
+  "t": "Acetyl Hexapeptide-39",
+  "smi": "CCC(C)C(C(=O)NC(CC1=CC=C(C=C1)O)C(=O)NC(C(C)C)C(=O)NC(C)C(=O)NC(C(C)O)C(=O)N)NC(=O)C(CO)NC(=O)C",
+  "mw": 693.8,
+  "f": "C32H51N7O10"
+ },
+ {
+  "cid": "70673821",
+  "t": "Methyl Undecylenoyl Dipeptide-16",
+  "smi": "CC(C)CC(C(=O)NC(CC(C)C)C(=O)OC)NC(=O)CCCCCCCCC=C",
+  "mw": 424.6,
+  "f": "C24H44N2O4"
+ },
+ {
+  "cid": "71586766",
+  "t": "Pyridoxine dipalmitate",
+  "smi": "CCCCCCCCCCCCCCCC(=O)OC1=CN=C(C(=C1OC(=O)CCCCCCCCCCCCCCC)O)C",
+  "mw": 617.9,
+  "f": "C38H67NO5"
+ },
+ {
+  "cid": "71587695",
+  "t": "Ascorbyl Tocopheryl Maleate",
+  "smi": "CC1=C(C(=C(C2=C1OC(CC2)(C)CCCC(C)CCCC(C)CCCC(C)C)C)OC(=O)C=CC(=O)OC3=C(C(OC3=O)C(CO)O)O)C",
+  "mw": 686.9,
+  "f": "C39H58O10"
+ },
+ {
+  "cid": "71587772",
+  "t": "Acetyl hexapeptide-3",
+  "smi": "CC(=O)NC(CCC(=O)O)C(=C)NC(CCC(=O)O)C(=O)NC(CCSC)C(=O)NC(CCC(=O)N)C(=O)NC(CCCN=C(N)N)C(=O)NC(CCCN=C(N)N)C(=O)N",
+  "mw": 887,
+  "f": "C35H62N14O11S"
+ },
+ {
+  "cid": "71587832",
+  "t": "Acetyl octapeptide-3",
+  "smi": "CC(C(=O)NC(CC(=O)O)C(=O)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCC(=O)N)NC(=O)C(CCSC)NC(=O)C(CCC(=O)O)NC(=C)C(CCC(=O)O)NC(=O)C",
+  "mw": 1073.2,
+  "f": "C42H72N16O15S"
+ },
+ {
+  "cid": "71599291",
+  "t": "Caprooyl tetrapeptide-3",
+  "smi": "CCCCCC(=O)NCC(=O)NC(CCC(=O)N)C(=O)N1CCCC1C(=O)NC(CCCN=C(N)N)C(=O)O",
+  "mw": 554.6,
+  "f": "C24H42N8O7"
+ },
+ {
+  "cid": "72942020",
+  "t": "Acetylarginyltryptophyl diphenylglycine",
+  "smi": "CC(=O)NC(CCCN=C(N)N)C(=O)NC(CC1=CNC2=CC=CC=C21)C(=O)NC(C3=CC=CC=C3)C(=O)NC(C4=CC=CC=C4)C(=O)O",
+  "mw": 668.7,
+  "f": "C35H40N8O6"
+ },
+ {
+  "cid": "73335012",
+  "t": "Crill 6",
+  "smi": "CC(C)CCCCCCCCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+  "mw": 430.6,
+  "f": "C24H46O6"
+ },
+ {
+  "cid": "74945544",
+  "t": "Ceramides",
+  "smi": "CCCCCCCCCCCCCCC(C(C(CO)NC(=O)CCCCCCCC=CCCCCCCCC)O)O",
+  "mw": 582,
+  "f": "C36H71NO4"
+ },
+ {
+  "cid": "75235914",
+  "t": "Methoxycinnamidopropyl Hydroxysultaine",
+  "smi": "C[N+](C)(CCCNC(=O)C=CC1=CC=C(C=C1)OC)CC(CS(=O)(=O)[O-])O",
+  "mw": 400.5,
+  "f": "C18H28N2O6S"
+ },
+ {
+  "cid": "78169650",
+  "t": "Ambuchem-CR",
+  "smi": "CCCCCCCCCCCCCCCCOC(=O)CCCCCCCC=CCC(CCCCCC)O",
+  "mw": 522.9,
+  "f": "C34H66O3"
+ },
+ {
+  "cid": "85827343",
+  "t": "Pal-KTSKS",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(CCCCN)C(=O)NC(C(C)O)C(=O)NC(CO)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O",
+  "mw": 788,
+  "f": "C38H73N7O10"
+ },
+ {
+  "cid": "87976207",
+  "t": "Methyl Glucose Dioleate",
+  "smi": "CCCCCCCCC=CCCCCCCCC(=O)OC(C(C(CO)O)O)C(C(=O)C)OC(=O)CCCCCCCC=CCCCCCCCC",
+  "mw": 723.1,
+  "f": "C43H78O8"
+ },
+ {
+  "cid": "91936905",
+  "t": "Acetyl tetrapeptide-2",
+  "smi": "CC(C)C(C(=O)NC(CC1=CC=C(C=C1)O)C(=O)O)NC(=O)C(CC(=O)O)NC(=O)C(CCCCN)NC(=O)C",
+  "mw": 565.6,
+  "f": "C26H39N5O9"
+ },
+ {
+  "cid": "91936941",
+  "t": "Acetyl tetrapeptide-11",
+  "smi": "CC(C)CC(C(=O)O)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C2CCCN2C(=O)C3CCCN3C(=O)C",
+  "mw": 530.6,
+  "f": "C27H38N4O7"
+ },
+ {
+  "cid": "102576471",
+  "t": "Panadoxine P",
+  "smi": "CC1=NC=C(C2=C1OP(=O)(OC2)O)CO",
+  "mw": 231.14,
+  "f": "C8H10NO5P"
+ },
+ {
+  "cid": "117847167",
+  "t": "Palmitoyl Dipeptide-10",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(C)C(=O)NC(CC1=CN=CN1)C(=O)O",
+  "mw": 464.6,
+  "f": "C25H44N4O4"
+ },
+ {
+  "cid": "122190547",
+  "t": "Acetyl sh-Heptapeptide-1",
+  "smi": "CC(C(C(=O)NCC(=O)NC(CCC(=O)O)C(=O)NC(CC1=CC=CC=C1)C(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C(CC(=O)O)NC(=O)C)O",
+  "mw": 867.8,
+  "f": "C36H49N7O18"
+ },
+ {
+  "cid": "138756748",
+  "t": "Acetyl heptapeptide-4",
+  "smi": "CC(C(=O)O)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCCN=C(N)N)NC(=O)C(CCC(=O)N)NC(=O)C(CCSC)NC(=O)C(CCC(=O)O)NC(=O)C(CCC(=O)O)NC(=O)C",
+  "mw": 961.1,
+  "f": "C37H64N14O14S"
+ },
+ {
+  "cid": "139033530",
+  "t": "PPG-3 benzyl ether myristate",
+  "smi": "CCCCCCCCCCCCCC(=O)OCC(C)OCC(C)OCC(C)OCC1=CC=CC=C1",
+  "mw": 492.7,
+  "f": "C30H52O5"
+ },
+ {
+  "cid": "155886972",
+  "t": "Acetyl hexapeptide 38",
+  "smi": "CC(C)C(C(=O)NC(C(C)C)C(=O)NC(C(C)C)C(=O)NC(CCCN=C(N)N)C(=O)NC(C(C)O)C(=O)O)NC(=O)C(CO)NC(=O)C",
+  "mw": 701.8,
+  "f": "C30H55N9O10"
+ },
+ {
+  "cid": "162625096",
+  "t": "Delisens",
+  "smi": "CC(C)C(C(=O)O)NC(=O)C(CC1=CN=CN1)NC(=O)C(CC2=CC=CC=C2)NC(=O)C(CC3=CNC4=CC=CC=C43)NC(=O)C(CC5=CC=CC=C5)NC(=O)C(CC6=CC=CC=C6)NC(=O)C",
+  "mw": 924.1,
+  "f": "C51H57N9O8"
+ },
+ {
+  "cid": "168010200",
+  "t": "C16-18 alkyl glycosides",
+  "smi": "C1CN2CN(C(C3=C(C(=CC=C3)F)OCC=C1)C4=CC=CC=C4)N5C=CC(=O)C(=C5C2=O)O",
+  "mw": 447.5,
+  "f": "C25H22FN3O4"
+ },
+ {
+  "cid": "168510655",
+  "t": "Myristoyl tetrapeptide Ala-Ala-Pro-Val",
+  "smi": "CCCCCCCCCCCCCC(=O)NC(C)C(=O)NC(C)C(=O)N1CCCC1C(=O)NC(C(C)C)C(=O)O",
+  "mw": 566.8,
+  "f": "C30H54N4O6"
+ },
+ {
+  "cid": "169450577",
+  "t": "Acetyl Dipeptide-3 Aminohexanoate",
+  "smi": "CC(C(=O)O)NC(=O)CCCCCNC(=O)C(CCCN=C(N)N)NC(=O)C",
+  "mw": 400.5,
+  "f": "C17H32N6O5"
+ },
+ {
+  "cid": "169450578",
+  "t": "Acetyl hexapeptide-37",
+  "smi": "CC(C(=O)NCC(=O)NCC(=O)N1CCCC1C(=O)N)NC(=O)C2CCCN2C(=O)C(CO)NC(=O)C",
+  "mw": 525.6,
+  "f": "C22H35N7O8"
+ },
+ {
+  "cid": "171716318",
+  "t": "Dihydroxyphenyl benzimidazole carboxylic acid",
+  "smi": "C1=CC=C(C=C1)C2=C3C(=CC(=C2O)O)NC(=N3)C(=O)O",
+  "mw": 270.24,
+  "f": "C14H10N2O4"
+ },
+ {
+  "cid": "177858135",
+  "t": "Tenefrin",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(CC1=CN=CN1)C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)ON",
+  "mw": 634.9,
+  "f": "C34H62N6O5"
+ },
+ {
+  "cid": "177864508",
+  "t": "Kttks",
+  "smi": "CC(C(C(=O)NC(C(C)O)C(=O)NC(CCCCN)C(=O)NC(CO)C(=O)O)NC(=O)C(CCCCN)N)O",
+  "mw": 563.6,
+  "f": "C23H45N7O9"
+ },
+ {
+  "cid": "177864509",
+  "t": "pal-LSVD",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NC(CC(C)C)C(=O)NC(CO)C(=O)NC(C(C)C)C(=O)NC(CC(=O)O)C(=O)O",
+  "mw": 670.9,
+  "f": "C34H62N4O9"
+ },
+ {
+  "cid": "177864510",
+  "t": "Pal-GPKG",
+  "smi": "CCCCCCCCCCCCCCCC(=O)NCC(=O)N1CCCC1C(=O)NC(CCCCN)C(=O)NCC(=O)O",
+  "mw": 595.8,
+  "f": "C31H57N5O6"
+ },
+ {
+  "cid": "177865759",
+  "t": "Biotinoyl Hexapeptide-2 Amide",
+  "smi": "CC(C(=O)NC(CC1=CNC2=CC=CC=C21)C(=O)NC(CC3=CC=CC=C3)C(=O)NC(CCCCN)C(=O)N)NC(=O)C(CC4=CNC5=CC=CC=C54)NC(=O)C(CC6=CN=CN6)NC(=O)CCCCC7C8C(CS7)NC(=O)N8",
+  "mw": 1099.3,
+  "f": "C56H70N14O8S"
+ },
+ {
+  "cid": "177866281",
+  "t": "Acetyl Hexapeptide-51 Amide",
+  "smi": "CC(C)CC(C(=O)NC(CCC(=O)N)C(=O)NC(C(C)C)C(=O)N)NC(=O)C(CCCCN)NC(=O)C(CCC(=O)O)NC(=O)C(CC1=CC=C(C=C1)O)NC(=O)C",
+  "mw": 819.9,
+  "f": "C38H61N9O11"
+ },
+ {
+  "cid": "177893057",
+  "t": "Myristoyl Pentapeptide-8",
+  "smi": "CCCCCCCCCCCCCC(=O)NCC(=O)NC(CCCN=C(N)N)C(=O)NC(CCCCN)C(=O)NCC(=O)NC(CC(=O)O)C(=O)N",
+  "mw": 740.9,
+  "f": "C34H64N10O8"
+ },
+ {
+  "cid": "177930863",
+  "t": "Myristoyl tripeptide-31",
+  "smi": "CCCCCCCCCCCCCC(=O)NCC(=O)NC(CC(C)C)C(=O)NC(CC1=CC=CC=C1)C(=O)O",
+  "mw": 545.8,
+  "f": "C31H51N3O5"
+ }
+]
