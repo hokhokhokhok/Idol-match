@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T00:33:23+09:00",
+ "generated_at": "2026-12-16T18:34:27+09:00",
  "window": {
   "start": "2026-12-14",
   "end": "2026-12-16"
@@ -9,24 +9,24 @@
  "ai_model": null,
  "sample": false,
  "counts": {
-  "paper": 1,
+  "paper": 3,
   "preprint": 0,
   "trial": 1,
   "patent": 0,
   "product": 0
  },
  "stats": {
-  "collected": 499,
+  "collected": 905,
   "per_source": {
-   "pubmed": 1,
-   "biorxiv": 485,
+   "pubmed": 4,
+   "biorxiv": 888,
    "ctgov": 13
   },
-  "passed_filter": 2,
-  "no_axis": 497,
-  "excluded": 0,
+  "passed_filter": 4,
+  "no_axis": 900,
+  "excluded": 1,
   "duplicate_of_past": 0,
-  "final": 2,
+  "final": 4,
   "ai_summarized": 0
  },
  "briefing_threshold": 60,
@@ -64,6 +64,147 @@
   "human": "사람 임상"
  },
  "items": [
+  {
+   "id": "pmid:43193451",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Exploring the immunomodulatory effects of GLP-1 receptor agonists in atopic dermatitis: a clinical and mechanistic perspective.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43193451/",
+   "doi": "10.1093/bjd/ljag444.080",
+   "pmid": "43193451",
+   "journal": "The British journal of dermatology",
+   "published": "2026 Dec 16",
+   "authors": [
+    "Dresner J",
+    "Wang J"
+   ],
+   "affiliation": "Lincoln Memorial University DeBusk College of Osteopathic Medicine, Knoxville, Tennessee, USA.",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "cell",
+    "human"
+   ],
+   "marker_groups": [
+    "SENESCENCE"
+   ],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 74,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 20,
+    "marker": 4,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "세포, 사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [
+     "IL-6"
+    ],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43193346",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "[Clinical progress of semaglutide in plastic and reconstructive surgery].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43193346/",
+   "doi": "10.7507/1002-1892.202605086",
+   "pmid": "43193346",
+   "journal": "Zhongguo xiu fu chong jian wai ke za zhi = Zhongguo xiufu chongjian waike zazhi = Chinese journal of reparative and reconstructive surgery",
+   "published": "2026 Dec 15",
+   "authors": [
+    "Hu X",
+    "Zhang F",
+    "Deng C"
+   ],
+   "affiliation": "Department of Burns and Plastic Surgery, Affiliated Hospital of Zunyi Medical University, Zunyi Guizhou, 563003, P. R. China.",
+   "axes_matched": [
+    "A",
+    "B"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 65,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 0
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
   {
    "id": "nct:NCT07990619:2026-12-14",
    "source": "clinicaltrials",

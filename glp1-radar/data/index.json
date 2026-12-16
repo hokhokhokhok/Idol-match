@@ -3,18 +3,18 @@
   {
    "date": "2026-12-16",
    "counts": {
-    "paper": 1,
+    "paper": 3,
     "preprint": 0,
     "trial": 1,
     "patent": 0,
     "product": 0
    },
    "axes": {
-    "A": 1,
+    "A": 3,
     "B": 1
    },
-   "briefing": 0,
-   "top_score": 59,
+   "briefing": 2,
+   "top_score": 74,
    "sample": false
   },
   {
