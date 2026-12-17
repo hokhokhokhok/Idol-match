@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-17",
+ "generated_at": "2026-12-17T11:08:49+09:00",
+ "window": {
+  "start": "2026-12-15",
+  "end": "2026-12-17"
+ },
+ "ai_enabled": false,
+ "ai_model": null,
+ "sample": false,
+ "counts": {
+  "paper": 2,
+  "preprint": 0,
+  "trial": 0,
+  "patent": 0,
+  "product": 0
+ },
+ "stats": {
+  "collected": 846,
+  "per_source": {
+   "pubmed": 6,
+   "biorxiv": 830,
+   "ctgov": 10
+  },
+  "passed_filter": 5,
+  "no_axis": 840,
+  "excluded": 1,
+  "duplicate_of_past": 3,
+  "final": 2,
+  "ai_summarized": 0
+ },
+ "briefing_threshold": 60,
+ "axes": {
+  "A": {
+   "name": "GLP-1 × 피부",
+   "question": "GLP-1RA가 피부에 직접 작용하는가"
+  },
+  "B": {
+   "name": "급격 감량 vs GLP-1 감량",
+   "question": "감량 방식별 피부·지방 변화 차이"
+  },
+  "C": {
+   "name": "영양 제한 세포 모델",
+   "question": "당·혈청 제한이 섬유아세포에 주는 영향"
+  },
+  "D": {
+   "name": "ECM·노화 마커",
+   "question": "콜라겐 합성/분해, 노화 신호"
+  },
+  "E": {
+   "name": "두피·모발",
+   "question": "GLP-1 투약과 탈모의 관계"
+  },
+  "F": {
+   "name": "산업·제품",
+   "question": "GLP-1 사용자 대상 뷰티·건기식 시장"
+  }
+ },
+ "model_labels": {
+  "cell": "세포",
+  "organoid": "오가노이드·재구성피부",
+  "ex_vivo": "ex vivo 피부조직",
+  "animal": "동물",
+  "human": "사람 임상"
+ },
+ "items": [
+  {
+   "id": "pmid:43197643",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "Optimising outcomes in obese patients undergoing total hip arthroplasty and total knee arthroplasty: a narrative review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43197643/",
+   "doi": "10.1530/eor-2026-0068",
+   "pmid": "43197643",
+   "journal": "EFORT open reviews",
+   "published": "2026 Dec 01",
+   "authors": [
+    "Merchant AA",
+    "Imran M",
+    "Onochie E",
+    "Al-Jabri T",
+    "Miles J",
+    "Skinner JA"
+   ],
+   "affiliation": "University College London , London, UK.",
+   "axes_matched": [
+    "A"
+   ],
+   "title_axes": [],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "GLP-1(일반)"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": true,
+   "study_design": "observational",
+   "axis": "A",
+   "score": 71,
+   "score_breakdown": {
+    "axis": 30,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 6
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "GLP-1(일반)",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "unclear"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  },
+  {
+   "id": "pmid:43196671",
+   "source": "pubmed",
+   "type": "paper",
+   "evidence": "peer_reviewed",
+   "title": "GLP-1RA medications and alopecia: evaluating risk across populations with and without diabetes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43196671/",
+   "doi": "10.1080/08998280.2026.2776920",
+   "pmid": "43196671",
+   "journal": "Proceedings (Baylor University. Medical Center)",
+   "published": "2026 Dec 16",
+   "authors": [
+    "He AQ",
+    "Zhu H",
+    "Catinis A",
+    "Camacho-Hubbard I",
+    "Housewright CD"
+   ],
+   "affiliation": "Baylor College of Medicine, Temple, Texas, USA.",
+   "axes_matched": [
+    "E"
+   ],
+   "title_axes": [
+    "E"
+   ],
+   "models": [
+    "human"
+   ],
+   "marker_groups": [],
+   "drugs": [
+    "semaglutide"
+   ],
+   "weight_independent": "unclear",
+   "head_to_head": false,
+   "study_design": "observational",
+   "axis": "E",
+   "score": 60,
+   "score_breakdown": {
+    "axis": 15,
+    "model": 15,
+    "marker": 0,
+    "evidence": 15,
+    "novelty": 5,
+    "bonus": 10
+   },
+   "reference_only": false,
+   "ai_gated": false,
+   "summary_ko": "",
+   "conditions": {
+    "model": "사람 임상",
+    "cell_line": "명시 없음",
+    "drug_dose": "semaglutide",
+    "duration": "명시 없음",
+    "media": "명시 없음",
+    "markers": [],
+    "weight_loss": "명시 없음",
+    "donor": "명시 없음",
+    "readouts": []
+   },
+   "key_findings": [],
+   "implication": "",
+   "comparison": {
+    "intervention": "명시 없음",
+    "comparator": "명시 없음",
+    "skin_outcome": "명시 없음",
+    "direction": "not_applicable"
+   },
+   "actives": [],
+   "next_experiment": "",
+   "ai_relevance": null,
+   "basis": "rule_only"
+  }
+ ]
+}

@@ -1,6 +1,23 @@
 {
  "days": [
   {
+   "date": "2026-12-17",
+   "counts": {
+    "paper": 2,
+    "preprint": 0,
+    "trial": 0,
+    "patent": 0,
+    "product": 0
+   },
+   "axes": {
+    "A": 1,
+    "E": 1
+   },
+   "briefing": 2,
+   "top_score": 71,
+   "sample": false
+  },
+  {
    "date": "2026-12-16",
    "counts": {
     "paper": 3,
