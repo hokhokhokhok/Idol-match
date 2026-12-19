@@ -1,0 +1,119 @@
+# {{ protocol.project.objective }} — 인실리코 스크리닝 결과
+
+| 항목 | 값 |
+| --- | --- |
+| run_id | `{{ run_id }}` |
+| 프로젝트 | {{ protocol.project.id }} ({{ protocol.project.owner }}) |
+| 생성 시각 | {{ generated_at }} |
+| protocol_sha | `{{ run.get('protocol_sha', '-') }}` |
+| code_commit | `{{ run.get('code_commit', '-') }}` |
+| env_lock | `{{ run.get('env_lock', '-') }}` |
+| inputs_sha | `{{ run.get('inputs_sha', '-') }}` |
+
+> 이 보고서의 모든 숫자는 위 네 개 해시로 역추적된다. 같은 해시면 같은 결과가 재현된다.
+
+---
+
+## 1. 요약
+
+- **목표** — {{ protocol.project.objective }}
+- **범위** — 타겟 {{ protocol.targets | length }}종 × 화합물 {{ ligand_prep.get('total', '?') }}종
+  (도킹 가능 {{ ligand_prep.get('dockable', '?') }}종 / 제외 {{ ligand_prep.get('non_dockable', '?') }}종
+  / 중복 통합 {{ ligand_prep.get('duplicates_collapsed', '?') }}종)
+- **가중치** — affinity {{ protocol.scoring.weights.affinity }} · ADMET {{ protocol.scoring.weights.admet }}
+  · druglike {{ protocol.scoring.weights.druglike }} · novelty {{ protocol.scoring.weights.novelty }}
+- **차단 플래그** — {{ protocol.scoring.flags_block | join(', ') }} (해당 시 순위 별도 구간으로 강등)
+- **상위 후보** — {{ top | length }}건 (아래 5장)
+
+{% if not scoring_meta.get('docking_available', False) %}
+> ⚠ 이 실행에는 도킹 결과가 없다. affinity 항은 0 으로 들어갔으므로 순위는 물성·약물성만
+> 반영한 **사전 선별 목록**이며, 결합 친화도 근거가 아니다.
+{% endif %}
+
+## 2. 방법
+
+| 항목 | 설정 |
+| --- | --- |
+| 도킹 엔진 | {{ protocol.docking.engine }} ({{ qc.get('engine_version', '버전 미기록') }}), scoring={{ protocol.docking.scoring }} |
+| exhaustiveness / num_modes | {{ protocol.docking.exhaustiveness }} / {{ protocol.docking.num_modes }} |
+| 반복 seed | {{ protocol.docking.replicate_seeds | join(', ') }} |
+| 박스 | 공결정 리간드 중심 ± {{ protocol.docking.box.padding }} Å |
+| 리간드 전처리 | pH {{ protocol.prep.ph }}, {{ protocol.prep.tautomer }}, ETKDGv3(seed {{ protocol.prep.embed_seed }}), {{ protocol.prep.forcefield }} |
+{% for key, note in ligand_prep.get('fallbacks_applied', {}).items() %}
+| ⚠ 실제 적용 ({{ key }}) | {{ note }} |
+{% endfor %}
+| 규칙 필터 | {{ protocol.admet.rules | join(', ') }} (탈락이 아닌 플래그) |
+| 정규화 | 요청 {{ scoring_meta.get('normalize_requested', '-') }} / 실제 타겟별 아래 표 |
+| 외부 예측 서버 전송 | {{ '허용' if protocol.admet.allow_external_upload else '금지' }} |
+
+{% if scoring_meta.get('target_stats') %}
+| 타겟 | 정규화 기준 | n | mean | sd |
+| --- | --- | --- | --- | --- |
+{% for t, s in scoring_meta['target_stats'].items() %}
+| {{ t }} | {{ s.basis }} | {{ s.n }} | {{ s.mean }} | {{ s.sd }} |
+{% endfor %}
+{% endif %}
+
+## 3. 검증
+
+| PDB | 라벨 | redock RMSD (Å) | 판정 | 순위 사용 |
+| --- | --- | --- | --- | --- |
+{% for t in targets %}
+| {{ t.pdb_id }} | {{ t.label or '-' }} | {{ '%.2f'|format(t.redock_rmsd) if t.redock_rmsd is not none else '미실행' }} | {{ t.verdict or 'not_run' }} | {{ '예' if t.verified else '**아니오 (구조 미검증)**' }} |
+{% endfor %}
+
+{% if scoring_meta.get('targets_excluded_unverified') %}
+구조 미검증으로 순위에서 제외된 타겟: **{{ scoring_meta['targets_excluded_unverified'] | join(', ') }}**
+{% endif %}
+
+{% if qc %}
+- 도킹 잡: 제출 {{ qc.get('jobs_submitted', 0) }} / 성공 {{ qc.get('jobs_succeeded', 0) }} / 실패 {{ qc.get('jobs_failed', 0) }}
+{% endif %}
+{% if qc_summary.get('issues') %}
+- QC 이슈 {{ qc_summary['issues'] | length }}건 (반복 불안정·이상치·분포 이동) — `results/qc_summary.json` 참조
+{% endif %}
+
+## 4. 결과 — 전체 순위
+
+상위 {{ top | length }}건 (전체 {{ ranking | length }}건은 `results/ranking.csv`).
+
+| 순위 | 화합물 | 구간 | priority | z_affinity | LE | ADMET | druglike | novelty | 신뢰도 | 플래그 |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+{% for r in top %}
+| {{ r['rank'] }} | {{ r['cmpd_id'] }} | {{ r['tier'] }} | {{ r['priority'] }} | {{ r['z_affinity'] }} | {{ r['best_le'] or '-' }} | {{ r['admet_score'] }} | {{ r['druglike_score'] }} | {{ r['novelty_score'] }} | {{ r['confidence_factor'] }} | {{ r['flags'] }} |
+{% endfor %}
+
+## 5. 후속 검증 실험 제언
+
+{% for r in top[:10] %}
+- **{{ r['cmpd_id'] }}** — {% if r['tier'] == 'demoted' %}차단 플래그({{ r['flags'] }}) 보유. 실험 전 구조 재검토 권장.{% else %}1차 세포 수준 에세이 권장. 농도 구간은 예측 친화도 기준 1–30 µM 으로 시작.{% endif %}
+{% endfor %}
+
+> 이 절은 사내 실험 모델·장비 사정을 아는 담당자가 확정한다. 자동 생성 문구는 초안이다.
+
+## 6. 한계
+
+- 도킹 스코어(Vina 계열)는 포즈 예측은 쓸 만하나 결합 세기 순위는 약하다. 이 표는 **선별 결과가 아니라 우선 검토 목록**이다.
+- 강체 수용체 도킹은 유도적합을 놓친다. 상위 후보는 ensemble docking 또는 짧은 MD 로 재확인이 필요하다.
+- ADMET 예측 학습셋은 의약품 중심이다. 화장품 원료·천연물은 적용도메인 밖인 경우가 많아 `low_confidence` 로 표기했다.
+{% if not scoring_meta.get('novelty_assessed', False) %}
+- novelty 는 참조 집합이 없어 평가하지 않았다(전건 0.5 중립값).
+{% endif %}
+{% if ligand_prep.get('reasons') %}
+- 제외 사유별 건수:
+{% for reason, n in ligand_prep['reasons'].items() %}
+  - `{{ reason }}` {{ n }}건
+{% endfor %}
+{% endif %}
+
+## 7. 리뷰 게이트 승인 이력
+
+{% if gates %}
+| 게이트 | 승인자 | 시각 | 비고 |
+| --- | --- | --- | --- |
+{% for g in gates %}
+| {{ g.gate }} | {{ g.approver }} | {{ g.approved_at }} | {{ g.comment or '' }} |
+{% endfor %}
+{% else %}
+승인 기록 없음. 모듈 2(핵심 타겟 확정)·모듈 5(최종 해석) 게이트는 `m6_registry approve` 로 기록한다.
+{% endif %}

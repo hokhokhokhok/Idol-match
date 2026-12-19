@@ -1,0 +1,9 @@
+gene,uniprot,centrality,literature_count,disease_assoc,pdb_id,resolution,has_cocrystal_ligand,applicability,notes
+AR,P10275,0.82,420,0.91,2AM9,1.64,yes,0.8,안드로겐성 탈모 핵심 경로. 공결정 리간드 TES 보유
+SRD5A2,P31213,0.55,180,0.88,,,no,0.9,구조 없음 — AlphaFold 모델 사용 여부 별도 판단
+PGD2 receptor (PTGDR2),Q9Y5Y4,0.48,95,0.72,6D26,2.70,yes,0.6,
+WNT10B,O00744,0.61,60,0.65,,,no,0.5,구조 없음
+TGFB1,P01137,0.74,310,0.70,1KLA,2.00,no,0.4,국소 적용 적합성 낮음
+VEGFA,P15692,0.69,250,0.55,1VPF,1.90,no,0.5,
+IL6,P05231,0.58,400,0.48,1ALU,1.90,no,0.4,
+SRD5A1,P18405,0.44,120,0.80,,,no,0.9,구조 없음

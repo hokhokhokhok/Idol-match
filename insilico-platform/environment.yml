@@ -1,0 +1,31 @@
+# conda env create -f environment.yml && conda activate insilico
+# 버전 충돌이 정말 잘 나는 조합이므로, 사내 표준은 conda-lock.yml 또는 Docker 이미지로 고정한다.
+name: insilico
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # 화합물 처리
+  - rdkit>=2024.03
+  - openbabel
+  # 단백질 준비
+  - pdbfixer
+  - openmm
+  - propka
+  - fpocket
+  # 도킹
+  - smina
+  # 워크플로·UI·데이터
+  - snakemake-minimal
+  - streamlit
+  - pandas
+  - pyarrow
+  - pydantic>=2.6
+  - pyyaml
+  - jinja2
+  - pytest
+  - pandoc
+  - pip
+  - pip:
+      - meeko>=0.5
+      - dimorphite-dl>=2.0

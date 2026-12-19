@@ -1,0 +1,68 @@
+# 두피 유래 AR 신호 억제 소재 탐색 — 프로토콜
+# 이 파일이 플랫폼의 단일 진실 원천이다. 변경은 Git 커밋으로만 남긴다.
+# 결과를 본 뒤 임계값을 바꾸고 싶어지는 일은 반드시 생긴다. 바꾸되, 왜 바꿨는지 커밋 메시지에 남겨라.
+
+project:
+  id: SCALP-AR-2027-01
+  objective: "두피 유래 AR 신호 억제 소재 탐색"
+  owner: "바이오사이언스팀"
+
+# 모듈 2 리뷰 게이트 통과 후 사람이 확정해 채운다. 비어 있어도 프로토콜은 유효하다.
+targets:
+  - uniprot: P10275
+    pdb: 2AM9
+    label: "Androgen receptor LBD"
+    site:
+      mode: cocrystal_ligand
+      ligand: TES
+    redock_rmsd_max: 2.0
+    keep_hetatms: []
+
+library:
+  source: data/compounds/raw/example_20.csv
+  id_column: ingredient_name
+  smiles_column: smiles
+
+prep:
+  ph: 7.4
+  tautomer: dimorphite
+  conformers: 1
+  max_rotatable_bonds: 10
+  max_heavy_atoms: 100
+  forcefield: MMFF94s
+  embed_seed: 20271201
+
+docking:
+  engine: smina
+  scoring: default
+  exhaustiveness: 16
+  num_modes: 9
+  seed: 20271201
+  replicates: 3
+  unstable_sd_kcal: 0.5
+  box:
+    padding: 8.0
+
+admet:
+  predictors: [rdkit_physchem]
+  rules: [lipinski, veber, pains, brenk]
+  ad_similarity_min: 0.3
+  allow_external_upload: false   # 사내 미출원 물질 구조는 외부 예측 서버에 올리지 않는다
+
+scoring:
+  weights:
+    affinity: 0.45
+    admet: 0.30
+    druglike: 0.15
+    novelty: 0.10
+  flags_block: [pains_hit, ames_positive, herg_high]
+  normalize: decoy_z
+  confidence_floor: 0.6
+
+validation:
+  redock_warn_rmsd: 2.0
+  redock_fail_rmsd: 3.0
+  decoys_per_target: 0
+  ef1_min: 5.0
+  auc_min: 0.7
+  spearman_min: 0.4

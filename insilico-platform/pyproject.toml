@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insilico-platform"
+version = "0.1.0"
+description = "인실리코 스크리닝·ADMET 통합 플랫폼"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "rdkit>=2023.9",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["common", "m1_protocol", "m2_pathway", "m3_structure", "m4_screen", "m5_report", "m6_registry"]
+
+[tool.setuptools.package-data]
+m5_report = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

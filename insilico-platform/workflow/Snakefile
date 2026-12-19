@@ -1,0 +1,152 @@
+"""Snakemake 오케스트레이션 (기획안 2.1).
+
+브라우저 창이 닫혀도 750잡이 밤새 돌아야 하므로, 실제 실행은 여기서 맡는다.
+Streamlit 은 잡을 제출하고 상태를 읽을 뿐이다.
+
+  snakemake -s workflow/Snakefile --cores 16 --config protocol=protocol/SCALP-AR-2027-01.yaml
+  snakemake -s workflow/Snakefile --cores 16 --until prepare_ligands   # 부분 실행
+"""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(workflow.basedir).parent
+sys.path.insert(0, str(ROOT / "src"))
+os.environ.setdefault("PYTHONPATH", str(ROOT / "src"))
+
+PROTOCOL = Path(config.get("protocol", ROOT / "protocol" / "SCALP-AR-2027-01.yaml"))
+
+from common.provenance import make_run_id          # noqa: E402
+from common.schema import Protocol                 # noqa: E402
+
+P = Protocol.load(PROTOCOL)
+RUN_ID = config.get("run_id") or make_run_id(P)
+RESULTS = f"runs/{RUN_ID}/results"
+TARGETS = [t.pdb for t in P.targets]
+
+PY = f"{sys.executable} -m"
+ARGS = f"--protocol {PROTOCOL} --run-id {RUN_ID}"
+
+
+rule all:
+    input:
+        f"runs/{RUN_ID}/report/{RUN_ID}_report.md"
+
+
+rule init_run:
+    output:
+        touch(f"runs/{RUN_ID}/logs/.init")
+    shell:
+        f"{PY} m1_protocol validate {ARGS} && {PY} m1_protocol init-run {ARGS}"
+
+
+rule fetch_pdb:
+    input:
+        f"runs/{RUN_ID}/logs/.init"
+    output:
+        "data/targets/{pdb}/raw.pdb"
+    shell:
+        f"{PY} m3_structure fetch-pdb {ARGS} --pdb {{wildcards.pdb}}"
+
+
+rule box:
+    input:
+        "data/targets/{pdb}/raw.pdb"
+    output:
+        "data/targets/{pdb}/box.json"
+    shell:
+        f"{PY} m3_structure box {ARGS} --pdb {{wildcards.pdb}}"
+
+
+rule prepare_receptor:
+    input:
+        pdb="data/targets/{pdb}/raw.pdb",
+        box="data/targets/{pdb}/box.json"
+    output:
+        "data/targets/{pdb}/receptor.pdbqt"
+    shell:
+        f"{PY} m3_structure prepare-receptor {ARGS} --pdb {{wildcards.pdb}}"
+
+
+rule redock:
+    """구조 검증. RMSD > 3.0 이면 exit 1 이므로 여기서 멈춘다."""
+    input:
+        receptor="data/targets/{pdb}/receptor.pdbqt",
+        box="data/targets/{pdb}/box.json"
+    output:
+        "data/targets/{pdb}/redock_report.json"
+    shell:
+        f"{PY} m3_structure redock {ARGS} --pdb {{wildcards.pdb}}"
+
+
+rule prepare_ligands:
+    input:
+        f"runs/{RUN_ID}/logs/.init",
+        str(P.library.source)
+    output:
+        f"{RESULTS}/ligand_qc.csv"
+    shell:
+        f"{PY} m3_structure prepare-ligands {ARGS}"
+
+
+rule profile:
+    input:
+        f"{RESULTS}/ligand_qc.csv"
+    output:
+        f"{RESULTS}/admet.csv"
+    shell:
+        f"{PY} m4_screen profile {ARGS}"
+
+
+rule dock:
+    input:
+        ligands=f"{RESULTS}/ligand_qc.csv",
+        receptors=expand("data/targets/{pdb}/receptor.pdbqt", pdb=TARGETS),
+        redock=expand("data/targets/{pdb}/redock_report.json", pdb=TARGETS)
+    output:
+        f"{RESULTS}/docking_raw.parquet"
+    threads: 16
+    shell:
+        f"{PY} m4_screen dock {ARGS} --jobs {{threads}}"
+
+
+rule qc:
+    input:
+        f"{RESULTS}/docking_raw.parquet"
+    output:
+        f"{RESULTS}/qc_summary.json"
+    shell:
+        f"{PY} m4_screen qc {ARGS}"
+
+
+rule sync_targets:
+    input:
+        expand("data/targets/{pdb}/redock_report.json", pdb=TARGETS)
+    output:
+        touch(f"runs/{RUN_ID}/logs/.synced")
+    shell:
+        f"{PY} m6_registry sync {ARGS}"
+
+
+rule score:
+    input:
+        admet=f"{RESULTS}/admet.csv",
+        qc=f"{RESULTS}/qc_summary.json",
+        synced=f"runs/{RUN_ID}/logs/.synced"
+    output:
+        f"{RESULTS}/ranking.csv"
+    shell:
+        f"{PY} m5_report score {ARGS}"
+
+
+rule report:
+    input:
+        f"{RESULTS}/ranking.csv"
+    output:
+        f"runs/{RUN_ID}/report/{RUN_ID}_report.md"
+    shell:
+        f"{PY} m5_report report {ARGS}"

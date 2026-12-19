@@ -1,0 +1,22 @@
+ingredient_name,smiles,source,note
+Minoxidil,Nc1cc(N)[n+]([O-])c(n1)N1CCCCC1,drugbank,양성대조 성격의 기지 활성 물질
+Finasteride,CC(C)(C)NC(=O)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4NC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C,drugbank,5AR 저해제
+Spironolactone,CC(=O)S[C@@H]1CC2=CC(=O)CC[C@]2(C)[C@H]2CC[C@]3(C)[C@@H](CC[C@]34CCC(=O)O4)[C@@H]12,drugbank,AR 길항
+Caffeine,Cn1cnc2c1c(=O)n(C)c(=O)n2C,inci,두피 제품 상용 성분
+Caffeine (anhydrous),Cn1cnc2c1c(=O)n(C)c(=O)n2C,inci,중복 등재 테스트
+Adenosine,Nc1ncnc2c1ncn2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O,inci,기능성 고시 성분
+Niacinamide,NC(=O)c1cccnc1,inci,
+Panthenol,CC(C)(CO)[C@@H](O)C(=O)NCCCO,inci,
+Biotin,O=C1N[C@@H]2CS[C@@H](CCCCC(=O)O)[C@@H]2N1,inci,
+Melatonin,COc1ccc2[nH]cc(CCNC(C)=O)c2c1,literature,
+Resveratrol,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,literature,
+Epigallocatechin,O[C@@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1cc(O)c(O)c(O)c1,literature,
+Ketoconazole,CC(=O)N1CCN(CC1)c1ccc(OC[C@@H]2CO[C@](Cn3ccnc3)(c3ccc(Cl)cc3Cl)O2)cc1,drugbank,
+Azelaic acid,OC(=O)CCCCCCCC(=O)O,inci,
+Hinokitiol,CC(C)C1=CC=CC(=O)C(O)=C1,inci,
+Pyridoxine HCl,Cc1ncc(CO)c(CO)c1O.Cl,inci,염 제거 테스트
+Zinc pyrithione,[Zn+2].[O-][n+]1ccccc1[S-].[O-][n+]1ccccc1[S-],inci,금속착물 테스트
+Polyquaternium-10,*CC(*)C(=O)OCC[N+](C)(C)C,inci,폴리머 테스트
+Saw palmetto extract,,inci,추출물 — 단일구조 환원 불가
+Azelaic acid + acetaminophen blend,OC(=O)CCCCCCCC(=O)O.CC(=O)Nc1ccc(O)cc1,internal,혼합물 테스트
+Hyaluronic acid (high MW),*OC1C(O)C(O)C(CO)OC1*,inci,폴리머 테스트

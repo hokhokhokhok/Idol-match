@@ -1,0 +1,12 @@
+# 실행 산출물 — run_id 로 재생성 가능하므로 커밋하지 않는다
+runs/
+platform.db
+data/compounds/prepared/
+data/decoys/
+data/targets/*/
+!data/targets/.gitkeep
+
+# 파이썬
+__pycache__/
+*.egg-info/
+.pytest_cache/
