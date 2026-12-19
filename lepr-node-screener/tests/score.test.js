@@ -52,8 +52,34 @@ test('rank: 경계값', () => {
   assert.equal(rank(0), 'low');
 });
 
-test('기본 가중치에서 PTP1B 가 1순위다', () => {
-  assert.equal(sortNodes(NODES, 'composite', DEFAULT_WEIGHTS)[0].id, 'ptp1b');
+test('기본 가중치에서 MMP-1 이 1순위다 (ECM 순효과 축 도입 후 역전)', () => {
+  // 원래 스펙은 PTP1B 1순위였다. net 축을 분리하고 PTP1B 의 cos 를 근거에 맞게
+  // 내리자 MMP-1 이 앞선다 — 축을 켜는 전략이 MMP-1 을 유도할 수 있다는 점이
+  // 점수에 들어왔기 때문이다. 이 역전 자체가 축 재설계의 결과물이다.
+  const ranked = sortNodes(NODES, 'composite', DEFAULT_WEIGHTS);
+  assert.equal(ranked[0].id, 'mmp1');
+  assert.equal(ranked[1].id, 'ptp1b');
+});
+
+test('dir 과 net 은 서로 다른 노드를 1순위로 뽑는다 (축을 쪼갠 이유)', () => {
+  const only = (k) => {
+    const w = Object.fromEntries(AXIS_KEYS.map((x) => [x, x === k ? 10 : 0]));
+    return sortNodes(NODES, 'composite', w)[0].id;
+  };
+  assert.equal(only('dir'), 'lepr');  // 축을 켜는 데는 LEPR 이 최적
+  assert.equal(only('net'), 'mmp1');  // ECM 을 지키는 데는 MMP-1 이 최적
+  assert.notEqual(only('dir'), only('net'));
+});
+
+test('MMP-1 역전은 net 축이 아니라 PTP1B 의 cos·nov 교정이 주원인이다', () => {
+  // net 을 0 으로 꺼도 MMP-1 이 앞선다 — 음이온성·비투과 서술과 모순되던
+  // cos 72 를 42 로 내린 것이 순위를 바꾼 실제 원인이라는 뜻이다.
+  const noNet = { ...DEFAULT_WEIGHTS, net: 0, dir: 26 };
+  assert.equal(sortNodes(NODES, 'composite', noNet)[0].id, 'mmp1');
+  // net 을 되살리면 격차가 벌어진다.
+  const gap = (w) => composite(NODES.find((n) => n.id === 'mmp1'), w)
+    - composite(NODES.find((n) => n.id === 'ptp1b'), w);
+  assert.ok(gap(DEFAULT_WEIGHTS) > gap(noNet), 'net 축이 격차를 벌려야 한다');
 });
 
 test('도킹 적합성만 보면 JAK2 가 1위다', () => {
@@ -123,7 +149,7 @@ test('screen 은 필터·정렬을 함께 적용한다', () => {
 test('KPI', () => {
   const k = kpis(NODES, DEFAULT_WEIGHTS);
   assert.equal(k.total, 8);
-  assert.equal(k.leader, 'PTP1B');
+  assert.equal(k.leader, 'MMP-1');
   assert.equal(k.aligned, NODES.filter((n) => n.dir === 'on' || n.dir === 'ago').length);
   assert.ok(k.dockable > 0 && k.dockable <= 8);
 });

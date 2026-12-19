@@ -45,6 +45,11 @@ test('필수 문자열 필드가 비어 있지 않다', () => {
       assert.ok(n[f].trim().length > 0, `${n.id}.${f} 비어 있음`);
     }
     assert.ok(Array.isArray(n.pdb) && n.pdb.length > 0, `${n.id}.pdb`);
+    for (const e of n.pdb) {
+      assert.match(e.id, /^[0-9][A-Z0-9]{3}$/, `${n.id} PDB ID 형식: ${e.id}`);
+      assert.ok(typeof e.res === 'number' && e.res > 0.5 && e.res < 10, `${n.id} ${e.id} 해상도`);
+      assert.ok(e.lig === null || typeof e.lig === 'string', `${n.id} ${e.id} lig`);
+    }
     assert.ok(n.pros.length > 0 && n.controls.length > 0, `${n.id} pros/controls`);
   }
 });
@@ -107,4 +112,30 @@ test('스펙이 못박은 판정 결과와 일치한다', () => {
   assert.equal(by.mmp1.verdict, 'ctrl');
   assert.equal(by.lepr.verdict, 'no');
   assert.equal(by.socs3.verdict, 'no');
+});
+
+test('도킹 불가로 판정한 노드는 공결정 저분자 리간드가 없거나 해상도가 3 Å 를 넘는다', () => {
+  for (const id of ['lepr', 'socs3']) {
+    const n = NODES.find((x) => x.id === id);
+    const usable = n.pdb.filter((e) => e.lig && e.res <= 3.0);
+    assert.equal(usable.length, 0, `${id} 에 박스 기준점이 될 구조가 있으면 '도킹 불가' 판정과 어긋난다`);
+  }
+});
+
+test('PTP1B role 은 LEPR 을 직접 기질로 적지 않는다 (Cheng 2002)', () => {
+  const n = NODES.find((x) => x.id === 'ptp1b');
+  assert.doesNotMatch(n.role, /LEPR 세포내 도메인과 JAK2 의 인산화 티로신을 직접 탈인산화/);
+  assert.match(n.role, /JAK2/);
+});
+
+test('축 ON 노드에는 MMP-1 유도 리스크가 명시돼 있다', () => {
+  const n = NODES.find((x) => x.id === 'ptp1b');
+  assert.ok(n.pros.some(([k, t]) => k === 'neg' && /MMP-1/.test(t)), 'PTP1B 에 ECM 순효과 리스크 없음');
+});
+
+test('net 축이 축 방향과 어긋나는 노드가 실제로 존재한다 (축 재설계의 존재 이유)', () => {
+  const diverge = NODES.filter((n) => Math.abs(n.s.dir - n.s.net) >= 25);
+  assert.ok(diverge.length >= 3, `어긋나는 노드가 ${diverge.length}개뿐이면 net 축을 따로 둘 이유가 없다`);
+  const stat3 = NODES.find((n) => n.id === 'stat3');
+  assert.ok(stat3.s.net > stat3.s.dir, 'STAT3 는 축은 꺼지지만 ECM 순효과는 양(+)이어야 한다');
 });

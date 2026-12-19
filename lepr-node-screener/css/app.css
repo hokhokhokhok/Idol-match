@@ -239,3 +239,38 @@ body.drawer-open{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){
   .card,.chip,.fnode{transition:border-color .13s,background .13s}
 }
+
+/* ── 탭 ───────────────────────────────────────────────────────── */
+.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tab{
+  font:inherit;font-size:13.5px;font-weight:700;padding:8px 16px;cursor:pointer;
+  background:transparent;color:var(--mut);border:1px solid transparent;border-bottom:0;
+  border-radius:10px 10px 0 0;margin-bottom:-1px;
+}
+.tab:hover{color:var(--txt)}
+.tab[aria-selected="true"]{color:var(--teal);background:var(--panel);border-color:var(--line);border-bottom:1px solid var(--panel)}
+
+/* ── 저분자 패널 ──────────────────────────────────────────────── */
+.card.cmp{border-top-color:var(--line2)}
+.card.cmp.card-warn{border-top-color:var(--amber)}
+.clash{color:var(--amber);font-size:12px;font-weight:700;border-top:1px dashed var(--line);padding-top:8px}
+.hint{color:var(--mut2);font-size:11.5px;line-height:1.5;margin-bottom:10px}
+#man-name{width:100%;font:inherit;font-size:14px;background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;margin-bottom:10px}
+#man-out .dsec h4{font-size:11px}
+#man-out .warnbox{display:none}
+
+.flag{display:flex;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--tok);border-radius:9px;padding:8px 11px}
+.flag-m{color:var(--tok);font-size:15px}
+.flag strong{color:var(--tok);font-size:13px}
+.flag p{color:var(--mut);font-size:12px}
+
+/* PDB 목록 — 해상도 티어가 눈에 보이게 */
+.pdblist{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.pdblist li{display:grid;grid-template-columns:62px 48px minmax(0,1fr);gap:8px;align-items:baseline;font-size:12px}
+.pdblist b{font-family:var(--fm);color:var(--txt)}
+.pdb-res{font-family:var(--fm);font-size:11px;text-align:right}
+.pdb-ok{color:var(--green)}
+.pdb-mid{color:var(--amber)}
+.pdb-bad{color:var(--rose)}
+.pdb-lig{color:var(--mut2);overflow-wrap:anywhere}
+.verdictbar[hidden],.tabs[hidden]{display:none}

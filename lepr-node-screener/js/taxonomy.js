@@ -10,10 +10,17 @@ export const AXES = {
     token: 'teal',
   },
   dir: {
-    label: '방향 일치',
-    short: '방향',
-    desc: '이 노드에 결합체를 찾는 것이 축 활성화로 이어지는가',
+    label: '축 방향 일치',
+    short: '축방향',
+    desc: '이 노드에 결합체를 찾는 것이 LEPR–JAK2–STAT3 축 활성화로 이어지는가',
     token: 'violet',
+  },
+  net: {
+    label: 'ECM 순효과',
+    short: 'ECM순',
+    desc: '축 방향과 별개로, 이 노드를 건드렸을 때 진피 ECM 이 실제로 보존되는가. '
+      + '축 ON 은 STAT3 를 통해 MMP-1 을 유도할 수 있어 축 방향과 순효과가 어긋날 수 있다.',
+    token: 'amber',
   },
   derm: {
     label: '진피 ECM 근거',
@@ -43,9 +50,12 @@ export const AXES = {
 
 export const AXIS_KEYS = Object.keys(AXES);
 
-/** 기본 가중치. 합이 100 이지만 합계 고정은 요구하지 않는다(정규화해서 쓴다). */
+/**
+ * 기본 가중치. 합이 100 이지만 합계 고정은 요구하지 않는다(정규화해서 쓴다).
+ * 원 스펙의 dir 26 을 dir 14 + net 12 로 쪼갰다. 나머지 축은 그대로.
+ */
 export const DEFAULT_WEIGHTS = Object.freeze({
-  dock: 24, dir: 26, derm: 18, cos: 14, val: 11, nov: 7,
+  dock: 24, dir: 14, net: 12, derm: 18, cos: 14, val: 11, nov: 7,
 });
 
 export const WEIGHT_MAX = 50;
@@ -97,6 +107,64 @@ export const PROS = {
 export const CONTROLS = {
   act: { label: '활성 대조', token: 'green' },
   ina: { label: '비활성 대조', token: 'mut' },
+};
+
+/* ── 저분자 패널 열거형 ──────────────────────────────────────────
+   노드(단백질) 판정과 별개로, 전성분·대조 화합물을 같은 기준으로 때려 보는 쪽.
+   판정 로직은 score.js 의 순수 함수가 전담하고 여기엔 라벨·토큰·경계값만 둔다. */
+
+/** 화합물의 출처 구분. */
+export const CMP_CLASSES = {
+  ctrl: { label: '도킹 대조', token: 'teal' },
+  cosm: { label: '화장품 원료', token: 'green' },
+  drug: { label: '의약품', token: 'rose' },
+};
+
+/** 이 화합물이 LEPR–JAK2–STAT3 축에 미치는 방향. */
+export const AXIS_FX = {
+  on: { label: '축 ON', short: '축 ON', token: 'green', mark: '▲' },
+  off: { label: '축 OFF', short: '축 OFF', token: 'rose', mark: '▼' },
+  mixed: { label: '상충 (노드마다 반대)', short: '상충', token: 'amber', mark: '⇅' },
+  none: { label: '축 영향 보고 없음', short: '영향 없음', token: 'mut', mark: '·' },
+};
+
+/** 국소 전달 적합성 판정. */
+export const DELIVERY = {
+  good: { label: '투과 창 안', token: 'green', mark: '◎' },
+  edge: { label: '경계 — 제형 보조 필요', token: 'amber', mark: '○' },
+  bad: { label: '투과 창 밖', token: 'rose', mark: '✕' },
+};
+
+/** 도킹 양성 대조로서의 적격성. */
+export const DOCKFIT = {
+  ok: { label: '대조로 적격', token: 'green', mark: '◎' },
+  weak: { label: '약한 대조 — 해석 주의', token: 'amber', mark: '○' },
+  unfit: { label: '대조 부적격', token: 'rose', mark: '✕' },
+};
+
+/**
+ * 국소 전달 판정 임계값. 500 Da 규칙 + 각질층 투과의 통상 범위.
+ * 하나라도 hard 를 넘으면 bad, soft 만 넘으면 edge.
+ */
+export const DELIVERY_RULES = [
+  { key: 'mw', label: '분자량', unit: 'Da', soft: 400, hard: 500, dir: 'max' },
+  { key: 'alogp', label: 'ALogP', unit: '', soft: 4, hard: 5, dir: 'max' },
+  { key: 'alogp', label: 'ALogP', unit: '', soft: 1, hard: 0, dir: 'min' },
+  { key: 'psa', label: 'TPSA', unit: 'Å²', soft: 90, hard: 120, dir: 'max' },
+  { key: 'hbd', label: '수소결합 주개', unit: '', soft: 3, hard: 5, dir: 'max' },
+];
+
+/**
+ * 도킹 대조 적격성 임계값.
+ * RTB 는 Vina 계열 rigid-receptor 도킹의 실용 한계(~10)에서 끊는다.
+ * LLE 음수는 효력이 전부 지용성에서 나온다는 뜻이라, 도킹 점수가
+ * 지용성·크기와 상관하는 탓에 '틀린 이유로' 상위 랭크된다.
+ */
+export const DOCKFIT_RULES = {
+  rtb: { soft: 8, hard: 10, label: '회전가능결합' },
+  mw: { soft: 500, hard: 600, label: '분자량' },
+  lle: { hard: 0, label: 'LLE' },
+  pchembl: { soft: 6, label: 'pChEMBL' },
 };
 
 /** 종합 점수 등급 경계. 색은 CSS 클래스 .rank-* 가 전담. */
