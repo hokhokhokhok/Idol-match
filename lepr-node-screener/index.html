@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LEPR–JAK/STAT 진피 ECM 타겟 노드 스크리너</title>
+<meta name="description" content="LEPR–JAK2–STAT3 축에서 도킹 스크리닝의 타겟 노드를 판정하는 정적 도구. 후보 물질이 아니라 노드를 고른다.">
+<meta name="theme-color" content="#0a0e14">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="hdr">
+  <div class="hdr-id">
+    <span class="logo" aria-hidden="true">⌬</span>
+    <div>
+      <h1>LEPR–JAK/STAT <span class="dim">진피 ECM</span> 타겟 노드 스크리너</h1>
+      <p class="sub">도킹 스크리닝을 어느 노드에 걸 것인가 — 후보 물질 선별 <em>이전</em> 단계의 판정 도구</p>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="verdictbar" id="verdictbar" aria-label="판정 요약"></section>
+
+<section class="pathway" id="pathway" aria-label="축 구조"></section>
+
+<div class="layout">
+  <aside class="side" aria-label="가중치와 필터">
+    <section class="panel">
+      <h2>가중치</h2>
+      <div id="weights"></div>
+      <p class="wsum" id="wsum" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="filters" aria-label="필터"></section>
+    <section class="panel" id="legend"></section>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="toolbar" id="toolbar"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="foot">
+      점수는 공개 구조 정보와 기전 논리에 기반한 우선순위화 추정치다. 실측값이 아니며, PDB ID 는 전부
+      RCSB 에서 해상도·공결정 리간드·돌연변이 여부를 확인한 뒤 써야 한다. 이 도구는 노드 판정까지이고
+      도킹 실행·구조 다운로드·후보 물질 스코어링은 범위 밖이다.
+    </p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" hidden>
+  <div class="drawer-hd">
+    <h3 id="drawer-title"></h3>
+    <button type="button" id="drawer-close" class="xbtn" aria-label="닫기 (Esc)">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

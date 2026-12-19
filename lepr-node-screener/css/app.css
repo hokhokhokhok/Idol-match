@@ -1,0 +1,241 @@
+/* app.css — 디자인 토큰의 유일한 진실의 원천. JS 어디에도 hex 를 두지 않는다.
+   JS 는 tok-<name> / rank-<name> 클래스명만 참조한다. */
+
+:root{
+  --bg:#0a0e14;   --panel:#121a28;  --panel2:#16202f;
+  --line:#223148; --line2:#2d4160;
+  --txt:#e6edf6;  --mut:#8ba0bd;    --mut2:#60748f;
+  --teal:#2dd4bf; --amber:#f5b942;  --violet:#a78bfa;
+  --rose:#fb7185; --green:#4ade80;  --blue:#60a5fa;
+
+  --r:12px;
+  --f:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --fm:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+
+/* 토큰 1벌 → 클래스 1벌. 여기가 JS ↔ CSS 의 유일한 접점. */
+.tok-teal{--tok:var(--teal)}
+.tok-amber{--tok:var(--amber)}
+.tok-violet{--tok:var(--violet)}
+.tok-rose{--tok:var(--rose)}
+.tok-green{--tok:var(--green)}
+.tok-blue{--tok:var(--blue)}
+.tok-mut{--tok:var(--mut)}
+
+/* 등급 색 — JS 의 rank() 가 내보내는 키와 1:1. */
+.rank-top{--rk:var(--teal)}
+.rank-good{--rk:var(--green)}
+.rank-mid{--rk:var(--amber)}
+.rank-low{--rk:var(--mut2)}
+
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;padding:20px clamp(12px,3vw,28px) 48px;
+  background:var(--bg);color:var(--txt);
+  font-family:var(--f);font-size:15px;line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+.dim{color:var(--mut)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:var(--bg);padding:8px 14px;border-radius:0 0 8px 0;z-index:60}
+.skip:focus{left:0}
+.svg-defs{position:absolute;width:0;height:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ── 헤더 ─────────────────────────────────────────────────────── */
+.hdr{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.hdr-id{display:flex;gap:14px;align-items:flex-start;min-width:min(100%,420px)}
+.logo{font-size:34px;line-height:1;color:var(--teal)}
+h1{font-size:clamp(19px,2.4vw,26px);letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13.5px;margin-top:4px}
+.sub em{color:var(--amber);font-style:normal}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(96px,1fr));gap:8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;display:grid;gap:1px}
+.kpi-k{color:var(--mut2);font-size:11px;letter-spacing:.02em}
+.kpi-v{font-size:21px;line-height:1.15;color:var(--teal)}
+.kpi-s{color:var(--mut2);font-size:11px}
+
+/* ── 판정 요약 바 ─────────────────────────────────────────────── */
+.verdictbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.vcell{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--tok);
+  border-radius:var(--r);padding:10px 13px;
+}
+.vmark{color:var(--tok);font-size:17px;line-height:1.3}
+.vcell strong{display:block;font-size:14px}
+.vcell p{color:var(--mut);font-size:12.5px;line-height:1.45}
+
+/* ── 경로 다이어그램 ──────────────────────────────────────────── */
+.pathway{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.pathway h2{font-size:14px;color:var(--mut);letter-spacing:.04em;margin-bottom:12px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fnode{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:8px 14px;display:grid;gap:1px;min-width:92px}
+.fnode strong{font-size:14px}
+.fnode span{color:var(--mut2);font-size:11px}
+.fnode-link{cursor:pointer}
+.fnode-link:hover{border-color:var(--teal)}
+.farrow{color:var(--mut2)}
+.brakes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.brake-lbl{color:var(--mut2);font-size:12px}
+.thesis{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--txt);font-size:13.5px}
+
+/* ── 레이아웃 ─────────────────────────────────────────────────── */
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px;align-items:start}
+.side{display:grid;gap:12px;position:sticky;top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.panel h2{font-size:14px;color:var(--mut);letter-spacing:.04em;margin-bottom:10px}
+.panel h3{font-size:12px;color:var(--mut2);letter-spacing:.04em;margin:0 0 6px}
+
+/* 가중치 슬라이더 */
+.wrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-bottom:8px}
+.w-k{font-size:12.5px;color:var(--txt);cursor:help}
+.w-val{font-family:var(--fm);font-size:12px;color:var(--mut);text-align:right;min-width:2ch}
+.slider{grid-column:1/-1;width:100%;accent-color:var(--tok);background:transparent;margin:2px 0 0}
+.wsum{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--mut2);font-size:11.5px;font-family:var(--fm)}
+
+/* 필터 칩 — chipGroup() 1벌이 세 그룹 모두를 만든다 */
+.fgroup+.fgroup{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--mut);border:1px solid var(--line2);
+}
+.chip:hover{color:var(--txt);border-color:var(--tok,var(--line2))}
+.chip[aria-pressed="true"]{
+  color:var(--bg);background:var(--tok,var(--teal));border-color:var(--tok,var(--teal));font-weight:700;
+}
+.reset{color:var(--mut2)}
+
+.axdl{margin:0;display:grid;gap:6px}
+.axdl dt{font-size:12px;font-weight:700;color:var(--tok)}
+.axdl dd{margin:0;color:var(--mut2);font-size:11.5px;line-height:1.45}
+
+/* ── 툴바 · 그리드 ────────────────────────────────────────────── */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#q{flex:1 1 220px;min-width:0}
+input[type=search],select{
+  font:inherit;font-size:14px;background:var(--panel2);color:var(--txt);
+  border:1px solid var(--line2);border-radius:8px;padding:7px 10px;
+}
+.tb-right{display:flex;gap:6px;align-items:center}
+.tb-lbl{color:var(--mut2);font-size:12px}
+.count{color:var(--mut2);font-size:12px;font-family:var(--fm);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.empty{color:var(--mut);padding:24px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
+.foot{margin-top:18px;color:var(--mut2);font-size:11.5px;line-height:1.6}
+
+/* ── 카드 ─────────────────────────────────────────────────────── */
+.card{
+  font:inherit;text-align:left;cursor:pointer;display:grid;gap:10px;
+  background:var(--panel);color:var(--txt);
+  border:1px solid var(--line);border-top:2px solid var(--rk);
+  border-radius:var(--r);padding:14px;
+}
+.card:hover{border-color:var(--line2);border-top-color:var(--rk);background:var(--panel2)}
+.card-warn{border-style:dashed;border-top-style:solid}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.card-id{min-width:0;flex:1}
+.card-id h3{font-size:17px}
+.gene{color:var(--mut2);font-size:11.5px;font-family:var(--fm);margin-bottom:6px}
+.card-mid{display:flex;gap:12px;align-items:center}
+.card-pdb{color:var(--mut2);font-size:11px;font-family:var(--fm);overflow-wrap:anywhere}
+.card-verdict{color:var(--mut);font-size:12.5px;line-height:1.5;border-top:1px dashed var(--line);padding-top:9px}
+
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pills-pocket{margin-top:-2px}
+.pill{
+  font-size:11px;line-height:1.5;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  color:var(--tok);background:color-mix(in srgb,var(--tok) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--tok) 36%,transparent);
+}
+.pill-strong{font-weight:700;background:color-mix(in srgb,var(--tok) 24%,transparent)}
+.pill-ghost{background:transparent;color:var(--mut);border-color:var(--line2)}
+
+/* 종합 점수 링 */
+.ring{position:relative;display:grid;place-items:center;inline-size:60px;block-size:60px;flex:none}
+.ring svg{position:absolute;inset:0;inline-size:60px;block-size:60px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:5}
+.ring-fg{fill:none;stroke:var(--rk);stroke-width:5;stroke-linecap:round}
+.ring-v{font-family:var(--fm);font-size:17px;font-weight:700;color:var(--rk)}
+
+/* 레이더 */
+.radar{inline-size:92px;block-size:92px;flex:none}
+.radar-lg{inline-size:150px;block-size:150px}
+.radar-ring{fill:none;stroke:var(--line);stroke-width:.7}
+.radar-spoke{stroke:var(--line);stroke-width:.7}
+.radar-poly{fill:color-mix(in srgb,var(--teal) 22%,transparent);stroke:var(--teal);stroke-width:1.4;stroke-linejoin:round}
+
+/* 점수 막대 — 카드와 드로어가 같은 렌더러를 쓴다 */
+.bars{display:grid;gap:5px;flex:1;min-width:0}
+.bar{display:grid;grid-template-columns:30px minmax(0,1fr) 26px;gap:7px;align-items:center}
+.bar-k{color:var(--mut2);font-size:11px;cursor:help}
+.bar-track{background:var(--bg);border-radius:999px;block-size:6px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{display:block;block-size:100%;background:var(--tok);border-radius:999px}
+.bar-v{font-family:var(--fm);font-size:11px;color:var(--mut);text-align:right}
+
+/* ── 드로어 ───────────────────────────────────────────────────── */
+.scrim{position:fixed;inset:0;background:rgb(3 6 11 / .62);z-index:40}
+.drawer{
+  position:fixed;inset-block:0;inset-inline-end:0;inline-size:min(520px,94vw);z-index:50;
+  background:var(--panel);border-inline-start:1px solid var(--line2);
+  display:flex;flex-direction:column;box-shadow:-24px 0 60px rgb(0 0 0 / .45);
+}
+.drawer-hd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer-hd h3{font-size:15px;font-family:var(--fm);overflow-wrap:anywhere}
+.xbtn{font:inherit;font-size:16px;background:transparent;color:var(--mut);border:1px solid var(--line2);border-radius:8px;inline-size:32px;block-size:32px;cursor:pointer;flex:none}
+.xbtn:hover{color:var(--txt);border-color:var(--rose)}
+.drawer-body{overflow-y:auto;padding:16px 18px 40px;display:grid;gap:16px}
+body.drawer-open{overflow:hidden}
+/* display 를 지정한 요소에는 hidden 속성이 먹지 않는다. 명시적으로 되돌린다. */
+.drawer[hidden],.scrim[hidden]{display:none}
+
+.banner{display:flex;gap:14px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--tok);border-radius:var(--r);padding:12px 14px}
+.banner strong{color:var(--tok);font-size:14px}
+.banner p{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:2px}
+
+.dsec{display:grid;gap:8px}
+.dsec h4{font-size:12px;color:var(--mut2);letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:5px}
+.dsec p{font-size:13.5px;line-height:1.65;color:var(--txt)}
+.dsec b{color:var(--amber);font-weight:700}
+.box-txt{color:var(--mut)!important;font-size:12.5px!important}
+
+.kv{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:12.5px}
+.kv-k{color:var(--mut2)}
+.kv-v{font-family:var(--fm);overflow-wrap:anywhere}
+
+.pros{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pros li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:7px;font-size:13px;line-height:1.55;color:var(--mut)}
+.pros-m{color:var(--tok);font-weight:700;text-align:center}
+
+.ctrls{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.ctrls li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--mut)}
+
+.yaml{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.yaml code{font-family:var(--fm);font-size:11.5px;line-height:1.6;color:var(--teal);white-space:pre}
+.link{color:var(--blue);font-size:12.5px;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--blue) 40%,transparent);justify-self:start}
+.link:hover{color:var(--txt)}
+.warnbox{background:color-mix(in srgb,var(--amber) 9%,transparent);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);border-radius:var(--r);padding:11px 13px;font-size:12px;line-height:1.6;color:var(--mut)}
+.warnbox strong{color:var(--amber)}
+
+/* ── 반응형 ───────────────────────────────────────────────────── */
+@media (max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .drawer{inline-size:100%;border-inline-start:0}
+  .verdictbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 100%}
+}
+@media (max-width:620px){
+  .verdictbar{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card,.chip,.fnode{transition:border-color .13s,background .13s}
+}

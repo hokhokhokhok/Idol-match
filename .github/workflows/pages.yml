@@ -23,6 +23,7 @@ jobs:
           node-version: 22
       - run: node --test test/*.test.js
       - run: node --test jomun/tests/*.test.js
+      - run: node --test lepr-node-screener/tests/*.test.js
       - run: node scripts/build-www.mjs
       # 민법 모의고사 앱(civil-exam/)을 /Idol-match/civil-exam/ 하위 경로로 함께 배포
       - name: Build civil-exam
@@ -65,6 +66,10 @@ jobs:
       - run: |
           mkdir -p www/glp1-radar
           cp -r glp1-radar/web glp1-radar/data www/glp1-radar/
+      # LEPR 타겟 노드 스크리너: 빌드 없는 정적 ES 모듈 → /Idol-match/lepr-node-screener/
+      - run: |
+          mkdir -p www/lepr-node-screener
+          cp -r lepr-node-screener/index.html lepr-node-screener/css lepr-node-screener/js www/lepr-node-screener/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
